@@ -2,9 +2,19 @@ import type { Config } from 'tailwindcss'
 import colors from 'tailwindcss/colors'
 
 export default <Partial<Config>>{
-  safelist: [{
-    pattern: /^rounded-/,
-  }],
+  safelist: [
+    { pattern: /^w-/ },
+    { pattern: /^h-/ },
+    { pattern: /^m-/ },
+    { pattern: /^mx-/ },
+    { pattern: /^my-/ },
+    { pattern: /^p-/ },
+    { pattern: /^py-/ },
+    { pattern: /^px-/ },
+    { pattern: /^gap-/ },
+    { pattern: /^rounded-/ },
+
+  ],
   theme: {
     extend: {
       colors: {
@@ -20,5 +30,7 @@ export default <Partial<Config>>{
   content: [
     './src/runtime/components/**/*.{vue,js,jsx,mjs,ts,tsx}',
     '../src/runtime/components/**/*.{vue,js,jsx,mjs,ts,tsx}',
+    './src/runtime/styles/**/*.{css,scss,sass,less,styl,stylus}',
+    '../src/runtime/styles/**/*.{css,scss,sass,less,styl,stylus}',
   ],
 }

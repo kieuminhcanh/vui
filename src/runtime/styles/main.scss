@@ -1,0 +1,50 @@
+@tailwind base;
+// @tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .kcard {
+    @apply rounded-lg shadow;
+
+    &-header {
+      &:not(:empty) {
+        @apply px-4 py-2.5;
+        & .title {
+          @apply text-xl font-medium opacity-80;
+        }
+        & .subtitle {
+          @apply opacity-60;
+        }
+      }
+    }
+    &-body {
+      &:not(:empty) {
+        @apply px-4 py-2.5 space-y-2;
+      }
+    }
+    &-footer {
+      &:not(:empty) {
+        @apply px-4 py-2.5 gap-2;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  .expand-y-enter-active,
+  .expand-y-leave-active {
+    @apply transition-all duration-700 ease-in-out;
+  }
+
+  .expand-y-enter-from,
+  .expand-y-leave-to {
+    @apply h-0 opacity-0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .expand-y-enter-to,
+  .expand-y-leave-from {
+    @apply h-auto opacity-100;
+  }
+}

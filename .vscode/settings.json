@@ -1,12 +1,23 @@
 {
+  "tailwindCSS.experimental.configFile": "tailwind.config.ts",
   "eslint.useFlatConfig": true,
-  "tailwindCSS.experimental.classRegex": ["tw`(.*?)`", "tw\\('(.*?)'\\)", "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"],  
+  "tailwindCSS.experimental.classRegex": [
+    ["tw`(.*?)`", "tw\\('(.*?)'\\)", "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"],
+    ["ui:\\s*{([^)]*)\\s*}", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}", ":\\s*[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],  
   "files.associations": {
     "*.css": "tailwindcss"
   },
   "editor.quickSuggestions": {
     "strings": true
   },
+  "tailwindCSS.classAttributes": [
+    "class",        
+    "className",
+    "ngClass",
+    "ui"
+  ],
   "eslint.enable": true,
   "editor.defaultFormatter": "dbaeumer.vscode-eslint"
 }

@@ -1,68 +1,211 @@
 <template>
-  <div class="flex items-center justify-center h-screen w-screen">
-    <KForm v-slot="{ loading }" class="flex flex-col gap-2 w-52" @submit="onFetch">
-      <KButton type="submit" :loading="loading">
-        Submit
-      </KButton>
-      <KSelect
-        v-model="selected"
-        :items="items"
-        item-value="name"
-        item-title="name"
-      />
-      <KButton @click="onFetch">
-        Fetch loading
-      </KButton>
-      <KButton @click="onGet">
-        Function
-      </KButton>
-    </KForm>
-    <KAvatar alt="John Doe" />
-    <KListItem avatar="https://avatars.githubusercontent.com/u/1" title="Ken Kieu" subtitle="minhcanhdn0704@gmail.com" />
+  <div class="container mx-auto space-y-6">
+    <KCard
+      width="1/2"
+      :ui="{
+        footer: 'flex',
+      }"
+    >
+      <template #header="{ expand, isExpand }">
+        <h3 class="title">
+          Title {{ isExpand }} {{ state.expand }}
+        </h3>
+        <p class="subtitle">
+          This is subtitle
+        </p>
+        <KButton @click="expand">
+          Button
+        </KButton>
+      </template>
+      <template #default>
+        <div>
+          <label for="email" class="">Your email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            class=""
+            placeholder="name@company.com"
+            required
+          >
+        </div>
+        <div>
+          <label for="password" class="">Your password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            class=""
+            required
+          >
+        </div>
+        <div class="flex items-start">
+          <div class="flex items-start">
+            <div class="flex items-center h-5">
+              <input
+                id="remember"
+                type="checkbox"
+                value=""
+                class=""
+                required
+              >
+            </div>
+            <label for="remember" class="">Remember me</label>
+          </div>
+          <a href="#" class="">Lost Password?</a>
+        </div>
+      </template>
+      <template #footer>
+        <KButton @click="state.expand = !state.expand">
+          Button
+        </KButton>
+        <KButton>Button</KButton>
+        <KButton>Button</KButton>
+        <pre>
+          {{ $refs }}
+        </pre>
+      </template>
+    </KCard>
+    <KCard
+      width="1/2"
+      :ui="{
+        footer: 'flex',
+      }"
+    >
+      <template #header="{ expand, isExpand }">
+        <h3 class="title">
+          Title {{ isExpand }} {{ state.expand }}
+        </h3>
+        <p class="subtitle">
+          This is subtitle
+        </p>
+        <KButton @click="expand">
+          Button
+        </KButton>
+      </template>
+      <template #default>
+        <div>
+          <label for="email" class="">Your email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            class=""
+            placeholder="name@company.com"
+            required
+          >
+        </div>
+        <div>
+          <label for="password" class="">Your password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            class=""
+            required
+          >
+        </div>
+        <div class="flex items-start">
+          <div class="flex items-start">
+            <div class="flex items-center h-5">
+              <input
+                id="remember"
+                type="checkbox"
+                value=""
+                class=""
+                required
+              >
+            </div>
+            <label for="remember" class="">Remember me</label>
+          </div>
+          <a href="#" class="">Lost Password?</a>
+        </div>
+      </template>
+      <template #footer>
+        <KButton @click="state.expand = !state.expand">
+          Button
+        </KButton>
+        <KButton>Button</KButton>
+        <KButton>Button</KButton>
+        <pre>
+          {{ $refs }}
+        </pre>
+      </template>
+    </KCard>
+    <KCard
+      width="1/2"
+      :ui="{
+        footer: 'flex',
+      }"
+    >
+      <template #header="{ expand, isExpand }">
+        <h3 class="title">
+          Title {{ isExpand }} {{ state.expand }}
+        </h3>
+        <p class="subtitle">
+          This is subtitle
+        </p>
+        <KButton @click="expand">
+          Button
+        </KButton>
+      </template>
+      <template #default>
+        <div>
+          <label for="email" class="">Your email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            class=""
+            placeholder="name@company.com"
+            required
+          >
+        </div>
+        <div>
+          <label for="password" class="">Your password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            class=""
+            required
+          >
+        </div>
+        <div class="flex items-start">
+          <div class="flex items-start">
+            <div class="flex items-center h-5">
+              <input
+                id="remember"
+                type="checkbox"
+                value=""
+                class=""
+                required
+              >
+            </div>
+            <label for="remember" class="">Remember me</label>
+          </div>
+          <a href="#" class="">Lost Password?</a>
+        </div>
+      </template>
+      <template #footer>
+        <KButton @click="state.expand = !state.expand">
+          Button
+        </KButton>
+        <KButton>Button</KButton>
+        <KButton>Button</KButton>
+        <pre>
+          {{ $refs }}
+        </pre>
+      </template>
+    </KCard>
   </div>
 </template>
 
 <script setup lang="ts">
-const items = [
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-  { name: 'John Doe', avatar: 'https://avatars.githubusercontent.com/u/1', email: 'abc@abc.com' },
-  { name: 'Jane Doe', email: 'abc@abc.com' },
-  { name: 'John Smith', email: 'abc@abc.com', icon: 'i-mdi-account' },
-]
-
-const selected = ref('')
-
-watchEffect(() => {
-  console.log(selected.value)
+const state = reactive({
+  expand: true,
 })
-
-function onFetch() {
-  console.log('onFetch')
-
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(1)
-    }, 2000)
-  })
-}
-
-function onGet() {
-}
 </script>

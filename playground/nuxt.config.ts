@@ -13,6 +13,9 @@ export default defineNuxtConfig({
         sass: {
           api: 'modern',
         },
+        scss: {
+          api: 'modern',
+        },
       },
     },
   },

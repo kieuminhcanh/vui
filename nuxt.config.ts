@@ -5,8 +5,10 @@ export default defineNuxtConfig({
   vite: {
     css: {
       preprocessorOptions: {
+        sass: {
+          api: 'modern',
+        },
         scss: {
-          quietDeps: true,
           api: 'modern',
         },
       },
