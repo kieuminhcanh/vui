@@ -3,48 +3,55 @@
 @tailwind utilities;
 
 @layer base {  
-  .kcontainer {
-    @apply container mx-auto;
-  }
-  .kcard {
-    @apply rounded-lg shadow;
+  .k {
+    $prefix: &;
 
-    &-header {
-      &:not(:empty) {
-        @apply px-4 py-2.5;
-        & .title {
-          @apply text-xl font-medium opacity-80;
-        }
-        & .subtitle {
-          @apply opacity-60;
-        }
-      }
+    &-container {
+      @apply container mx-auto;
     }
-    &-body {
-      &:not(:empty) {
-        @apply px-4 py-2.5 space-y-2 overflow-hidden;
-      }
-    }
-    &-footer {
-      &:not(:empty) {
-        @apply px-4 py-2.5 gap-2;
-      }
-    }
-  }
-  .kaccordion {
-    @apply divide-y rounded-lg shadow-lg;
 
-    &-item {
-      @apply rounded-none shadow-none;
-      
-      &:first-child {
-        .kcard-header{
-          @apply rounded-t-lg;
+    &-button{
+      @apply inline-flex items-center justify-center px-4 py-2 space-x-2 rounded-lg shadow-md disabled:cursor-not-allowed hover:brightness-90;
+    }
+
+    &-card {
+      @apply rounded-lg shadow;
+  
+      &-header {
+        &:not(:empty) {
+          @apply px-4 py-2.5;
+          & .title {
+            @apply text-xl font-medium opacity-80;
+          }
+          & .subtitle {
+            @apply opacity-60;
+          }
+        }
+      }
+      &-body {
+        &:not(:empty) {
+          @apply px-4 py-2.5 space-y-2 overflow-hidden;
+        }
+      }
+      &-footer {
+        &:not(:empty) {
+          @apply px-4 py-2.5 gap-2;
         }
       }
     }
-
-
+    &-accordion {
+      @apply divide-y rounded-lg shadow-lg;
+  
+      &-item {
+        @apply rounded-none shadow-none;
+        
+        &:first-child {
+          #{$prefix}-card-header{
+            @apply rounded-t-lg;
+          }
+        }
+      }    
+    }   
   }
   .title {
     @apply text-xl font-medium;
@@ -52,6 +59,39 @@
   .subtitle {
     @apply opacity-60;
   }
+ 
+  .ripple {
+    position: relative;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0);
+
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+      background-repeat: no-repeat;
+      background-position: 50%;
+      transform: scale(10, 10);
+      opacity: 0;
+      transition: transform .5s, opacity 1s;
+    }
+    
+    &:active:after {
+      transform: scale(0, 0);
+      opacity: .3;
+      transition: 0s;
+    }
+    
+  }
+  
+  
+  
 }
 
 @layer utilities {

@@ -1,5 +1,5 @@
 <template>
-  <div class="kaccordion">
+  <div class="k-accordion">
     <slot />
   </div>
 </template>

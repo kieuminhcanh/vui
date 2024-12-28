@@ -1,13 +1,13 @@
 <template>
   <div
-    class="kcard"
+    class="k-card"
     :class="{
       [`w-${width}`]: width,
       [`rounded${`-${rounded}`}`]: rounded,
       ['divide-y']: divider,
     }"
   >
-    <div v-if="$slots.header" class="kcard-header" :class="ui?.header">
+    <div v-if="$slots.header" class="k-card-header" :class="ui?.header">
       <slot name="header">
         <h2 class="text-lg font-semibold">
           {{ title }}
@@ -21,7 +21,7 @@
     <Transition name="expand-y">
       <div
         v-if="$slots.default"
-        class="kcard-body"
+        class="k-card-body"
         :class="ui?.body"
       >
         <slot />
@@ -30,7 +30,7 @@
     <Transition name="expand-y">
       <div
         v-if="$slots.footer"
-        class="kcard-footer"
+        class="k-card-footer"
         :class="ui?.footer"
       >
         <slot name="footer" />

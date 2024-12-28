@@ -1,6 +1,6 @@
 <template>
   <KCard
-    class="kaccordion-item"
+    class="k-accordion-item"
     :ui="{
       header: isExpand ? 'bg-slate-100' :'',
     }"

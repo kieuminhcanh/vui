@@ -1,5 +1,5 @@
 <template>
-  <div class="kcontainer">
+  <div class="k-container">
     <slot />
   </div>
 </template>
