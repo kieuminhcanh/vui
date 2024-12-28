@@ -1,12 +1,17 @@
 <template>
-  <KCard class="rounded-none shadow-none">
+  <KCard
+    class="kaccordion-item"
+    :ui="{
+      header: isExpand ? 'bg-slate-100' :'',
+    }"
+  >
     <template #header>
-      <button class="flex items-center w-full" @click="toggle(index)">
-        <div class="grow justify-items-start space-y-2">
-          <h2 class="text-lg font-semibold">
+      <button class="flex items-center w-full" type="button" @click="toggle(index)">
+        <div class="grow justify-items-start">
+          <h2 class="title">
             {{ title }}
           </h2>
-          <span class="text-sm text-gray-500">
+          <span class="subtitle">
             {{ subtitle }}
           </span>
         </div>

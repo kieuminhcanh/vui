@@ -2,7 +2,7 @@
 // @tailwind components;
 @tailwind utilities;
 
-@layer base {
+@layer base {  
   .kcontainer {
     @apply container mx-auto;
   }
@@ -30,6 +30,27 @@
         @apply px-4 py-2.5 gap-2;
       }
     }
+  }
+  .kaccordion {
+    @apply divide-y rounded-lg shadow-lg;
+
+    &-item {
+      @apply rounded-none shadow-none;
+      
+      &:first-child {
+        .kcard-header{
+          @apply rounded-t-lg;
+        }
+      }
+    }
+
+
+  }
+  .title {
+    @apply text-xl font-medium;
+  }
+  .subtitle {
+    @apply opacity-60;
   }
 }
 

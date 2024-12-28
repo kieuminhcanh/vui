@@ -1,5 +1,5 @@
 <template>
-  <KContainer>
+  <KContainer class="p-4">
     <KAccordionList>
       <KAccordionItem title="This is header" subtitle="This is subtitle">
         <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laboriosam magni quaerat incidunt ad hic, quod harum ut nobis porro repellat quibusdam sit laborum corporis impedit eius voluptatem? Aut, similique dolorum.</p>

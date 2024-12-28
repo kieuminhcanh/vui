@@ -1,5 +1,5 @@
 <template>
-  <div class="divide-y">
+  <div class="kaccordion">
     <slot />
   </div>
 </template>
@@ -42,6 +42,4 @@ provide('add', add)
 provide('toggle', toogle)
 </script>
 
-<style lang="scss">
-
-</style>
+<style lang="scss"></style>
