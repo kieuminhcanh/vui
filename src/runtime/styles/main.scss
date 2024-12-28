@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  .kcontainer {
+    @apply container mx-auto;
+  }
   .kcard {
     @apply rounded-lg shadow;
 
@@ -19,7 +22,7 @@
     }
     &-body {
       &:not(:empty) {
-        @apply px-4 py-2.5 space-y-2;
+        @apply px-4 py-2.5 space-y-2 overflow-hidden;
       }
     }
     &-footer {
@@ -33,18 +36,18 @@
 @layer utilities {
   .expand-y-enter-active,
   .expand-y-leave-active {
-    @apply transition-all duration-700 ease-in-out;
+    @apply transition-all duration-300 ease-in-out;
   }
 
   .expand-y-enter-from,
   .expand-y-leave-to {
-    @apply h-0 opacity-0;
+    @apply h-0;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
   }
 
   .expand-y-enter-to,
   .expand-y-leave-from {
-    @apply h-auto opacity-100;
+    @apply h-auto;
   }
 }

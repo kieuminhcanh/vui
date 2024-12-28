@@ -7,7 +7,7 @@
     :class="{ 'w-full': block }"
   >
     <Icon v-if="prependIcon" :name="prependIcon" />
-    <Icon v-if="icon" name="i-mdi-loading" />
+    <Icon v-if="icon" :name="icon" />
     <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin" />
     <slot />
     <Icon v-if="appendIcon" :name="appendIcon" />

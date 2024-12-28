@@ -43,7 +43,7 @@ import { vOnClickOutside } from '@vueuse/components'
 import KListItem from './ListItem.vue'
 
 const { items = [], itemValue, itemTitle } = defineProps<Partial<{
-  // eslint-disable-next-line
+
   items: Array<any>
   itemValue: string
   itemText: string
@@ -65,10 +65,6 @@ const selected = defineModel({
     return itemValue ? v[itemValue] : v
   },
 })
-
-function onOpen() {
-  console.log('onOpen')
-}
 </script>
 
 <style lang="scss">

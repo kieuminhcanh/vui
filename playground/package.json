@@ -8,8 +8,8 @@
     "generate": "nuxi generate"
   },
   "dependencies": {
-    "@nuxt/icon": "1.9.1",
-    "@nuxtjs/tailwindcss": "6.12.2",
-    "nuxt": "^3.14.1592"
+    "@nuxt/icon": "^1.10.3",
+    "@nuxtjs/tailwindcss": "^6.12.2",
+    "nuxt": "^3.15.0"
   }
 }

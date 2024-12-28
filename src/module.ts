@@ -11,7 +11,7 @@ export default defineNuxtModule({
     const { resolve } = createResolver(import.meta.url)
     _nuxt.options.css.push(resolve('./runtime/styles/main.scss'))
 
-    addComponentsDir({ path: resolve('runtime/components'), prefix: 'k' })
+    addComponentsDir({ path: resolve('runtime/components'), prefix: 'k', watch: true })
 
     // Do not add the extension since the `.ts` will be transpiled to `.mjs` after `npm run prepack`
     addPlugin(resolve('./runtime/plugin'))

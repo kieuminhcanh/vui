@@ -2,6 +2,9 @@
 export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss', '@nuxt/icon', '@vueuse/nuxt'],
   ssr: false,
+  experimental: {
+    appManifest: true,
+  },
   vite: {
     css: {
       preprocessorOptions: {

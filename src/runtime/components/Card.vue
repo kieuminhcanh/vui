@@ -1,6 +1,6 @@
 <template>
   <div
-    class="kcard "
+    class="kcard"
     :class="{
       [`w-${width}`]: width,
       [`rounded${`-${rounded}`}`]: rounded,
@@ -8,29 +8,41 @@
     }"
   >
     <div v-if="$slots.header" class="kcard-header" :class="ui?.header">
-      <slot name="header" :expand="toggle" :is-expand="isExpand" />
+      <slot name="header">
+        <h2 class="text-lg font-semibold">
+          {{ title }}
+        </h2>
+        <span class="text-sm text-gray-500">
+          {{ subtitle }}
+        </span>
+      </slot>
     </div>
-    <TransitionGroup name="expand-y">
+
+    <Transition name="expand-y">
       <div
-        v-if="$slots.default && isExpand"
+        v-if="$slots.default"
         class="kcard-body"
         :class="ui?.body"
       >
         <slot />
       </div>
+    </Transition>
+    <Transition name="expand-y">
       <div
-        v-if="$slots.footer && isExpand"
+        v-if="$slots.footer"
         class="kcard-footer"
         :class="ui?.footer"
       >
         <slot name="footer" />
       </div>
-    </TransitionGroup>
+    </Transition>
   </div>
 </template>
 
 <script lang="ts" setup>
 defineProps<{
+  title?: string
+  subtitle?: string
   width?: string | number
   rounded?: string
   divider?: boolean
@@ -40,15 +52,6 @@ defineProps<{
     footer?: string
   }
 }>()
-
-const isExpand = defineModel('expand', {
-  type: Boolean,
-  default: true,
-})
-
-function toggle() {
-  isExpand.value = !isExpand.value
-}
 </script>
 
 <style scoped>
