@@ -7,12 +7,12 @@
       ['divide-y']: divider,
     }"
   >
-    <div v-if="$slots.header" class="k-card-header" :class="ui?.header">
+    <div v-if="$slots.header || title || subtitle" class="k-card-header" :class="ui?.header">
       <slot name="header">
-        <h2 class="text-lg font-semibold">
+        <h2 class="title">
           {{ title }}
         </h2>
-        <span class="text-sm text-gray-500">
+        <span class="subtitle">
           {{ subtitle }}
         </span>
       </slot>

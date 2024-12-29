@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="k-button ripple"
+    class="k-button"
     :disabled="props.loading || state.loading"
     v-bind="{ ...events }"
     :class="classes"
@@ -18,9 +18,11 @@
 
 <script lang="ts" setup>
 import { computed, reactive } from 'vue'
+import type { ButtonVariant } from '../types'
 
 defineEmits(['click'])
-const { color = 'default', ...props } = defineProps<Partial<{
+
+const { color = 'default', variant = 'solid', ...props } = defineProps<Partial<{
   icon: string
   appendIcon: string
   prependIcon: string
@@ -28,6 +30,7 @@ const { color = 'default', ...props } = defineProps<Partial<{
   block: boolean
   text: string
   color: string
+  variant: ButtonVariant
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }>>()
 
@@ -36,8 +39,8 @@ const state = reactive({
 })
 
 const classes = computed(() => ({
-  [`bg-${color}`]: color,
-  [`text-${color}-surface`]: color,
+  [`color-${color}`]: color,
+  [`variant-${variant}`]: variant,
   'w-full': props.block,
 }))
 

@@ -2,7 +2,7 @@
 // @tailwind components;
 @tailwind utilities;
 
-@layer base {  
+@layer base {
   .k {
     $prefix: &;
 
@@ -10,13 +10,13 @@
       @apply container mx-auto;
     }
 
-    &-button{
-      @apply inline-flex items-center justify-center px-4 py-2 space-x-2 rounded-lg shadow-md disabled:cursor-not-allowed hover:brightness-90;
+    &-button {
+      @apply flex items-center justify-center px-4 py-2 gap-2 rounded-lg disabled:cursor-not-allowed select-none focus:ring;
     }
 
     &-card {
       @apply rounded-lg shadow;
-  
+
       &-header {
         &:not(:empty) {
           @apply px-4 py-2.5;
@@ -30,7 +30,7 @@
       }
       &-body {
         &:not(:empty) {
-          @apply px-4 py-2.5 space-y-2 overflow-hidden;
+          @apply px-4 py-2.5 overflow-hidden;
         }
       }
       &-footer {
@@ -41,25 +41,139 @@
     }
     &-accordion {
       @apply divide-y rounded-lg shadow-lg;
-  
+
       &-item {
         @apply rounded-none shadow-none;
-        
+
         &:first-child {
-          #{$prefix}-card-header{
+          #{$prefix}-card-header {
             @apply rounded-t-lg;
           }
         }
-      }    
-    }   
+      }
+    }
   }
+}
+
+@layer utilities {
+  .variant {
+    &-text {
+      @apply shadow-none;
+
+      &.color {
+        &-default {
+          @apply hover:bg-default hover:brightness-95;
+        }
+        &-primary {
+          @apply text-primary hover:bg-primary hover:bg-opacity-10;
+        }
+        &-secondary {
+          @apply text-secondary hover:bg-secondary hover:bg-opacity-10;
+        }
+        &-success {
+          @apply text-success hover:bg-success hover:bg-opacity-10;
+        }
+        &-warning {
+          @apply text-warning hover:bg-warning hover:bg-opacity-10;
+        }
+        &-error {
+          @apply text-error hover:bg-error hover:bg-opacity-10;
+        }
+        &-info {
+          @apply text-info hover:bg-info hover:bg-opacity-10;
+        }
+      }
+    }
+    &-solid {
+      @apply shadow-md hover:brightness-90;
+
+      &.color {
+        &-default {
+          @apply bg-default text-default-surface hover:brightness-95;
+        }
+        &-primary {
+          @apply bg-primary text-primary-surface;
+        }
+        &-secondary {
+          @apply bg-secondary text-secondary-surface;
+        }
+        &-success {
+          @apply bg-success text-success-surface;
+        }
+        &-warning {
+          @apply bg-warning text-warning-surface;
+        }
+        &-error {
+          @apply bg-error text-error-surface;
+        }
+        &-info {
+          @apply bg-info text-info-surface;
+        }
+      }
+    }
+    &-tonal {
+      @apply hover:brightness-75;
+
+      &.color {
+        &-default {
+          @apply bg-default brightness-95 hover:brightness-90;
+        }
+        &-primary {
+          @apply bg-primary bg-opacity-20 text-primary;
+        }
+        &-secondary {
+          @apply bg-secondary bg-opacity-20 text-secondary;
+        }
+        &-success {
+          @apply bg-success bg-opacity-20 text-success;
+        }
+        &-warning {
+          @apply bg-warning bg-opacity-20 text-warning;
+        }
+        &-error {
+          @apply bg-error bg-opacity-20 text-error;
+        }
+        &-info {
+          @apply bg-info bg-opacity-20 text-info;
+        }
+      }
+    }
+    &-outlined {
+      @apply border;
+
+      &.color {
+        &-default {
+          @apply hover:bg-default hover:brightness-95;
+        }
+        &-primary {
+          @apply border-primary text-primary hover:bg-primary hover:bg-opacity-10;
+        }
+        &-secondary {
+          @apply border-secondary text-secondary hover:bg-secondary hover:bg-opacity-10;
+        }
+        &-success {
+          @apply border-success text-success hover:bg-success hover:bg-opacity-10;
+        }
+        &-warning {
+          @apply border-warning text-warning hover:bg-warning hover:bg-opacity-10;
+        }
+        &-error {
+          @apply border-error text-error hover:bg-error hover:bg-opacity-10;
+        }
+        &-info {
+          @apply border-info text-info hover:bg-info hover:bg-opacity-10;
+        }
+      }
+    }
+  }
+
   .title {
     @apply text-xl font-medium;
   }
   .subtitle {
     @apply opacity-60;
   }
- 
+
   .ripple {
     position: relative;
     overflow: hidden;
@@ -74,27 +188,20 @@
       top: 0;
       left: 0;
       pointer-events: none;
-      background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+      background-image: radial-gradient(circle, #fff 20%, transparent 10.01%);
       background-repeat: no-repeat;
       background-position: 50%;
       transform: scale(10, 10);
       opacity: 0;
-      transition: transform .5s, opacity 1s;
+      transition: transform 0.5s, opacity 1s;
     }
-    
+
     &:active:after {
       transform: scale(0, 0);
-      opacity: .3;
+      opacity: 0.3;
       transition: 0s;
     }
-    
   }
-  
-  
-  
-}
-
-@layer utilities {
   .expand-y-enter-active,
   .expand-y-leave-active {
     @apply transition-all duration-300 ease-in-out;

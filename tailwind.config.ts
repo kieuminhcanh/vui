@@ -13,8 +13,11 @@ export default <Partial<Config>>{
     { pattern: /^px-/ }, // padding-x
     { pattern: /^gap-/ }, // gap
     { pattern: /^rounded-/ }, // rounded
-    { pattern: /^bg-(default|primary|secondary|success|info|warning|error)*/ }, // default background colors
-    { pattern: /^text-(default|primary|secondary|success|info|warning|error)*/ }, // default text colors
+    { pattern: /^bg-(default|primary|secondary|success|info|warning|error)/ }, // default background colors
+    { pattern: /^text-(default|primary|secondary|success|info|warning|error)/ }, // default text colors
+    { pattern: /^border-(default|primary|secondary|success|info|warning|error)/ }, // default text colors
+    { pattern: /^variant-/ }, // default text colors
+    { pattern: /^color-/ }, // default text colors
   ],
   theme: {
     extend: {
