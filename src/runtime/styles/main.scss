@@ -167,6 +167,10 @@
     }
   }
 
+  .router-link-active, .router-link-exact-active{
+    @apply ring;
+  }
+
   .title {
     @apply text-xl font-medium;
   }
