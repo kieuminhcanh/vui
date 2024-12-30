@@ -1,23 +1,33 @@
 <template>
-  <button
-    type="button"
+  <component
+    :is="tag"
+    :type="type"
     class="k-button"
     :disabled="props.loading || state.loading"
-    v-bind="{ ...events }"
+    v-bind="{ ...events, to: to }"
     :class="classes"
   >
-    <Icon v-if="prependIcon" :name="prependIcon" />
-    <Icon v-if="icon" :name="icon" />
-    <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin" />
-    <slot>
-      {{ text }}
-    </slot>
+    <!-- <div class="bg-red-100 aspect-square"> -->
+    <!-- <Icon v-if="prependIcon" :name="prependIcon" /> -->
+    <Icon
+      v-if="icon"
+      :name="icon"
+      class="shrink-0 size-6"
+    />
+    <!-- <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin" /> -->
+    <!-- </div> -->
+    <div v-if="$slots.default || text">
+      <slot>
+        {{ text }}
+      </slot>
+    </div>
     <Icon v-if="appendIcon" :name="appendIcon" />
-  </button>
+  </component>
 </template>
 
 <script lang="ts" setup>
 import { computed, reactive } from 'vue'
+import type { RouterLinkProps } from 'vue-router'
 import type { ButtonVariant } from '../types'
 
 defineEmits(['click'])
@@ -31,8 +41,12 @@ const { color = 'default', variant = 'solid', ...props } = defineProps<Partial<{
   text: string
   color: string
   variant: ButtonVariant
+  to: string | RouterLinkProps
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }>>()
+
+const tag = props.to ? 'router-link' : 'button'
+const type = props.to ? undefined : 'button'
 
 const state = reactive({
   loading: false,

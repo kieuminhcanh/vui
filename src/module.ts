@@ -2,8 +2,8 @@ import { addComponentsDir, addPlugin, createResolver, defineNuxtModule } from '@
 
 export default defineNuxtModule({
   meta: {
-    name: 'my-module',
-    configKey: 'myModule',
+    name: 'vui',
+    configKey: 'vui',
   },
   // Default configuration options of the Nuxt module
   defaults: {},
@@ -15,5 +15,9 @@ export default defineNuxtModule({
 
     // Do not add the extension since the `.ts` will be transpiled to `.mjs` after `npm run prepack`
     addPlugin(resolve('./runtime/plugin'))
+
+    _nuxt.hook('prepare:types', ({ references }) => {
+      references.push({ path: resolve('runtime/types/index.d.ts') }) // Add your type references here
+    })
   },
 })

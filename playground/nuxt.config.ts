@@ -6,6 +6,13 @@ export default defineNuxtConfig({
   ],
   ssr: false,
   devtools: { enabled: true },
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/logos/fav.svg' },
+      ],
+    },
+  },
   experimental: {
     appManifest: true,
   },
