@@ -1,31 +1,25 @@
+// import tailwindcss from '@tailwindcss/vite'
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/tailwindcss', '@nuxt/icon', '@vueuse/nuxt'],
+  modules: ['@nuxt/icon', '@vueuse/nuxt', 'nuxt-tailwindcss4'],
   ssr: false,
-  experimental: {
-    appManifest: true,
-  },
   vite: {
     css: {
       preprocessorOptions: {
-        sass: {
-          api: 'modern',
-        },
         scss: {
+          quietDeps: true,
           api: 'modern',
         },
       },
     },
   },
-  tailwindcss: {
-    // cssPath: ['~/assets/css/tailwind.css', { injectPosition: 'first' }],
-    cssPath: false,
-    configPath: 'tailwind.config',
-    exposeConfig: {
-      level: 2,
+  postcss: {
+    plugins: {
+      '@tailwindcss/postcss': {},
     },
-    config: {},
-    viewer: true,
-    quiet: true,
   },
+  // css: ['~/assets/css/main.css'],
+  // vite: {
+  //   plugins: [tailwindcss()],
+  // },
 })

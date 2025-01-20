@@ -1,5 +1,5 @@
 <template>
-  <KCard>
+  <KCard :ui="{ body: 'grid gap-4' }">
     <KCard
       v-for="variant in variants"
       :key="variant"

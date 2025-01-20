@@ -1,11 +1,35 @@
-@tailwind base;
-// @tailwind components;
-@tailwind utilities;
+@use "tailwindcss";
 
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+@theme {
+  --color-default: var(--color-white);  
+  --color-default-surface: var(--color-black);
+  --color-primary: var(--color-blue-500);
+  --color-primary-surface: var(--color-white);
+  --color-secondary: var(--color-gray-500);
+  --color-secondary-surface: var(--color-white);
+  --color-success: var(--color-green-500);
+  --color-success-surface: var(--color-white);
+  --color-warning: var(--color-yellow-500);
+  --color-warning-surface: var(--color-white);
+  --color-error: var(--color-red-500);
+  --color-error-surface: var(--color-white);
+  --color-info: var(--color-blue-500);
+  --color-info-surface: var(--color-white);
+}
+
+/* .k-container {
+  @apply container mx-auto;
+}
+
+.k-button {
+  @apply inline-flex items-center px-3 py-2 gap-2 rounded-lg disabled:cursor-not-allowed select-none focus:ring;
+} */
+/* 
 @layer base {
   .k {
-    $prefix: &;
-
     &-container {
       @apply container mx-auto;
     }
@@ -46,7 +70,7 @@
         @apply rounded-none shadow-none;
 
         &:first-child {
-          #{$prefix}-card-header {
+          .k-card-header {
             @apply rounded-t-lg;
           }
         }
@@ -56,6 +80,11 @@
 }
 
 @layer utilities {
+  .k {
+    &-container {
+      @apply container mx-auto;
+    }
+  }
   .variant {
     &-text {
       @apply shadow-none;
@@ -65,22 +94,22 @@
           @apply hover:bg-default hover:brightness-95;
         }
         &-primary {
-          @apply text-primary hover:bg-primary hover:bg-opacity-10;
+          @apply text-primary hover:bg-primary/10;
         }
         &-secondary {
-          @apply text-secondary hover:bg-secondary hover:bg-opacity-10;
+          @apply text-secondary hover:bg-secondary/10;
         }
         &-success {
-          @apply text-success hover:bg-success hover:bg-opacity-10;
+          @apply text-success hover:bg-success/10;
         }
         &-warning {
-          @apply text-warning hover:bg-warning hover:bg-opacity-10;
+          @apply text-warning hover:bg-warning/10;
         }
         &-error {
-          @apply text-error hover:bg-error hover:bg-opacity-10;
+          @apply text-error hover:bg-error/10;
         }
         &-info {
-          @apply text-info hover:bg-info hover:bg-opacity-10;
+          @apply text-info hover:bg-info/10;
         }
       }
     }
@@ -119,22 +148,22 @@
           @apply bg-default brightness-95 hover:brightness-90;
         }
         &-primary {
-          @apply bg-primary bg-opacity-20 text-primary;
+          @apply bg-primary/10 text-primary;
         }
         &-secondary {
-          @apply bg-secondary bg-opacity-20 text-secondary;
+          @apply bg-secondary/10 text-secondary;
         }
         &-success {
-          @apply bg-success bg-opacity-20 text-success;
+          @apply bg-success/10 text-success;
         }
         &-warning {
-          @apply bg-warning bg-opacity-20 text-warning;
+          @apply bg-warning/10 text-warning;
         }
         &-error {
-          @apply bg-error bg-opacity-20 text-error;
+          @apply bg-error/10 text-error;
         }
         &-info {
-          @apply bg-info bg-opacity-20 text-info;
+          @apply bg-info/10 text-info;
         }
       }
     }
@@ -146,28 +175,29 @@
           @apply hover:bg-default hover:brightness-95;
         }
         &-primary {
-          @apply border-primary text-primary hover:bg-primary hover:bg-opacity-10;
+          @apply border-primary text-primary hover:bg-primary/10;
         }
         &-secondary {
-          @apply border-secondary text-secondary hover:bg-secondary hover:bg-opacity-10;
+          @apply border-secondary text-secondary hover:bg-secondary/10;
         }
         &-success {
-          @apply border-success text-success hover:bg-success hover:bg-opacity-10;
+          @apply border-success text-success hover:bg-success/10;
         }
         &-warning {
-          @apply border-warning text-warning hover:bg-warning hover:bg-opacity-10;
+          @apply border-warning text-warning hover:bg-warning/10;
         }
         &-error {
-          @apply border-error text-error hover:bg-error hover:bg-opacity-10;
+          @apply border-error text-error hover:bg-error/10;
         }
         &-info {
-          @apply border-info text-info hover:bg-info hover:bg-opacity-10;
+          @apply border-info text-info hover:bg-info/10;
         }
       }
     }
   }
 
-  .router-link-active, .router-link-exact-active{
+  .router-link-active,
+  .router-link-exact-active {
     @apply ring;
   }
 
@@ -222,4 +252,4 @@
   .expand-y-leave-from {
     @apply h-auto;
   }
-}
+} */

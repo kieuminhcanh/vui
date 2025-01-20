@@ -1,8 +1,8 @@
 export default defineNuxtConfig({
   modules: [
     '../src/module',
-    '@nuxtjs/tailwindcss',
     '@nuxt/icon',
+    'nuxt-tailwindcss4',
   ],
   ssr: false,
   devtools: { enabled: true },
@@ -20,16 +20,11 @@ export default defineNuxtConfig({
   vite: {
     css: {
       preprocessorOptions: {
-        sass: {
-          api: 'modern',
-        },
         scss: {
+          quietDeps: true,
           api: 'modern',
         },
       },
     },
-  },
-  tailwindcss: {
-    configPath: '../tailwind.config',
   },
 })

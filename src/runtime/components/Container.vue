@@ -8,6 +8,12 @@
 
 </script>
 
-<style lang="scss">
+<style>
+  @import "../styles/main.css" theme(reference);
 
+  @layer base {
+    .k-container {
+      @apply container mx-auto;
+    }
+  }
 </style>

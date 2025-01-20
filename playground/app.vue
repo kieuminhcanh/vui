@@ -10,6 +10,15 @@
       <KButton to="/accordion">
         Accordion
       </KButton>
+      <KButton to="/checkbox">
+        Checkbox
+      </KButton>
+      <KButton to="/chip">
+        Chip
+      </KButton>
+      <KButton to="https://google.com">
+        Google
+      </KButton>
     </KCard>
     <NuxtPage />
   </KContainer>

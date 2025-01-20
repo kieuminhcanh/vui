@@ -9,7 +9,8 @@ export default defineNuxtModule({
   defaults: {},
   setup(_options, _nuxt) {
     const { resolve } = createResolver(import.meta.url)
-    _nuxt.options.css.push(resolve('./runtime/styles/main.scss'))
+    // _nuxt.options.css.push(resolve('./runtime/styles/main.scss'))
+    _nuxt.options.css.push(resolve('./runtime/styles/main.css'))
 
     addComponentsDir({ path: resolve('runtime/components'), prefix: 'k', watch: true })
 
