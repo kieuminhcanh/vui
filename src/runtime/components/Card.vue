@@ -1,9 +1,13 @@
 <template>
-  <div class="k-card" :class="{
-    [`w-${width}`]: width,
-    [`rounded${`-${rounded}`}`]: rounded,
-    ['divide-y']: divider,
-  }">
+  <div
+    class="k-card"
+    :data-rounded="rounded"
+    :data-divider="divider"
+    :class="{
+      [`w-${width}`]: width,
+      ['divide-y']: divider,
+    }"
+  >
     <div v-if="$slots.header || title || subtitle" class="k-card-header" :class="ui?.header">
       <slot name="header">
         <h2 class="title">
@@ -29,26 +33,26 @@
 </template>
 
 <script lang="ts" setup>
-  defineProps<{
-    title?: string
-    subtitle?: string
-    width?: string | number
-    rounded?: string
-    divider?: boolean
-    ui?: {
-      header?: string
-      body?: string
-      footer?: string
-    }
-  }>()
+const { rounded = 'sm' } = defineProps<{
+  title?: string
+  subtitle?: string
+  width?: string | number
+  rounded?: string
+  divider?: boolean
+  ui?: {
+    header?: string
+    body?: string
+    footer?: string
+  }
+}>()
 </script>
 
 <style>
-  @import "../styles/main.css" theme(reference);
+  @import "../styles/main.css" reference;
 
   @layer base {
     .k-card {
-      @apply rounded-lg shadow;
+      @apply shadow;
 
       .k-card-header {
         &:not(:empty) {
@@ -68,15 +72,5 @@
         }
       }
     }
-
-    .title {
-      @apply text-lg font-medium;
-    }
-
-    .subtitle {
-      @apply opacity-60;
-    }
   }
-
-
 </style>

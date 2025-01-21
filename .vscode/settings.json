@@ -1,5 +1,5 @@
 {
-  "tailwindCSS.experimental.configFile": "tailwind.config.ts",
+  "tailwindCSS.experimental.configFile": "tailwind.config.js",
   "eslint.useFlatConfig": true,
   "tailwindCSS.experimental.classRegex": [
     ["tw`(.*?)`", "tw\\('(.*?)'\\)", "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"],

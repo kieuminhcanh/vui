@@ -3,11 +3,14 @@
     :is="tag"
     :data-variant="variant"
     :data-color="color"
-    :type="type"
+    :data-rounded="rounded"
+    :data-effect="effect"
+    :data-size="size"
+    :data-block="block"
+    :type
     class="k-button"
     :disabled="props.loading || state.loading"
     v-bind="{ ...events, to: to }"
-    :class="classes"
   >
     <!-- <div class="bg-red-100 aspect-square"> -->
     <!-- <Icon v-if="prependIcon" :name="prependIcon" /> -->
@@ -24,14 +27,14 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, reactive } from 'vue'
+import { reactive } from 'vue'
 import type { RouterLinkProps } from 'vue-router'
 import type { ButtonVariant } from '../types'
 import Link from './Link.vue'
 
 defineEmits(['click'])
 
-const { color = 'default', variant = 'solid', ...props } = defineProps<Partial<{
+const { color = 'default', size = 'sm', block = false, variant = 'solid', rounded = 'sm', effect = 'click', ...props } = defineProps<Partial<{
   icon: string
   appendIcon: string
   prependIcon: string
@@ -41,6 +44,9 @@ const { color = 'default', variant = 'solid', ...props } = defineProps<Partial<{
   color: string
   variant: ButtonVariant
   to: string | RouterLinkProps
+  effect: 'ripple' | 'click'
+  rounded: string
+  size: string
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }>>()
 
@@ -50,12 +56,6 @@ const type = props.to ? undefined : 'button'
 const state = reactive({
   loading: false,
 })
-
-const classes = computed(() => ({
-  [`color-${color}`]: color,
-  [`variant-${variant}`]: variant,
-  'w-full': props.block,
-}))
 
 const events = {
   onClick,
@@ -71,249 +71,42 @@ function onClick(event: MouseEvent) {
 </script>
 
 <style>
-  @import "../styles/main.css" theme(reference);
+  @import "../styles/main.css" reference;
 
   @layer base {
     .k-button {
-      @apply inline-flex items-center px-3 py-2 gap-2 cursor-pointer rounded-lg disabled:cursor-not-allowed select-none focus:ring;
-    }
-    
-    [data-variant='text'] {
+      @apply inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none focus:ring;
 
-      &[data-color='default'] {
-        @apply text-default-surface;
-
-        &:hover {
-          @apply bg-default-surface/5;
-        }
+      &[data-block=true] {
+        @apply w-full;
       }
 
-      &[data-color='primary'] {
-        @apply text-primary;
-
-        &:hover {
-          @apply bg-primary/5;
-        }
+      &[data-size='xs'] {
+        @apply px-2 py-1 text-xs;
       }
 
-      &[data-color='secondary'] {
-        @apply text-secondary;
-
-        &:hover {
-          @apply bg-secondary/5;
-        }
+      &[data-size='sm'] {
+        @apply px-3 py-2 text-sm;
       }
 
-      &[data-color='success'] {
-        @apply text-success;
-
-        &:hover {
-          @apply bg-success/5;
-        }
+      &[data-size='md'] {
+        @apply px-4 py-2 text-base;
       }
 
-      &[data-color='warning'] {
-        @apply text-warning;
-
-        &:hover {
-          @apply bg-warning/5;
-        }
+      &[data-size='lg'] {
+        @apply px-5 py-3 text-lg;
       }
 
-      &[data-color='error'] {
-        @apply text-error;
-
-        &:hover {
-          @apply bg-error/5;
-        }
+      &[data-size='xl'] {
+        @apply px-6 py-4 text-xl;
       }
 
-      &[data-color='info'] {
-        @apply text-info;
-
-        &:hover {
-          @apply bg-info/5;
-        }
-      }
-    }
-
-    [data-variant='solid'] {
-      @apply shadow-md;
-
-      &[data-color='default'] {
-        @apply bg-default text-default-surface;
-
-        &:hover {
-          @apply bg-default-surface/5;
-        }
+      &[data-size='2xl'] {
+        @apply px-8 py-5 text-2xl;
       }
 
-      &[data-color='primary'] {
-        @apply bg-primary text-primary-surface;
-
-        &:hover {
-          @apply bg-primary/70;
-        }
-      }
-
-      &[data-color='secondary'] {
-        @apply bg-secondary text-secondary-surface;
-
-        &:hover {
-          @apply bg-secondary/70;
-        }
-      }
-
-      &[data-color='success'] {
-        @apply bg-success text-success-surface;
-
-        &:hover {
-          @apply bg-success/70;
-        }
-      }
-
-      &[data-color='warning'] {
-        @apply bg-warning text-warning-surface;
-
-        &:hover {
-          @apply bg-warning/70;
-        }
-      }
-
-      &[data-color='error'] {
-        @apply bg-error text-error-surface;
-
-        &:hover {
-          @apply bg-error/70;
-        }
-      }
-
-      &[data-color='info'] {
-        @apply bg-info text-info-surface;
-
-        &:hover {
-          @apply bg-info/70;
-        }
-      }
-    }
-
-    [data-variant='tonal'] {
-
-      &[data-color='default'] {
-        @apply bg-default-surface/5 text-default-surface;
-
-        &:hover {
-          @apply bg-default-surface/10;
-        }
-      }
-
-      &[data-color='primary'] {
-        @apply bg-primary/5 text-primary;
-
-        &:hover {
-          @apply bg-primary/10;
-        }
-      }
-
-      &[data-color='secondary'] {
-        @apply bg-secondary/5 text-secondary;
-
-        &:hover {
-          @apply bg-secondary/10;
-        }
-      }
-
-      &[data-color='success'] {
-        @apply bg-success/5 text-success;
-
-        &:hover {
-          @apply bg-success/10;
-        }
-      }
-
-      &[data-color='warning'] {
-        @apply bg-warning/5 text-warning;
-
-        &:hover {
-          @apply bg-warning/10;
-        }
-      }
-
-      &[data-color='error'] {
-        @apply bg-error/5 text-error;
-
-        &:hover {
-          @apply bg-error/20;
-        }
-      }
-
-      &[data-color='info'] {
-        @apply bg-info/5 text-info;
-
-        &:hover {
-          @apply bg-info/20;
-        }
-      }
-    }
-
-    
-    [data-variant='outlined'] {      
-      @apply border;
-
-      &[data-color='default'] {
-        @apply border-default-surface/70 text-default-surface;
-
-        &:hover {
-          @apply bg-default-surface/5;
-        }
-      }
-
-      &[data-color='primary'] {
-        @apply border-primary/70 text-primary;
-
-        &:hover {
-          @apply bg-primary/5;
-        }
-      }
-
-      &[data-color='secondary'] {
-        @apply border-secondary/70 text-secondary;
-
-        &:hover {
-          @apply bg-secondary/5;
-        }
-      }
-
-      &[data-color='success'] {
-        @apply border-success/70 text-success;
-
-        &:hover {
-          @apply bg-success/5;
-        }
-      }
-
-      &[data-color='warning'] {
-        @apply border-warning/70 text-warning;
-
-        &:hover {
-          @apply bg-warning/5;
-        }
-      }
-
-      &[data-color='error'] {
-        @apply border-error/70 text-error;
-
-        &:hover {
-          @apply bg-error/5;
-        }
-      }
-
-      &[data-color='info'] {
-        @apply border-info/70 text-info;
-
-        &:hover {
-          @apply bg-info/5;
-        }
+      &[data-size='3xl'] {
+        @apply px-10 py-6 text-3xl;
       }
     }
   }

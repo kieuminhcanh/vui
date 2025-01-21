@@ -1345,6 +1345,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@nuxt/devtools-kit@npm:2.0.0-beta.3":
+  version: 2.0.0-beta.3
+  resolution: "@nuxt/devtools-kit@npm:2.0.0-beta.3"
+  dependencies:
+    "@nuxt/kit": "npm:^3.15.1"
+    "@nuxt/schema": "npm:^3.15.1"
+    execa: "npm:^7.2.0"
+  peerDependencies:
+    vite: ">=6.0"
+  checksum: 10c0/025bb7d8d17ef6188d3c7bc7969dc838d2795568262642bb6385d3cfe9d257fd8165de23e9b820a0f2cca6268ab7afaefa58a58a5cd9652bdbf02b9dfff44f70
+  languageName: node
+  linkType: hard
+
 "@nuxt/devtools-wizard@npm:1.7.0":
   version: 1.7.0
   resolution: "@nuxt/devtools-wizard@npm:1.7.0"
@@ -1362,6 +1375,24 @@ __metadata:
   bin:
     devtools-wizard: cli.mjs
   checksum: 10c0/2d9cb63030c3995517c0d977486d1e26392ef01b446b375a294886508e2b6607c2e21659262413ce4163aa2fa5c0483f422907f5dbaf1532f2752c2bc4fe989c
+  languageName: node
+  linkType: hard
+
+"@nuxt/devtools-wizard@npm:2.0.0-beta.3":
+  version: 2.0.0-beta.3
+  resolution: "@nuxt/devtools-wizard@npm:2.0.0-beta.3"
+  dependencies:
+    consola: "npm:^3.4.0"
+    diff: "npm:^7.0.0"
+    execa: "npm:^7.2.0"
+    magicast: "npm:^0.3.5"
+    pathe: "npm:^2.0.1"
+    pkg-types: "npm:^1.3.1"
+    prompts: "npm:^2.4.2"
+    semver: "npm:^7.6.3"
+  bin:
+    devtools-wizard: cli.mjs
+  checksum: 10c0/6b3bbe18a98a1a51e6c54275057d58f22bcc046904296453358d841ba956564c28a94bc821b85c7f2491cda9381e8d4b4a72dd3cbbc98f8fc36927bbc41f297f
   languageName: node
   linkType: hard
 
@@ -1411,6 +1442,48 @@ __metadata:
   bin:
     devtools: cli.mjs
   checksum: 10c0/f0347d2b383788ba8627cdf214032906be080fd2e9b2b6f5c777c885d45528a57a21b7ea8b3f4e2eae6d1209a9c062a6be268ac1de62b068922f6e008a84b66f
+  languageName: node
+  linkType: hard
+
+"@nuxt/devtools@npm:^2.0.0-beta.3":
+  version: 2.0.0-beta.3
+  resolution: "@nuxt/devtools@npm:2.0.0-beta.3"
+  dependencies:
+    "@nuxt/devtools-kit": "npm:2.0.0-beta.3"
+    "@nuxt/devtools-wizard": "npm:2.0.0-beta.3"
+    "@nuxt/kit": "npm:^3.15.1"
+    birpc: "npm:^2.0.19"
+    consola: "npm:^3.4.0"
+    destr: "npm:^2.0.3"
+    error-stack-parser-es: "npm:^1.0.5"
+    execa: "npm:^7.2.0"
+    fast-npm-meta: "npm:^0.2.2"
+    flatted: "npm:^3.3.2"
+    get-port-please: "npm:^3.1.2"
+    hookable: "npm:^5.5.3"
+    image-meta: "npm:^0.2.1"
+    is-installed-globally: "npm:^1.0.0"
+    launch-editor: "npm:^2.9.1"
+    local-pkg: "npm:^1.0.0"
+    magicast: "npm:^0.3.5"
+    nypm: "npm:^0.4.1"
+    ohash: "npm:^1.1.4"
+    pathe: "npm:^2.0.1"
+    perfect-debounce: "npm:^1.0.0"
+    pkg-types: "npm:^1.3.1"
+    semver: "npm:^7.6.3"
+    simple-git: "npm:^3.27.0"
+    sirv: "npm:^3.0.0"
+    tinyglobby: "npm:^0.2.10"
+    vite-plugin-inspect: "npm:^10.0.7"
+    vite-plugin-vue-inspector: "npm:^5.3.1"
+    which: "npm:^3.0.1"
+    ws: "npm:^8.18.0"
+  peerDependencies:
+    vite: ">=6.0"
+  bin:
+    devtools: cli.mjs
+  checksum: 10c0/b7ae0d06ec186af783cfdf6b3fcfe49667aa392e1adb56f49e77b10cdd17300141582b797bc476714efde609cfd4755da2f9cd77f0dbaca00bec905b3e256a6b
   languageName: node
   linkType: hard
 
@@ -3364,6 +3437,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"birpc@npm:^2.0.19":
+  version: 2.0.19
+  resolution: "birpc@npm:2.0.19"
+  checksum: 10c0/8ce9e4c3e755209be6f1635358cd8fb9a9edccc85d3e8269fab003f2c814d3d77598eb45a7a055baca55e68abb248328afd0c9d7c2ab36d84dc9df617788d331
+  languageName: node
+  linkType: hard
+
 "boolbase@npm:^1.0.0":
   version: 1.0.0
   resolution: "boolbase@npm:1.0.0"
@@ -4442,6 +4522,13 @@ __metadata:
   version: 0.1.5
   resolution: "error-stack-parser-es@npm:0.1.5"
   checksum: 10c0/60331183269d5d5f2d80ce01be58387e7f7ef86ec821db7bba3e7aad201174b3f1b561973c678af7ec945542de8f2d1d23d5152ff8adf6154080eff02cd0e0b5
+  languageName: node
+  linkType: hard
+
+"error-stack-parser-es@npm:^1.0.5":
+  version: 1.0.5
+  resolution: "error-stack-parser-es@npm:1.0.5"
+  checksum: 10c0/040665eb87a42fe068c0da501bc258f3d15d3a03963c0723d7a2741e251d400c9776a52d2803afdc5709def99554cdb5a5d99c203c7eaf4885d3fbc217e2e8f7
   languageName: node
   linkType: hard
 
@@ -7202,6 +7289,18 @@ __metadata:
   dependencies:
     boolbase: "npm:^1.0.0"
   checksum: 10c0/5fee7ff309727763689cfad844d979aedd2204a817fbaaf0e1603794a7c20db28548d7b024692f953557df6ce4a0ee4ae46cd8ebd9b36cfb300b9226b567c479
+  languageName: node
+  linkType: hard
+
+"nuxi@npm:^3.20.0":
+  version: 3.20.0
+  resolution: "nuxi@npm:3.20.0"
+  bin:
+    nuxi: bin/nuxi.mjs
+    nuxi-ng: bin/nuxi.mjs
+    nuxt: bin/nuxi.mjs
+    nuxt-cli: bin/nuxi.mjs
+  checksum: 10c0/5a9e9a012ca3a957052b519b2ef5e75ba1cf35df65209f6bbd5405ec3c9cbd8ba3026daced9cde0bf49abe4abd78b092938d9af6c7cdc5d085ea7af416668c9b
   languageName: node
   linkType: hard
 
@@ -10139,6 +10238,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"vite-plugin-inspect@npm:^10.0.7":
+  version: 10.0.7
+  resolution: "vite-plugin-inspect@npm:10.0.7"
+  dependencies:
+    debug: "npm:^4.4.0"
+    error-stack-parser-es: "npm:^1.0.5"
+    open: "npm:^10.1.0"
+    picocolors: "npm:^1.1.1"
+    sirv: "npm:^3.0.0"
+  peerDependencies:
+    vite: ^6.0.0
+  peerDependenciesMeta:
+    "@nuxt/kit":
+      optional: true
+  checksum: 10c0/ee32a19a7c69a81dd868e7e348201af0f3cdc9be9369a648f681cc6fae0c8f2830653652580a3e68ff60a00caeeea20a73175451d4eee432ff0559e36bf804c3
+  languageName: node
+  linkType: hard
+
 "vite-plugin-inspect@npm:~0.8.9":
   version: 0.8.9
   resolution: "vite-plugin-inspect@npm:0.8.9"
@@ -10474,7 +10591,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "vui@workspace:."
   dependencies:
-    "@nuxt/devtools": "npm:^1.7.0"
+    "@nuxt/devtools": "npm:^2.0.0-beta.3"
     "@nuxt/eslint-config": "npm:^0.7.5"
     "@nuxt/icon": "npm:1.10.3"
     "@nuxt/kit": "npm:^3.15.2"
@@ -10489,6 +10606,7 @@ __metadata:
     "@vueuse/nuxt": "npm:^12.4.0"
     changelogen: "npm:^0.5.7"
     eslint: "npm:^9.18.0"
+    nuxi: "npm:^3.20.0"
     nuxt: "npm:^3.15.2"
     nuxt-tailwindcss4: "npm:0.1.1"
     sass-embedded: "npm:^1.83.4"

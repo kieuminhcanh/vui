@@ -1,10 +1,11 @@
 <template>
   <img
     v-if="src"
-    class="w-10 h-10"
-    :class="`rounded-${rounded}`"
+    :data-rounded="rounded"
+    :data-size="size"
     :src="src"
     :alt="alt"
+    class="k-avatar"
   >
   <div
     v-else
@@ -17,16 +18,53 @@
 </template>
 
 <script lang="ts" setup>
-const props = withDefaults(defineProps<{
+import { computed } from 'vue'
+
+const { rounded = 'full', size = 'sm', ...props } = defineProps<{
   src?: string
   icon?: string
   alt?: string
   rounded?: string
-}>(), {
-  rounded: 'full',
-})
+  size?: string
+}>()
 
 const initials = computed(() => props.alt?.split(' ').map(word => word.charAt(0)).join(''))
 </script>
 
-<style lang="scss"></style>
+<style>
+  @import "../styles/main.css" reference;
+
+  .k-avatar {
+
+    /*
+   * SIZE
+   */
+    &[data-size="xs"] {
+      @apply w-6 h-6;
+    }
+
+    &[data-size="sm"] {
+      @apply w-8 h-8;
+    }
+
+    &[data-size="md"] {
+      @apply w-10 h-10;
+    }
+
+    &[data-size="lg"] {
+      @apply w-12 h-12;
+    }
+
+    &[data-size="xl"] {
+      @apply w-16 h-16;
+    }
+
+    &[data-size="2xl"] {
+      @apply w-20 h-20;
+    }
+
+    &[data-size="3xl"] {
+      @apply w-24 h-24;
+    }
+  }
+</style>

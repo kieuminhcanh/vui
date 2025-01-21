@@ -21,7 +21,7 @@
     >
       <div
         v-if="state.isOpen"
-        class="absolute mt-1 bg-white text-gray-800 border border-gray-300 rounded-lg shadow-lg z-50 w-full max-h-[400px] overflow-y-auto overflow-x-hidden"
+        class="absolute mt-1 bg-white text-gray-800 border border-gray-300 shadow-lg z-50 w-full max-h-[400px] overflow-y-auto overflow-x-hidden"
       >
         <template v-for="(item, index) in items" :key="`${id}-${index}`">
           <KListItem
@@ -69,6 +69,6 @@ const selected = defineModel({
 
 <style lang="scss">
   .k-select {
-    @apply cursor-pointer text-gray-800 bg-white border border-gray-300 rounded-lg shadow-sm px-3 py-1.5 focus:outline-none focus:ring focus:ring-blue-500;
+    @apply cursor-pointer text-gray-800 bg-white border border-gray-300 shadow-sm px-3 py-1.5 focus:outline-none focus:ring focus:ring-blue-500;
   }
 </style>

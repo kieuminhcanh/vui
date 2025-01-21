@@ -5,6 +5,7 @@
       :key="variant"
       :title="`Button ${variant}`"
       :ui="{ body: 'flex flex-col gap-2' }"
+      divider
     >
       <div class="flex gap-2 ">
         <KButton
@@ -13,6 +14,7 @@
           :color="color"
           :text="color"
           :variant="variant"
+          effect="ripple"
           class="capitalize"
         />
       </div>
@@ -23,6 +25,7 @@
           :color="color"
           :text="color"
           :variant="variant"
+          effect="click"
           prepend-icon="i-mdi-arrow-left"
           class="capitalize"
         />

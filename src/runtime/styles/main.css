@@ -4,7 +4,7 @@
 @import "tailwindcss/utilities" layer(utilities);
 
 @theme {
-  --color-default: var(--color-white);  
+  --color-default: var(--color-white);
   --color-default-surface: var(--color-black);
   --color-primary: var(--color-blue-500);
   --color-primary-surface: var(--color-white);
@@ -20,236 +20,324 @@
   --color-info-surface: var(--color-white);
 }
 
-/* .k-container {
-  @apply container mx-auto;
-}
-
-.k-button {
-  @apply inline-flex items-center px-3 py-2 gap-2 rounded-lg disabled:cursor-not-allowed select-none focus:ring;
-} */
-/* 
 @layer base {
-  .k {
-    &-container {
-      @apply container mx-auto;
+  [data-divider="true"] {
+    @apply divide-y divide-current/10;
+  }
+
+  /* 
+   * ROUNDED
+   */
+  [data-rounded="none"] {
+    @apply rounded-none;
+  }
+
+  [data-rounded="sm"] {
+    @apply rounded-sm;
+  }
+
+  [data-rounded="md"] {
+    @apply rounded-md;
+  }
+
+  [data-rounded="lg"] {
+    @apply rounded-lg;
+  }
+
+  [data-rounded="xl"] {
+    @apply rounded-xl;
+  }
+
+  [data-rounded="2xl"] {
+    @apply rounded-2xl;
+  }
+
+  [data-rounded="3xl"] {
+    @apply rounded-3xl;
+  }
+
+  [data-rounded="full"] {
+    @apply rounded-full;
+  }
+
+  [data-effect="ripple"] {
+    @apply effect-ripple;
+  }
+
+  [data-effect="click"] {
+    @apply effect-click;
+  }
+
+  /* 
+   * VARIANT
+   */
+
+  [data-variant="text"] {
+    &[data-color="default"] {
+      @apply text-default-surface;
+
+      &:hover {
+        @apply bg-default-surface/5;
+      }
     }
 
-    &-button {
-      @apply inline-flex items-center px-3 py-2 gap-2 rounded-lg disabled:cursor-not-allowed select-none focus:ring;
-    }
+    &[data-color="primary"] {
+      @apply text-primary;
 
-    &-card {
-      @apply rounded-lg shadow;
-
-      &-header {
-        &:not(:empty) {
-          @apply px-4 py-2.5;
-          & .title {
-            @apply text-xl font-medium opacity-80;
-          }
-          & .subtitle {
-            @apply opacity-60;
-          }
-        }
-      }
-      &-body {
-        &:not(:empty) {
-          @apply px-4 py-2.5 overflow-hidden;
-        }
-      }
-      &-footer {
-        &:not(:empty) {
-          @apply px-4 py-2.5 gap-2;
-        }
+      &:hover {
+        @apply bg-primary/5;
       }
     }
-    &-accordion {
-      @apply divide-y rounded-lg shadow-lg;
 
-      &-item {
-        @apply rounded-none shadow-none;
+    &[data-color="secondary"] {
+      @apply text-secondary;
 
-        &:first-child {
-          .k-card-header {
-            @apply rounded-t-lg;
-          }
-        }
+      &:hover {
+        @apply bg-secondary/5;
       }
     }
+
+    &[data-color="success"] {
+      @apply text-success;
+
+      &:hover {
+        @apply bg-success/5;
+      }
+    }
+
+    &[data-color="warning"] {
+      @apply text-warning;
+
+      &:hover {
+        @apply bg-warning/5;
+      }
+    }
+
+    &[data-color="error"] {
+      @apply text-error;
+
+      &:hover {
+        @apply bg-error/5;
+      }
+    }
+
+    &[data-color="info"] {
+      @apply text-info;
+
+      &:hover {
+        @apply bg-info/5;
+      }
+    }
+  }
+
+  [data-variant="solid"] {
+    @apply shadow-md;
+
+    &[data-color="default"] {
+      @apply bg-default text-default-surface;
+
+      &:hover {
+        @apply bg-default-surface/5;
+      }
+    }
+
+    &[data-color="primary"] {
+      @apply bg-primary text-primary-surface;
+
+      &:hover {
+        @apply bg-primary/70;
+      }
+    }
+
+    &[data-color="secondary"] {
+      @apply bg-secondary text-secondary-surface;
+
+      &:hover {
+        @apply bg-secondary/70;
+      }
+    }
+
+    &[data-color="success"] {
+      @apply bg-success text-success-surface;
+
+      &:hover {
+        @apply bg-success/70;
+      }
+    }
+
+    &[data-color="warning"] {
+      @apply bg-warning text-warning-surface;
+
+      &:hover {
+        @apply bg-warning/70;
+      }
+    }
+
+    &[data-color="error"] {
+      @apply bg-error text-error-surface;
+
+      &:hover {
+        @apply bg-error/70;
+      }
+    }
+
+    &[data-color="info"] {
+      @apply bg-info text-info-surface;
+
+      &:hover {
+        @apply bg-info/70;
+      }
+    }
+  }
+
+  [data-variant="tonal"] {
+    &[data-color="default"] {
+      @apply bg-default-surface/5 text-default-surface;
+
+      &:hover {
+        @apply bg-default-surface/10;
+      }
+    }
+
+    &[data-color="primary"] {
+      @apply bg-primary/5 text-primary;
+
+      &:hover {
+        @apply bg-primary/10;
+      }
+    }
+
+    &[data-color="secondary"] {
+      @apply bg-secondary/5 text-secondary;
+
+      &:hover {
+        @apply bg-secondary/10;
+      }
+    }
+
+    &[data-color="success"] {
+      @apply bg-success/5 text-success;
+
+      &:hover {
+        @apply bg-success/10;
+      }
+    }
+
+    &[data-color="warning"] {
+      @apply bg-warning/5 text-warning;
+
+      &:hover {
+        @apply bg-warning/10;
+      }
+    }
+
+    &[data-color="error"] {
+      @apply bg-error/5 text-error;
+
+      &:hover {
+        @apply bg-error/20;
+      }
+    }
+
+    &[data-color="info"] {
+      @apply bg-info/5 text-info;
+
+      &:hover {
+        @apply bg-info/20;
+      }
+    }
+  }
+
+  [data-variant="outlined"] {
+    @apply border;
+
+    &[data-color="default"] {
+      @apply border-default-surface/70 text-default-surface;
+
+      &:hover {
+        @apply bg-default-surface/5;
+      }
+    }
+
+    &[data-color="primary"] {
+      @apply border-primary/70 text-primary;
+
+      &:hover {
+        @apply bg-primary/5;
+      }
+    }
+
+    &[data-color="secondary"] {
+      @apply border-secondary/70 text-secondary;
+
+      &:hover {
+        @apply bg-secondary/5;
+      }
+    }
+
+    &[data-color="success"] {
+      @apply border-success/70 text-success;
+
+      &:hover {
+        @apply bg-success/5;
+      }
+    }
+
+    &[data-color="warning"] {
+      @apply border-warning/70 text-warning;
+
+      &:hover {
+        @apply bg-warning/5;
+      }
+    }
+
+    &[data-color="error"] {
+      @apply border-error/70 text-error;
+
+      &:hover {
+        @apply bg-error/5;
+      }
+    }
+
+    &[data-color="info"] {
+      @apply border-info/70 text-info;
+
+      &:hover {
+        @apply bg-info/5;
+      }
+    }
+  } 
+}
+
+@utility effect-ripple {
+  @apply relative overflow-hidden;
+
+  &:after {
+    @apply pointer-events-none absolute top-0 right-0 bottom-0 left-0 block opacity-0;
+    content: "";
+    background-image: radial-gradient(circle, #fff 20%, transparent 20%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    transition: transform 1s, opacity 1s;
+  }
+
+  &:active:after {
+    @apply opacity-50;
+
+    transform: scale(0, 0);
+    transition: 0s;
   }
 }
 
-@layer utilities {
-  .k {
-    &-container {
-      @apply container mx-auto;
-    }
-  }
-  .variant {
-    &-text {
-      @apply shadow-none;
+@utility effect-click {
+  @apply transform active:scale-95 transition-transform;
+}
 
-      &.color {
-        &-default {
-          @apply hover:bg-default hover:brightness-95;
-        }
-        &-primary {
-          @apply text-primary hover:bg-primary/10;
-        }
-        &-secondary {
-          @apply text-secondary hover:bg-secondary/10;
-        }
-        &-success {
-          @apply text-success hover:bg-success/10;
-        }
-        &-warning {
-          @apply text-warning hover:bg-warning/10;
-        }
-        &-error {
-          @apply text-error hover:bg-error/10;
-        }
-        &-info {
-          @apply text-info hover:bg-info/10;
-        }
-      }
-    }
-    &-solid {
-      @apply shadow-md hover:brightness-90;
+@utility title {
+  @apply text-lg font-medium;
+}
 
-      &.color {
-        &-default {
-          @apply bg-default text-default-surface hover:brightness-95;
-        }
-        &-primary {
-          @apply bg-primary text-primary-surface;
-        }
-        &-secondary {
-          @apply bg-secondary text-secondary-surface;
-        }
-        &-success {
-          @apply bg-success text-success-surface;
-        }
-        &-warning {
-          @apply bg-warning text-warning-surface;
-        }
-        &-error {
-          @apply bg-error text-error-surface;
-        }
-        &-info {
-          @apply bg-info text-info-surface;
-        }
-      }
-    }
-    &-tonal {
-      @apply hover:brightness-75;
-
-      &.color {
-        &-default {
-          @apply bg-default brightness-95 hover:brightness-90;
-        }
-        &-primary {
-          @apply bg-primary/10 text-primary;
-        }
-        &-secondary {
-          @apply bg-secondary/10 text-secondary;
-        }
-        &-success {
-          @apply bg-success/10 text-success;
-        }
-        &-warning {
-          @apply bg-warning/10 text-warning;
-        }
-        &-error {
-          @apply bg-error/10 text-error;
-        }
-        &-info {
-          @apply bg-info/10 text-info;
-        }
-      }
-    }
-    &-outlined {
-      @apply border;
-
-      &.color {
-        &-default {
-          @apply hover:bg-default hover:brightness-95;
-        }
-        &-primary {
-          @apply border-primary text-primary hover:bg-primary/10;
-        }
-        &-secondary {
-          @apply border-secondary text-secondary hover:bg-secondary/10;
-        }
-        &-success {
-          @apply border-success text-success hover:bg-success/10;
-        }
-        &-warning {
-          @apply border-warning text-warning hover:bg-warning/10;
-        }
-        &-error {
-          @apply border-error text-error hover:bg-error/10;
-        }
-        &-info {
-          @apply border-info text-info hover:bg-info/10;
-        }
-      }
-    }
-  }
-
-  .router-link-active,
-  .router-link-exact-active {
-    @apply ring;
-  }
-
-  .title {
-    @apply text-xl font-medium;
-  }
-  .subtitle {
-    @apply opacity-60;
-  }
-
-  .ripple {
-    position: relative;
-    overflow: hidden;
-    transform: translate3d(0, 0, 0);
-
-    &:after {
-      content: "";
-      display: block;
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      background-image: radial-gradient(circle, #fff 20%, transparent 10.01%);
-      background-repeat: no-repeat;
-      background-position: 50%;
-      transform: scale(10, 10);
-      opacity: 0;
-      transition: transform 0.5s, opacity 1s;
-    }
-
-    &:active:after {
-      transform: scale(0, 0);
-      opacity: 0.3;
-      transition: 0s;
-    }
-  }
-  .expand-y-enter-active,
-  .expand-y-leave-active {
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-  .expand-y-enter-from,
-  .expand-y-leave-to {
-    @apply h-0;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-
-  .expand-y-enter-to,
-  .expand-y-leave-from {
-    @apply h-auto;
-  }
-} */
+@utility subtitle {
+  @apply opacity-60;
+}

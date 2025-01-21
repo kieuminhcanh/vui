@@ -9,7 +9,7 @@
 </script>
 
 <style>
-  @import "../styles/main.css" theme(reference);
+  @import "../styles/main.css" reference;
 
   @layer base {
     .k-container {
