@@ -7,6 +7,7 @@
     :data-effect="effect"
     :data-size="size"
     :data-block="block"
+    :data-active="active"
     :type
     class="k-button"
     :disabled="props.loading || state.loading"
@@ -44,9 +45,10 @@ const { color = 'default', size = 'sm', block = false, variant = 'solid', rounde
   color: string
   variant: ButtonVariant
   to: string | RouterLinkProps
-  effect: 'ripple' | 'click'
+  effect: 'ripple' | 'click' | 'none'
   rounded: string
   size: string
+  active?: boolean
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }>>()
 
@@ -75,38 +77,38 @@ function onClick(event: MouseEvent) {
 
   @layer base {
     .k-button {
-      @apply inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none focus:ring;
+      @apply inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
 
       &[data-block=true] {
         @apply w-full;
       }
 
       &[data-size='xs'] {
-        @apply px-2 py-1 text-xs;
+        @apply text-xs;
       }
 
       &[data-size='sm'] {
-        @apply px-3 py-2 text-sm;
+        @apply text-sm;
       }
 
       &[data-size='md'] {
-        @apply px-4 py-2 text-base;
+        @apply text-base;
       }
 
       &[data-size='lg'] {
-        @apply px-5 py-3 text-lg;
+        @apply text-lg;
       }
 
       &[data-size='xl'] {
-        @apply px-6 py-4 text-xl;
+        @apply text-xl;
       }
 
       &[data-size='2xl'] {
-        @apply px-8 py-5 text-2xl;
+        @apply text-2xl;
       }
 
       &[data-size='3xl'] {
-        @apply px-10 py-6 text-3xl;
+        @apply text-3xl;
       }
     }
   }

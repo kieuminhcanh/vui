@@ -21,7 +21,11 @@
 }
 
 @layer base {
-  [data-divider="true"] {
+  [data-divider="x"] {
+    @apply divide-x divide-current/10;
+  }
+
+  [data-divider="y"] {
     @apply divide-y divide-current/10;
   }
 
@@ -76,7 +80,9 @@
     &[data-color="default"] {
       @apply text-default-surface;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-default-surface/5;
       }
     }
@@ -84,7 +90,9 @@
     &[data-color="primary"] {
       @apply text-primary;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-primary/5;
       }
     }
@@ -92,7 +100,9 @@
     &[data-color="secondary"] {
       @apply text-secondary;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-secondary/5;
       }
     }
@@ -100,7 +110,9 @@
     &[data-color="success"] {
       @apply text-success;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-success/5;
       }
     }
@@ -108,7 +120,9 @@
     &[data-color="warning"] {
       @apply text-warning;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-warning/5;
       }
     }
@@ -116,7 +130,9 @@
     &[data-color="error"] {
       @apply text-error;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-error/5;
       }
     }
@@ -124,7 +140,9 @@
     &[data-color="info"] {
       @apply text-info;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &[data-active="true"] {
         @apply bg-info/5;
       }
     }
@@ -136,7 +154,7 @@
     &[data-color="default"] {
       @apply bg-default text-default-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-default-surface/5;
       }
     }
@@ -144,7 +162,7 @@
     &[data-color="primary"] {
       @apply bg-primary text-primary-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-primary/70;
       }
     }
@@ -152,7 +170,7 @@
     &[data-color="secondary"] {
       @apply bg-secondary text-secondary-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-secondary/70;
       }
     }
@@ -160,7 +178,7 @@
     &[data-color="success"] {
       @apply bg-success text-success-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-success/70;
       }
     }
@@ -168,7 +186,7 @@
     &[data-color="warning"] {
       @apply bg-warning text-warning-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-warning/70;
       }
     }
@@ -176,7 +194,7 @@
     &[data-color="error"] {
       @apply bg-error text-error-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-error/70;
       }
     }
@@ -184,7 +202,7 @@
     &[data-color="info"] {
       @apply bg-info text-info-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-info/70;
       }
     }
@@ -194,7 +212,7 @@
     &[data-color="default"] {
       @apply bg-default-surface/5 text-default-surface;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-default-surface/10;
       }
     }
@@ -202,7 +220,7 @@
     &[data-color="primary"] {
       @apply bg-primary/5 text-primary;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-primary/10;
       }
     }
@@ -210,7 +228,7 @@
     &[data-color="secondary"] {
       @apply bg-secondary/5 text-secondary;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-secondary/10;
       }
     }
@@ -218,7 +236,7 @@
     &[data-color="success"] {
       @apply bg-success/5 text-success;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-success/10;
       }
     }
@@ -226,7 +244,7 @@
     &[data-color="warning"] {
       @apply bg-warning/5 text-warning;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-warning/10;
       }
     }
@@ -234,7 +252,7 @@
     &[data-color="error"] {
       @apply bg-error/5 text-error;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-error/20;
       }
     }
@@ -242,71 +260,99 @@
     &[data-color="info"] {
       @apply bg-info/5 text-info;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-info/20;
       }
     }
   }
 
   [data-variant="outlined"] {
-    @apply border;
+    @apply ring ring-inset ring-default-surface/10;
 
     &[data-color="default"] {
-      @apply border-default-surface/70 text-default-surface;
+      @apply ring-default-surface/70 text-default-surface/70;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-default-surface/5;
       }
     }
 
     &[data-color="primary"] {
-      @apply border-primary/70 text-primary;
+      @apply ring-primary/70 text-primary;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-primary/5;
       }
     }
 
     &[data-color="secondary"] {
-      @apply border-secondary/70 text-secondary;
+      @apply ring-secondary/70 text-secondary;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-secondary/5;
       }
     }
 
     &[data-color="success"] {
-      @apply border-success/70 text-success;
+      @apply ring-success/70 text-success;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-success/5;
       }
     }
 
     &[data-color="warning"] {
-      @apply border-warning/70 text-warning;
+      @apply ring-warning/70 text-warning;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-warning/5;
       }
     }
 
     &[data-color="error"] {
-      @apply border-error/70 text-error;
+      @apply ring-error/70 text-error;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-error/5;
       }
     }
 
     &[data-color="info"] {
-      @apply border-info/70 text-info;
+      @apply ring-info/70 text-info;
 
-      &:hover {
+      &:hover, &:focus, &[data-active="true"] {
         @apply bg-info/5;
       }
     }
-  } 
+  }
+
+  [data-size="xs"] {
+    @apply px-2 py-1;
+  }
+
+  [data-size="sm"] {
+    @apply px-3 py-2;
+  }
+
+  [data-size="md"] {
+    @apply px-4 py-2;
+  }
+
+  [data-size="lg"] {
+    @apply px-5 py-3;
+  }
+
+  [data-size="xl"] {
+    @apply px-6 py-4;
+  }
+
+  [data-size="2xl"] {
+    @apply px-8 py-5;
+  }
+
+  [data-size="3xl"] {
+    @apply px-10 py-6;
+  }
 }
 
 @utility effect-ripple {

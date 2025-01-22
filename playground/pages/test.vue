@@ -44,6 +44,15 @@
         Button Text
       </KButton>
     </div>
+    <div class="space-x-4">
+      <KBadge text="Badge" />
+      <KBadge text="Badge" color="primary" />
+      <KBadge text="Badge" color="secondary" />
+      <KBadge text="Badge" color="success" />
+      <KBadge text="Badge" color="info" />
+      <KBadge text="Badge" color="warning" />
+      <KBadge text="Badge" color="error" />
+    </div>
   </KCard>
 </template>
 

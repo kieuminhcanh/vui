@@ -1,5 +1,10 @@
 <template>
-  <div class="k-accordion">
+  <div
+    class="accordion"
+    :data-rounded="rounded"
+    :data-shadow="shadow"
+    data-divider="y"
+  >
     <slot />
   </div>
 </template>
@@ -7,9 +12,15 @@
 <script lang="ts" setup>
 import { provide, ref } from 'vue'
 
-const { multiple = false, modelValue = [] } = defineProps<{
+const { multiple = false, modelValue = [], rounded = 'sm', shadow = 'lg' } = defineProps<{
   multiple?: boolean
   modelValue?: boolean[]
+  color?: string
+  activeColor?: string
+  rounded?: string
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
+  variant?: string
+  shadow?: string
 }>()
 
 const emit = defineEmits<{
@@ -29,11 +40,12 @@ function add(value: boolean) {
 
 function toogle(index: number) {
   if (!multiple) {
-    items.value.fill(false)
+    items.value.forEach((_, i) => {
+      if (i === index) return
+      items.value[i] = false
+    })
   }
   items.value[index] = !items.value[index]
-  console.log('onToggle at List')
-
   emit('update:modelValue', items.value)
 }
 
@@ -42,4 +54,47 @@ provide('add', add)
 provide('toggle', toogle)
 </script>
 
-<style lang="scss"></style>
+<style>
+  @import '../../styles/main.css' reference;
+
+  @layer base {
+    .accordion {
+
+      [data-rounded='lg'] {
+        &:first-child {
+          &:first-child{
+            @apply rounded-t-lg;
+          }
+        }
+      }
+    }
+
+    [data-shadow='none'] {
+      @apply shadow-none;
+    }
+
+    [data-shadow='xs'] {
+      @apply shadow-xs;
+    }
+
+    [data-shadow='sm'] {
+      @apply shadow-sm;
+    }
+
+    [data-shadow='md'] {
+      @apply shadow-md;
+    }
+
+    [data-shadow='lg'] {
+      @apply shadow-lg;
+    }
+
+    [data-shadow='xl'] {
+      @apply shadow-xl;
+    }
+
+    [data-shadow='2xl'] {
+      @apply shadow-2xl;
+    }
+  }
+</style>

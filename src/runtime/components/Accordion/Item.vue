@@ -1,12 +1,20 @@
 <template>
-  <KCard
-    class="k-accordion-item"
-    :ui="{
-      header: isExpand ? 'bg-slate-100' :'',
-    }"
-  >
-    <template #header>
-      <button class="flex items-center w-full" type="button" @click="toggle(index)">
+  <div class="accordion-item" :class="$attrs.class" :data-expanded="isExpand">
+    <KButton
+      v-if="$slots.header || title || subtitle"
+      type="button"
+      block
+      class="justify-between"
+      rounded="none"
+      :variant="variant"
+      effect="none"
+      :size="size"
+      :color="isExpand ? activeColor ?? color : color"
+      :append-icon="!isExpand ? 'i-material-symbols-light:add' : 'i-material-symbols-light:remove'"
+      :active="isExpand"
+      @click="toggle(index)"
+    >
+      <slot name="header">
         <div class="grow justify-items-start">
           <h2 class="title">
             {{ title }}
@@ -15,30 +23,39 @@
             {{ subtitle }}
           </span>
         </div>
-        <Icon :name="!isExpand ? 'i-material-symbols-light:add' : 'i-material-symbols-light:remove'" />
-      </button>
-    </template>
-
-    <template v-if="isExpand" #default>
-      <slot>
-        {{ content }}
       </slot>
-    </template>
-  </KCard>
+    </KButton>
+
+    <KTransitionCollapse>
+      <KSheet v-if="isExpand" rounded="none" :size="size">
+        <slot>
+          {{ content }}
+        </slot>
+      </KSheet>
+    </KTransitionCollapse>
+  </div>
 </template>
 
 <script lang="ts" setup>
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
+import type { ButtonVariant } from '../../types'
 
-const { opened = false } = defineProps<{
+const { opened = false, size = 'md', variant = 'text' } = defineProps<{
   title?: string
   subtitle?: string
   content?: string
   opened?: boolean
+  color?: string
+  activeColor?: string
+  rounded?: string
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
+  variant?: ButtonVariant
 }>()
 
-console.log(opened)
+defineOptions({
+  inheritAttrs: false,
+})
 
 const items = inject('items') as Ref<boolean[]>
 const add = inject('add') as (value: boolean) => number
@@ -48,4 +65,34 @@ const index = add(opened)
 const isExpand = computed(() => Boolean(items.value[index]))
 </script>
 
-<style lang="scss"></style>
+<style>
+  @import '../../styles/main.css' reference;
+
+  @layer base {
+    .accordion {
+      .accordion-item {
+
+        &:first-child {
+          :first-child {
+            @apply rounded-t-xl;
+          }
+        }
+
+        &:last-child {
+          &[data-expanded='true'] {
+            :last-child {
+              @apply rounded-b-xl;
+            }
+          }
+
+          &:not([data-expanded='true']) {
+            :first-child {
+              @apply rounded-b-xl;
+            }
+          }
+        }
+
+      }
+    }
+  }
+</style>
