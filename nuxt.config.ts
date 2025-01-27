@@ -13,12 +13,6 @@ export default defineNuxtConfig({
       },
     },
   },
-  postcss: {
-    plugins: {
-      '@tailwindcss/postcss': {},
-    },
-  },
-  // css: ['~/assets/css/main.css'],
   // vite: {
   //   plugins: [tailwindcss()],
   // },

@@ -1,4 +1,4 @@
-@use "tailwindcss";
+@import "tailwindcss";
 
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
@@ -162,7 +162,7 @@
     &[data-color="primary"] {
       @apply bg-primary text-primary-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &:hover, &[data-active="true"], &:focus:not([data-active]) {
         @apply bg-primary/70;
       }
     }
@@ -326,6 +326,34 @@
     }
   }
 
+  [data-shadow="none"] {
+    @apply shadow-none;
+  }
+
+  [data-shadow="xs"] {
+    @apply shadow-xs;
+  }
+
+  [data-shadow="sm"] {
+    @apply shadow-sm;
+  }
+
+  [data-shadow="md"] {
+    @apply shadow-md;
+  }
+
+  [data-shadow="lg"] {
+    @apply shadow-lg;
+  }
+
+  [data-shadow="xl"] {
+    @apply shadow-xl;
+  }
+
+  [data-shadow="2xl"] {
+    @apply shadow-2xl;
+  }  
+
   [data-size="xs"] {
     @apply px-2 py-1;
   }
@@ -354,6 +382,11 @@
     @apply px-10 py-6;
   }
 }
+
+@utility container {
+  margin-inline: auto;  
+}
+
 
 @utility effect-ripple {
   @apply relative overflow-hidden;

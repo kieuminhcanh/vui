@@ -13,9 +13,6 @@ export default defineNuxtConfig({
       ],
     },
   },
-  experimental: {
-    appManifest: true,
-  },
   compatibilityDate: '2024-12-07',
   vite: {
     css: {

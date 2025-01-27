@@ -6,6 +6,7 @@
       block
       class="justify-between"
       rounded="none"
+      shadow="none"
       :variant="variant"
       effect="none"
       :size="size"

@@ -8,6 +8,7 @@
     :data-size="size"
     :data-block="block"
     :data-active="active"
+    :data-shadow="shadow"
     :type
     class="k-button"
     :disabled="props.loading || state.loading"
@@ -18,11 +19,11 @@
     <Icon v-if="icon" :name="icon" class="shrink-0 size-6" />
     <!-- <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin" /> -->
     <!-- </div> -->
-    <div v-if="$slots.default || text">
+    <span v-if="$slots.default || text">
       <slot>
         {{ text }}
       </slot>
-    </div>
+    </span>
     <Icon v-if="appendIcon" :name="appendIcon" />
   </component>
 </template>
@@ -43,6 +44,7 @@ const { color = 'default', size = 'sm', block = false, variant = 'solid', rounde
   block: boolean
   text: string
   color: string
+  shadow: string
   variant: ButtonVariant
   to: string | RouterLinkProps
   effect: 'ripple' | 'click' | 'none'
@@ -75,7 +77,7 @@ function onClick(event: MouseEvent) {
 <style>
   @import "../styles/main.css" reference;
 
-  @layer base {
+  @layer components {
     .k-button {
       @apply inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
 

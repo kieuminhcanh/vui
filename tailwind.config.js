@@ -8,6 +8,8 @@ module.exports = {
     '../src/runtime/components/**/*.{vue,js,jsx,mjs,ts,tsx}',
     './playground/pages/**/*.{vue,js,jsx,mjs,ts,tsx}',
     '../playground/pages/**/*.{vue,js,jsx,mjs,ts,tsx}',
+    './docs/components/**/*.{vue,js,jsx,mjs,ts,tsx}',
+    '../docs/components/**/*.{vue,js,jsx,mjs,ts,tsx}',
     './src/runtime/styles/**/*.{css,scss,sass,less,styl,stylus}',
     '../src/runtime/styles/**/*.{css,scss,sass,less,styl,stylus}',
     './**/*.{vue}',

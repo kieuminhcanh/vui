@@ -1,10 +1,8 @@
 <template>
   <Transition
-    name="collapse"
-    :style="{
-      transitionDuration: `${duration}ms`,
-    }"
-    @before-enter="onBeforeEnter"
+    class="overflow-hidden transition-all"
+    :style="transitionDuration"
+    enter-from-class="h-0"
     @enter="onEnter"
     @before-leave="onBeforeLeave"
     @leave="onLeave"
@@ -14,14 +12,15 @@
 </template>
 
 <script lang="ts" setup>
-const { duration = 300 } = defineProps<{
-  name?: string
-  duration?: number
+import { computed } from 'vue'
+
+const { duration } = defineProps<{
+  duration?: number | string
 }>()
 
-function onBeforeEnter(element: any) {
-  element.style.height = 0
-}
+const transitionDuration = computed(() => ({
+  '--tw-duration': duration ? `${duration}ms` : undefined,
+}))
 
 function onEnter(element: any) {
   element.style.height = `${element.scrollHeight}px`
@@ -38,12 +37,4 @@ function onLeave(element: any) {
 }
 </script>
 
-<style>
-  @import '../../styles/main.css' reference;
-
-  .collapse-enter-active,
-  .collapse-leave-active {
-    transition: all 0.3s ease-out;
-    overflow: hidden;
-  }
-</style>
+<style></style>

@@ -5,7 +5,6 @@
       :key="variant"
       :title="`Button ${variant}`"
       :ui="{ body: 'flex flex-col gap-2' }"
-      divider
     >
       <div class="flex gap-2 ">
         <KButton
