@@ -1,8 +1,9 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   modules: [
     '../src/module',
     '@nuxt/icon',
-    'nuxt-tailwindcss4',
   ],
   ssr: false,
   devtools: { enabled: true },
@@ -23,5 +24,8 @@ export default defineNuxtConfig({
         },
       },
     },
+    plugins: [
+      tailwindcss(),
+    ],
   },
 })

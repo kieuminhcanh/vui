@@ -1,9 +1,9 @@
 <template>
-  <div class="p-4 sm:ml-64">
-    <div class="p-4 border-2 border-gray-200 border-dashed rounded-lg dark:border-gray-700">
-      <slot />
-    </div>
-  </div>
+  <main>
+    <slot name="left-sidebar" />
+    <slot />
+    <slot name="right-sidebar" />
+  </main>
 </template>
 
 <script lang="ts" setup>
@@ -12,4 +12,9 @@
 
 <style>
 @reference "../styles/main.css";
+
+@layer base {
+  main {
+  }
+}
 </style>

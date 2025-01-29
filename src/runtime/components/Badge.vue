@@ -21,7 +21,7 @@ const { variant = 'outlined', color = 'default' } = defineProps<Partial<{
 </script>
 
 <style>
-  @import "../styles/main.css" reference;
+  @reference "../styles/main.css";
 
   @layer base {
     .k-badge {

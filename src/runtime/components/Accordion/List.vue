@@ -55,7 +55,7 @@ provide('toggle', toogle)
 </script>
 
 <style>
-  @import '../../styles/main.css' reference;
+  @reference "../../styles/main.css";
 
   @layer base {
     .accordion {

@@ -11,7 +11,7 @@
       effect="none"
       :size="size"
       :color="isExpand ? activeColor ?? color : color"
-      :append-icon="!isExpand ? 'i-material-symbols-light:add' : 'i-material-symbols-light:remove'"
+      :start-icon="!isExpand ? 'i-material-symbols-light:add' : 'i-material-symbols-light:remove'"
       :active="isExpand"
       @click="toggle(index)"
     >
@@ -67,7 +67,7 @@ const isExpand = computed(() => Boolean(items.value[index]))
 </script>
 
 <style>
-  @import '../../styles/main.css' reference;
+  @reference "../../styles/main.css";
 
   @layer base {
     .accordion {

@@ -5,7 +5,7 @@
     :data-size="size"
     :src="src"
     :alt="alt"
-    class="k-avatar"
+    class="avatar"
   >
   <div
     v-else
@@ -32,9 +32,10 @@ const initials = computed(() => props.alt?.split(' ').map(word => word.charAt(0)
 </script>
 
 <style>
-  @import "../styles/main.css" reference;
+  @reference "../styles/main.css";
 
-  .k-avatar {
+  .avatar {
+    @apply p-0;
 
     /*
    * SIZE

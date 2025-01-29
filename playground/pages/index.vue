@@ -1,5 +1,9 @@
 <template>
-  Home
+  <KContainer full>
+    <KButton color="primary" icon="i-material-symbols-light:house" size="lg">
+      Home
+    </KButton>
+  </KContainer>
 </template>
 
 <script lang="ts" setup>

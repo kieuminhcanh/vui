@@ -6,6 +6,7 @@
     @enter="onEnter"
     @before-leave="onBeforeLeave"
     @leave="onLeave"
+    @after-enter="onAfterEnter"
   >
     <slot />
   </Transition>
@@ -24,6 +25,10 @@ const transitionDuration = computed(() => ({
 
 function onEnter(element: any) {
   element.style.height = `${element.scrollHeight}px`
+}
+
+function onAfterEnter(element: any) {
+  element.style.removeProperty('height')
 }
 
 function onBeforeLeave(element: any) {

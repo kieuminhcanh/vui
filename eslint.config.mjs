@@ -21,6 +21,7 @@ export default createConfigForNuxt({
     rules: {
       'vue/multi-word-component-names': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-empty-object-type': 'off',
       'vue/max-attributes-per-line': ['error', {
         singleline: {
           max: 3,
@@ -38,16 +39,3 @@ export default createConfigForNuxt({
       ],
     },
   })
-  // .append({
-  //   files: ['**/*.vue'],
-  //   rules: {
-  //     '@stylistic/script-indent': 'off',
-  //     '@stylistic/indent': 'off',
-  //     'indent': 'off',
-  //     'vue/script-indent': ['off', 2, {
-  //       baseIndent: 1,
-  //       switchCase: 1,
-  //       ignores: [],
-  //     }],
-  //   },
-  // })

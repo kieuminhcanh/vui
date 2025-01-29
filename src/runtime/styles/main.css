@@ -21,6 +21,16 @@
 }
 
 @layer base {
+
+  .title {
+    @apply text-lg font-medium;
+  }
+  
+  .subtitle {
+    @apply opacity-60;
+  }
+  
+
   [data-divider="x"] {
     @apply divide-x divide-current/10;
   }
@@ -149,12 +159,12 @@
   }
 
   [data-variant="solid"] {
-    @apply shadow-md;
+    /* @apply shadow-md; */
 
     &[data-color="default"] {
       @apply bg-default text-default-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-default-surface/5;
       }
     }
@@ -162,7 +172,7 @@
     &[data-color="primary"] {
       @apply bg-primary text-primary-surface;
 
-      &:hover, &[data-active="true"], &:focus:not([data-active]) {
+      &[data-hover="true"]:hover, &[data-active="true"], &:focus:not([data-active]) {
         @apply bg-primary/70;
       }
     }
@@ -170,7 +180,7 @@
     &[data-color="secondary"] {
       @apply bg-secondary text-secondary-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-secondary/70;
       }
     }
@@ -178,7 +188,7 @@
     &[data-color="success"] {
       @apply bg-success text-success-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-success/70;
       }
     }
@@ -186,7 +196,7 @@
     &[data-color="warning"] {
       @apply bg-warning text-warning-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-warning/70;
       }
     }
@@ -194,7 +204,7 @@
     &[data-color="error"] {
       @apply bg-error text-error-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-error/70;
       }
     }
@@ -202,7 +212,7 @@
     &[data-color="info"] {
       @apply bg-info text-info-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-info/70;
       }
     }
@@ -212,7 +222,7 @@
     &[data-color="default"] {
       @apply bg-default-surface/5 text-default-surface;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-default-surface/10;
       }
     }
@@ -220,7 +230,7 @@
     &[data-color="primary"] {
       @apply bg-primary/5 text-primary;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-primary/10;
       }
     }
@@ -228,7 +238,7 @@
     &[data-color="secondary"] {
       @apply bg-secondary/5 text-secondary;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-secondary/10;
       }
     }
@@ -236,7 +246,7 @@
     &[data-color="success"] {
       @apply bg-success/5 text-success;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-success/10;
       }
     }
@@ -244,7 +254,7 @@
     &[data-color="warning"] {
       @apply bg-warning/5 text-warning;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-warning/10;
       }
     }
@@ -252,7 +262,7 @@
     &[data-color="error"] {
       @apply bg-error/5 text-error;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-error/20;
       }
     }
@@ -260,7 +270,7 @@
     &[data-color="info"] {
       @apply bg-info/5 text-info;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-info/20;
       }
     }
@@ -272,7 +282,7 @@
     &[data-color="default"] {
       @apply ring-default-surface/70 text-default-surface/70;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-default-surface/5;
       }
     }
@@ -280,7 +290,7 @@
     &[data-color="primary"] {
       @apply ring-primary/70 text-primary;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-primary/5;
       }
     }
@@ -288,7 +298,7 @@
     &[data-color="secondary"] {
       @apply ring-secondary/70 text-secondary;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-secondary/5;
       }
     }
@@ -296,7 +306,7 @@
     &[data-color="success"] {
       @apply ring-success/70 text-success;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-success/5;
       }
     }
@@ -304,7 +314,7 @@
     &[data-color="warning"] {
       @apply ring-warning/70 text-warning;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-warning/5;
       }
     }
@@ -312,7 +322,7 @@
     &[data-color="error"] {
       @apply ring-error/70 text-error;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-error/5;
       }
     }
@@ -320,7 +330,7 @@
     &[data-color="info"] {
       @apply ring-info/70 text-info;
 
-      &:hover, &:focus, &[data-active="true"] {
+      &[data-hover="true"]:hover, &:focus, &[data-active="true"] {
         @apply bg-info/5;
       }
     }
@@ -411,12 +421,4 @@
 
 @utility effect-click {
   @apply transform active:scale-95 transition-transform;
-}
-
-@utility title {
-  @apply text-lg font-medium;
-}
-
-@utility subtitle {
-  @apply opacity-60;
 }

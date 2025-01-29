@@ -1,23 +1,23 @@
 <template>
-  <div
-    class="sheet"
-    :data-rounded="rounded"
-    :data-shadow="shadow"
-    :data-size="size"
-    :data-color="color"
-  >
+  <component :is="tag" v-bind="getBindData(props)">
     <slot />
-  </div>
+  </component>
 </template>
 
 <script lang="ts" setup>
-const { rounded = 'sm', shadow = 'sm', size = 'sm' } = defineProps<{
+import { getBindData } from '../utils'
+
+export interface SheetProps {
   rounded?: string
   shadow?: string
   size?: string
-  variant?: string
-  color?: string
-}>()
+  variant?: 'text' | 'outlined' | 'solid' | 'tonal'
+  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'default' | string
+  divider?: 'x' | 'y' | 'both'
+  tag?: string
+}
+
+const { tag = 'div', ...props } = defineProps<SheetProps>()
 </script>
 
 <style lang="scss"></style>

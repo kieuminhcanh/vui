@@ -64,7 +64,7 @@ const { rounded = 'sm', shadow = 'sm', size = 'sm', selectorActiveColor = 'all',
 </script>
 
 <style>
-  @import "../styles/main.css" reference;
+  @reference "../styles/main.css";
 
   @layer base {
     .card {

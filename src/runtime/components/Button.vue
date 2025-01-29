@@ -1,58 +1,63 @@
 <template>
   <component
     :is="tag"
-    :data-variant="variant"
-    :data-color="color"
-    :data-rounded="rounded"
-    :data-effect="effect"
-    :data-size="size"
-    :data-block="block"
-    :data-active="active"
-    :data-shadow="shadow"
-    :type
-    class="k-button"
-    :disabled="props.loading || state.loading"
-    v-bind="{ ...events, to: to }"
+    class="button"
+    v-bind="{
+      type,
+      disabled: props.loading || state.loading,
+      ...getBindData({ ...props, hover }, { pick: ['color', 'size', 'variant', 'rounded', 'effect', 'block', 'active', 'shadow', 'hover'] }),
+      ...events,
+    }"
   >
-    <!-- <div class="bg-red-100 aspect-square"> -->
-    <!-- <Icon v-if="prependIcon" :name="prependIcon" /> -->
-    <Icon v-if="icon" :name="icon" class="shrink-0 size-6" />
-    <!-- <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin" /> -->
-    <!-- </div> -->
-    <span v-if="$slots.default || text">
+    <slot v-if="$slots.start || startIcon || icon || loading || state.loading" name="start">
+      <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin icon-loading" />
+      <Icon
+        v-else
+        :name="startIcon || icon || ''"
+        class="icon-start"
+      />
+    </slot>
+    <div v-if="$slots.default || text">
       <slot>
         {{ text }}
       </slot>
-    </span>
-    <Icon v-if="appendIcon" :name="appendIcon" />
+    </div>
+    <slot v-if="$slots.end || endIcon" name="end">
+      <Icon v-if="endIcon" :name="endIcon" class="icon-end" />
+    </slot>
   </component>
 </template>
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
 import type { RouterLinkProps } from 'vue-router'
-import type { ButtonVariant } from '../types'
+import { getBindData } from '../utils'
 import Link from './Link.vue'
+import type { SheetProps } from './Sheet.vue'
 
 defineEmits(['click'])
 
-const { color = 'default', size = 'sm', block = false, variant = 'solid', rounded = 'sm', effect = 'click', ...props } = defineProps<Partial<{
-  icon: string
-  appendIcon: string
-  prependIcon: string
-  loading: boolean
-  block: boolean
-  text: string
-  color: string
-  shadow: string
-  variant: ButtonVariant
-  to: string | RouterLinkProps
-  effect: 'ripple' | 'click' | 'none'
-  rounded: string
-  size: string
+export interface ButtonProps extends SheetProps {
+  icon?: string
+  startIcon?: string
+  endIcon?: string
+  loading?: boolean
+  block?: boolean | 'true' | 'false'
+  text?: string
+  to?: string | RouterLinkProps
+  effect?: 'ripple' | 'click' | 'none'
   active?: boolean
+  hover?: boolean
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
-}>>()
+}
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const {
+  hover = true,
+  ...props } = defineProps<ButtonProps>()
 
 const tag = props.to ? Link : 'button'
 const type = props.to ? undefined : 'button'
@@ -62,26 +67,24 @@ const state = reactive({
 })
 
 const events = {
-  onClick,
-}
-
-function onClick(event: MouseEvent) {
-  const callback = props.onClick?.(event)
-  if (callback instanceof Promise && 'then' in callback) {
-    state.loading = true
-    callback.finally(() => state.loading = false)
-  }
+  onClick: (event: MouseEvent) => {
+    const callback = props.onClick?.(event)
+    if (callback instanceof Promise && 'then' in callback) {
+      state.loading = true
+      callback.finally(() => state.loading = false)
+    }
+  },
 }
 </script>
 
 <style>
-  @import "../styles/main.css" reference;
+  @reference "../styles/main.css";
 
-  @layer components {
-    .k-button {
+  @layer base {
+    .button {
       @apply inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
 
-      &[data-block=true] {
+      &[data-block="true"] {
         @apply w-full;
       }
 
