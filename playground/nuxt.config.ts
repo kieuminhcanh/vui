@@ -2,8 +2,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
   modules: [
+    '@nuxt/eslint',
     '../src/module',
-    '@nuxt/icon',
   ],
   ssr: false,
   devtools: { enabled: true },
@@ -27,5 +27,10 @@ export default defineNuxtConfig({
     plugins: [
       tailwindcss(),
     ],
+  },
+  eslint: {
+    config: {
+      stylistic: true,
+    },
   },
 })

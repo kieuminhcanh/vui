@@ -31,12 +31,7 @@
       </KNavbar>
     </template>
     <template #sidebar>
-      <KSidebar
-        v-model="sidebarLeftActive"
-        location="left"
-        variant="outlined"
-        color="primary"
-      >
+      <KSidebar v-model="sidebarLeftActive" location="left" variant="outlined" color="primary">
         <KNavbar color="primary" shadow="none">
           Sidebar
         </KNavbar>
@@ -85,7 +80,7 @@
 </template>
 
 <script setup lang="ts">
-// const layout = ref<'basic' | 'advanced' | 'custom'>('basic')
+  // const layout = ref<'basic' | 'advanced' | 'custom'>('basic')
 const sidebarLeftActive = ref(true)
-// const sidebarRightActive = ref(true)
+  // const sidebarRightActive = ref(true)
 </script>
