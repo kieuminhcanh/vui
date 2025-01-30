@@ -62,6 +62,10 @@ const {
 const tag = props.to ? Link : 'button'
 const type = props.to ? undefined : 'button'
 
+if (props.text) {
+  console.log(props)
+}
+
 const state = reactive({
   loading: false,
 })
@@ -82,7 +86,7 @@ const events = {
 
   @layer base {
     .button {
-      @apply inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
+      @apply rounded-md inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
 
       &[data-block="true"] {
         @apply w-full;

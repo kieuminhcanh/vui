@@ -5,11 +5,15 @@
       :end-icon="!$slots.items ? undefined : state.open ? collapseIcon : expandIcon"
       @click="state.open = !state.open"
     >
-      <h3 class="list-item-title" v-text="title" />
-      <span class="list-item-subtitle" v-text="subtitle" />
+      <h4 v-if="title" class="list-item-title" v-text="title" />
+      <span v-if="subtitle" class="list-item-subtitle" v-text="subtitle" />
     </KButton>
     <KTransitionCollapse>
-      <Index v-if="$slots.items && state.open" color="primary" :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * 2)` }">
+      <Index
+        v-if="$slots.items && state.open"
+        class="list-sub-items"
+        :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * 2)` }"
+      >
         <slot name="items" />
       </Index>
     </KTransitionCollapse>
@@ -51,18 +55,23 @@ const state = reactive({
     .list-item {
 
       .list-item-title {
-        @apply font-semibold
+        @apply font-semibold;
       }
 
       .list-item-subtitle {
-        @apply text-sm opacity-75
+        @apply text-sm opacity-75;
       }
 
       >button {
+        @apply px-1.5 py-2;
 
         & div {
-          @apply flex-auto text-start
+          @apply flex-auto text-start;
         }
+      }
+
+      .list-sub-items{
+        /* @apply bg-default-surface/1; */
       }
 
     }

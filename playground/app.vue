@@ -1,11 +1,11 @@
 <template>
   <KApp layout="basic">
-    <!-- <template #header>
+    <template #header>
       <KNavbar>
         <template #start>
           <KAvatar src="https://flowbite.com/docs/images/logo.svg" size="md" />
         </template>
-<template #default>
+        <template #default>
           <input type="text" class="input input-ghost" placeholder="Search...">
           <KButton variant="text" color="primary">
             Home
@@ -17,7 +17,7 @@
             About us
           </KButton>
         </template>
-<template #end>
+        <template #end>
           <KButton variant="text" color="secondary">
             Home
           </KButton>
@@ -28,8 +28,8 @@
             About us
           </KButton>
         </template>
-</KNavbar>
-</template> -->
+      </KNavbar>
+    </template>
     <template #sidebar>
       <KSidebar
         v-model="sidebarLeftActive"
@@ -41,8 +41,8 @@
           Sidebar
         </KNavbar>
         <KList divider="y">
-          <KListItem title="Dashboard" subtitle="General Information" icon="i-material-symbols-light:dashboard" />
-          <KListItem title="Design" subtitle="Design house" icon="i-material-symbols-light:design-services" />
+          <KListItem title="Dashboard" icon="i-material-symbols-light:dashboard" />
+          <KListItem title="Design" icon="i-material-symbols-light:design-services" />
           <KListItem title="Location" icon="i-material-symbols-light:add-location-rounded">
             <template #items>
               <KListItem title="Dashboard">

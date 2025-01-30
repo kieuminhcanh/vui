@@ -12,7 +12,7 @@ export interface SheetProps {
   shadow?: string
   size?: string
   variant?: 'text' | 'outlined' | 'solid' | 'tonal'
-  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'default' | string
+  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'default'
   divider?: 'x' | 'y' | 'both'
   tag?: string
 }

@@ -10,7 +10,7 @@ export function getBindData<T extends Record<string, any>>(
   return Object.keys(obj).reduce((items, key) => {
     const typedKey = key as keyof T // Ép kiểu key để TypeScript hiểu
 
-    if (obj[typedKey] === undefined) {
+    if (obj[typedKey] === undefined || obj[typedKey] === false) {
       return items
     }
 

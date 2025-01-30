@@ -9,7 +9,7 @@ import Sheet, { type SheetProps } from '../Sheet.vue'
 
 export interface GroupProps extends SheetProps { }
 
-const { variant = 'solid', ...props } = defineProps<GroupProps>()
+const { variant = 'text', ...props } = defineProps<GroupProps>()
 </script>
 
 <style>
