@@ -1,19 +1,32 @@
-{  
+{
   "eslint.useFlatConfig": true,
   "tailwindCSS.experimental.classRegex": [
-    ["tw`(.*?)`", "tw\\('(.*?)'\\)", "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"],
-    ["ui:\\s*{([^)]*)\\s*}", "[\"'`]([^\"'`]*).*?[\"'`]"],
-    ["/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}", ":\\s*[\"'`]([^\"'`]*).*?[\"'`]"]
-  ],  
+    [
+      "tw`(.*?)`",
+      "tw\\('(.*?)'\\)",
+      "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
+    ],
+    [
+      "ui:\\s*{([^)]*)\\s*}",
+      "[\"'`]([^\"'`]*).*?[\"'`]"
+    ],
+    [
+      "/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}",
+      ":\\s*[\"'`]([^\"'`]*).*?[\"'`]"
+    ]
+  ],
   "files.associations": {
     "*.css": "tailwindcss"
   },
   "editor.quickSuggestions": {
     "strings": "on"
   },
-  "vue.server.includeLanguages": ["vue", "markdown"],
+  "vue.server.includeLanguages": [
+    "vue",
+    "markdown"
+  ],
   "tailwindCSS.classAttributes": [
-    "class",        
+    "class",
     "className",
     "ngClass",
     "ui",
@@ -26,10 +39,11 @@
     "appear-active-class",
     "appear-from-class",
     "appear-to-class",
-  ],  
+  ],
   "eslint.enable": true,
   "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   "[tailwindcss]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }  
+  },
+  "prettier.vueIndentScriptAndStyle": false
 }

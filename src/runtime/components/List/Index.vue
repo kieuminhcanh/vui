@@ -1,5 +1,9 @@
 <template>
-  <Sheet v-bind="{ ...props, variant }" tag="ul" class="list">
+  <Sheet
+    v-bind="{ ...props, variant }"
+    tag="ul"
+    class="list"
+  >
     <slot />
   </Sheet>
 </template>

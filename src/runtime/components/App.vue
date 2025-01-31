@@ -1,44 +1,99 @@
 <template>
-  <div class="app" :data-layout="layout">
+  <div
+    class="app"
+    :data-layout="layout"
+  >
     <template v-if="layout === 'basic'">
-      <slot :class="ui?.header" name="header" />
-      <KMain :class="ui?.main">
-        <slot name="sidebar" />
-        <KMain v-if="$slots.default" :class="ui?.main">
+      <slot
+        v-if="state.header"
+        name="header"
+      />
+      <KMain
+        :class="ui?.main"
+        class="flex"
+      >
+        <slot
+          v-if="state.sidebar"
+          name="sidebar"
+        />
+        <KMain
+          v-if="$slots.default"
+          :class="ui?.main"
+          class="flex-auto"
+        >
           <slot />
         </KMain>
       </KMain>
-      <slot :class="ui?.footer" name="footer" />
+      <slot
+        v-if="state.footer"
+        :class="ui?.footer"
+        name="footer"
+      />
     </template>
     <template v-else-if="layout === 'advanced'">
       <slot name="sidebar" />
       <KMain :class="ui?.main">
-        <slot :class="ui?.header" name="header" />
-        <KMain v-if="$slots.default" :class="ui?.main">
+        <slot
+          :class="ui?.header"
+          name="header"
+        />
+        <KMain
+          v-if="$slots.default"
+          :class="ui?.main"
+        >
           <slot />
         </KMain>
-        <slot :class="ui?.footer" name="footer" />
+        <slot
+          :class="ui?.footer"
+          name="footer"
+        />
       </KMain>
     </template>
     <template v-else-if="layout === 'custom'">
-      <slot :class="ui?.header" name="header" />
+      <slot
+        :class="ui?.header"
+        name="header"
+      />
       <slot name="sidebar" />
       <slot />
-      <slot :class="ui?.footer" name="footer" />
+      <slot
+        :class="ui?.footer"
+        name="footer"
+      />
     </template>
   </div>
 </template>
 
 <script lang="ts" setup>
-const { layout = 'basic' } = defineProps<{
+import { provide, reactive } from 'vue'
+
+export interface AppState {
+  header: boolean
+  sidebar: boolean
+  footer: boolean
+}
+
+export interface AppUiClasses {
+  app?: string
+  header?: string
+  main?: string
+  footer?: string
+}
+
+export interface AppProps {
   layout?: 'basic' | 'advanced' | 'custom'
-  ui?: {
-    app: string
-    header: string
-    main: string
-    footer: string
-  }
-}>()
+  ui?: AppUiClasses
+}
+
+const { layout = 'basic' } = defineProps<AppProps>()
+
+const state = reactive<AppState>({
+  header: true,
+  sidebar: true,
+  footer: false,
+})
+
+provide('app', state)
 </script>
 
 <style>
@@ -46,18 +101,10 @@ const { layout = 'basic' } = defineProps<{
 
   @layer base {
     .app {
-      @apply h-screen w-screen flex overflow-hidden;
+      @apply flex;
 
       &[data-layout="basic"] {
         @apply flex-col;
-
-        >main {
-          @apply grow flex flex-row justify-between;
-
-          >main {
-            @apply flex-auto;
-          }
-        }
       }
 
       &[data-layout="advanced"] {
@@ -72,9 +119,7 @@ const { layout = 'basic' } = defineProps<{
         }
       }
 
-      &[data-layout="custom"] {
-
-      }
+      &[data-layout="custom"] {}
     }
 
   }

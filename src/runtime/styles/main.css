@@ -36,6 +36,24 @@
   [data-divider="y"] {
     @apply divide-y divide-current/10;
   }
+
+  [data-width="full"] {
+    @apply w-full;
+  }
+
+  [data-width="screen"] {
+    @apply w-screen;
+  }
+
+  [data-height="full"] {
+    @apply h-full;
+  }
+
+  [data-height="screen"] {
+    @apply h-screen;
+  }
+
+
   
   /* 
    * ROUNDED
@@ -156,8 +174,7 @@
     }
   }
 
-  [data-variant="solid"] {
-    @apply bg-default-surface/1;
+  [data-variant="solid"] {    
 
     &[data-color="default"], &[data-hover="true"]:hover:not([data-color]) {
       @apply bg-default text-default-surface;
@@ -434,7 +451,7 @@
 }
 
 @utility container {
-  margin-inline: auto;
+  margin-inline: auto;  
 }
 
 @utility effect-ripple {

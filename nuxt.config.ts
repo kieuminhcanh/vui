@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
   ],
   ssr: false,
+  devtools: { enabled: false },
   vite: {
     css: {
       preprocessorOptions: {
@@ -26,7 +27,4 @@ export default defineNuxtConfig({
       stylistic: true,
     },
   },
-  // vite: {
-  //   plugins: [tailwindcss()],
-  // },
 })

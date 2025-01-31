@@ -1,5 +1,9 @@
 <template>
-  <div class="accordion-item" :class="$attrs.class" :data-expanded="isExpand">
+  <div
+    class="accordion-item"
+    :class="$attrs.class"
+    :data-expanded="isExpand"
+  >
     <KButton
       v-if="$slots.header || title || subtitle"
       type="button"
@@ -28,7 +32,11 @@
     </KButton>
 
     <KTransitionCollapse>
-      <KSheet v-if="isExpand" rounded="none" :size="size">
+      <KSheet
+        v-if="isExpand"
+        rounded="none"
+        :size="size"
+      >
         <slot>
           {{ content }}
         </slot>
@@ -40,19 +48,17 @@
 <script lang="ts" setup>
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
-import type { ButtonVariant } from '../../types'
+import type { BaseColor, SheetProps } from 'vui/types'
 
-const { opened = false, size = 'md', variant = 'text' } = defineProps<{
+export interface ButtonProps extends Partial<Pick<SheetProps, 'color' | 'size' | 'width' | 'height' | 'variant' | 'rounded'>> {
   title?: string
   subtitle?: string
   content?: string
   opened?: boolean
-  color?: string
-  activeColor?: string
-  rounded?: string
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
-  variant?: ButtonVariant
-}>()
+  activeColor?: BaseColor
+}
+
+const { opened = false, size = 'md', variant = 'text' } = defineProps<ButtonProps>()
 
 defineOptions({
   inheritAttrs: false,

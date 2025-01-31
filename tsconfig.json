@@ -1,14 +1,17 @@
 {
   "extends": "./.nuxt/tsconfig.json",
   "compilerOptions": {
-    "types": ["vite/client"] 
+    "types": [
+      "vite/client"
+    ],    
   },
-  "exclude": [    
+  "exclude": [
     "playground",
     "docs"
   ],
   "vueCompilerOptions": {
-    "vitePressExtensions": [".md"],
+    "vitePressExtensions": [
+      ".md"
+    ],
   },
-
 }

@@ -55,10 +55,10 @@
 </template>
 
 <script lang="ts" setup>
-import type { ButtonVariant } from '@/types'
+import type { BaseColor, BaseVariant } from 'vui/types'
 
-const colors = ['default', 'primary', 'secondary', 'success', 'info', 'warning', 'error']
-const variants: Array<ButtonVariant> = ['text', 'solid', 'tonal', 'outlined']
+const colors: Array<BaseColor> = ['default', 'primary', 'secondary', 'success', 'info', 'warning', 'error']
+const variants: Array<BaseVariant> = ['text', 'solid', 'tonal', 'outlined']
 </script>
 
 <style lang="scss">

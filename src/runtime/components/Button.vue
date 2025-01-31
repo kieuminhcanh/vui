@@ -5,12 +5,19 @@
     v-bind="{
       type,
       disabled: props.loading || state.loading,
-      ...getBindData({ ...props, hover }, { pick: ['color', 'size', 'variant', 'rounded', 'effect', 'block', 'active', 'shadow', 'hover'] }),
+      ...getBindData(props, { hover }, { pick: ['color', 'size', 'variant', 'rounded', 'effect', 'block', 'active', 'shadow', 'hover'] }),
       ...events,
     }"
   >
-    <slot v-if="$slots.start || startIcon || icon || loading || state.loading" name="start">
-      <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin icon-loading" />
+    <slot
+      v-if="$slots.start || startIcon || icon || loading || state.loading"
+      name="start"
+    >
+      <Icon
+        v-if="loading || state.loading"
+        name="i-mdi-loading"
+        class="animate-spin icon-loading"
+      />
       <Icon
         v-else
         :name="startIcon || icon || ''"
@@ -22,8 +29,15 @@
         {{ text }}
       </slot>
     </div>
-    <slot v-if="$slots.end || endIcon" name="end">
-      <Icon v-if="endIcon" :name="endIcon" class="icon-end" />
+    <slot
+      v-if="$slots.end || endIcon"
+      name="end"
+    >
+      <Icon
+        v-if="endIcon"
+        :name="endIcon"
+        class="icon-end"
+      />
     </slot>
   </component>
 </template>
@@ -31,9 +45,10 @@
 <script lang="ts" setup>
 import { reactive } from 'vue'
 import type { RouterLinkProps } from 'vue-router'
-import { getBindData } from '../utils'
 import Link from './Link.vue'
 import type { SheetProps } from './Sheet.vue'
+import { getBindData } from '#imports'
+import { Icon } from '#components'
 
 defineEmits(['click'])
 
@@ -87,6 +102,10 @@ const events = {
   @layer base {
     .button {
       @apply rounded-md inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
+
+      &:not([data-variant]) {
+        @apply bg-default-surface/1 px-2 py-1;
+      }
 
       &[data-block="true"] {
         @apply w-full;

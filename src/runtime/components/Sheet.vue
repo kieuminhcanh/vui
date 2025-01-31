@@ -1,23 +1,21 @@
 <template>
-  <component :is="tag" v-bind="getBindData(props)">
+  <component
+    :is="tag"
+    v-bind="getBindData(props, { variant })"
+  >
     <slot />
   </component>
 </template>
 
 <script lang="ts" setup>
-import { getBindData } from '../utils'
+import type { BaseProps } from 'vui/types'
+import { getBindData } from '#imports'
 
-export interface SheetProps {
-  rounded?: string
-  shadow?: string
-  size?: string
-  variant?: 'text' | 'outlined' | 'solid' | 'tonal'
-  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | 'default'
-  divider?: 'x' | 'y' | 'both'
+export interface SheetProps extends BaseProps {
   tag?: string
 }
 
-const { tag = 'div', ...props } = defineProps<SheetProps>()
+const { tag = 'div', variant = 'solid', ...props } = defineProps<SheetProps>()
 </script>
 
 <style lang="scss"></style>

@@ -1,14 +1,31 @@
 <template>
-  <div :class="!full ? 'container' : 'w-full' " :data-size="size">
+  <div
+    class="container"
+    v-bind="getBindData(props)"
+  >
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-const { size = 'md', full } = defineProps<{
-  size?: string
-  full?: boolean
-}>()
+import type { SheetProps } from './Sheet.vue'
+import { getBindData } from '#imports'
+
+export interface ContainerProps extends Partial<Pick<SheetProps, 'height' | 'width' | 'color'>> {}
+
+const props = defineProps<ContainerProps>()
 </script>
 
-<style></style>
+<style>
+  @reference "../styles/main.css";
+
+  @layer base {
+    .container {
+
+      &[data-width='full'] {
+        min-width: 100%;
+      }
+
+    }
+  }
+</style>

@@ -1,39 +1,41 @@
 <template>
-  <KContainer full>
-    <KButton
-      variant="text"
-      icon="i-material-symbols-light:house"
-      size="lg"
+  <KContainer>
+    <KRow>
+      <KButton @click="state.header = !state?.header ">
+        Header
+      </KButton>
+      <KButton @click="state.sidebar = !state?.sidebar ">
+        Sidebar
+      </KButton>
+      <KButton @click="state.footer = !state?.footer ">
+        Footer
+      </KButton>
+    </KRow>
+  </KContainer>
+  <KContainer>
+    <KRow
+      layout="grid"
+      class="grid-cols-3"
     >
-      Variant Text
-    </KButton>
-    <KButton
-      variant="text"
-      color="default"
-      icon="i-material-symbols-light:house"
-      size="lg"
-    >
-      Variant Text
-    </KButton>
-    <KButton
-      variant="text"
-      color="primary"
-      icon="i-material-symbols-light:house"
-      size="lg"
-    >
-      Variant Text
-    </KButton>
-    <KButton
-      variant="solid"
-      icon="i-material-symbols-light:house"
-      size="lg"
-      text="Solid Button"
-    />
+      <KButton @click="state.header = !state?.header ">
+        Header
+      </KButton>
+      <KButton @click="state.sidebar = !state?.sidebar ">
+        Sidebar
+      </KButton>
+      <KButton @click="state.footer = !state?.footer ">
+        Footer
+      </KButton>
+    </KRow>
   </KContainer>
 </template>
 
 <script lang="ts" setup>
+import { inject } from 'vue'
 
+import type { AppState } from 'vui/types'
+
+const state = inject<AppState>('app')
 </script>
 
 <style lang="scss">
