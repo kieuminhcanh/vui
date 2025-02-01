@@ -48,7 +48,7 @@
 <script lang="ts" setup>
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
-import type { BaseColor, SheetProps } from 'vui/types'
+import type { BaseColor, SheetProps } from '#vui/types'
 
 export interface ButtonProps extends Partial<Pick<SheetProps, 'color' | 'size' | 'width' | 'height' | 'variant' | 'rounded'>> {
   title?: string

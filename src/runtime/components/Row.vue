@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { SheetProps } from 'vui/types'
+import type { SheetProps } from '#vui/types'
 import { getBindData } from '#imports'
 
 export type RowDirection = 'row' | 'row-reverse' | 'column' | 'column-reverse'

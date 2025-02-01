@@ -24,7 +24,7 @@
       </p>
     </div>
     <slot
-      v-if="!closeable"
+      v-if="closeable"
       name="end"
     >
       <KButton
@@ -37,9 +37,9 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps, BaseContentProps } from '../types'
-import { useVuiConfig } from '../composables'
 import { getBindData } from '../utils'
+import { useVuiConfig } from '#vui/composables/useVui'
+import type { BaseProps, BaseContentProps } from '#vui/types'
 
 export interface AlertProps extends BaseProps, Partial<Pick<BaseContentProps, 'title' | 'text'>> {
   icon?: string

@@ -100,21 +100,11 @@
       </KSidebar>
     </template>
     <NuxtPage />
-    <template #footer>
-      <KSheet
-        tag="footer"
-        class="bg-green-300 px-2 py-1"
-      >
-        Footer
-      </KSheet>
-    </template>
   </KApp>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
 
-// const layout = ref<'basic' | 'advanced' | 'custom'>('basic')
 const sidebarLeftActive = ref(true)
-// const sidebarRightActive = ref(true)
 </script>

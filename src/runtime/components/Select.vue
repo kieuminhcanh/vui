@@ -1,6 +1,13 @@
 <template>
-  <div :id="id" v-on-click-outside="() => state.isOpen = false" class="relative inline-block">
-    <KButton block @click="state.isOpen = !state.isOpen">
+  <div
+    :id="id"
+    v-on-click-outside="() => state.isOpen = false"
+    class="relative inline-block"
+  >
+    <KButton
+      block
+      @click="state.isOpen = !state.isOpen"
+    >
       <template v-if="!selected">
         Open Menu
       </template>
@@ -23,7 +30,10 @@
         v-if="state.isOpen"
         class="absolute mt-1 bg-white text-gray-800 border border-gray-300 shadow-lg z-50 w-full max-h-[400px] overflow-y-auto overflow-x-hidden"
       >
-        <template v-for="(item, index) in items" :key="`${id}-${index}`">
+        <template
+          v-for="(item, index) in items"
+          :key="`${id}-${index}`"
+        >
           <KListItem
             :avatar="item.avatar"
             :icon="item.icon"
@@ -40,7 +50,7 @@
 
 <script setup lang="ts">
 import { vOnClickOutside } from '@vueuse/components'
-import KListItem from './ListItem.vue'
+import KListItem from './List/Item.vue'
 
 const { items = [], itemValue, itemTitle } = defineProps<Partial<{
 

@@ -11,7 +11,7 @@
 import type { SheetProps } from './Sheet.vue'
 import { getBindData } from '#imports'
 
-export interface ContainerProps extends Partial<Pick<SheetProps, 'height' | 'width' | 'color'>> {}
+export interface ContainerProps extends Partial<Pick<SheetProps, 'height' | 'width' | 'color'>> { }
 
 const props = defineProps<ContainerProps>()
 </script>
@@ -21,6 +21,7 @@ const props = defineProps<ContainerProps>()
 
   @layer base {
     .container {
+      @apply p-4;
 
       &[data-width='full'] {
         min-width: 100%;

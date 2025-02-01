@@ -65,13 +65,8 @@
 </template>
 
 <script lang="ts" setup>
-import { provide, reactive } from 'vue'
-
-export interface AppState {
-  header: boolean
-  sidebar: boolean
-  footer: boolean
-}
+import { provide } from 'vue'
+import { useVui } from '#vui/composables/useVui'
 
 export interface AppUiClasses {
   app?: string
@@ -87,11 +82,7 @@ export interface AppProps {
 
 const { layout = 'basic' } = defineProps<AppProps>()
 
-const state = reactive<AppState>({
-  header: true,
-  sidebar: true,
-  footer: false,
-})
+const state = useVui()
 
 provide('app', state)
 </script>

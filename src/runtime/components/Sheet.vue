@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from 'vui/types'
+import type { BaseProps } from '#vui/types'
 import { getBindData } from '#imports'
 
 export interface SheetProps extends BaseProps {
