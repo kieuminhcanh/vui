@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@import "./rounded.css";
+@import "./shadow.css";
+@import "./size.css";
+@import "./variant.css";
 
-@import "tailwindcss/theme" layer(theme);
-@import "tailwindcss/utilities" layer(utilities);
 
 @theme {
   --color-default: var(--color-white);
@@ -20,6 +22,9 @@
   --color-info-surface: var(--color-white);
 }
 
+
+
+
 @layer base {
   .title {
     @apply text-lg font-medium;
@@ -37,7 +42,7 @@
     @apply divide-y divide-current/10;
   }
 
-  [data-width="full"] {
+  /* [data-width="full"] {
     @apply w-full;
   }
 
@@ -51,14 +56,14 @@
 
   [data-height="screen"] {
     @apply h-screen;
-  }
+  } */
 
 
   
   /* 
    * ROUNDED
    */
-  [data-rounded="none"] {
+  /* [data-rounded="none"] {
     @apply rounded-none;
   }
 
@@ -88,7 +93,7 @@
 
   [data-rounded="full"] {
     @apply rounded-full;
-  }
+  } */
 
   [data-effect="ripple"] {
     @apply effect-ripple;
@@ -102,7 +107,7 @@
    * VARIANT
    */
 
-  [data-variant="text"] {
+  /* [data-variant="text"] {
     &[data-color="default"], &[data-hover="true"]:hover:not([data-color]) {
       @apply text-default-surface;
 
@@ -447,7 +452,7 @@
 
   [data-size="3xl"] {
     @apply px-10 py-6;
-  }
+  } */
 }
 
 @utility container {

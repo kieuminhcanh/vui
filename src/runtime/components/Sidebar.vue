@@ -1,13 +1,12 @@
 <template>
   <KTransitionSlide v-bind="{ duration, location }">
-    <KBaseElement
+    <aside
       v-if="modelValue"
-      tag="aside"
       class="sidebar"
-      v-bind="props"
+      :data-ui="useVuiData(props, { location })"
     >
       <slot />
-    </KBaseElement>
+    </aside>
   </KTransitionSlide>
 </template>
 
@@ -15,7 +14,7 @@
 import type { BaseProps } from '#vui/types'
 
 export interface SidebarProps extends BaseProps {
-  location: 'left' | 'right'
+  location?: 'left' | 'right'
   duration?: number | string
 }
 
@@ -31,11 +30,11 @@ const modelValue = defineModel({ default: true, type: Boolean })
     .sidebar {
       @apply h-full w-xs;
 
-      &[data-location="left"] {
+      &[data-ui~="location-left"] {
         @apply order-first;
       }
 
-      &[data-location="right"] {
+      &[data-ui~="location-right"] {
         @apply order-last;
       }
     }

@@ -20,12 +20,12 @@ export interface BaseProps {
   color?: BaseColor
   width?: BaseWidth
   height?: BaseHeight
-  [key: string]: any
+  hover?: boolean
+  // [key: string]: any
 }
 
 export interface BaseElementProps extends BaseProps {
   tag?: keyof HTMLElementTagNameMap | string | Component
-  hover?: boolean
 }
 
 const { tag = 'div', ...props } = defineProps<BaseElementProps>()

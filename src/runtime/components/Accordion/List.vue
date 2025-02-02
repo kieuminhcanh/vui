@@ -1,9 +1,11 @@
 <template>
   <div
     class="accordion"
-    :data-rounded="rounded"
-    :data-shadow="shadow"
+    :data-ui="useVuiData(props, { rounded, shadow })"
     data-divider="y"
+    :style="{
+      '--accordion-item-rounded': `var(--radius-${rounded})`,
+    }"
   >
     <slot />
   </div>
@@ -11,21 +13,20 @@
 
 <script lang="ts" setup>
 import { provide, ref } from 'vue'
+import type { BaseProps } from '#vui/types'
 
-const { multiple = false, modelValue = [], rounded = 'sm', shadow = 'lg' } = defineProps<{
+export interface AccordionListProps extends BaseProps {
   multiple?: boolean
-  modelValue?: boolean[]
-  color?: string
   activeColor?: string
-  rounded?: string
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
-  variant?: string
-  shadow?: string
-}>()
+}
 
-const emit = defineEmits<{
-  'update:modelValue': [value: boolean[]]
-}>()
+const { rounded = 'sm', shadow = 'lg', ...props } = defineProps<AccordionListProps>()
+
+const modelValue = defineModel({ default: [], type: Array<boolean> })
+
+// const emit = defineEmits<{
+//   'update:modelValue': [value: boolean[]]
+// }>()
 
 const items = ref<boolean[]>([])
 
@@ -34,19 +35,19 @@ function add(value: boolean) {
   if (!value) {
     items.value[index] = Boolean(modelValue[index])
   }
-  emit('update:modelValue', items.value)
+  // emit('update:modelValue', items.value)
   return index
 }
 
 function toogle(index: number) {
-  if (!multiple) {
+  if (!props.multiple) {
     items.value.forEach((_, i) => {
       if (i === index) return
       items.value[i] = false
     })
   }
   items.value[index] = !items.value[index]
-  emit('update:modelValue', items.value)
+  // emit('update:modelValue', items.value)
 }
 
 provide('items', items)

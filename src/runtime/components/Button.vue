@@ -4,10 +4,9 @@
     class="button"
     :type="type"
     :disabled="props.loading || state.loading"
-    v-bind="{
-      ...getBindData(props, { hover }, { pick: ['color', 'size', 'variant', 'rounded', 'effect', 'block', 'active', 'shadow'] }),
-      ...events,
-    }"
+    :data-ui="useVuiData(props, { hover })"
+    v-bind="{ ...events, active }"
+    :class="{ 'w-full': block }"
   >
     <slot
       v-if="$slots.start || startIcon || icon || loading || state.loading"
@@ -46,13 +45,12 @@
 import { reactive } from 'vue'
 import type { RouterLinkProps } from 'vue-router'
 import Link from './Link.vue'
-import type { SheetProps } from './Sheet.vue'
-import { getBindData } from '#imports'
 import { Icon } from '#components'
+import type { BaseProps } from '#vui/types'
 
 defineEmits(['click'])
 
-export interface ButtonProps extends SheetProps {
+export interface ButtonProps extends BaseProps {
   icon?: string
   startIcon?: string
   endIcon?: string
@@ -66,13 +64,11 @@ export interface ButtonProps extends SheetProps {
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }
 
-defineOptions({
-  inheritAttrs: false,
-})
+// defineOptions({
+//   inheritAttrs: false,
+// })
 
-const {
-  hover = true,
-  ...props } = defineProps<ButtonProps>()
+const { hover = true, ...props } = defineProps<ButtonProps>()
 
 const tag = props.to ? Link : 'button'
 const type = props.to ? undefined : 'button'
@@ -102,14 +98,6 @@ const events = {
   @layer base {
     .button {
       @apply rounded-md inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
-
-      &:not([data-variant]) {
-        @apply bg-default-surface/1 px-2 py-1;
-      }
-
-      &[data-block="true"] {
-        @apply w-full;
-      }
 
       &[data-size='xs'] {
         @apply text-xs;

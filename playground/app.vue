@@ -55,7 +55,6 @@
     <template #sidebar>
       <KSidebar
         v-model="sidebarLeftActive"
-        location="left"
         variant="outlined"
         color="primary"
       >

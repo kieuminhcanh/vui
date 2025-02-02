@@ -13,16 +13,16 @@ export function getBindData<T extends Record<string, any>>(
       return items
     }
 
+    if (key.match(/^(on[A-Z][a-z]*|model(Value|-value)?)$/)) {
+      return { ...items, [key]: value }
+    }
+
     if (options?.pick && !options?.pick.includes(key)) {
       return items
     }
 
     if (options?.omit && options?.omit.includes(key)) {
       return items
-    }
-
-    if (key.match(/^on+([A-Z][a-z]+)+$/)) {
-      return { ...items, [key]: value }
     }
 
     // Xử lý width và height (nếu là số)

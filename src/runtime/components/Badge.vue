@@ -1,60 +1,49 @@
 <template>
   <span
-    class="k-badge"
-    :data-color="color"
-    :data-rounded="rounded"
-    :data-size="size"
-    :data-variant="variant"
+    v-if="modelValue"
+    class="badge"
+    :data-ui="useVuiData(props, { variant, size, rounded })"
   >
     <slot>{{ text }}</slot>
+    <slot
+      v-if="closeable"
+      name="end"
+    >
+      <KButton
+        :icon="iconClose || icons.close"
+        variant="text"
+        @click="onClose"
+      />
+    </slot>
   </span>
 </template>
 
 <script lang="ts" setup>
-const { variant = 'outlined', color = 'default' } = defineProps<Partial<{
-  text: string
-  color: string
-  rounded: string
-  size: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
-  variant: 'solid' | 'outlined' | 'ghost'
-}>>()
+import { useVuiConfig, useVuiData } from '#vui/composables/useVui'
+import type { BaseProps } from '#vui/types'
+
+export interface BadgeProps extends BaseProps {
+  closeable?: boolean
+  iconClose?: string
+  text?: string
+}
+
+const emit = defineEmits(['close'])
+const modelValue = defineModel({ type: Boolean, default: true })
+
+const { variant = 'tonal', size = 'xs', rounded = 'sm', ...props } = defineProps<BadgeProps>()
+
+const { icons } = useVuiConfig()
+
+function onClose() {
+  emit('close')
+  modelValue.value = false
+}
 </script>
 
 <style>
   @reference "../styles/main.css";
 
   @layer base {
-    .k-badge {
-      @apply inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600;
-
-      &[data-size='xs'] {
-        @apply px-2 py-1 text-xs;
-      }
-
-      &[data-size='sm'] {
-        @apply px-2 py-1 text-sm;
-      }
-
-      &[data-size='md'] {
-        @apply px-2 py-1 text-base;
-      }
-
-      &[data-size='lg'] {
-        @apply px-2 py-1 text-lg;
-      }
-
-      &[data-size='xl'] {
-        @apply px-2 py-1 text-xl;
-      }
-
-      &[data-size='2xl'] {
-        @apply px-2 py-1 text-2xl;
-      }
-
-      &[data-size='3xl'] {
-        @apply px-2 py-1 text-3xl;
-      }
-
-    }
   }
 </style>

@@ -1,0 +1,27 @@
+[data-ui~="rounded-none"] {
+  @apply rounded-none;
+}
+
+[data-ui~="rounded-sm"] {
+  @apply rounded-sm;
+}
+
+[data-ui~="rounded-md"] {
+  @apply rounded-md;
+}
+
+[data-ui~="rounded-lg"] {
+  @apply rounded-lg;
+}
+
+[data-ui~="rounded-xl"] {
+  @apply rounded-xl;
+}
+
+[data-ui~="rounded-2xl"] {
+  @apply rounded-2xl;
+}
+
+[data-ui~="rounded-3xl"] {
+  @apply rounded-3xl;
+}

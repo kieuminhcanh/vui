@@ -1,21 +1,18 @@
 <template>
   <div
-    class="accordion-item"
+    class="accordion-item group"
     :class="$attrs.class"
-    :data-expanded="isExpand"
+    v-bind="{ expanded: isExpand }"
   >
     <KButton
       v-if="$slots.header || title || subtitle"
-      type="button"
       block
-      class="justify-between"
-      rounded="none"
-      shadow="none"
-      :variant="variant"
+      class="accordion-item-header transition-all"
       effect="none"
-      :size="size"
+      :variant="variant"
       :color="isExpand ? activeColor ?? color : color"
-      :start-icon="!isExpand ? 'i-material-symbols-light:add' : 'i-material-symbols-light:remove'"
+      :size="size"
+      :icon="!isExpand ? 'i-material-symbols-light:add' : 'i-material-symbols-light:remove'"
       :active="isExpand"
       @click="toggle(index)"
     >
@@ -32,15 +29,15 @@
     </KButton>
 
     <KTransitionCollapse>
-      <KSheet
+      <div
         v-if="isExpand"
         rounded="none"
-        :size="size"
+        :data-ui="`size-${size}`"
       >
         <slot>
-          {{ content }}
+          {{ text }}
         </slot>
-      </KSheet>
+      </div>
     </KTransitionCollapse>
   </div>
 </template>
@@ -48,21 +45,17 @@
 <script lang="ts" setup>
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
-import type { BaseColor, SheetProps } from '#vui/types'
+import type { BaseColor, ButtonProps } from '#vui/types'
 
-export interface ButtonProps extends Partial<Pick<SheetProps, 'color' | 'size' | 'width' | 'height' | 'variant' | 'rounded'>> {
+export interface AccordionItemProps extends ButtonProps {
   title?: string
   subtitle?: string
-  content?: string
+  text?: string
   opened?: boolean
   activeColor?: BaseColor
 }
 
-const { opened = false, size = 'md', variant = 'text' } = defineProps<ButtonProps>()
-
-defineOptions({
-  inheritAttrs: false,
-})
+const { opened = false, size = 'md', variant = 'text' } = defineProps<AccordionItemProps>()
 
 const items = inject('items') as Ref<boolean[]>
 const add = inject('add') as (value: boolean) => number
@@ -78,27 +71,15 @@ const isExpand = computed(() => Boolean(items.value[index]))
   @layer base {
     .accordion {
       .accordion-item {
-
-        &:first-child {
-          :first-child {
-            @apply rounded-t-xl;
-          }
+        & .accordion-item-header {
+          @apply rounded-none group-first:rounded-t-(--accordion-item-rounded)! group-last:rounded-b-(--accordion-item-rounded);
         }
 
-        &:last-child {
-          &[data-expanded='true'] {
-            :last-child {
-              @apply rounded-b-xl;
-            }
-          }
-
-          &:not([data-expanded='true']) {
-            :first-child {
-              @apply rounded-b-xl;
-            }
+        &[expanded='true']  {
+          & .accordion-item-header {
+            @apply rounded-b-none!;
           }
         }
-
       }
     }
   }

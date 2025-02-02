@@ -6,7 +6,6 @@
     :enter-to-class="inActiveClass"
     :leave-from-class="inActiveClass"
     :leave-to-class="activeClass"
-    :data-location="location"
   >
     <slot />
   </Transition>
@@ -14,7 +13,7 @@
 
 <script lang="ts" setup>
 const { location = 'left', duration } = defineProps<{
-  location: 'left' | 'right'
+  location?: 'left' | 'right'
   duration?: number | string
 }>()
 
