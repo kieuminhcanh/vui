@@ -1,30 +1,39 @@
 <template>
-  <Sheet tag="li" class="list-item">
+  <KBaseElement
+    tag="li"
+    class="list-item"
+  >
     <KButton
       v-bind="{ ...props, variant, shadow, hover, block }"
       :end-icon="!$slots.items ? undefined : state.open ? collapseIcon : expandIcon"
       @click="state.open = !state.open"
     >
-      <h4 v-if="title" class="list-item-title" v-text="title" />
-      <span v-if="subtitle" class="list-item-subtitle" v-text="subtitle" />
+      <h4
+        v-if="title"
+        class="list-item-title"
+        v-text="title"
+      />
+      <span
+        v-if="subtitle"
+        class="list-item-subtitle"
+        v-text="subtitle"
+      />
     </KButton>
     <KTransitionCollapse>
-      <Index
+      <KList
         v-if="$slots.items && state.open"
         class="list-sub-items"
         :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * 2)` }"
       >
         <slot name="items" />
-      </Index>
+      </KList>
     </KTransitionCollapse>
-  </Sheet>
+  </KBaseElement>
 </template>
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
 import type { ButtonProps } from '../Button.vue'
-import Sheet from '../Sheet.vue'
-import Index from './Index.vue'
 
 export interface GroupItemProps extends ButtonProps {
   title?: string

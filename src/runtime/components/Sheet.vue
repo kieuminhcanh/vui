@@ -1,18 +1,18 @@
 <template>
-  <component
-    :is="tag"
-    v-bind="getBindData(props, { variant })"
+  <KBaseElement
+    :tag="tag"
+    :variant="variant"
+    v-bind="props"
   >
     <slot />
-  </component>
+  </KBaseElement>
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
-import { getBindData } from '#imports'
+import type { BaseDivider, BaseProps } from '#vui/types'
 
 export interface SheetProps extends BaseProps {
-  tag?: string
+  divider?: BaseDivider
 }
 
 const { tag = 'div', variant = 'solid', ...props } = defineProps<SheetProps>()

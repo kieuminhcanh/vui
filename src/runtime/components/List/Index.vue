@@ -1,17 +1,17 @@
 <template>
-  <Sheet
+  <KBaseElement
     v-bind="{ ...props, variant }"
     tag="ul"
     class="list"
   >
     <slot />
-  </Sheet>
+  </KBaseElement>
 </template>
 
 <script lang="ts" setup>
-import Sheet, { type SheetProps } from '../Sheet.vue'
+import type { BaseProps } from '#vui/types'
 
-export interface GroupProps extends SheetProps { }
+export interface GroupProps extends BaseProps { }
 
 const { variant = 'text', ...props } = defineProps<GroupProps>()
 </script>

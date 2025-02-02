@@ -5,7 +5,7 @@
   >
     <template v-if="layout === 'basic'">
       <slot
-        v-if="state.header"
+        v-if="state?.header"
         name="header"
       />
       <KMain
@@ -13,7 +13,7 @@
         class="flex"
       >
         <slot
-          v-if="state.sidebar"
+          v-if="state?.sidebar"
           name="sidebar"
         />
         <KMain
@@ -25,7 +25,7 @@
         </KMain>
       </KMain>
       <slot
-        v-if="state.footer"
+        v-if="state?.footer"
         :class="ui?.footer"
         name="footer"
       />
@@ -65,7 +65,6 @@
 </template>
 
 <script lang="ts" setup>
-import { provide } from 'vue'
 import { useVui } from '#vui/composables/useVui'
 
 export interface AppUiClasses {
@@ -83,8 +82,6 @@ export interface AppProps {
 const { layout = 'basic' } = defineProps<AppProps>()
 
 const state = useVui()
-
-provide('app', state)
 </script>
 
 <style>

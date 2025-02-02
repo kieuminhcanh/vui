@@ -1,20 +1,19 @@
 <template>
-  <Sheet
+  <KBaseElement
     tag="main"
     class="main"
-    v-bind="getBindData(props)"
+    v-bind="props"
   >
     <slot name="left-sidebar" />
     <slot />
     <slot name="right-sidebar" />
-  </Sheet>
+  </KBaseElement>
 </template>
 
 <script lang="ts" setup>
-import Sheet, { type SheetProps } from './Sheet.vue'
-import { getBindData } from '#imports'
+import type { BaseProps } from '#vui/types'
 
-export interface MainProps extends Partial<Pick<SheetProps, 'width' | 'height'>> {}
+export interface MainProps extends Partial<Pick<BaseProps, 'width' | 'height'>> {}
 
 const props = defineProps<MainProps>()
 </script>

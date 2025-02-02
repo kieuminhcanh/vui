@@ -2,10 +2,10 @@
   <component
     :is="tag"
     class="button"
+    :type="type"
+    :disabled="props.loading || state.loading"
     v-bind="{
-      type,
-      disabled: props.loading || state.loading,
-      ...getBindData(props, { hover }, { pick: ['color', 'size', 'variant', 'rounded', 'effect', 'block', 'active', 'shadow', 'hover'] }),
+      ...getBindData(props, { hover }, { pick: ['color', 'size', 'variant', 'rounded', 'effect', 'block', 'active', 'shadow'] }),
       ...events,
     }"
   >

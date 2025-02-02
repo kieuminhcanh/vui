@@ -1,7 +1,8 @@
 <template>
-  <KSheet
+  <KBaseElement
+    tag="nav"
     class="navbar"
-    v-bind="props"
+    v-bind="{ ...props, shadow, size, variant }"
   >
     <div v-if="$slots.start">
       <slot name="start" />
@@ -12,20 +13,18 @@
     <div v-if="$slots.end">
       <slot name="end" />
     </div>
-  </KSheet>
+  </KBaseElement>
 </template>
 
 <script lang="ts" setup>
-import type { SheetProps } from './Sheet.vue'
+import type { BaseProps } from '#vui/types'
 
-export interface NavbarProps extends SheetProps { }
+export interface NavbarProps extends BaseProps { }
 
-const props = withDefaults(defineProps<NavbarProps>(), {
-  tag: 'nav',
-  shadow: 'md',
-  size: 'sm',
-  variant: 'solid',
-})
+const {
+  shadow = 'md',
+  size = 'sm',
+  variant = 'solid', ...props } = defineProps<NavbarProps>()
 </script>
 
 <style>

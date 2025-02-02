@@ -10,12 +10,21 @@ declare module 'nuxt/schema' {
   }
 }
 
+/**
+ * Export all base components
+ */
+export * from '../components/Base/Element.vue'
+export * from '../components/Base/Content.vue'
+
+/**
+ * Export all components
+ */
 export * from '../components/Accordion/List.vue'
 export * from '../components/Accordion/Item.vue'
 export * from '../components/App.vue'
-export * from '../components/Avatar.vue'
+export * from '../components/Avatar/Index.vue'
+export * from '../components/Avatar/Group.vue'
 export * from '../components/Badge.vue'
-export * from '../components/Base/Content.vue'
 export * from '../components/Button.vue'
 export * from '../components/Card.vue'
 export * from '../components/Checkbox.vue'
@@ -45,17 +54,6 @@ export type BaseSize = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 export type BaseShadow = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'inner' | 'outline'
 export type BaseRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'
 export type BaseTag = 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'nav'
-
-export interface BaseProps {
-  rounded?: BaseRounded
-  shadow?: BaseShadow
-  size?: BaseSize
-  variant?: BaseVariant
-  color?: BaseColor
-  divider?: BaseDivider
-  width?: BaseWidth
-  height?: BaseHeight
-}
 
 export interface VuiState {
   header: boolean

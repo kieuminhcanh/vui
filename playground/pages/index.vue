@@ -1,10 +1,42 @@
 <template>
   <KContainer>
-    <KAlert
-      title="Hello Vite + Vue 3 + TypeScript + VitePress + Vui"
-      text="This is a simple alert component."
-      color="success"
+    <KAvatar
+      src="https://cdn.vuetifyjs.com/images/john.jpg"
     />
+    <KAvatar>
+      +12
+    </KAvatar>
+    <KAvatar
+      icon="i-heroicons-photo"
+      alt="1"
+    />
+
+    <KAvatarGroup>
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        src="https://cdn.vuetifyjs.com/images/john.jpg"
+      />
+      <KAvatar
+        alt="+1"
+      />
+    </KAvatarGroup>
   </KContainer>
 </template>
 

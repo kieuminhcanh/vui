@@ -1,26 +1,25 @@
 <template>
   <KTransitionSlide v-bind="{ duration, location }">
-    <Sheet
+    <KBaseElement
       v-if="modelValue"
-      :tag="tag"
+      tag="aside"
       class="sidebar"
       v-bind="props"
     >
       <slot />
-    </Sheet>
+    </KBaseElement>
   </KTransitionSlide>
 </template>
 
 <script lang="ts" setup>
-import type { SheetProps } from './Sheet.vue'
-import Sheet from './Sheet.vue'
+import type { BaseProps } from '#vui/types'
 
-export interface SidebarProps extends SheetProps {
+export interface SidebarProps extends BaseProps {
   location: 'left' | 'right'
   duration?: number | string
 }
 
-const { location = 'left', tag = 'aside', ...props } = defineProps<SidebarProps>()
+const { location = 'left', ...props } = defineProps<SidebarProps>()
 
 const modelValue = defineModel({ default: true, type: Boolean })
 </script>
