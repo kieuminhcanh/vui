@@ -1,27 +1,26 @@
 <template>
   <div
     class="col"
-    v-bind="getBindData(props)"
+    :data-ui="useVuiData(props)"
   >
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { getBindData } from '#imports'
+import { useVuiData } from '#vui/composables'
 
 export interface ColProps {
   span?: number
   offset?: number
   order?: number
-
 }
 
 const props = defineProps<ColProps>()
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .col {

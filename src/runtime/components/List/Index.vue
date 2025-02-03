@@ -1,15 +1,15 @@
 <template>
-  <KBaseElement
-    v-bind="{ ...props, variant }"
-    tag="ul"
+  <ul
+    :data-ui="useVuiData(props, { variant })"
     class="list"
   >
     <slot />
-  </KBaseElement>
+  </ul>
 </template>
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
 export interface GroupProps extends BaseProps { }
 
@@ -17,7 +17,7 @@ const { variant = 'text', ...props } = defineProps<GroupProps>()
 </script>
 
 <style>
-  @reference "../../styles/main.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .list {

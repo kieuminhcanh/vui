@@ -11,45 +11,52 @@ declare module 'nuxt/schema' {
 }
 
 /**
- * Export all base components
+ * Export relative types
  */
-export * from '../components/Base/Element.vue'
-export * from '../components/Base/Content.vue'
+export * from './link'
 
 /**
- * Export all components
- */
+ * Export all group components
+*/
 export * from '../components/Accordion/List.vue'
 export * from '../components/Accordion/Item.vue'
-export * from '../components/App.vue'
 export * from '../components/Avatar/Index.vue'
 export * from '../components/Avatar/Group.vue'
+export * from '../components/Base/Element.vue'
+export * from '../components/Base/Content.vue'
+export * from '../components/Breadcrumbs/Index.vue'
+export * from '../components/Breadcrumbs/Item.vue'
+export * from '../components/List/Index.vue'
+export * from '../components/List/Item.vue'
+export * from '../components/Transition/Collapse.vue'
+export * from '../components/Transition/Slide.vue'
+
+/**
+ * Export all single components
+*/
+export * from '../components/App.vue'
 export * from '../components/Badge.vue'
 export * from '../components/Button.vue'
 export * from '../components/Card.vue'
-export * from '../components/Checkbox.vue'
 export * from '../components/Chip.vue'
 export * from '../components/Col.vue'
 export * from '../components/Container.vue'
 export * from '../components/Content.vue'
 export * from '../components/Form.vue'
+export * from '../components/Icon.vue'
 export * from '../components/Link.vue'
-export * from '../components/List/Index.vue'
-export * from '../components/List/Item.vue'
 export * from '../components/Main.vue'
 export * from '../components/Navbar.vue'
 export * from '../components/Row.vue'
 export * from '../components/Select.vue'
 export * from '../components/Sheet.vue'
 export * from '../components/Sidebar.vue'
-export * from '../components/Transition/Collapse.vue'
-export * from '../components/Transition/Slide.vue'
 
 export type BaseVariant = 'text' | 'outlined' | 'solid' | 'tonal'
 export type BaseColor = 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'
 export type BaseDivider = 'x' | 'y' | 'both'
-export type BaseWidth = 'auto' | 'full' | 'screen' | number | string
-export type BaseHeight = 'auto' | 'full' | 'screen' | number | string
+export type BaseWidth = 'auto' | 'full' | 'screen'
+export type BaseHeight = 'auto' | 'full' | 'screen'
 export type BaseSize = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 export type BaseShadow = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'inner' | 'outline'
 export type BaseRounded = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'

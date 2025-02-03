@@ -14,6 +14,7 @@
 <script lang="ts" setup>
 import { provide, ref } from 'vue'
 import type { BaseProps } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
 export interface AccordionListProps extends BaseProps {
   multiple?: boolean
@@ -56,7 +57,7 @@ provide('toggle', toogle)
 </script>
 
 <style>
-  @reference "../../styles/main.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .accordion {

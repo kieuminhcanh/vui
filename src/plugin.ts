@@ -1,4 +1,4 @@
-import { Icon } from '@iconify/vue'
+// import { Icon } from '@iconify/vue'
 import type { App } from 'vue'
 
 export default {
@@ -12,6 +12,6 @@ export default {
       _app.component('K' + name, module.default)
     })
 
-    _app.component('Icon', Icon)
+    // _app.component('Icon', Icon)
   },
 }

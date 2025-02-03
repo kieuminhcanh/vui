@@ -66,7 +66,7 @@ const isExpand = computed(() => Boolean(items.value[index]))
 </script>
 
 <style>
-  @reference "../../styles/main.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .accordion {

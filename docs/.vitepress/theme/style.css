@@ -1,4 +1,4 @@
-@import "../../../src/runtime/styles/main.css";
+@import "../../../src/runtime/styles/index.css";
 
 @layer base {
   h1 {

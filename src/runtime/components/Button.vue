@@ -1,9 +1,9 @@
 <template>
   <component
-    :is="tag"
+    :is="to || href ? Link : 'button'"
     class="button"
     :type="type"
-    :disabled="props.loading || state.loading"
+    :disabled="disabled || props.loading || state.loading"
     :data-ui="useVuiData(props, { hover })"
     v-bind="{ ...events, active }"
     :class="{ 'w-full': block }"
@@ -12,12 +12,12 @@
       v-if="$slots.start || startIcon || icon || loading || state.loading"
       name="start"
     >
-      <Icon
+      <KIcon
         v-if="loading || state.loading"
         name="i-mdi-loading"
         class="animate-spin icon-loading"
       />
-      <Icon
+      <KIcon
         v-else
         :name="startIcon || icon || ''"
         class="icon-start"
@@ -32,7 +32,7 @@
       v-if="$slots.end || endIcon"
       name="end"
     >
-      <Icon
+      <KIcon
         v-if="endIcon"
         :name="endIcon"
         class="icon-end"
@@ -43,24 +43,23 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
-import type { RouterLinkProps } from 'vue-router'
 import Link from './Link.vue'
-import { Icon } from '#components'
-import type { BaseProps } from '#vui/types'
+import type { BaseProps, LinkProps } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
 defineEmits(['click'])
 
-export interface ButtonProps extends BaseProps {
+export interface ButtonProps extends BaseProps, LinkProps {
   icon?: string
   startIcon?: string
   endIcon?: string
   loading?: boolean
   block?: boolean | 'true' | 'false'
   text?: string
-  to?: string | RouterLinkProps
   effect?: 'ripple' | 'click' | 'none'
   active?: boolean
   hover?: boolean
+  disabled?: boolean
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }
 
@@ -70,7 +69,6 @@ export interface ButtonProps extends BaseProps {
 
 const { hover = true, ...props } = defineProps<ButtonProps>()
 
-const tag = props.to ? Link : 'button'
 const type = props.to ? undefined : 'button'
 
 if (props.text) {
@@ -93,11 +91,15 @@ const events = {
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .button {
-      @apply rounded-md inline-flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed select-none;
+      @apply rounded-md inline-flex items-center gap-2 cursor-pointer select-none;
+
+      &[disabled="true"]{
+        @apply opacity-50 cursor-default;
+      }
 
       &[data-size='xs'] {
         @apply text-xs;

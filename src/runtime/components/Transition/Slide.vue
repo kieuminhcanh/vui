@@ -12,10 +12,12 @@
 </template>
 
 <script lang="ts" setup>
-const { location = 'left', duration } = defineProps<{
+export interface TransitionSlideProps {
   location?: 'left' | 'right'
   duration?: number | string
-}>()
+}
+
+const { location = 'left', duration } = defineProps<TransitionSlideProps>()
 
 const transitionDuration = computed(() => ({
   '--tw-duration': duration ? `${duration}ms` : undefined,

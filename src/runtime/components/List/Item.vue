@@ -1,6 +1,5 @@
 <template>
-  <KBaseElement
-    tag="li"
+  <li
     class="list-item"
   >
     <KButton
@@ -28,7 +27,7 @@
         <slot name="items" />
       </KList>
     </KTransitionCollapse>
-  </KBaseElement>
+  </li>
 </template>
 
 <script lang="ts" setup>
@@ -58,7 +57,7 @@ const state = reactive({
 </script>
 
 <style>
-  @reference "../../styles/main.css";
+  @reference "../../styles/index.css";
 
   @layer components {
     .list-item {

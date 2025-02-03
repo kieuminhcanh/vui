@@ -1,19 +1,13 @@
 <template>
   <div
     class="card"
-    :data-rounded="rounded"
-    :data-divider="divider"
-    :data-shadow="shadow"
-    :data-size="size"
-    :data-variant="variant"
-    :data-color="selectorActiveColor === 'all' ? color : undefined"
+    :data-ui="useVuiDataIf(props, { rounded, shadow, divider }, [selectorActiveColor==='all', { color, variant }])"
   >
     <div
       v-if="$slots.header || title || subtitle"
       class="card-header"
       :class="ui?.header"
-      :data-variant="variant"
-      :data-color="selectorActiveColor === 'header' ? color : undefined"
+      :data-ui="useVuiDataIf({}, { size }, [selectorActiveColor === 'header', { color, variant }])"
     >
       <slot name="header">
         <h2 class="title">
@@ -28,7 +22,7 @@
       v-if="$slots.default"
       class="card-body"
       :class="ui?.body"
-      :data-color="selectorActiveColor === 'body' ? color : undefined"
+      :data-ui="useVuiDataIf({}, { size }, [selectorActiveColor === 'body', { color, variant }])"
     >
       <slot />
     </div>
@@ -36,7 +30,7 @@
       v-if="$slots.footer"
       class="card-footer"
       :class="ui?.footer"
-      :data-color="selectorActiveColor === 'footer' ? color : undefined"
+      :data-ui="useVuiDataIf({}, { size }, [selectorActiveColor === 'footer', { color, variant }])"
     >
       <slot name="footer" />
     </div>
@@ -44,113 +38,73 @@
 </template>
 
 <script lang="ts" setup>
-const { rounded = 'sm', shadow = 'sm', size = 'sm', selectorActiveColor = 'all', divider = 'y' } = defineProps<{
-  title?: string
-  subtitle?: string
-  width?: string | number
-  rounded?: string
-  divider?: 'x' | 'y'
-  shadow?: string
-  size?: string
-  variant?: string
-  color?: string
+import { useVuiDataIf } from '#vui/composables'
+import type { BaseContentProps, BaseDivider, BaseProps } from '#vui/types'
+
+export interface CardProps extends BaseProps, BaseContentProps {
   selectorActiveColor?: 'all' | 'header' | 'body' | 'footer'
+  divider?: BaseDivider
   ui?: {
     header?: string
     body?: string
     footer?: string
   }
-}>()
+}
+
+const { rounded = 'sm', shadow = 'sm', size = 'sm', selectorActiveColor = 'all', divider = 'y', variant = 'tonal', ...props } = defineProps<CardProps>()
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .card {
-
       .card-body {
         @apply overflow-hidden;
       }
 
-      &[data-size='xs'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-2 py-1 text-xs;
-          }
-        }
-
-      }
-
-      &[data-size='sm'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-3 py-1.5;
-          }
+      &[data-ui~='size-xs'] {
+        *:not(:empty) {
+          @apply px-2 py-1 text-xs;
         }
       }
 
-      &[data-size='md'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-4 py-2;
-          }
+      &[data-ui~='size-sm'] {
+        > :not(:empty) {
+          @apply px-3 py-1.5;
         }
       }
 
-      &[data-size='lg'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-5 py-3;
-          }
+      &[data-ui~='size-md'] {
+        > :not(:empty) {
+          @apply px-4 py-2;
         }
       }
 
-      &[data-size='xl'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-6 py-4;
-          }
+      &[data-ui~='size-lg'] {
+        > :not(:empty) {
+          @apply px-5 py-3;
         }
       }
 
-      &[data-size='2xl'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-8 py-5;
-          }
+      &[data-ui~='size-xl'] {
+        > :not(:empty) {
+          @apply px-6 py-4;
         }
       }
 
-      &[data-size='3xl'] {
-
-        .card-header,
-        .card-body,
-        .card-footer {
-          &:not(:empty) {
-            @apply px-10 py-6;
-          }
+      &[data-ui~='size-2xl'] {
+        > :not(:empty) {
+          @apply px-8 py-5;
         }
       }
 
+      &[data-ui~='size-3xl'] {
+        > :not(:empty) {
+          @apply px-10 py-6;
+        }
+      }
     }
+
   }
 </style>

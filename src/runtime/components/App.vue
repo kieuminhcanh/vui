@@ -65,7 +65,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVui } from '#vui/composables/useVui'
+import { useVui } from '#vui/composables'
 
 export interface AppUiClasses {
   app?: string
@@ -85,7 +85,7 @@ const state = useVui()
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .app {

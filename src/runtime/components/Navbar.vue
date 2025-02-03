@@ -1,8 +1,7 @@
 <template>
-  <KBaseElement
-    tag="nav"
+  <nav
     class="navbar"
-    v-bind="{ ...props, shadow, size, variant }"
+    :data-ui="useVuiData(props, { shadow, size, variant })"
   >
     <div v-if="$slots.start">
       <slot name="start" />
@@ -13,11 +12,12 @@
     <div v-if="$slots.end">
       <slot name="end" />
     </div>
-  </KBaseElement>
+  </nav>
 </template>
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
 export interface NavbarProps extends BaseProps { }
 
@@ -28,7 +28,7 @@ const {
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .navbar {

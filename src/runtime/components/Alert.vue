@@ -1,12 +1,11 @@
 <template>
-  <KSheet
+  <div
     v-if="modelValue"
-    v-model="modelValue"
     class="alert"
-    v-bind="getBindData(props, { variant, shadow }, { omit: ['closeable'] })"
+    :data-ui="useVuiData(props, { variant, shadow })"
   >
     <slot name="start">
-      <Icon
+      <KIcon
         :name="icon || icons[color||''] || icons.info"
         style="font-size: 2rem"
       />
@@ -33,12 +32,11 @@
         @click="onClose"
       />
     </slot>
-  </KSheet>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { getBindData } from '../utils'
-import { useVuiConfig } from '#vui/composables/useVui'
+import { useVuiConfig, useVuiData } from '#vui/composables'
 import type { BaseProps, BaseContentProps } from '#vui/types'
 
 export interface AlertProps extends BaseProps, Partial<Pick<BaseContentProps, 'title' | 'text'>> {
@@ -61,7 +59,7 @@ function onClose() {
 </script>
 
 <style>
-  @reference '../styles/main.css';
+  @reference '../styles/index.css';
 
   @layer base {
     .alert {

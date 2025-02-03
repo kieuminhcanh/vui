@@ -1,27 +1,30 @@
-[data-ui~="shadow-none"] {
-  @apply shadow-none;
-}
+/* Layer: Shadow  */
+@layer base {
+  [data-ui~="shadow-none"] {
+    @apply shadow-none;
+  }
 
-[data-ui~="shadow-xs"] {
-  @apply shadow-xs;
-}
+  [data-ui~="shadow-xs"] {
+    @apply shadow-xs;
+  }
 
-[data-ui~="shadow-sm"] {
-  @apply shadow-sm;
-}
+  [data-ui~="shadow-sm"] {
+    @apply shadow-sm;
+  }
 
-[data-ui~="shadow-md"] {
-  @apply shadow-md;
-}
+  [data-ui~="shadow-md"] {
+    @apply shadow-md;
+  }
 
-[data-ui~="shadow-lg"] {
-  @apply shadow-lg;
-}
+  [data-ui~="shadow-lg"] {
+    @apply shadow-lg;
+  }
 
-[data-ui~="shadow-xl"] {
-  @apply shadow-xl;
-}
+  [data-ui~="shadow-xl"] {
+    @apply shadow-xl;
+  }
 
-[data-ui~="shadow-2xl"] {
-  @apply shadow-2xl;
+  [data-ui~="shadow-2xl"] {
+    @apply shadow-2xl;
+  }
 }

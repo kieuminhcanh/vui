@@ -1,33 +1,24 @@
 <template>
-  <KBaseElement
-    v-if="props.src"
-    tag="img"
-    v-bind="{ ...props, size, rounded }"
+  <div
     class="avatar"
-  />
-  <KBaseElement
-    v-else
-    tag="div"
-    v-bind="{ ...props, size, rounded }"
-    class="avatar"
+    :data-ui="useVuiData(props, { size, rounded })"
   >
-    <Icon
-      v-if="props.icon"
-      :name="props.icon"
-
-      :style="{ fontSize: `calc(var(--text-${size}) * 1.5)` }"
-    />
-    <span
-      v-else
-      class="font-medium text-xs"
+    <component
+      :is="icon ? KIcon : src ? 'img' : 'span'"
+      v-bind="{ alt, src, icon }"
+      :style="{
+        '--avatar-size': `calc(var(--text-${size}) * 1.5)`,
+      }"
     >
-      <slot>{{ props.text }}</slot>
-    </span>
-  </KBaseElement>
+      <slot>{{ text }}</slot>
+    </component>
+  </div>
 </template>
 
 <script lang="ts" setup>
+import KIcon from '../Icon.vue'
 import type { BaseProps } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps {
   src?: string
@@ -40,42 +31,52 @@ const { rounded = 'full', size = 'sm', ...props } = defineProps<AvatarProps>()
 </script>
 
 <style>
-  @reference "../../styles/main.css";
+  @reference "../../styles/index.css";
 
   .avatar {
     @apply p-0 inline-flex bg-default-surface/5 overflow-hidden;
 
-    &:has(span){
-      @apply items-center justify-center;
+    >* {
+      @apply w-full h-full flex items-center justify-center text-(length:--avatar-size);
     }
+
+    &:has(>svg),
+    &:has(>span) {
+      @apply p-2.5;
+    }
+
+    img {
+      @apply object-cover;
+    }
+
     /*
    * SIZE
    */
-    &[data-size="xs"] {
+    &[data-ui~="size-xs"] {
       @apply w-6 h-6;
     }
 
-    &[data-size="sm"] {
+    &[data-ui~="size-sm"] {
       @apply w-8 h-8;
     }
 
-    &[data-size="md"] {
+    &[data-ui~="size-md"] {
       @apply w-10 h-10;
     }
 
-    &[data-size="lg"] {
+    &[data-ui~="size-lg"] {
       @apply w-12 h-12;
     }
 
-    &[data-size="xl"] {
+    &[data-ui~="size-xl"] {
       @apply w-16 h-16;
     }
 
-    &[data-size="2xl"] {
+    &[data-ui~="size-2xl"] {
       @apply w-20 h-20;
     }
 
-    &[data-size="3xl"] {
+    &[data-ui~="size-3xl"] {
       @apply w-24 h-24;
     }
   }

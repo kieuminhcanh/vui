@@ -16,9 +16,26 @@ export const useVuiConfig = () => {
 }
 
 export function useVuiData(props: Record<string, any>, extraProps: Record<string, any> = {}) {
-  return Object.entries(props)
-    .filter(([key, value]) => value && VUI_DATA_ATTRS.includes(key))
-    .concat(Object.entries(extraProps))
+  return Object.entries({ ...props, ...extraProps })
+    .filter(([, value]) => value)
+    .filter(([key]) => VUI_DATA_ATTRS.includes(key) || Object.hasOwn(extraProps, key))
     .map(([key, value]) => `${key}-${value}`)
     .join(' ')
+}
+
+export function useVuiDataIf(props: Record<string, any>, extraProps: Record<string, any> = {}, ...conditionProps: [boolean, Record<string, any>][]) {
+  const _conditionProps = conditionProps.reduce((items, item) => {
+    const [condition, _props] = item
+    if (item.length < 2 || !condition) return items
+    return { ...items, ..._props }
+  }, {} as Record<string, any>)
+  return useVuiData(props, { ...extraProps, ..._conditionProps })
+}
+
+export function useVuiDataFilter(props: Record<string, any>) {
+  return Object.entries(props)
+    .filter(([, value]) => Boolean(value))
+    .reduce((items, [key, value]) => {
+      return { ...items, [key]: value }
+    }, {})
 }

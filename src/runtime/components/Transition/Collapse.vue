@@ -1,7 +1,9 @@
 <template>
   <Transition
     class="overflow-hidden transition-all"
-    :style="transitionDuration"
+    :style="{
+      '--tw-duration': duration ? `${duration}ms` : undefined,
+    }"
     enter-from-class="h-0"
     @enter="onEnter"
     @before-leave="onBeforeLeave"
@@ -13,15 +15,11 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-
-const { duration } = defineProps<{
+export interface TransitionCollapseProps {
   duration?: number | string
-}>()
+}
 
-const transitionDuration = computed(() => ({
-  '--tw-duration': duration ? `${duration}ms` : undefined,
-}))
+defineProps<TransitionCollapseProps>()
 
 function onEnter(element: any) {
   element.style.height = `${element.scrollHeight}px`

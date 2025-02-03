@@ -1,6 +1,6 @@
 import { reactive } from 'vue'
 import { defineNuxtPlugin } from '#app'
-import { VUI_APP } from '#vui/composables/useVui'
+import { VUI_APP } from '#vui/composables'
 
 export default defineNuxtPlugin((_nuxt) => {
   _nuxt.vueApp.provide(VUI_APP, reactive({

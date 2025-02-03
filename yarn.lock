@@ -1357,7 +1357,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify/vue@npm:^4.2.0":
+"@iconify/vue@npm:^4.2.0, @iconify/vue@npm:^4.3.0":
   version: 4.3.0
   resolution: "@iconify/vue@npm:4.3.0"
   dependencies:
@@ -12939,6 +12939,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "vui@workspace:."
   dependencies:
+    "@iconify/vue": "npm:^4.3.0"
     "@nuxt/content": "npm:latest"
     "@nuxt/devtools": "npm:latest"
     "@nuxt/eslint": "npm:latest"

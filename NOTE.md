@@ -1,4 +1,4 @@
-Can't resolve '../styles/main.css'
+Can't resolve '../styles/index.css'
 - Kiểm tra lại đường dẫn css của những file vừa tạo
 
 [@vue/compiler-sfc] Failed to resolve extends base type

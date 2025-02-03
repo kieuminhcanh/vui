@@ -1,0 +1,17 @@
+@layer base {
+  .title {
+    @apply text-lg font-medium;
+  }
+
+  .subtitle {
+    @apply opacity-60;
+  }
+
+  [data-ui~="divider-x"] {
+    @apply divide-x divide-current/10;
+  }
+
+  [data-ui~="divider-y"] {
+    @apply divide-y divide-current/10;
+  }
+}

@@ -1,30 +1,34 @@
 <template>
   <div
     class="container"
-    v-bind="getBindData(props)"
+    :data-ui="useVuiData(props)"
   >
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { SheetProps } from './Sheet.vue'
-import { getBindData } from '#imports'
+import type { BaseColor, BaseHeight, BaseWidth } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
-export interface ContainerProps extends Partial<Pick<SheetProps, 'height' | 'width' | 'color'>> { }
+export interface ContainerProps {
+  width?: BaseWidth
+  height?: BaseHeight
+  color?: BaseColor
+}
 
 const props = defineProps<ContainerProps>()
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .container {
       @apply p-4;
 
-      &[data-width='full'] {
-        min-width: 100%;
+      &[data-ui~='width-full'] {
+        @apply min-w-full;
       }
 
     }

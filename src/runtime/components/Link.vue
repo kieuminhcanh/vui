@@ -1,22 +1,17 @@
 <template>
   <component
-    :is="tag"
-    v-bind="bind"
+    :is="href ? 'a' : 'router-link'"
+    v-bind="useVuiDataFilter(props)"
   >
     <slot />
   </component>
 </template>
 
 <script lang="ts" setup>
-import type { RouteLocationRaw, RouterLinkProps } from 'vue-router'
+import type { LinkProps } from '#vui/types'
+import { useVuiDataFilter } from '#vui/composables'
 
-const { to, href } = defineProps<Partial<RouterLinkProps & {
-  to: string | RouteLocationRaw
-  href: string
-}>>()
-
-const tag = to?.toString().includes('://') ? 'a' : 'router-link'
-const bind = tag === 'a' ? { href: href || to } : { to }
+const props = defineProps<LinkProps>()
 </script>
 
 <style lang="scss">

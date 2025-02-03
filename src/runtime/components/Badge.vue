@@ -19,7 +19,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiConfig, useVuiData } from '#vui/composables/useVui'
+import { useVuiConfig, useVuiData } from '#vui/composables'
 import type { BaseProps } from '#vui/types'
 
 export interface BadgeProps extends BaseProps {
@@ -42,7 +42,7 @@ function onClose() {
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
   }

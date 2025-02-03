@@ -12,6 +12,7 @@
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
+import { useVuiData } from '#vui/composables'
 
 export interface SidebarProps extends BaseProps {
   location?: 'left' | 'right'
@@ -24,7 +25,7 @@ const modelValue = defineModel({ default: true, type: Boolean })
 </script>
 
 <style>
-  @reference "../styles/main.css";
+  @reference "../styles/index.css";
 
   @layer base {
     .sidebar {

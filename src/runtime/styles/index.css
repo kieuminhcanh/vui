@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@import "./shadow.css";
+@import "./base.css";
+@import "./variant.css";
+@import "./layout.css";
+@import "./size.css";
+@import "./rounded.css";
+@import "./animate.css";
+@import "./utilities.css";
+
+
+@theme {
+  --color-default: var(--color-white);
+  --color-default-surface: var(--color-black);
+  --color-primary: var(--color-blue-500);
+  --color-primary-surface: var(--color-white);
+  --color-secondary: var(--color-gray-500);
+  --color-secondary-surface: var(--color-white);
+  --color-success: var(--color-green-500);
+  --color-success-surface: var(--color-white);
+  --color-warning: var(--color-yellow-500);
+  --color-warning-surface: var(--color-white);
+  --color-error: var(--color-red-500);
+  --color-error-surface: var(--color-white);
+  --color-info: var(--color-blue-500);
+  --color-info-surface: var(--color-white);
+}

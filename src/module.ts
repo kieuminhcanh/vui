@@ -13,16 +13,18 @@ export default defineNuxtModule<VuiConfig>({
   },
   setup(_options, _nuxt) {
     const { resolve } = createResolver(import.meta.url)
-    _nuxt.options.css.push(resolve('./runtime/styles/main.css'))
-    _nuxt.options.alias['#vui'] = resolve('./runtime')
+    const root = resolve('./runtime')
+
+    _nuxt.options.alias['#vui'] = root
+    _nuxt.options.css.push(resolve(root, 'styles', 'index.css'))
     _nuxt.options.appConfig.vui = _options
 
-    addComponentsDir({ path: resolve('runtime/components'), prefix: 'k', watch: true })
+    addComponentsDir({ path: resolve(root, 'components'), prefix: 'k', watch: true })
     addImportsDir([
-      resolve('runtime/composables'),
-      resolve('runtime/utils'),
+      resolve(root, 'composables'),
+      resolve(root, 'utils'),
     ])
 
-    addPlugin(resolve('./runtime/plugin'))
+    addPlugin(resolve(root, 'plugin'))
   },
 })
