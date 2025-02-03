@@ -1,10 +1,11 @@
 <template>
   <li class="inline-flex items-center">
-    <KButton v-bind="props" />
+    <KButton v-bind="useVuiDataFilter(props)" />
   </li>
 </template>
 
 <script lang="ts" setup>
+import { useVuiDataFilter } from '#vui/composables'
 import type { ButtonProps } from '#vui/types'
 
 export interface BreadcrumbsItemProps extends ButtonProps {}

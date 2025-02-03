@@ -3,9 +3,8 @@
     :is="to || href ? Link : 'button'"
     class="button"
     :type="type"
-    :disabled="disabled || props.loading || state.loading"
     :data-ui="useVuiData(props, { hover })"
-    v-bind="{ ...events, active }"
+    v-bind="useVuiDataFilter({ ...events, active, disabled, to, href })"
     :class="{ 'w-full': block }"
   >
     <slot
@@ -45,7 +44,7 @@
 import { reactive } from 'vue'
 import Link from './Link.vue'
 import type { BaseProps, LinkProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import { useVuiData, useVuiDataFilter } from '#vui/composables'
 
 defineEmits(['click'])
 
@@ -70,10 +69,6 @@ export interface ButtonProps extends BaseProps, LinkProps {
 const { hover = true, ...props } = defineProps<ButtonProps>()
 
 const type = props.to ? undefined : 'button'
-
-if (props.text) {
-  console.log(props)
-}
 
 const state = reactive({
   loading: false,

@@ -29,10 +29,10 @@
 
 <script lang="ts" setup>
 import { useId } from 'vue'
-import type { BaseProps, BreadcrumbsItemData } from '#vui/types'
+import type { BaseProps } from '#vui/types'
 
 export interface BreadcrumbsProps extends BaseProps {
-  items?: BreadcrumbsItemData[]
+  items?: any[]
   icon?: string
 }
 

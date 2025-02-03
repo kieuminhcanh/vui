@@ -5,11 +5,11 @@
   >
     <KBreadcrumbs
       :items="[
-        { text: 'Item 1', to: '/home' },
-        { text: 'Item 2', to: '/home' },
-        { text: 'Item 2', to: '/home' },
-        { text: 'Item 2', to: '/home' },
-        { text: 'Item 2', to: '/home' },
+        { text: 'Item 1', to: '/test' },
+        { text: 'Item 2', to: '/test' },
+        { text: 'Item 2', to: '/test' },
+        { text: 'Item 2', to: '/test' },
+        { text: 'Item 2', to: '/test' },
       ]"
     />
   </KContainer>
