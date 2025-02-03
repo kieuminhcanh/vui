@@ -35,7 +35,5 @@ export function useVuiDataIf(props: Record<string, any>, extraProps: Record<stri
 export function useVuiDataFilter(props: Record<string, any>) {
   return Object.entries(props)
     .filter(([, value]) => Boolean(value) && value !== false)
-    .reduce((items, [key, value]) => {
-      return { ...items, [key]: value }
-    }, {})
+    .reduce((items, [key, value]) => ({ ...items, [key]: value }), {})
 }

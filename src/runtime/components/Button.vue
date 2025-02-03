@@ -3,7 +3,7 @@
     :is="to || href ? Link : 'button'"
     class="button"
     :type="type"
-    :data-ui="useVuiData(props, { hover })"
+    :data-ui="useVuiData(props, { hover, size })"
     v-bind="useVuiDataFilter({ ...events, active, disabled, to, href })"
     :class="{ 'w-full': block }"
   >
@@ -62,11 +62,7 @@ export interface ButtonProps extends BaseProps, LinkProps {
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }
 
-// defineOptions({
-//   inheritAttrs: false,
-// })
-
-const { hover = true, ...props } = defineProps<ButtonProps>()
+const { hover = true, size = 'sm', ...props } = defineProps<ButtonProps>()
 
 const type = props.to ? undefined : 'button'
 
@@ -96,31 +92,31 @@ const events = {
         @apply opacity-50 cursor-default;
       }
 
-      &[data-size='xs'] {
+      &[data-ui~='size-xs'] {
         @apply text-xs;
       }
 
-      &[data-size='sm'] {
+      &[data-ui~='size-sm'] {
         @apply text-sm;
       }
 
-      &[data-size='md'] {
+      &[data-ui~='size-md'] {
         @apply text-base;
       }
 
-      &[data-size='lg'] {
+      &[data-ui~='size-lg'] {
         @apply text-lg;
       }
 
-      &[data-size='xl'] {
+      &[data-ui~='size-xl'] {
         @apply text-xl;
       }
 
-      &[data-size='2xl'] {
+      &[data-ui~='size-2xl'] {
         @apply text-2xl;
       }
 
-      &[data-size='3xl'] {
+      &[data-ui~='size-3xl'] {
         @apply text-3xl;
       }
     }

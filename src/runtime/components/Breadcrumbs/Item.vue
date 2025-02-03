@@ -1,6 +1,9 @@
 <template>
   <li class="inline-flex items-center">
-    <KButton v-bind="useVuiDataFilter(props)" />
+    <KButton
+      size="none"
+      v-bind="useVuiDataFilter(props)"
+    />
   </li>
 </template>
 
