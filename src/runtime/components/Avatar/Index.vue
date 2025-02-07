@@ -15,6 +15,7 @@
         v-if="icon"
         v-bind="useVuiBindObject(props, { pick: ['icon', 'loading', 'iconLoading', 'mode', 'flip', 'rotate', 'inline'] })"
         :key="icon"
+        height="none"
       />
       <component
         :is="src ? 'img' : 'span'"

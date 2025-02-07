@@ -1,15 +1,24 @@
 <template>
-  <div class="accordion-item group" v-bind="{ expanded: isExpand }">
+  <div
+    class="accordion-item group"
+    v-bind="useVuiBind(props, {
+      omit: ['size'],
+    })"
+    :expanded="isExpand"
+  >
     <VButton
       v-if="$slots.header || title || subtitle"
-      class="accordion-item-header transition-all"
-      v-bind="useVuiBind(props, {
-        returnType: 'object',
-        omit: ['opened', 'expandIcon', 'collapseIcon'],
+      class="accordion-item-header transition-all border-b-0"
+      v-bind="useVuiBindObject(headerProps, {
+        defaultProps: { size, color },
+        ifProps: [
+          [variant!== 'outlined', { variant }],
+        ],
       })"
       :end-icon="!isExpand ? expandIcon : collapseIcon"
       :active="isExpand"
       :style="{ '--icon-size': `calc(var(--text-${size}) * 1.5)` }"
+
       @click="toggle(index)"
     >
       <slot name="header">
@@ -20,7 +29,12 @@
     <VTransitionCollapse>
       <VSheet
         v-if="isExpand"
-        v-bind="useVuiBind(props, { defaultProps: contentProps, pick: ['size'] })"
+        v-bind="useVuiBindObject(contentProps, {
+          defaultProps: { color, size },
+          ifProps: [
+            [variant!== 'outlined', { variant }],
+          ] })"
+        class="border-t-0"
       >
         <slot>
           {{ text }}
@@ -40,6 +54,7 @@ export interface AccordionsItemProps extends ButtonProps, BaseContentProps {
   opened?: boolean
   expandIcon?: BaseIcon
   collapseIcon?: BaseIcon
+  headerProps?: ButtonProps
   contentProps?: SheetProps
 }
 

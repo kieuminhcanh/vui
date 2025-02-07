@@ -4,7 +4,6 @@
     v-bind="useVuiBindObject(props, {
       defaultProps: { icon: useVuiIcon(!loading ? icon : iconLoading) },
     })"
-    height="none"
   />
 </template>
 
@@ -22,6 +21,8 @@ export interface IconProps {
   flip?: 'horizontal' | 'vertical' | 'both'
   rotate?: string | number
   inline?: boolean
+  height?: string | number
+  width?: string | number
 }
 
 const props = withDefaults(defineProps<IconProps>(), useVuiComponentDefaults('Icon'))

@@ -19,7 +19,6 @@
             v-if="index < items.length - 1"
             v-bind="useVuiBindObject(iconProps, { defaultProps: { icon } })"
             inert
-            height="auto"
           />
         </slot>
       </template>
@@ -30,7 +29,7 @@
 <script lang="ts" setup>
 import { useId } from 'vue'
 import type { BaseProps, BaseIcon, BreadcrumbsItemProps, IconProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBindObject } from '#vui/composables'
+import { useVuiComponentDefaults, useVuiBindObject, useVuiBind } from '#vui/composables'
 
 export interface BreadcrumbsProps extends BaseProps {
   icon?: BaseIcon

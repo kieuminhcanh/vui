@@ -62,7 +62,7 @@ export function useVuiBind<T extends Record<string, any>>(props: T, options?: Vu
     .filter(([, value]) => value) // Filter empty values
     .filter(([key]) => !omit.includes(key)) // Filter omit keys
     // .filter(([key]) => !VUI_UI_IGNORE_KEYS.includes(key)) // Filter ignore keys
-    .filter(([key]) => !key.match(/(Props|Loading|Icon|items)$/)) // Filter props keys
+    .filter(([key]) => !key.match(/(Props|Loading|Icon|items|opened)$/)) // Filter props keys
     .filter(([key]) => !pick.length || pick.includes(key) || Object.keys(extraProps).includes(key)) // Filter pick keys
     .reduce((items, [key, value]) => {
       return useVuiBindItem(items, [key, value], returnType)

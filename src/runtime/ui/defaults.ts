@@ -66,6 +66,9 @@ export const defaults: Partial<VuiComponents> = {
     rounded: 'none',
     expandIcon: '$expand',
     collapseIcon: '$collapse',
+    headerProps: {
+      variant: 'text',
+    },
     contentProps: {
       rounded: 'none',
     },
