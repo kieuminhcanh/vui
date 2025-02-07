@@ -1,14 +1,14 @@
 <template>
   <div
     class="col"
-    :data-ui="useVuiData(props)"
+    v-bind="useVuiBind(props)"
   >
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { useVuiData } from '#vui/composables'
+import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
 
 export interface ColProps {
   span?: number
@@ -16,7 +16,7 @@ export interface ColProps {
   order?: number
 }
 
-const props = defineProps<ColProps>()
+const props = withDefaults(defineProps<ColProps>(), useVuiComponentDefaults('Col'))
 </script>
 
 <style>

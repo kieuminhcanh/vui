@@ -8,7 +8,7 @@
         v-if="state?.header"
         name="header"
       />
-      <KMain
+      <VMain
         :class="ui?.main"
         class="flex"
       >
@@ -16,14 +16,14 @@
           v-if="state?.sidebar"
           name="sidebar"
         />
-        <KMain
+        <VMain
           v-if="$slots.default"
           :class="ui?.main"
           class="flex-auto"
         >
           <slot />
-        </KMain>
-      </KMain>
+        </VMain>
+      </VMain>
       <slot
         v-if="state?.footer"
         :class="ui?.footer"
@@ -32,22 +32,22 @@
     </template>
     <template v-else-if="layout === 'advanced'">
       <slot name="sidebar" />
-      <KMain :class="ui?.main">
+      <VMain :class="ui?.main">
         <slot
           :class="ui?.header"
           name="header"
         />
-        <KMain
+        <VMain
           v-if="$slots.default"
           :class="ui?.main"
         >
           <slot />
-        </KMain>
+        </VMain>
         <slot
           :class="ui?.footer"
           name="footer"
         />
-      </KMain>
+      </VMain>
     </template>
     <template v-else-if="layout === 'custom'">
       <slot

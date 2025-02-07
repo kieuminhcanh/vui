@@ -1,15 +1,12 @@
 <template>
-  <div
-    class="row"
-    :data-ui="useVuiData(props, { layout })"
-  >
+  <div class="row" v-bind="useVuiBind(props)">
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import type { BaseBoolean } from '#vui/types'
+import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
 
 export type RowDirection = 'row' | 'row-reverse' | 'column' | 'column-reverse'
 export type RowWrap = 'nowrap' | 'wrap' | 'wrap-reverse'
@@ -17,8 +14,8 @@ export type RowAlign = 'start' | 'end' | 'center' | 'baseline' | 'stretch'
 export type RowJustify = 'start' | 'end' | 'center' | 'between' | 'around' | 'evenly' | 'stretch' | 'baseline' | 'normal'
 export type RowLayout = 'flex' | 'grid'
 
-export interface RowProps extends Partial<Pick<BaseProps, 'width' | 'height'>> {
-  dense?: boolean
+export interface RowProps {
+  dense?: BaseBoolean
   direction?: RowDirection
   wrap?: RowWrap
   align?: RowAlign
@@ -26,7 +23,7 @@ export interface RowProps extends Partial<Pick<BaseProps, 'width' | 'height'>> {
   layout?: RowLayout
 }
 
-const { layout = 'flex', ...props } = defineProps<RowProps>()
+const props = withDefaults(defineProps<RowProps>(), useVuiComponentDefaults('Row'))
 </script>
 
 <style>

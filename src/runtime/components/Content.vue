@@ -1,16 +1,21 @@
 <template>
-  <div>
-    <slot name="title">
-      <h1 class="title">
+  <div
+    v-if="title || subtitle || text"
+    class="content"
+  >
+    <slot v-if="title" name="title">
+      <p class="title">
         {{ title }}
-      </h1>
+      </p>
     </slot>
-    <slot name="subtitle">
+
+    <slot v-if="subtitle" name="subtitle">
       <p class="subtitle">
         {{ subtitle }}
       </p>
     </slot>
-    <span>{{ text }}</span>
+
+    <slot>{{ text }}</slot>
   </div>
 </template>
 
@@ -24,6 +29,16 @@ export interface ContentProps {
 defineProps<ContentProps>()
 </script>
 
-<style lang="scss">
+<style>
+  @reference '../styles/index.css';
 
+  @layer base {
+    .title {
+      @apply text-inherit font-semibold;
+    }
+
+    .subtitle {
+      @apply text-inherit opacity-70;
+    }
+  }
 </style>

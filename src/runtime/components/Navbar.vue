@@ -1,7 +1,7 @@
 <template>
   <nav
     class="navbar"
-    :data-ui="useVuiData(props, { shadow, size, variant })"
+    v-bind="useVuiBind(props)"
   >
     <div v-if="$slots.start">
       <slot name="start" />
@@ -17,14 +17,11 @@
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
 
 export interface NavbarProps extends BaseProps { }
 
-const {
-  shadow = 'md',
-  size = 'sm',
-  variant = 'solid', ...props } = defineProps<NavbarProps>()
+const props = withDefaults(defineProps<NavbarProps>(), useVuiComponentDefaults('Navbar'))
 </script>
 
 <style>

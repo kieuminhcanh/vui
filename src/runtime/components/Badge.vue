@@ -2,16 +2,15 @@
   <span
     v-if="modelValue"
     class="badge"
-    :data-ui="useVuiData(props, { variant, size, rounded })"
+    v-bind="useVuiBind(props)"
   >
     <slot>{{ text }}</slot>
     <slot
       v-if="closeable"
       name="end"
     >
-      <KButton
-        :icon="iconClose || icons.close"
-        variant="text"
+      <VButton
+        v-bind="useVuiBindObject(closeButtonProps, { defaultProps: { icon: iconClose } })"
         @click="onClose"
       />
     </slot>
@@ -19,21 +18,20 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiConfig, useVuiData } from '#vui/composables'
-import type { BaseProps } from '#vui/types'
+import { useVuiComponentDefaults, useVuiBindObject } from '#vui/composables'
+import type { BaseProps, ButtonProps } from '#vui/types'
 
 export interface BadgeProps extends BaseProps {
   closeable?: boolean
   iconClose?: string
+  closeButtonProps?: ButtonProps
   text?: string
 }
 
 const emit = defineEmits(['close'])
 const modelValue = defineModel({ type: Boolean, default: true })
 
-const { variant = 'tonal', size = 'xs', rounded = 'sm', ...props } = defineProps<BadgeProps>()
-
-const { icons } = useVuiConfig()
+const props = withDefaults(defineProps<BadgeProps>(), useVuiComponentDefaults('Badge'))
 
 function onClose() {
   emit('close')

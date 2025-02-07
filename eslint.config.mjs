@@ -8,6 +8,14 @@ export default withNuxt({
 }).override('nuxt/vue/rules', {
   rules: {
     'vue/multi-word-component-names': 'off',
+    'vue/max-attributes-per-line': ['error', {
+      singleline: {
+        max: 2,
+      },
+      multiline: {
+        max: 1,
+      },
+    }],
   },
 }).override('nuxt/typescript/rules', {
   rules: {

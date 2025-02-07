@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
-@import "./shadow.css";
-@import "./base.css";
-@import "./variant.css";
-@import "./layout.css";
-@import "./size.css";
-@import "./rounded.css";
 @import "./animate.css";
+@import "./base.css";
+
+@import "./layout.css";
+@import "./rounded.css";
+@import "./shadow.css";
+@import "./size.css";
+@import "./status.css";
 @import "./utilities.css";
+@import "./variant.css";
 
 
 @theme {

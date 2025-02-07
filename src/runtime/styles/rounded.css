@@ -1,34 +1,30 @@
 @layer base {
   
-  [data-ui~="rounded-none"] {
-    @apply rounded-none;
+  [ui-rounded="none"] {
+    @apply rounded-none!;
   }
 
-  [data-ui~="rounded-sm"] {
-    @apply rounded-sm;
+  [ui-rounded="sm"] {
+    @apply rounded-sm!;
   }
 
-  [data-ui~="rounded-md"] {
-    @apply rounded-md;
+  [ui-rounded="md"] {
+    @apply rounded-md!;
   }
 
-  [data-ui~="rounded-lg"] {
-    @apply rounded-lg;
+  [ui-rounded="lg"] {
+    @apply rounded-lg!;
   }
 
-  [data-ui~="rounded-xl"] {
-    @apply rounded-xl;
+  [ui-rounded="xl"] {
+    @apply rounded-xl!;
   }
 
-  [data-ui~="rounded-2xl"] {
-    @apply rounded-2xl;
-  }
+  [ui-rounded="2xl"] {
+    @apply rounded-2xl!;
+  }  
 
-  [data-ui~="rounded-3xl"] {
-    @apply rounded-3xl;
-  }
-
-  [data-ui~="rounded-full"] {
-    @apply rounded-full;
+  [ui-rounded="full"] {
+    @apply rounded-full!;
   }
 }

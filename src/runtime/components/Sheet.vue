@@ -1,6 +1,7 @@
 <template>
   <div
-    :data-ui="useVuiData(props, { divider, variant })"
+    class="sheet"
+    v-bind="useVuiBind(props)"
   >
     <slot />
   </div>
@@ -8,13 +9,13 @@
 
 <script lang="ts" setup>
 import type { BaseDivider, BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
 
 export interface SheetProps extends BaseProps {
   divider?: BaseDivider
 }
 
-const { variant = 'solid', ...props } = defineProps<SheetProps>()
+const props = withDefaults(defineProps<SheetProps>(), useVuiComponentDefaults('Sheet'))
 </script>
 
 <style lang="scss"></style>

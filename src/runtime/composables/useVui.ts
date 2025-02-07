@@ -1,39 +1,74 @@
 import type { InjectionKey } from 'vue'
 import { inject } from 'vue'
-import type { VuiConfig, VuiState } from '#vui/types'
+import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
+import type { VuiOptions, VuiState, BaseKeys, VuiComponentName, VuiComponents, VuiComponentDefaults } from '#vui/types'
 import { useAppConfig } from '#app'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
-export const VUI_CONFIG: InjectionKey<VuiConfig> = Symbol('vui:config')
+export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
 
-export const VUI_DATA_ATTRS = ['rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover']
+export const VUI_UI_KEYS: BaseKeys = ['rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent']
+export const VUI_UI_IGNORE_KEYS = ['iconLoading']
 export const useVui = () => {
   return inject(VUI_APP)
 }
 
 export const useVuiConfig = () => {
-  return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiConfig
+  // Use in dev mode
+  const options: VuiDefaultsOptions = defaults
+  return { options }
+
+  // Use in production mode
+  // return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiOptions
 }
 
-export function useVuiData(props: Record<string, any>, extraProps: Record<string, any> = {}) {
+export function useVuiIcon(name?: string) {
+  if (!name) return '$empty'
+  if (!name?.startsWith('$')) return name
+
+  const icon = useAppConfig().vui.icons.items[name]
+  const provider = useAppConfig().vui.icons.provider
+  return `${provider}-${icon}`
+}
+
+export function useVuiComponentDefaults<T extends VuiComponentName>(name: T): VuiComponentDefaults<VuiComponents[T]> {
+  const { options } = useVuiConfig()
+  const data: VuiComponentDefaults<VuiComponents[T]> = Object.assign({}, options.Base as any || {}, options[name] || {})
+
+  return data
+}
+
+interface VuiBindOptions<T extends Record<string, any>> {
+  defaultProps?: Partial<T>
+  ifProps?: Array<[boolean | undefined, Partial<T>]>
+  omit?: Array<keyof T | string>
+  pick?: Array<keyof T | string>
+  returnType?: 'ui' | 'object'
+
+  onlyVuiKeys?: boolean
+}
+
+function useVuiBindItem(items: any, [key, value]: [string, any], returnType: 'ui' | 'object') {
+  if (returnType === 'ui' && VUI_UI_KEYS.includes(key)) {
+    return { ...items, [`ui-${key}`]: value }
+  }
+  return { ...items, [key]: value }
+}
+export function useVuiBind<T extends Record<string, any>>(props: T, options?: VuiBindOptions<T>): T {
+  const { defaultProps = {}, omit = [], pick = [], ifProps = [], returnType = 'ui' } = options ?? {}
+  const extraProps = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps)
+
   return Object.entries({ ...props, ...extraProps })
-    .filter(([, value]) => Boolean(value))
-    .filter(([key]) => VUI_DATA_ATTRS.includes(key) || Object.hasOwn(extraProps, key))
-    .map(([key, value]) => `${key}-${value}`)
-    .join(' ')
+    .filter(([, value]) => value) // Filter empty values
+    .filter(([key]) => !omit.includes(key)) // Filter omit keys
+    // .filter(([key]) => !VUI_UI_IGNORE_KEYS.includes(key)) // Filter ignore keys
+    .filter(([key]) => !key.match(/(Props|Loading|Icon|items)$/)) // Filter props keys
+    .filter(([key]) => !pick.length || pick.includes(key) || Object.keys(extraProps).includes(key)) // Filter pick keys
+    .reduce((items, [key, value]) => {
+      return useVuiBindItem(items, [key, value], returnType)
+    }, {} as T)
 }
 
-export function useVuiDataIf(props: Record<string, any>, extraProps: Record<string, any> = {}, ...conditionProps: [boolean, Record<string, any>][]) {
-  const _conditionProps = conditionProps.reduce((items, item) => {
-    const [condition, _props] = item
-    if (item.length < 2 || !condition) return items
-    return { ...items, ..._props }
-  }, {} as Record<string, any>)
-  return useVuiData(props, { ...extraProps, ..._conditionProps })
-}
-
-export function useVuiDataFilter(props: Record<string, any>) {
-  return Object.entries(props)
-    .filter(([, value]) => Boolean(value) && value !== false)
-    .reduce((items, [key, value]) => ({ ...items, [key]: value }), {})
+export function useVuiBindObject<T extends Record<string, any>>(props: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
+  return useVuiBind(props, { ...options, returnType: 'object', onlyVuiKeys: false })
 }

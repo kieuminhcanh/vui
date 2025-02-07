@@ -4,3 +4,7 @@ Can't resolve '../styles/index.css'
 [@vue/compiler-sfc] Failed to resolve extends base type
 - Kiểm tra lại đường dẫn imports.
 - Kiểm tra lại đường dẫn ở index.d.ts
+
+Regex thay css selector.
+Find:     (data)-(ui)~="(.\w+)-
+Replace:  $2-$3="

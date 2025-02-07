@@ -4,7 +4,7 @@
     v-on-click-outside="() => state.isOpen = false"
     class="relative inline-block"
   >
-    <KButton
+    <VButton
       block
       @click="state.isOpen = !state.isOpen"
     >
@@ -14,7 +14,7 @@
       <template v-else>
         {{ itemTitle ? selected[itemTitle] : selected }}
       </template>
-    </KButton>
+    </VButton>
     <input
       v-model="selected"
       class="hidden"
@@ -34,7 +34,7 @@
           v-for="(item, index) in items"
           :key="`${id}-${index}`"
         >
-          <KListItem
+          <VListItem
             :avatar="item.avatar"
             :icon="item.icon"
             :title="item.name"

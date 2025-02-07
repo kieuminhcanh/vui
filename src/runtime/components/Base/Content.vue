@@ -1,18 +1,21 @@
 <template>
-  <div>
-    <b v-if="$slots.title">
-      <slot name="title">{{ title }}</slot>
-    </b>
+  <div
+    v-if="title || subtitle || text"
+    class="content"
+  >
+    <slot v-if="title" name="title">
+      <p class="title">
+        {{ title }}
+      </p>
+    </slot>
 
-    <p v-if="$slots.subtitle">
-      <slot name="subtitle">
-        {{ text }}
-      </slot>
-    </p>
+    <slot v-if="subtitle" name="subtitle">
+      <p class="subtitle">
+        {{ subtitle }}
+      </p>
+    </slot>
 
-    <p v-if="$slots.default">
-      <slot>{{ text }}</slot>
-    </p>
+    <slot>{{ text }}</slot>
   </div>
 </template>
 
@@ -26,6 +29,16 @@ export interface BaseContentProps {
 defineProps<BaseContentProps>()
 </script>
 
-<style lang="scss">
+<style>
+  @reference '../../styles/index.css';
 
+  @layer base {
+    .title {
+      @apply text-inherit font-semibold;
+    }
+
+    .subtitle {
+      @apply text-inherit opacity-70;
+    }
+  }
 </style>

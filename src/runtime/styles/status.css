@@ -1,0 +1,10 @@
+@layer base {
+  [disabled],
+  [disabled="true"] {
+    @apply opacity-50! cursor-not-allowed!;
+  }
+  /* [inert],
+  [inert="true"] {
+    @apply opacity-50! cursor-default!;
+  } */
+}

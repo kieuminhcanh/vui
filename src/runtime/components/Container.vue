@@ -1,23 +1,16 @@
 <template>
-  <div
-    class="container"
-    :data-ui="useVuiData(props)"
-  >
+  <div class="container" v-bind="useVuiBind(props)">
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { BaseColor, BaseHeight, BaseWidth } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import type { BaseProps } from '#vui/types'
+import { useVuiBind } from '#vui/composables'
 
-export interface ContainerProps {
-  width?: BaseWidth
-  height?: BaseHeight
-  color?: BaseColor
-}
+export interface ContainerProps extends BaseProps {}
 
-const props = defineProps<ContainerProps>()
+const props = withDefaults(defineProps<ContainerProps>(), useVuiComponentDefaults('Container'))
 </script>
 
 <style>
@@ -27,7 +20,7 @@ const props = defineProps<ContainerProps>()
     .container {
       @apply p-4;
 
-      &[data-ui~='width-full'] {
+      &[ui-width='full'] {
         @apply min-w-full;
       }
 

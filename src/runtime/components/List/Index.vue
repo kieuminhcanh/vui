@@ -1,19 +1,22 @@
 <template>
-  <ul
-    :data-ui="useVuiData(props, { variant })"
+  <div
+    v-bind="useVuiBind(props)"
     class="list"
   >
     <slot />
-  </ul>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import type { BaseDivider, BaseProps, ListItemProps } from '#vui/types'
+import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
 
-export interface GroupProps extends BaseProps { }
+export interface ListProps extends BaseProps {
+  itemProps?: ListItemProps
+  divider?: BaseDivider
+}
 
-const { variant = 'text', ...props } = defineProps<GroupProps>()
+const props = withDefaults(defineProps<ListProps>(), useVuiComponentDefaults('List'))
 </script>
 
 <style>

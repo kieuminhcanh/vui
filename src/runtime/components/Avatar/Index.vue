@@ -1,83 +1,104 @@
 <template>
   <div
+    v-if="src || icon || text"
     class="avatar"
-    :data-ui="useVuiData(props, { size, rounded })"
+    v-bind="useVuiBind(props, { pick: ['size', 'rounded', 'variant', 'color'] })"
+    :class="{
+      'p-1': variant !== 'none' && !src,
+    }"
+    :style="{
+      '--icon-size': `calc(var(--text-${size}) * 1.2)`,
+    }"
   >
-    <component
-      :is="icon ? KIcon : src ? 'img' : 'span'"
-      v-bind="{ alt, src, icon }"
-      :style="{
-        '--avatar-size': `calc(var(--text-${size}) * 1.5)`,
-      }"
-    >
-      <slot>{{ text }}</slot>
-    </component>
+    <VTransitionFade>
+      <VIcon
+        v-if="icon"
+        v-bind="useVuiBindObject(props, { pick: ['icon', 'loading', 'iconLoading', 'mode', 'flip', 'rotate', 'inline'] })"
+        :key="icon"
+      />
+      <component
+        :is="src ? 'img' : 'span'"
+        v-else
+        v-bind="useVuiBindObject(props)"
+      >
+        <slot>{{ text }}</slot>
+      </component>
+    </VTransitionFade>
   </div>
 </template>
 
 <script lang="ts" setup>
-import KIcon from '../Icon.vue'
-import type { BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import type { BaseIcon, BaseProps, IconProps } from '#vui/types'
+import { useVuiComponentDefaults, useVuiBindObject } from '#vui/composables'
 
-export interface AvatarProps extends BaseProps {
+export interface AvatarProps extends BaseProps, Omit<IconProps, 'color' | 'height' | 'width'> {
   src?: string
-  icon?: string
+  icon?: BaseIcon
   alt?: string
   text?: string
 }
 
-const { rounded = 'full', size = 'sm', ...props } = defineProps<AvatarProps>()
+const props = withDefaults(defineProps<AvatarProps>(), useVuiComponentDefaults('Avatar'))
+
+defineOptions({
+  inheritAttrs: false,
+})
 </script>
 
 <style>
   @reference "../../styles/index.css";
 
-  .avatar {
-    @apply p-0 inline-flex bg-default-surface/5 overflow-hidden;
+  @layer base {
+    .avatar {
+      @apply p-0 aspect-square inline-flex items-center justify-center overflow-hidden h-(--icon-size) w-(--icon-size);
+      --text-md: var(--text-base);
 
-    >* {
-      @apply w-full h-full flex items-center justify-center text-(length:--avatar-size);
-    }
+      &[ui-variant]:not([ui-variant="text"]) {
+        svg {
+          /* @apply m-0.5; */
+        }
+      }
 
-    &:has(>svg),
-    &:has(>span) {
-      @apply p-2.5;
-    }
+      img {
+        @apply object-cover;
+      }
 
-    img {
-      @apply object-cover;
-    }
+      span {
+        @apply bg-amber-300
+      }
 
-    /*
-   * SIZE
-   */
-    &[data-ui~="size-xs"] {
-      @apply w-6 h-6;
-    }
+      &[ui-variant]:not([ui-variant="none"]) {
 
-    &[data-ui~="size-sm"] {
-      @apply w-8 h-8;
-    }
+        &[ui-size="xs"] {
+          @apply w-6 h-6;
 
-    &[data-ui~="size-md"] {
-      @apply w-10 h-10;
-    }
+        }
 
-    &[data-ui~="size-lg"] {
-      @apply w-12 h-12;
-    }
+        &[ui-size="sm"] {
+          @apply w-8 h-8;
 
-    &[data-ui~="size-xl"] {
-      @apply w-16 h-16;
-    }
+        }
 
-    &[data-ui~="size-2xl"] {
-      @apply w-20 h-20;
-    }
+        &[ui-size="md"] {
+          @apply w-10 h-10;
 
-    &[data-ui~="size-3xl"] {
-      @apply w-24 h-24;
+        }
+
+        &[ui-size="lg"] {
+          @apply w-14 h-14;
+
+        }
+
+        &[ui-size="xl"] {
+          @apply w-18 h-18;
+
+        }
+
+        &[ui-size="2xl"] {
+          @apply w-22 h-22;
+
+        }
+      }
     }
   }
 </style>

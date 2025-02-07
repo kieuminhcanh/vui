@@ -3,79 +3,81 @@
     :is="to || href ? Link : 'button'"
     class="button"
     :type="type"
-    :data-ui="useVuiData(props, { hover, size })"
-    v-bind="useVuiDataFilter({ ...events, active, disabled, to, href })"
-    :class="{ 'w-full': block }"
+    v-bind="useVuiBind(props, {
+      defaultProps: events,
+      ifProps: [
+        [active, { color: activeColor || color }],
+      ],
+    })"
   >
-    <slot
-      v-if="$slots.start || startIcon || icon || loading || state.loading"
-      name="start"
-    >
-      <KIcon
-        v-if="loading || state.loading"
-        name="i-mdi-loading"
-        class="animate-spin icon-loading"
-      />
-      <KIcon
-        v-else
-        :name="startIcon || icon || ''"
-        class="icon-start"
+    <slot name="start">
+      <VAvatar
+        v-if="startIcon || avatar || icon"
+        v-bind="useVuiBindObject(iconProps, {
+          defaultProps: {
+            size,
+            src: startAvatar || avatar,
+            icon: loading ? iconLoading : startIcon || icon,
+          },
+        })"
+        :class="{ 'animate-spin': loading }"
       />
     </slot>
-    <div v-if="$slots.default || text">
-      <slot>
-        {{ text }}
-      </slot>
-    </div>
-    <slot
-      v-if="$slots.end || endIcon"
-      name="end"
-    >
-      <KIcon
-        v-if="endIcon"
-        :name="endIcon"
-        class="icon-end"
+    <slot>
+      <VBaseContent v-bind="{ title, subtitle, text }" />
+    </slot>
+    <slot name="end">
+      <VAvatar
+        v-if="endIcon || endAvatar"
+        v-bind="useVuiBindObject(iconProps, {
+          defaultProps: {
+            size,
+            src: endAvatar,
+            icon: endIcon,
+          },
+        })
+
+        "
       />
     </slot>
   </component>
 </template>
 
 <script lang="ts" setup>
-import { reactive } from 'vue'
-import Link from './Link.vue'
-import type { BaseProps, LinkProps } from '#vui/types'
-import { useVuiData, useVuiDataFilter } from '#vui/composables'
+import Link from '#vui/components/Link.vue'
+import type { BaseBoolean, BaseContentProps, BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, AvatarProps } from '#vui/types'
+import { useVuiBind, useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
 
 defineEmits(['click'])
 
-export interface ButtonProps extends BaseProps, LinkProps {
-  icon?: string
-  startIcon?: string
-  endIcon?: string
-  loading?: boolean
-  block?: boolean | 'true' | 'false'
-  text?: string
-  effect?: 'ripple' | 'click' | 'none'
+export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
+  icon?: BaseIcon
+  startIcon?: BaseIcon
+  avatar?: string
+  startAvatar?: string
+  endIcon?: BaseIcon
+  endAvatar?: string
+  block?: BaseBoolean
+  effect?: BaseEffect
   active?: boolean
-  hover?: boolean
-  disabled?: boolean
+  iconLoading?: BaseIcon
+  activeColor?: BaseColor
+  iconProps?: AvatarProps
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }
 
-const { hover = true, size = 'sm', ...props } = defineProps<ButtonProps>()
+const props = withDefaults(defineProps<ButtonProps>(), useVuiComponentDefaults('Button'))
 
-const type = props.to ? undefined : 'button'
+const loading = defineModel<boolean>('loading')
 
-const state = reactive({
-  loading: false,
-})
+const type = !props.to ? 'button' : undefined
 
 const events = {
   onClick: (event: MouseEvent) => {
     const callback = props.onClick?.(event)
     if (callback instanceof Promise && 'then' in callback) {
-      state.loading = true
-      callback.finally(() => state.loading = false)
+      loading.value = true
+      callback.finally(() => loading.value = false)
     }
   },
 }
@@ -86,38 +88,30 @@ const events = {
 
   @layer base {
     .button {
-      @apply rounded-md inline-flex items-center gap-2 cursor-pointer select-none;
+      @apply rounded-sm inline-flex space-x-1 items-center cursor-pointer select-none;
 
-      &[disabled="true"]{
-        @apply opacity-50 cursor-default;
-      }
-
-      &[data-ui~='size-xs'] {
+      &[ui-size='xs'] {
         @apply text-xs;
       }
 
-      &[data-ui~='size-sm'] {
+      &[ui-size='sm'] {
         @apply text-sm;
       }
 
-      &[data-ui~='size-md'] {
+      &[ui-size='md'] {
         @apply text-base;
       }
 
-      &[data-ui~='size-lg'] {
+      &[ui-size='lg'] {
         @apply text-lg;
       }
 
-      &[data-ui~='size-xl'] {
+      &[ui-size='xl'] {
         @apply text-xl;
       }
 
-      &[data-ui~='size-2xl'] {
+      &[ui-size='2xl'] {
         @apply text-2xl;
-      }
-
-      &[data-ui~='size-3xl'] {
-        @apply text-3xl;
       }
     }
   }

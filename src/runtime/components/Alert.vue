@@ -2,33 +2,18 @@
   <div
     v-if="modelValue"
     class="alert"
-    :data-ui="useVuiData(props, { variant, shadow })"
+    v-bind="useVuiBind(props)"
   >
     <slot name="start">
-      <KIcon
-        :name="icon || icons[color||''] || icons.info"
-        style="font-size: 2rem"
-      />
+      <VIcon :icon="icon" :style="{ fontSize: `calc(var(--text-${size}) * 2)` }" />
     </slot>
-    <div class="alert-content">
-      <b>
-        <slot name="title">
-          {{ title }}
-        </slot>
-      </b>
-      <p>
-        <slot>
-          {{ text }}
-        </slot>
-      </p>
-    </div>
+    <VBaseContent v-bind="{ title, subtitle, text }" />
     <slot
       v-if="closeable"
       name="end"
     >
-      <KButton
-        :icon="iconClose || icons.close"
-        variant="text"
+      <VButton
+        v-bind="useVuiBindObject(closeProps, { defaultProps: { icon: iconClose } })"
         @click="onClose"
       />
     </slot>
@@ -36,18 +21,18 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiConfig, useVuiData } from '#vui/composables'
-import type { BaseProps, BaseContentProps } from '#vui/types'
+import { useVuiComponentDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
+import type { BaseProps, BaseContentProps, BaseIcon, BaseBoolean, ButtonProps, AvatarProps } from '#vui/types'
 
-export interface AlertProps extends BaseProps, Partial<Pick<BaseContentProps, 'title' | 'text'>> {
-  icon?: string
-  iconClose?: string
-  closeable?: boolean
+export interface AlertProps extends BaseProps, BaseContentProps, Partial<Pick<BaseContentProps, 'title' | 'text'>> {
+  icon?: BaseIcon
+  iconProps?: AvatarProps
+  iconClose?: BaseIcon
+  closeProps?: ButtonProps
+  closeable?: BaseBoolean
 }
 
-const { icons } = useVuiConfig()
-
-const { variant = 'tonal', shadow = 'sm', ...props } = defineProps<AlertProps>()
+const props = withDefaults(defineProps<AlertProps>(), useVuiComponentDefaults('Alert'))
 
 const modelValue = defineModel({ type: Boolean, default: true })
 const emit = defineEmits(['close'])
@@ -65,7 +50,7 @@ function onClose() {
     .alert {
       @apply flex items-center justify-between gap-2 px-2 py-1 rounded-md;
 
-      .alert-content {
+      .content {
         @apply grow;
       }
     }

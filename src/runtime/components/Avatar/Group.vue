@@ -1,6 +1,6 @@
 <template>
   <div class="avatar-group">
-    <KAvatar
+    <VAvatar
       v-for="item in items"
       :key="item.id"
       v-bind="item.props"

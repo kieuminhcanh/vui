@@ -1,26 +1,38 @@
 <template>
-  <router-link
-    :to
-    v-bind="useVuiDataFilter(props)"
-  >
+  <component :is="isExternal ? 'a' : 'router-link'" v-bind="$props">
     <slot />
-  </router-link>
-  <!-- <component
-    :is="href ? 'a' : 'router-link'"
-    v-bind="useVuiDataFilter(props)"
-  >
-    <slot />
-  </component> -->
+  </component>
 </template>
 
-<script lang="ts" setup>
-import type { LinkProps } from '#vui/types'
-import { useVuiDataFilter } from '#vui/composables'
+<script setup lang="ts">
+import { computed } from 'vue'
 
-const { to = '', ...props } = defineProps<LinkProps>()
-console.log('Link', to)
+export interface LinkProps {
+  to?: any
+  href?: string
+  // type?: ButtonHTMLAttributes['type']
+  // disabled?: boolean
+  // active?: boolean
+  // exact?: boolean
+  // exactQuery?: boolean | 'partial'
+  // exactHash?: boolean
+  // inactiveClass?: string
+  // custom?: boolean
+}
+
+const props = defineProps<LinkProps>()
+const isExternal = computed(() => props.href || (typeof props.to === 'string' && props.to.startsWith('http')))
 </script>
 
-<style lang="scss">
+<style>
+@reference "../styles/index.css";
 
+@layer base {
+  a{
+    @apply cursor-pointer;
+  }
+  .router-link-active {
+    @apply bg-current/10;
+  }
+}
 </style>

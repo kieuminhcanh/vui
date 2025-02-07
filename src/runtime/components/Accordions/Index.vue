@@ -1,10 +1,9 @@
 <template>
   <div
     class="accordion"
-    :data-ui="useVuiData(props, { rounded, shadow })"
-    data-divider="y"
+    v-bind="useVuiBind(props)"
     :style="{
-      '--accordion-item-rounded': `var(--radius-${rounded})`,
+      '--accordion-rounded': `var(--radius-${rounded})`,
     }"
   >
     <slot />
@@ -13,21 +12,18 @@
 
 <script lang="ts" setup>
 import { provide, ref } from 'vue'
-import type { BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
+import { useVuiBind, useVuiComponentDefaults } from '#vui/composables'
+import type { AccordionsItemProps, BaseDivider, BaseProps } from '#vui/types'
 
-export interface AccordionListProps extends BaseProps {
+export interface AccordionsProps extends BaseProps {
   multiple?: boolean
   activeColor?: string
+  divider?: BaseDivider
+  itemProps?: AccordionsItemProps
 }
 
-const { rounded = 'sm', shadow = 'lg', ...props } = defineProps<AccordionListProps>()
-
+const props = withDefaults(defineProps<AccordionsProps>(), useVuiComponentDefaults('Accordions'))
 const modelValue = defineModel({ default: [], type: Array<boolean> })
-
-// const emit = defineEmits<{
-//   'update:modelValue': [value: boolean[]]
-// }>()
 
 const items = ref<boolean[]>([])
 
@@ -36,7 +32,6 @@ function add(value: boolean) {
   if (!value) {
     items.value[index] = Boolean(modelValue[index])
   }
-  // emit('update:modelValue', items.value)
   return index
 }
 
@@ -48,7 +43,6 @@ function toogle(index: number) {
     })
   }
   items.value[index] = !items.value[index]
-  // emit('update:modelValue', items.value)
 }
 
 provide('items', items)
@@ -60,15 +54,9 @@ provide('toggle', toogle)
   @reference "../../styles/index.css";
 
   @layer base {
-    .accordion {
 
-      [data-rounded='lg'] {
-        &:first-child {
-          &:first-child{
-            @apply rounded-t-lg;
-          }
-        }
-      }
+    .accordion {
+      @apply flex flex-col;
     }
 
     [data-shadow='none'] {

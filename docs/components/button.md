@@ -6,5 +6,5 @@ Use `type`, `plain`, `round` and `circle` to define Button's style.
 
 
 <KCard>
-  <KButton color="primary">Hello</KButton>
-</KCard>
+  <KButton color="primary">Hello</VButton>
+</VCard>

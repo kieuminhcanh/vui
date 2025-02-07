@@ -1,7 +1,7 @@
 <template>
   <main
     class="main"
-    :data-ui="useVuiData(props)"
+    v-bind="useVuiBind(props)"
   >
     <slot name="left-sidebar" />
     <slot />
@@ -11,7 +11,6 @@
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
-import { useVuiData } from '#vui/composables'
 
 export interface MainProps extends Partial<Pick<BaseProps, 'width' | 'height'>> {}
 

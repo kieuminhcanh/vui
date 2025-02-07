@@ -1,55 +1,46 @@
 <template>
-  <li
-    class="list-item"
+  <div
+    class="list-item-container"
   >
-    <KButton
-      v-bind="{ ...props, variant, shadow, hover, block }"
-      :end-icon="!$slots.items ? undefined : state.open ? collapseIcon : expandIcon"
+    <VButton
+      v-bind="useVuiBindObject(props, {
+        defaultProps: {
+          endIcon: !$slots.items ? undefined : state.open ? collapseIcon : expandIcon,
+          inert: !to && !href && !onClick && !$slots.items,
+          ...$attrs,
+        },
+      })"
+      class="justify-between"
+
       @click="state.open = !state.open"
-    >
-      <h4
-        v-if="title"
-        class="list-item-title"
-        v-text="title"
-      />
-      <span
-        v-if="subtitle"
-        class="list-item-subtitle"
-        v-text="subtitle"
-      />
-    </KButton>
-    <KTransitionCollapse>
-      <KList
+    />
+    <VTransitionCollapse>
+      <VList
         v-if="$slots.items && state.open"
         class="list-sub-items"
-        :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * 2)` }"
+        :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * ${icon ? 6 : 2} )` }"
       >
         <slot name="items" />
-      </KList>
-    </KTransitionCollapse>
-  </li>
+      </VList>
+    </VTransitionCollapse>
+  </div>
 </template>
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
-import type { ButtonProps } from '../Button.vue'
+import type { ButtonProps, BaseContentProps } from '#vui/types'
+import { useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
 
-export interface GroupItemProps extends ButtonProps {
-  title?: string
-  subtitle?: string
+export interface ListItemProps extends ButtonProps, BaseContentProps {
   expandIcon?: string
   collapseIcon?: string
 }
 
-const {
-  variant = 'text',
-  shadow = 'none',
-  hover = true,
-  block = true,
-  size = 'sm',
-  expandIcon = 'i-material-symbols-light:expand-more',
-  collapseIcon = 'i-material-symbols-light:expand-less',
-  ...props } = defineProps<GroupItemProps>()
+defineOptions({
+  inheritAttrs: false,
+})
+
+const props = withDefaults(defineProps<ListItemProps>(), useVuiComponentDefaults('ListItem'))
 
 const state = reactive({
   open: false,
@@ -60,26 +51,11 @@ const state = reactive({
   @reference "../../styles/index.css";
 
   @layer components {
-    .list-item {
+    .list-item-container {
+      @apply flex flex-col ;
 
-      .list-item-title {
-        @apply font-semibold;
-      }
-
-      .list-item-subtitle {
-        @apply text-sm opacity-75;
-      }
-
-      >button {
-        @apply px-1.5 py-2;
-
-        & div {
-          @apply flex-auto text-start;
-        }
-      }
-
-      .list-sub-items{
-        /* @apply bg-default-surface/1; */
+      .content{
+        @apply grow text-start;
       }
 
     }
