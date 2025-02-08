@@ -13,6 +13,12 @@ export const defaults: Partial<VuiComponents> = {
     variant: 'tonal',
     aspect: 'square',
   },
+  Image: {
+    iconLoadingProps: {
+      variant: 'tonal',
+      color: 'primary',
+    },
+  },
   Alert: {
     variant: 'tonal',
     size: 'sm',

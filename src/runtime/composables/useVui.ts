@@ -63,7 +63,7 @@ function useVuiBindItem(items: any, [key, value]: [string, any], returnType: 'ui
   }
   return { ...items, [key]: value }
 }
-export function useVuiBind<T extends Record<string, any>>(props: T, options?: VuiBindOptions<T>): T {
+export function useVuiBind<T extends Record<string, any>>(props?: T, options?: VuiBindOptions<T>): T {
   const { defaultProps = {}, omit = [], pick = [], ifProps = [], returnType = 'ui' } = options ?? {}
   const extraProps = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps)
 
@@ -78,6 +78,6 @@ export function useVuiBind<T extends Record<string, any>>(props: T, options?: Vu
     }, {} as T)
 }
 
-export function useVuiBindObject<T extends Record<string, any>>(props: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
+export function useVuiBindObject<T extends Record<string, any>>(props?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
   return useVuiBind(props, { ...options, returnType: 'object', onlyVuiKeys: false })
 }

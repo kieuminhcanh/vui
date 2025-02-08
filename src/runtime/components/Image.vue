@@ -10,8 +10,7 @@
     >
     <VAvatar
       v-if="!state.complete"
-      variant="tonal"
-      color="primary"
+      v-bind="useVuiBindObject(iconLoadingProps)"
       loading
     />
   </div>
@@ -19,13 +18,16 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
+import type { AvatarProps } from '#vui/types'
+import { useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
 
 export interface ImageProps {
   src?: string
   alt?: string
+  iconLoadingProps?: AvatarProps
 }
 
-defineProps<ImageProps>()
+withDefaults(defineProps<ImageProps>(), useVuiComponentDefaults('Image'))
 
 const state = reactive({
   complete: false,
