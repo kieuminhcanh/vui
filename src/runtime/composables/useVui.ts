@@ -1,5 +1,5 @@
 import type { InjectionKey } from 'vue'
-import { inject } from 'vue'
+import { inject, useSlots } from 'vue'
 import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
 import type { VuiOptions, VuiState, BaseKeys, VuiComponentName, VuiComponents, VuiComponentDefaults } from '#vui/types'
 import { useAppConfig } from '#app'
@@ -36,6 +36,15 @@ export function useVuiComponentDefaults<T extends VuiComponentName>(name: T): Vu
   const data: VuiComponentDefaults<VuiComponents[T]> = Object.assign({}, options.Base as any || {}, options[name] || {})
 
   return data
+}
+
+export function useVuiSlotChildren(name = 'default') {
+  const slots = useSlots()
+  return slots[name] ? slots[name]() : []
+}
+
+export function useVuiSlotsChildren(...slotNames: Array<LiteralUnion<'default'>>) {
+  return slotNames.map((name: string) => useVuiSlotChildren(name))
 }
 
 interface VuiBindOptions<T extends Record<string, any>> {

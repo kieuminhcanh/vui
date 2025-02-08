@@ -5,7 +5,12 @@
     v-bind="useVuiBind(props)"
   >
     <slot name="start">
-      <VIcon :icon="icon" :style="{ fontSize: `calc(var(--text-${size}) * 2)` }" />
+      <VIcon
+        :icon="icon"
+        :style="{
+          fontSize: `calc(var(--text-${size}) * 2)`,
+        }"
+      />
     </slot>
     <VBaseContent v-bind="{ title, subtitle, text }" />
     <slot
@@ -13,7 +18,7 @@
       name="end"
     >
       <VButton
-        v-bind="useVuiBindObject(closeProps, { defaultProps: { icon: iconClose } })"
+        v-bind="useVuiBindObject(closeProps, { defaultProps: { icon: iconClose, color: 'none' } })"
         @click="onClose"
       />
     </slot>

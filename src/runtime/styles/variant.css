@@ -1,7 +1,7 @@
 @layer base {
   [ui-variant="text"] {
     &[ui-color="none"] {
-      @apply bg-transparent text-default-surface;
+      @apply bg-transparent;
     }
     &[ui-color="default"] {
       @apply text-default-surface;

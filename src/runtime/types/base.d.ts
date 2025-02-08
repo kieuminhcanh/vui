@@ -1,5 +1,5 @@
 export type BaseVariant = LiteralUnion<'text' | 'outlined' | 'solid' | 'tonal'>
-export type BaseColor = LiteralUnion<'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'>
+export type BaseColor = LiteralUnion<'none' | 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'>
 export type BaseDivider = LiteralUnion<'x' | 'y' | 'both'>
 export type BaseWidth = LiteralUnion<'auto' | 'full' | 'screen' | number>
 export type BaseHeight = LiteralUnion<'auto' | 'full' | 'screen' | number>

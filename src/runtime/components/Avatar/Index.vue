@@ -1,6 +1,5 @@
 <template>
   <div
-    v-if="src || icon || text"
     class="avatar"
     v-bind="useVuiBind(props, { pick: ['size', 'rounded', 'variant', 'color'] })"
     :class="{
@@ -12,7 +11,7 @@
   >
     <VTransitionFade>
       <VIcon
-        v-if="icon"
+        v-if="icon || loading"
         v-bind="useVuiBindObject(props, { pick: ['icon', 'loading', 'iconLoading', 'mode', 'flip', 'rotate', 'inline'] })"
         :key="icon"
         height="none"
@@ -30,7 +29,7 @@
 
 <script lang="ts" setup>
 import type { BaseIcon, BaseProps, IconProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBindObject } from '#vui/composables'
+import { useVuiComponentDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps, Omit<IconProps, 'color' | 'height' | 'width'> {
   src?: string
@@ -41,9 +40,9 @@ export interface AvatarProps extends BaseProps, Omit<IconProps, 'color' | 'heigh
 
 const props = withDefaults(defineProps<AvatarProps>(), useVuiComponentDefaults('Avatar'))
 
-defineOptions({
-  inheritAttrs: false,
-})
+// defineOptions({
+//   inheritAttrs: false,
+// })
 </script>
 
 <style>

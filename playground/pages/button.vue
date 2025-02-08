@@ -51,8 +51,5 @@
 </template>
 
 <script lang="ts" setup>
-const variants = ['none', 'text', 'tonal', 'outlined', 'solid']
-const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl']
-const colors = ['default', 'primary', 'secondary', 'success', 'error', 'info', 'success', 'warning']
-const src = 'https://picsum.photos/seed/picsum/200/300'
+const { colors, sizes, src, variants } = useVuiTest()
 </script>

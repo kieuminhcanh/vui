@@ -3,7 +3,7 @@
  */
 // @ts-expect-error This is a placeholder for the VuiComponents type
 import type { PropsWithDefaults } from '../composables'
-import type { AlertProps, AppProps, BadgeProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, FormProps, IconProps, LinkProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps, ListProps, ListItemProps, BreadcrumbsProps, BreadcrumbsItemProps, BaseContentProps, AvatarGroupProps, AvatarProps, AccordionsProps, AccordionsItemProps, BaseProps } from './index'
+import type { AlertProps, AppProps, BadgeProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, FormProps, IconProps, ImageProps, LinkProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps, ListProps, ListItemProps, BreadcrumbsProps, BreadcrumbsItemProps, BaseContentProps, BaseWrapProps, AvatarGroupProps, AvatarProps, AccordionsProps, AccordionsItemProps, BaseProps } from './index'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -19,6 +19,7 @@ export interface VuiComponents {
   Content: ContentProps
   Form: FormProps
   Icon: IconProps
+  Image: ImageProps
   Link: LinkProps
   Main: MainProps
   Navbar: NavbarProps
@@ -34,6 +35,7 @@ export interface VuiComponents {
   Breadcrumbs: BreadcrumbsProps
   BreadcrumbsItem: BreadcrumbsItemProps
   BaseContent: BaseContentProps
+  BaseWrap: BaseWrapProps
   AvatarGroup: AvatarGroupProps
   Avatar: AvatarProps
   Accordions: AccordionsProps

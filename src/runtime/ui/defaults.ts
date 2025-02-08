@@ -25,7 +25,6 @@ export const defaults: Partial<VuiComponents> = {
     },
     closeProps: {
       variant: 'text',
-      rounded: 'full',
       aspect: 'square',
       size: 'xs',
     },

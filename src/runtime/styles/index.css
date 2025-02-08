@@ -27,4 +27,6 @@
   --color-error-surface: var(--color-white);
   --color-info: var(--color-blue-500);
   --color-info-surface: var(--color-white);
+
+  --text-md: var(--text-base); /* Tailwindcss default doesn'not have text-md */
 }

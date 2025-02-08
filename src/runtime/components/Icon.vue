@@ -4,6 +4,7 @@
     v-bind="useVuiBindObject(props, {
       defaultProps: { icon: useVuiIcon(!loading ? icon : iconLoading) },
     })"
+    :class="{ 'animate-spin': loading }"
   />
 </template>
 
@@ -28,4 +29,6 @@ export interface IconProps {
 const props = withDefaults(defineProps<IconProps>(), useVuiComponentDefaults('Icon'))
 </script>
 
-<style lang="scss"></style>
+<style>
+  @reference '../styles/index.css';
+</style>
