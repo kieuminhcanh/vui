@@ -2,7 +2,6 @@
  * This is generated file. Do not modify this file manually.
  */
 // @ts-expect-error This is a placeholder for the VuiComponents type
-import type { PropsWithDefaults } from '../composables'
 import type { AlertProps, AppProps, BadgeProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, FormProps, IconProps, ImageProps, LinkProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps, ListProps, ListItemProps, BreadcrumbsProps, BreadcrumbsItemProps, BaseContentProps, BaseWrapProps, AvatarGroupProps, AvatarProps, AccordionsProps, AccordionsItemProps, BaseProps } from './index'
 
 export type VuiComponentName = keyof VuiComponents

@@ -35,7 +35,7 @@
     "@nuxt/kit": "latest"
   },
   "devDependencies": {
-    "@iconify/vue": "^4.3.0",
+    "@iconify/vue": "latest",
     "@nuxt/content": "latest",
     "@nuxt/devtools": "latest",
     "@nuxt/eslint": "latest",
@@ -53,7 +53,9 @@
     "eslint": "latest",
     "nuxi": "latest",
     "nuxt": "latest",
+    "sass": "^1.84.0",
     "tailwindcss": "latest",
+    "tsx": "^4.19.2",
     "typescript": "latest",
     "vitepress": "latest",
     "vitest": "latest",

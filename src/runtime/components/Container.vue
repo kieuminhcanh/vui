@@ -5,12 +5,17 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
-import { useVuiBind } from '#vui/composables'
+import type { BaseColor, BaseHeight, BaseVariant, BaseWidth } from '#vui/types'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
-export interface ContainerProps extends BaseProps {}
+export interface ContainerProps {
+  width?: BaseWidth
+  height?: BaseHeight
+  variant?: BaseVariant
+  color?: BaseColor
+}
 
-const props = withDefaults(defineProps<ContainerProps>(), useVuiComponentDefaults('Container'))
+const props = withDefaults(defineProps<ContainerProps>(), useVuiDefaults('Container'))
 </script>
 
 <style>

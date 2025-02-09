@@ -39,7 +39,7 @@ export interface BreadcrumbsProps extends BaseProps {
 }
 
 const props = withDefaults(defineProps<BreadcrumbsProps>(), useVuiComponentDefaults('Breadcrumbs'))
-console.log('breadcrums', props)
+// console.log('breadcrums', props)
 // const items = defineModel<Array<Record<string, any> | string>>('items', {
 //   default: () => [],
 // })

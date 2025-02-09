@@ -1,8 +1,9 @@
 import { writeFileSync, readFileSync, promises } from 'fs'
-import { addComponentsDir, addImportsDir, addPlugin, createResolver, defineNuxtModule } from '@nuxt/kit'
+import { addComponentsDir, addImportsDir, addPlugin, addTemplate, createResolver, defineNuxtModule } from '@nuxt/kit'
 import { iconAliases } from './runtime/utils/icons'
 import { defaults } from './runtime/ui/defaults'
 import type { VuiOptions } from './runtime/types/vui'
+import { exportBaseKeys } from './runtime/utils/templates'
 
 export default defineNuxtModule<VuiOptions>({
   meta: {
@@ -31,6 +32,26 @@ export default defineNuxtModule<VuiOptions>({
       resolve(root, 'utils'),
     ])
 
+    addTemplate({
+      filename: 'vui.config.ts',
+      getContents: async ({ app }) => {
+        const templateContent = readFileSync(resolve(root, 'utils', 'templates', 'components.ts'), 'utf-8')
+        const components = app.components.filter(component => component.filePath.startsWith(root))
+
+        const keys = await exportBaseKeys(resolve(root, 'types', 'base.d.ts'), ...components.map(component => component.filePath))
+
+        const componentNames = components.map(component => component.pascalName.substring(1))
+        const componentProps = componentNames.reduce((items, name) => ({ ...items, [name]: `${name}Props` }), {})
+        const componentsKeys = componentNames.reduce((items, name) => ({ ...items, [name]: keys[`${name}Props`] || [] }), {})
+        const content = templateContent.replace('/** TYPE-IMPORTS */', componentNames.map(name => `${name}Props`).join(', '))
+          .replace('{ /** COMPONENTS-PROPS */ }', JSON.stringify(componentProps, null, 2).replaceAll('"', '').replaceAll(',', ''))
+          .replace('{ /** COMPONENTS-KEYS */ }', JSON.stringify(componentsKeys, null, 2))
+
+        writeFileSync(resolve(root, 'composables', 'components.ts'), content)
+        return content
+      },
+    })
+
     _nuxt.hook('prepare:types', async () => {
       const filePath = resolve(root, 'types', 'components.d.ts')
       try {
@@ -43,12 +64,6 @@ export default defineNuxtModule<VuiOptions>({
         const baseContent = readFileSync(resolve(root, 'ui', 'templates', 'components.d.ts'), 'utf-8')
         const importsContent = Object.values(components).join(', ')
         const componentsContent = JSON.stringify(components, null, 2).replaceAll('"', '').replaceAll(',', '')
-        // const componentsContent = JSON.stringify(components, (key, value) => {
-        //   if (typeof value === 'string') {
-        //     return `PropsWithDefaults<${value}>`
-        //   }
-        //   return value
-        // }, 2).replaceAll('"', '').replaceAll(',', '')
 
         writeFileSync(filePath, baseContent.replace('/** IMPORTS */', importsContent).replace('{ /** CONTENT */ }', componentsContent))
         console.log(`Components generated: ${filePath}:`)

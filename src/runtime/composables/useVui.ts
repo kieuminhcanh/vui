@@ -31,9 +31,15 @@ export function useVuiIcon(name?: string) {
   return `${provider}-${icon}`
 }
 
-export function useVuiComponentDefaults<T extends VuiComponentName>(name: T): VuiComponentDefaults<VuiComponents[T]> {
+export async function useVuiComponentDefaults<T extends VuiComponentName>(name: T): VuiComponentDefaults<VuiComponents[T]> {
+  // console.log(props)
   const { options } = useVuiConfig()
+
   const data: VuiComponentDefaults<VuiComponents[T]> = Object.assign({}, options.Base as any || {}, options[name] || {})
+
+  const components = import.meta.glob('../**/*.vue', { import: 'default' })
+  const defaults = Object.keys(components).reduce(path => path, {})
+  console.log(defaults)
 
   return data
 }

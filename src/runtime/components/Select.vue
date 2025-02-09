@@ -77,8 +77,8 @@ const selected = defineModel({
 })
 </script>
 
-<style lang="scss">
-  .k-select {
+<style>
+  /* .k-select {
     @apply cursor-pointer text-gray-800 bg-white border border-gray-300 shadow-sm px-3 py-1.5 focus:outline-none focus:ring focus:ring-blue-500;
-  }
+  } */
 </style>

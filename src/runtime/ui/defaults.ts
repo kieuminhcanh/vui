@@ -6,7 +6,9 @@ import type { VuiComponents } from '#vui/types'
 export type VuiDefaultsOptions = typeof defaults & Partial<VuiComponents>
 
 export const defaults: Partial<VuiComponents> = {
-  Base: {},
+  Base: {
+
+  },
   Avatar: {
     size: 'lg',
     rounded: 'full',
