@@ -46,7 +46,7 @@
 <script lang="ts" setup>
 import Link from '#vui/components/Link.vue'
 import type { BaseBoolean, BaseContentProps, BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, AvatarProps } from '#vui/types'
-import { useVuiBind, useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
+import { useVuiBind, useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
 defineEmits(['click'])
 
@@ -66,7 +66,7 @@ export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
 }
 
-const props = withDefaults(defineProps<ButtonProps>(), useVuiComponentDefaults('Button'))
+const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
 
 const loading = defineModel<boolean>('loading')
 

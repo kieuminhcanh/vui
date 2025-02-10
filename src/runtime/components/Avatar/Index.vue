@@ -29,7 +29,7 @@
 
 <script lang="ts" setup>
 import type { BaseIcon, BaseProps, IconProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
+import { useVuiDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps, Omit<IconProps, 'color' | 'height' | 'width'> {
   src?: string
@@ -38,7 +38,7 @@ export interface AvatarProps extends BaseProps, Omit<IconProps, 'color' | 'heigh
   text?: string
 }
 
-const props = withDefaults(defineProps<AvatarProps>(), useVuiComponentDefaults('Avatar'))
+const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
 
 // defineOptions({
 //   inheritAttrs: false,

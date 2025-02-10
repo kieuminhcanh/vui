@@ -23,11 +23,19 @@ export const exportBaseKeys = async (...paths: string[]) => {
     throw new Error('No components found')
   }
 
-  return Object.entries(components).map(([name, { interfaces, keys }]) => {
-    if (!interfaces) return { [name]: keys }
+  const scanInterface = (name: string): string[] => {
+    if (!components[name]) return []
 
-    return {
-      [name]: interfaces.map((item: string) => components[item]?.keys || []).flat().concat(keys),
-    }
-  }).reduce((items, item) => ({ ...items, ...item }), {})
+    const { interfaces, keys } = components[name]
+
+    return !interfaces ? keys || [] : keys.concat(interfaces.map((item: string) => scanInterface(item)).flat())
+  }
+
+  // console.log(scanInterface('ListItemProps'))
+
+  return Object.entries(components).map(([name, item]) => {
+    return { [name]: scanInterface(name) }
+  }).reduce((items, item) => {
+    return { ...items, ...item }
+  }, {})
 }

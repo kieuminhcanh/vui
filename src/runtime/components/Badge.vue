@@ -18,7 +18,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiComponentDefaults, useVuiBindObject } from '#vui/composables'
+import { useVuiDefaults, useVuiBindObject } from '#vui/composables'
 import type { BaseProps, ButtonProps } from '#vui/types'
 
 export interface BadgeProps extends BaseProps {
@@ -31,7 +31,7 @@ export interface BadgeProps extends BaseProps {
 const emit = defineEmits(['close'])
 const modelValue = defineModel({ type: Boolean, default: true })
 
-const props = withDefaults(defineProps<BadgeProps>(), useVuiComponentDefaults('Badge'))
+const props = withDefaults(defineProps<BadgeProps>(), useVuiDefaults('Badge'))
 
 function onClose() {
   emit('close')

@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { AccordionsProps, AccordionsItemProps, AlertProps, AppProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -11,11 +11,16 @@ export interface VuiComponents {
   Accordions: AccordionsProps
   AccordionsItem: AccordionsItemProps
   Alert: AlertProps
+  AppFooter: AppFooterProps
+  AppHeader: AppHeaderProps
+  AppIndecopy: AppIndecopyProps
   App: AppProps
+  AppMain: AppMainProps
   AvatarGroup: AvatarGroupProps
   Avatar: AvatarProps
   Badge: BadgeProps
   BaseContent: BaseContentProps
+  BaseSlot: BaseSlotProps
   BaseWrap: BaseWrapProps
   Breadcrumbs: BreadcrumbsProps
   BreadcrumbsItem: BreadcrumbsItemProps
@@ -25,6 +30,7 @@ export interface VuiComponents {
   Col: ColProps
   Container: ContainerProps
   Content: ContentProps
+  Dock: DockProps
   Form: FormProps
   Icon: IconProps
   Image: ImageProps
@@ -44,6 +50,10 @@ export interface VuiComponents {
 
 export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> = {
   "Accordions": [
+    "multiple",
+    "activeColor",
+    "divider",
+    "itemProps",
     "rounded",
     "shadow",
     "size",
@@ -55,13 +65,14 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent",
-    "multiple",
-    "activeColor",
-    "divider",
-    "itemProps"
+    "colorContent"
   ],
   "AccordionsItem": [
+    "opened",
+    "expandIcon",
+    "collapseIcon",
+    "headerProps",
+    "contentProps",
     "icon",
     "startIcon",
     "avatar",
@@ -76,133 +87,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconProps",
     "onClick",
     "event",
-    "title",
-    "subtitle",
-    "text",
-    "opened",
-    "expandIcon",
-    "collapseIcon",
-    "headerProps",
-    "contentProps"
-  ],
-  "Alert": [
-    "rounded",
-    "shadow",
-    "size",
-    "variant",
-    "color",
-    "width",
-    "height",
-    "aspect",
-    "hover",
-    "inert",
-    "disabled",
-    "colorContent",
-    "title",
-    "subtitle",
-    "text",
-    "icon",
-    "iconProps",
-    "iconClose",
-    "closeProps",
-    "closeable"
-  ],
-  "App": [
-    "layout",
-    "ui"
-  ],
-  "AvatarGroup": [
-    "rounded",
-    "shadow",
-    "size",
-    "variant",
-    "color",
-    "width",
-    "height",
-    "aspect",
-    "hover",
-    "inert",
-    "disabled",
-    "colorContent",
-    "max"
-  ],
-  "Avatar": [
-    "rounded",
-    "shadow",
-    "size",
-    "variant",
-    "color",
-    "width",
-    "height",
-    "aspect",
-    "hover",
-    "inert",
-    "disabled",
-    "colorContent",
-    "src",
-    "icon",
-    "alt",
-    "text"
-  ],
-  "Badge": [
-    "rounded",
-    "shadow",
-    "size",
-    "variant",
-    "color",
-    "width",
-    "height",
-    "aspect",
-    "hover",
-    "inert",
-    "disabled",
-    "colorContent",
-    "closeable",
-    "iconClose",
-    "closeButtonProps",
-    "text"
-  ],
-  "BaseContent": [
-    "title",
-    "subtitle",
-    "text"
-  ],
-  "BaseWrap": [],
-  "Breadcrumbs": [
-    "rounded",
-    "shadow",
-    "size",
-    "variant",
-    "color",
-    "width",
-    "height",
-    "aspect",
-    "hover",
-    "inert",
-    "disabled",
-    "colorContent",
-    "icon",
-    "items",
-    "itemProps",
-    "iconProps"
-  ],
-  "BreadcrumbsItem": [
-    "icon",
-    "startIcon",
-    "avatar",
-    "startAvatar",
-    "endIcon",
-    "endAvatar",
-    "block",
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "iconProps",
-    "onClick",
-    "event"
-  ],
-  "Button": [
     "rounded",
     "shadow",
     "size",
@@ -228,22 +112,16 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "title",
     "subtitle",
     "text",
-    "icon",
-    "startIcon",
-    "avatar",
-    "startAvatar",
-    "endIcon",
-    "endAvatar",
-    "block",
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "iconProps",
-    "onClick",
-    "event"
+    "title",
+    "subtitle",
+    "text"
   ],
-  "Card": [
+  "Alert": [
+    "icon",
+    "iconProps",
+    "iconClose",
+    "closeProps",
+    "closeable",
     "rounded",
     "shadow",
     "size",
@@ -258,12 +136,195 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent",
     "title",
     "subtitle",
+    "text"
+  ],
+  "AppFooter": [],
+  "AppHeader": [],
+  "AppIndecopy": [],
+  "App": [
+    "layout",
+    "height"
+  ],
+  "AppMain": [],
+  "AvatarGroup": [
+    "max",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "Avatar": [
+    "src",
+    "icon",
+    "alt",
     "text",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "Badge": [
+    "closeable",
+    "iconClose",
+    "closeButtonProps",
+    "text",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "BaseContent": [
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "BaseSlot": [],
+  "BaseWrap": [],
+  "Breadcrumbs": [
+    "icon",
+    "items",
+    "itemProps",
+    "iconProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "BreadcrumbsItem": [
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Button": [
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Card": [
     "selectorActiveColor",
     "divider",
     "headerProps",
     "bodyProps",
-    "footerProps"
+    "footerProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "title",
+    "subtitle",
+    "text"
   ],
   "Chip": [],
   "Col": [
@@ -281,6 +342,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "title",
     "subtitle",
     "text"
+  ],
+  "Dock": [
+    "position",
+    "order"
   ],
   "Form": [],
   "Icon": [
@@ -313,6 +378,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "custom"
   ],
   "List": [
+    "itemProps",
+    "divider",
     "rounded",
     "shadow",
     "size",
@@ -324,11 +391,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent",
-    "itemProps",
-    "divider"
+    "colorContent"
   ],
   "ListItem": [
+    "expandIcon",
+    "collapseIcon",
     "icon",
     "startIcon",
     "avatar",
@@ -343,11 +410,34 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconProps",
     "onClick",
     "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
     "title",
     "subtitle",
     "text",
-    "expandIcon",
-    "collapseIcon"
+    "title",
+    "subtitle",
+    "text"
   ],
   "Main": [],
   "Navbar": [
@@ -374,6 +464,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Select": [],
   "Sheet": [
+    "divider",
     "rounded",
     "shadow",
     "size",
@@ -385,10 +476,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent",
-    "divider"
+    "colorContent"
   ],
   "Sidebar": [
+    "location",
+    "duration",
     "rounded",
     "shadow",
     "size",
@@ -400,9 +492,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent",
-    "location",
-    "duration"
+    "colorContent"
   ],
   "TransitionCollapse": [
     "duration"

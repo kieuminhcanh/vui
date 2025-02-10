@@ -10,7 +10,7 @@
 
 <script lang="ts" setup>
 import { Icon as IconifyIcon, type IconifyRenderMode } from '@iconify/vue'
-import { useVuiIcon, useVuiComponentDefaults, useVuiBindObject } from '#vui/composables'
+import { useVuiIcon, useVuiDefaults, useVuiBindObject } from '#vui/composables'
 import type { BaseBoolean, BaseIcon } from '#vui/types'
 
 export interface IconProps {
@@ -26,7 +26,7 @@ export interface IconProps {
   width?: string | number
 }
 
-const props = withDefaults(defineProps<IconProps>(), useVuiComponentDefaults('Icon'))
+const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
 </script>
 
 <style>

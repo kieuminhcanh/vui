@@ -9,6 +9,12 @@ export const defaults: Partial<VuiComponents> = {
   Base: {
 
   },
+  App: {
+    layout: 'row',
+  },
+  Dock: {
+    order: 0,
+  },
   Avatar: {
     size: 'lg',
     rounded: 'full',
@@ -98,11 +104,11 @@ export const defaults: Partial<VuiComponents> = {
   },
   List: {
     variant: 'text',
-    color: 'default',
+    color: 'none',
   },
   ListItem: {
     variant: 'text',
-    color: 'default',
+    color: 'none',
     shadow: 'none',
     rounded: 'none',
     hover: true,
@@ -123,5 +129,6 @@ export const defaults: Partial<VuiComponents> = {
   },
   Sidebar: {
     location: 'left',
+
   },
 }

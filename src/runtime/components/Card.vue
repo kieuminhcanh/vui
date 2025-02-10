@@ -35,7 +35,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
+import { useVuiDefaults, useVuiBind } from '#vui/composables'
 import type { BaseContentProps, BaseDivider, BaseProps } from '#vui/types'
 
 export interface CardProps extends BaseProps, BaseContentProps {
@@ -46,7 +46,7 @@ export interface CardProps extends BaseProps, BaseContentProps {
   footerProps?: BaseProps
 }
 
-const props = withDefaults(defineProps<CardProps>(), useVuiComponentDefaults('Card'))
+const props = withDefaults(defineProps<CardProps>(), useVuiDefaults('Card'))
 </script>
 
 <style>

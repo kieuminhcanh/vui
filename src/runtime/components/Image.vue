@@ -19,7 +19,7 @@
 <script lang="ts" setup>
 import { reactive } from 'vue'
 import type { AvatarProps } from '#vui/types'
-import { useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
+import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
 export interface ImageProps {
   src?: string
@@ -27,7 +27,7 @@ export interface ImageProps {
   iconLoadingProps?: AvatarProps
 }
 
-withDefaults(defineProps<ImageProps>(), useVuiComponentDefaults('Image'))
+withDefaults(defineProps<ImageProps>(), useVuiDefaults('Image'))
 
 const state = reactive({
   complete: false,

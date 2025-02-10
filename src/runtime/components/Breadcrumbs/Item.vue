@@ -6,11 +6,11 @@
 
 <script lang="ts" setup>
 import type { ButtonProps } from '#vui/types'
-import { useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
+import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
 export interface BreadcrumbsItemProps extends ButtonProps {}
 
-const props = withDefaults(defineProps<BreadcrumbsItemProps>(), useVuiComponentDefaults('BreadcrumbsItem'))
+const props = withDefaults(defineProps<BreadcrumbsItemProps>(), useVuiDefaults('BreadcrumbsItem'))
 // console.log('BreadcrumbsItem', props)
 </script>
 

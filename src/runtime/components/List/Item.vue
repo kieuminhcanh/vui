@@ -29,7 +29,7 @@
 <script lang="ts" setup>
 import { reactive } from 'vue'
 import type { ButtonProps, BaseContentProps } from '#vui/types'
-import { useVuiBindObject, useVuiComponentDefaults } from '#vui/composables'
+import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
 export interface ListItemProps extends ButtonProps, BaseContentProps {
   expandIcon?: string
@@ -40,7 +40,8 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<ListItemProps>(), useVuiComponentDefaults('ListItem'))
+const props = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+console.log(props)
 
 const state = reactive({
   open: false,

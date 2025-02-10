@@ -26,7 +26,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiComponentDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
+import { useVuiDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
 import type { BaseProps, BaseContentProps, BaseIcon, BaseBoolean, ButtonProps, AvatarProps } from '#vui/types'
 
 export interface AlertProps extends BaseProps, BaseContentProps, Partial<Pick<BaseContentProps, 'title' | 'text'>> {
@@ -37,7 +37,7 @@ export interface AlertProps extends BaseProps, BaseContentProps, Partial<Pick<Ba
   closeable?: BaseBoolean
 }
 
-const props = withDefaults(defineProps<AlertProps>(), useVuiComponentDefaults('Alert'))
+const props = withDefaults(defineProps<AlertProps>(), useVuiDefaults('Alert'))
 
 const modelValue = defineModel({ type: Boolean, default: true })
 const emit = defineEmits(['close'])

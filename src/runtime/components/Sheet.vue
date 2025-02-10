@@ -9,13 +9,13 @@
 
 <script lang="ts" setup>
 import type { BaseDivider, BaseProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
+import { useVuiDefaults, useVuiBind } from '#vui/composables'
 
 export interface SheetProps extends BaseProps {
   divider?: BaseDivider
 }
 
-const props = withDefaults(defineProps<SheetProps>(), useVuiComponentDefaults('Sheet'))
+const props = withDefaults(defineProps<SheetProps>(), useVuiDefaults('Sheet'))
 </script>
 
 <style lang="scss"></style>

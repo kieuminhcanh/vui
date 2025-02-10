@@ -9,14 +9,14 @@
 
 <script lang="ts" setup>
 import type { BaseDivider, BaseProps, ListItemProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
+import { useVuiDefaults, useVuiBind } from '#vui/composables'
 
 export interface ListProps extends BaseProps {
   itemProps?: ListItemProps
   divider?: BaseDivider
 }
 
-const props = withDefaults(defineProps<ListProps>(), useVuiComponentDefaults('List'))
+const props = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
 </script>
 
 <style>

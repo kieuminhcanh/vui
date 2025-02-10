@@ -29,7 +29,7 @@
 <script lang="ts" setup>
 import { useId } from 'vue'
 import type { BaseProps, BaseIcon, BreadcrumbsItemProps, IconProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBindObject, useVuiBind } from '#vui/composables'
+import { useVuiDefaults, useVuiBindObject, useVuiBind } from '#vui/composables'
 
 export interface BreadcrumbsProps extends BaseProps {
   icon?: BaseIcon
@@ -38,7 +38,7 @@ export interface BreadcrumbsProps extends BaseProps {
   iconProps?: IconProps
 }
 
-const props = withDefaults(defineProps<BreadcrumbsProps>(), useVuiComponentDefaults('Breadcrumbs'))
+const props = withDefaults(defineProps<BreadcrumbsProps>(), useVuiDefaults('Breadcrumbs'))
 // console.log('breadcrums', props)
 // const items = defineModel<Array<Record<string, any> | string>>('items', {
 //   default: () => [],

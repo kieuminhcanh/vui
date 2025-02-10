@@ -27,6 +27,11 @@ export * from './components'
 
 // #region Export all group components
 
+export * from '../components/App/Index.vue'
+export * from '../components/App/Header.vue'
+export * from '../components/App/Main.vue'
+export * from '../components/App/Footer.vue'
+
 export * from '../components/Accordions/Index.vue'
 export * from '../components/Accordions/Item.vue'
 export * from '../components/Avatar/Index.vue'
@@ -42,7 +47,6 @@ export * from '../components/Transition/Slide.vue'
 
 // #region Export all single components
 export * from '../components/Alert.vue'
-export * from '../components/App.vue'
 export * from '../components/Badge.vue'
 export * from '../components/Button.vue'
 export * from '../components/Card.vue'

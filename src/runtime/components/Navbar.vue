@@ -17,11 +17,11 @@
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
+import { useVuiDefaults, useVuiBind } from '#vui/composables'
 
 export interface NavbarProps extends BaseProps { }
 
-const props = withDefaults(defineProps<NavbarProps>(), useVuiComponentDefaults('Navbar'))
+const props = withDefaults(defineProps<NavbarProps>(), useVuiDefaults('Navbar'))
 </script>
 
 <style>

@@ -12,14 +12,14 @@
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
-import { useVuiBind, useVuiComponentDefaults } from '#vui/composables'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
 export interface SidebarProps extends BaseProps {
   location?: 'left' | 'right'
   duration?: number | string
 }
 
-const props = withDefaults(defineProps<SidebarProps>(), useVuiComponentDefaults('Sidebar'))
+const props = withDefaults(defineProps<SidebarProps>(), useVuiDefaults('Sidebar'))
 const modelValue = defineModel({ default: true, type: Boolean })
 </script>
 

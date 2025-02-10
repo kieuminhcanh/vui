@@ -48,7 +48,7 @@
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
 import type { ButtonProps, BaseContentProps, BaseIcon, SheetProps } from '#vui/types'
-import { useVuiComponentDefaults, useVuiBind } from '#vui/composables'
+import { useVuiDefaults, useVuiBind } from '#vui/composables'
 
 export interface AccordionsItemProps extends ButtonProps, BaseContentProps {
   opened?: boolean
@@ -58,7 +58,7 @@ export interface AccordionsItemProps extends ButtonProps, BaseContentProps {
   contentProps?: SheetProps
 }
 
-const props = withDefaults(defineProps<AccordionsItemProps>(), useVuiComponentDefaults('AccordionsItem'))
+const props = withDefaults(defineProps<AccordionsItemProps>(), useVuiDefaults('AccordionsItem'))
 
 const items = inject('items') as Ref<boolean[]>
 const add = inject('add') as (value: boolean) => number

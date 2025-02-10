@@ -20,7 +20,7 @@ export interface LinkProps {
   // custom?: boolean
 }
 
-const props = withDefaults(defineProps<LinkProps>(), useVuiComponentDefaults('Link'))
+const props = withDefaults(defineProps<LinkProps>(), useVuiDefaults('Link'))
 
 const isExternal = computed(() => props.href || (typeof props.to === 'string' && props.to.startsWith('http')))
 </script>
