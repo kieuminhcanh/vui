@@ -1,3 +1,19 @@
+# Development
+
+## First setup
+
+### Run dev
+```
+yarn dev:prepare
+yarn dev
+```
+
+### Run docs
+```
+yarn docs
+```
+
+
 Can't resolve '../styles/index.css'
 - Kiểm tra lại đường dẫn css của những file vừa tạo
 

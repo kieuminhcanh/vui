@@ -7,21 +7,8 @@ import { useAppConfig } from '#app'
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
 export const VUI_UI_KEYS: BaseKeys = ['rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position']
-
-export interface AppLayoutItem {
-  position: string
-  order: number
-  id: string
-}
-
-interface AppLayoutEvents {
-  addLayoutItem: (item: AppLayoutItem) => void
-  updateLayoutItem: (id: string, item: AppLayoutItem) => void
-}
-export const VUI_APP_LAYOUT_ITEMS: InjectionKey<AppLayoutEvents> = Symbol('app:AppLayoutItems')
 export const VUI_UI_IGNORE_KEYS = ['iconLoading']
 export const useVui = () => inject(VUI_APP)
-export const useAppLayoutEvents = () => inject(VUI_APP_LAYOUT_ITEMS, {} as AppLayoutEvents)
 
 export const useVuiConfig = () => {
   // Use in dev mode
@@ -39,19 +26,6 @@ export function useVuiIcon(name?: string) {
   const icon = useAppConfig().vui.icons.items[name]
   const provider = useAppConfig().vui.icons.provider
   return `${provider}-${icon}`
-}
-
-export async function useVuiComponentDefaults<T extends VuiComponentName>(name: T): VuiComponentDefaults<VuiComponents[T]> {
-  // console.log(props)
-  const { options } = useVuiConfig()
-
-  const data: VuiComponentDefaults<VuiComponents[T]> = Object.assign({}, options.Base as any || {}, options[name] || {})
-
-  const components = import.meta.glob('../**/*.vue', { import: 'default' })
-  const defaults = Object.keys(components).reduce(path => path, {})
-  console.log(defaults)
-
-  return data
 }
 
 export function useVuiSlotChildren(name = 'default') {

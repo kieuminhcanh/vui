@@ -2,31 +2,43 @@
 <template>
   <VApp height="screen">
     <VDock position="top" :order="2">
-      <VNavbar>This is navbar {{ state.top }}</VNavbar>
+      <VNavbar>Navbar</VNavbar>
     </VDock>
     <VDock position="top" :order="0">
-      <VNavbar>This is navbar {{ state.top }}</VNavbar>
+      <VNavbar>Navbar</VNavbar>
     </VDock>
     <VDock position="top" :order="1">
-      <VNavbar>This is navbar {{ state.top }}</VNavbar>
+      <VNavbar>Navbar</VNavbar>
     </VDock>
     <VDock position="left" :order="state.left1">
-      <VNavbar>This is sidebar left 1 - order {{ state.left1 }}</VNavbar>
+      <VSidebar variant="tonal" color="primary">
+        <VNavbar>Sidebar</VNavbar>
+      </VSidebar>
     </VDock>
     <VDock position="left" :order="state.left2">
-      <VNavbar>This is sidebar left 2 - order {{ state.left2 }}</VNavbar>
+      <VSidebar variant="tonal" color="success">
+        <VNavbar>Sidebar</VNavbar>
+      </VSidebar>
     </VDock>
     <VDock position="left" :order="state.left3">
-      <VNavbar>This is sidebar left 3 - order {{ state.left3 }}</VNavbar>
+      <VSidebar variant="tonal" color="info">
+        <VNavbar>Sidebar</VNavbar>
+      </VSidebar>
     </VDock>
     <VDock position="right" :order="state.right1">
-      <VNavbar>This is sidebar right 1 {{ state.right1 }}</VNavbar>
+      <VSidebar variant="tonal" color="secondary">
+        <VNavbar>Sidebar</VNavbar>
+      </VSidebar>
     </VDock>
     <VDock position="right" :order="state.right2">
-      <VNavbar>This is sidebar right 2 {{ state.right2 }}</VNavbar>
+      <VSidebar variant="tonal" color="warning">
+        <VNavbar>Sidebar</VNavbar>
+      </VSidebar>
     </VDock>
     <VDock position="right" :order="state.right3">
-      <VNavbar>This is sidebar right 3 {{ state.right3 }}</VNavbar>
+      <VSidebar variant="tonal" color="error">
+        <VNavbar>Sidebar</VNavbar>
+      </VSidebar>
     </VDock>
     <VDock position="bottom" :order="state.bottom">
       <VNavbar>This is bottom bar {{ state.bottom }}</VNavbar>
@@ -79,6 +91,9 @@
       <VButton @click="state.right3++">
         Right3++
       </VButton>
+    </VContainer>
+    <VContainer>
+      <VSheet size="lg" variant="tonal" color="primary">Hello</VSheet>
     </VContainer>
   </VApp>
 </template>

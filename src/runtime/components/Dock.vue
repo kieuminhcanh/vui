@@ -1,25 +1,18 @@
 <template>
   <Teleport defer to=".app">
-    <VTransitionFade mode="default" duration="500">
-      <div
-        v-bind="useVuiBind(props)"
-        :id="`${position}-${id}`"
-        :key="`${position}-${order}`"
-        class="dock"
-        :style="{ gridArea: `${position}-${id}` }"
-      >
-        <slot />
-      </div>
-    </VTransitionFade>
+    <div v-bind="useVuiBind(props)" :id="`${position}-${id}`" class="dock" :style="{ gridArea: `${position}-${id}` }">
+      <slot />
+    </div>
   </Teleport>
 </template>
 
 <script lang="ts" setup>
 import { useId, watch, onMounted } from 'vue'
-import { useVuiBind, useVuiDefaults, useAppLayoutEvents } from '#vui/composables'
+import { useVuiBind, useVuiDefaults, useAppLayout } from '#vui/composables'
+import { onUnmounted } from 'vue'
 
 export interface DockProps {
-  position?: 'top' | 'bottom' | 'left' | 'right' | 'start' | 'end'
+  position?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end'
   order?: number
 }
 
@@ -31,7 +24,7 @@ export interface Item {
   order: number
   id: string
 }
-const { addLayoutItem, updateLayoutItem } = useAppLayoutEvents()
+const { addLayoutItem, updateLayoutItem, removeLayoutItem } = useAppLayout()
 
 watch(() => props.order, () => {
   updateLayoutItem(`${props.position}-${id}`, {
@@ -50,14 +43,15 @@ onMounted(() => {
     })
   }
 })
+
+
+
 </script>
 
 <style>
   @reference "../styles/index.css";
 
   @layer base {
-    .dock {
-
-    }
+    .dock {}
   }
 </style>

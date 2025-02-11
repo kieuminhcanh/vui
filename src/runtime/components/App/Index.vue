@@ -1,50 +1,39 @@
 <template>
-  <div
-    v-bind="useVuiBind(props)"
-    class="app"
-    :style="{ grid: gridTemplate }"
-  >
-    <VMain class="transition-all duration-300 ease-in-out bg-amber-300">
+  <div v-bind="useVuiBind(props)" class="app" :style="gridStyle">
+    <VMain>
       <slot />
     </VMain>
   </div>
 </template>
 
+
 <script lang="ts" setup>
-import { computed, ref, provide } from 'vue'
-import { useVuiBind, useVuiDefaults, VUI_APP_LAYOUT_ITEMS } from '#vui/composables'
+import { computed} from 'vue'
+import { useAppLayout, useVuiBind, useVuiDefaults, VUI_APP_LAYOUT_ITEMS } from '#vui/composables'
 import type { AppLayoutItem } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
+import { onUnmounted } from 'vue'
 
 export interface AppProps {
   layout?: 'row' | 'column' | 'custom'
   height?: BaseHeight
 }
 
-const key = ref(0)
-
 const props = withDefaults(defineProps<AppProps>(), useVuiDefaults('App'))
 
-const items = ref<AppLayoutItem[]>([])
+const { items, clearLayoutItems } = useAppLayout()
 
-function addLayoutItem(item: AppLayoutItem) {
-  key.value++
-  items.value.push(item)
+interface LayoutItem {
+  top: AppLayoutItem[]
+  right: AppLayoutItem[]
+  bottom: AppLayoutItem[]
+  left: AppLayoutItem[]
+  rows: number
+  cols: number
 }
 
-function updateLayoutItem(id: string, item: AppLayoutItem) {
-  const index = items.value.findIndex(item => item.id === id)
-  if (index !== -1) {
-    items.value[index] = item
-    key.value++
-  }
-}
-
-provide(VUI_APP_LAYOUT_ITEMS, { addLayoutItem, updateLayoutItem })
-
-const gridTemplate = computed(() => {
-  if (!items.value.length) return undefined
+const layout = computed<LayoutItem>(() => {
   const top = getPositionItem('top')
   const left = getPositionItem('left')
   const right = getPositionItem('right')
@@ -52,23 +41,37 @@ const gridTemplate = computed(() => {
 
   const rows = [top, bottom].map(item => item.length).reduce((a, b) => a + b, 0)
   const cols = [left, right].map(item => item.length).reduce((a, b) => a + b, 0)
+  return { rows, cols, top, right, bottom, left }
+})
 
-  const gridRows = getGridRows(rows, cols, top, left, right, bottom)
-
+interface GridTemplate {
+  gridRows: string[][]
+  gridCols: string[]
+  gridRowsTemplate: string[]
+  gridColsTemplate: string[]
+}
+const gridTemplate = computed<GridTemplate>(() => {
+  const { rows, cols, top, left, right, bottom } = layout.value
+  const gridRows = getGridRows(layout.value)
   const gridCols = getGridCols(cols, left)
 
   const gridRowsTemplate = gridRows.map((_, row) => top.length > row || bottom.length > (rows - row) ? 'auto' : '1fr')
   const gridColsTemplate = gridCols.map((_, col) => col === left.length ? '1fr' : 'auto')
-
-  return convertToGridStyle(gridRows, gridRowsTemplate, gridColsTemplate)
+  return { gridRows, gridCols, gridRowsTemplate, gridColsTemplate }
 })
 
-function convertToGridStyle(gridRows: string[][], gridRowsTemplate: string[], gridColsTemplate: string[]) {
+const gridStyle = computed(() => {
+  return {
+    grid: convertToGridStyle(gridTemplate.value)
+  }
+})
+
+function convertToGridStyle({ gridRows, gridRowsTemplate, gridColsTemplate }: GridTemplate) {
   return gridRows.map((row, index) => JSON.stringify(row.join(' ')).concat(' ').concat(gridRowsTemplate[index]))
     .join(' ').concat(' / ').concat(gridColsTemplate.join(' '))
 }
 
-function getGridRows(rows: number, cols: number, top: AppLayoutItem[], left: AppLayoutItem[], right: AppLayoutItem[], bottom: AppLayoutItem[]) {
+function getGridRows({ rows, cols, top, left, right, bottom }: LayoutItem) {
   return Array.from({ length: rows + 1 })
     .map((_, row: number) => {
       return Array.from({ length: cols + 1 })
@@ -112,10 +115,12 @@ function getGridCols(cols: number, left: AppLayoutItem[]) {
     return 'auto'
   })
 }
-
+123
 function getPositionItem(position: string) {
   return items.value.filter(item => item.position === position).sort((a, b) => a.order - b.order)
 }
+
+onUnmounted(() => clearLayoutItems())
 </script>
 
 <style>
@@ -124,9 +129,6 @@ function getPositionItem(position: string) {
   @layer base {
     .app {
       @apply grid;
-
-      grid: "main" 1fr / 1fr;
-      transition: all 0.3s ease-in-out;
     }
 
   }
