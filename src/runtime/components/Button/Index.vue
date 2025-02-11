@@ -84,7 +84,7 @@ const events = {
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .button {

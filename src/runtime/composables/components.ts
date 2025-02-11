@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -24,6 +24,7 @@ export interface VuiComponents {
   BaseWrap: BaseWrapProps
   Breadcrumbs: BreadcrumbsProps
   BreadcrumbsItem: BreadcrumbsItemProps
+  ButtonGroup: ButtonGroupProps
   Button: ButtonProps
   Card: CardProps
   Chip: ChipProps
@@ -222,6 +223,49 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent"
   ],
   "BreadcrumbsItem": [
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "ButtonGroup": [
+    "direction",
+    "divider",
     "icon",
     "startIcon",
     "avatar",
