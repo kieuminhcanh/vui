@@ -1,0 +1,9 @@
+@layer base {
+  [data-effect="ripple"] {
+    @apply effect-ripple;
+  }
+
+  [data-effect="click"] {
+    @apply effect-click;
+  }
+}

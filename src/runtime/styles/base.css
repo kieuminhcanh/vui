@@ -1,0 +1,9 @@
+@layer base {  
+  [ui-divider="x"] {
+    @apply divide-x divide-current/10;
+  }
+
+  [ui-divider="y"] {
+    @apply divide-y divide-current/10;
+  }
+}

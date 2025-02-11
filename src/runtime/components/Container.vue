@@ -1,13 +1,34 @@
 <template>
-  <div class="k-container">
+  <div class="container" v-bind="useVuiBind(props)">
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
+import type { BaseColor, BaseHeight, BaseVariant, BaseWidth } from '#vui/types'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
+export interface ContainerProps {
+  width?: BaseWidth
+  height?: BaseHeight
+  variant?: BaseVariant
+  color?: BaseColor
+}
+
+const props = withDefaults(defineProps<ContainerProps>(), useVuiDefaults('Container'))
 </script>
 
-<style lang="scss">
+<style>
+  @reference "../styles/index.css";
 
+  @layer base {
+    .container {
+      @apply p-4;
+
+      &[ui-width='full'] {
+        @apply min-w-full;
+      }
+
+    }
+  }
 </style>

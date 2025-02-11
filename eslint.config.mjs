@@ -1,53 +1,31 @@
 // @ts-check
-import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
+import withNuxt from './.nuxt/eslint.config.mjs'
 
 // Run `npx @eslint/config-inspector` to inspect the resolved config interactively
-export default createConfigForNuxt({
-  features: {
-    // Rules for module authors
-    tooling: true,
-    // Rules for formatting
-    stylistic: true,
-
+export default withNuxt({
+  rules: {
   },
-  dirs: {
-    src: [
-      './playground',
-      './src/runtime',
+}).override('nuxt/vue/rules', {
+  rules: {
+    'vue/multi-word-component-names': 'off',
+    'vue/max-attributes-per-line': ['error', {
+      singleline: {
+        max: 2,
+      },
+      multiline: {
+        max: 1,
+      },
+    }],
+  },
+}).override('nuxt/typescript/rules', {
+  rules: {
+    '@typescript-eslint/no-empty-object-type': 'off',
+    '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/ban-ts-comment': [
+      'error', {
+        'ts-expect-error': 'allow-with-description',
+        'ts-nocheck': 'allow-with-description',
+      },
     ],
   },
 })
-  .append({
-    rules: {
-      'vue/multi-word-component-names': 'off',
-      '@typescript-eslint/no-explicit-any': 'off',
-      'vue/max-attributes-per-line': ['error', {
-        singleline: {
-          max: 3,
-        },
-        multiline: {
-          max: 1,
-        },
-      }],
-      'vue/block-lang': ['error',
-        {
-          script: {
-            lang: 'ts',
-          },
-        },
-      ],
-    },
-  })
-  // .append({
-  //   files: ['**/*.vue'],
-  //   rules: {
-  //     '@stylistic/script-indent': 'off',
-  //     '@stylistic/indent': 'off',
-  //     'indent': 'off',
-  //     'vue/script-indent': ['off', 2, {
-  //       baseIndent: 1,
-  //       switchCase: 1,
-  //       ignores: [],
-  //     }],
-  //   },
-  // })

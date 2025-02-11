@@ -1,72 +1,118 @@
 <template>
   <component
-    :is="tag"
+    :is="to || href ? Link : 'button'"
+    class="button"
     :type="type"
-    class="k-button"
-    :disabled="props.loading || state.loading"
-    v-bind="{ ...events, to: to }"
-    :class="classes"
+    v-bind="useVuiBind(props, {
+      defaultProps: events,
+      ifProps: [
+        [active, { color: activeColor || color }],
+      ],
+    })"
   >
-    <!-- <div class="bg-red-100 aspect-square"> -->
-    <!-- <Icon v-if="prependIcon" :name="prependIcon" /> -->
-    <Icon
-      v-if="icon"
-      :name="icon"
-      class="shrink-0 size-6"
-    />
-    <!-- <Icon v-if="loading || state.loading" name="i-mdi-loading" class="animate-spin" /> -->
-    <!-- </div> -->
-    <div v-if="$slots.default || text">
-      <slot>
-        {{ text }}
-      </slot>
-    </div>
-    <Icon v-if="appendIcon" :name="appendIcon" />
+    <slot name="start">
+      <VAvatar
+        v-if="startIcon || avatar || icon"
+        v-bind="useVuiBindObject(iconProps, {
+          defaultProps: {
+            size,
+            src: startAvatar || avatar,
+            icon: loading ? iconLoading : startIcon || icon,
+          },
+        })"
+        :class="{ 'animate-spin': loading }"
+      />
+    </slot>
+    <slot>
+      <VBaseContent v-bind="{ title, subtitle, text }" />
+    </slot>
+    <slot name="end">
+      <VAvatar
+        v-if="endIcon || endAvatar"
+        v-bind="useVuiBindObject(iconProps, {
+          defaultProps: {
+            size,
+            src: endAvatar,
+            icon: endIcon,
+          },
+        })
+
+        "
+      />
+    </slot>
   </component>
 </template>
 
 <script lang="ts" setup>
-import { computed, reactive } from 'vue'
-import type { RouterLinkProps } from 'vue-router'
-import type { ButtonVariant } from '../types'
+import Link from '#vui/components/Link.vue'
+import type { BaseBoolean, BaseContentProps, BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, AvatarProps } from '#vui/types'
+import { useVuiBind, useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
 defineEmits(['click'])
 
-const { color = 'default', variant = 'solid', ...props } = defineProps<Partial<{
-  icon: string
-  appendIcon: string
-  prependIcon: string
-  loading: boolean
-  block: boolean
-  text: string
-  color: string
-  variant: ButtonVariant
-  to: string | RouterLinkProps
+export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
+  icon?: BaseIcon
+  startIcon?: BaseIcon
+  avatar?: string
+  startAvatar?: string
+  endIcon?: BaseIcon
+  endAvatar?: string
+  block?: BaseBoolean
+  effect?: BaseEffect
+  active?: boolean
+  iconLoading?: BaseIcon
+  activeColor?: BaseColor
+  iconProps?: AvatarProps
   onClick?: (event: MouseEvent) => unknown | Promise<unknown>
-}>>()
+}
 
-const tag = props.to ? 'router-link' : 'button'
-const type = props.to ? undefined : 'button'
+const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
 
-const state = reactive({
-  loading: false,
-})
+const loading = defineModel<boolean>('loading')
 
-const classes = computed(() => ({
-  [`color-${color}`]: color,
-  [`variant-${variant}`]: variant,
-  'w-full': props.block,
-}))
+const type = !props.to ? 'button' : undefined
 
 const events = {
-  onClick,
-}
-
-function onClick(event: MouseEvent) {
-  const callback = props.onClick?.(event)
-  if (callback instanceof Promise && 'then' in callback) {
-    state.loading = true
-    callback.finally(() => state.loading = false)
-  }
+  onClick: (event: MouseEvent) => {
+    const callback = props.onClick?.(event)
+    if (callback instanceof Promise && 'then' in callback) {
+      loading.value = true
+      callback.finally(() => loading.value = false)
+    }
+  },
 }
 </script>
+
+<style>
+  @reference "../styles/index.css";
+
+  @layer base {
+    .button {
+      @apply rounded-sm inline-flex space-x-1 items-center cursor-pointer select-none;
+
+      &[ui-size='xs'] {
+        @apply text-xs;
+      }
+
+      &[ui-size='sm'] {
+        @apply text-sm;
+      }
+
+      &[ui-size='md'] {
+        @apply text-base;
+      }
+
+      &[ui-size='lg'] {
+        @apply text-lg;
+      }
+
+      &[ui-size='xl'] {
+        @apply text-xl;
+      }
+
+      &[ui-size='2xl'] {
+        @apply text-2xl;
+      }
+    }
+  }
+</style>

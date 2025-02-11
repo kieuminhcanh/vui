@@ -1,11 +1,12 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   modules: [
+    '@nuxt/eslint',
     '../src/module',
-    '@nuxtjs/tailwindcss',
-    '@nuxt/icon',
   ],
   ssr: false,
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   app: {
     head: {
       link: [
@@ -13,23 +14,23 @@ export default defineNuxtConfig({
       ],
     },
   },
-  experimental: {
-    appManifest: true,
-  },
   compatibilityDate: '2024-12-07',
   vite: {
     css: {
       preprocessorOptions: {
-        sass: {
-          api: 'modern',
-        },
         scss: {
+          quietDeps: true,
           api: 'modern',
         },
       },
     },
+    plugins: [
+      tailwindcss(),
+    ],
   },
-  tailwindcss: {
-    configPath: '../tailwind.config',
+  eslint: {
+    config: {
+      stylistic: true,
+    },
   },
 })

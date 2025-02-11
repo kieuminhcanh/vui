@@ -1,0 +1,522 @@
+/* eslint-disable */
+// @ts-nocheck - This is a generated file. Do not modify this file manually.
+
+import { useVuiConfig } from "#vui/composables"
+
+import type { AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+
+export type VuiComponentName = keyof VuiComponents
+
+export interface VuiComponents {
+  Accordions: AccordionsProps
+  AccordionsItem: AccordionsItemProps
+  Alert: AlertProps
+  AppFooter: AppFooterProps
+  AppHeader: AppHeaderProps
+  AppIndecopy: AppIndecopyProps
+  App: AppProps
+  AppMain: AppMainProps
+  AvatarGroup: AvatarGroupProps
+  Avatar: AvatarProps
+  Badge: BadgeProps
+  BaseContent: BaseContentProps
+  BaseSlot: BaseSlotProps
+  BaseWrap: BaseWrapProps
+  Breadcrumbs: BreadcrumbsProps
+  BreadcrumbsItem: BreadcrumbsItemProps
+  Button: ButtonProps
+  Card: CardProps
+  Chip: ChipProps
+  Col: ColProps
+  Container: ContainerProps
+  Content: ContentProps
+  Dock: DockProps
+  Form: FormProps
+  Icon: IconProps
+  Image: ImageProps
+  Link: LinkProps
+  List: ListProps
+  ListItem: ListItemProps
+  Main: MainProps
+  Navbar: NavbarProps
+  Row: RowProps
+  Select: SelectProps
+  Sheet: SheetProps
+  Sidebar: SidebarProps
+  TransitionCollapse: TransitionCollapseProps
+  TransitionFade: TransitionFadeProps
+  TransitionSlide: TransitionSlideProps
+}
+
+export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> = {
+  "Accordions": [
+    "multiple",
+    "activeColor",
+    "divider",
+    "itemProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "AccordionsItem": [
+    "opened",
+    "expandIcon",
+    "collapseIcon",
+    "headerProps",
+    "contentProps",
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Alert": [
+    "icon",
+    "iconProps",
+    "iconClose",
+    "closeProps",
+    "closeable",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "AppFooter": [],
+  "AppHeader": [],
+  "AppIndecopy": [],
+  "App": [
+    "layout",
+    "height"
+  ],
+  "AppMain": [],
+  "AvatarGroup": [
+    "max",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "Avatar": [
+    "src",
+    "icon",
+    "alt",
+    "text",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "Badge": [
+    "closeable",
+    "iconClose",
+    "closeButtonProps",
+    "text",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "BaseContent": [
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "BaseSlot": [],
+  "BaseWrap": [],
+  "Breadcrumbs": [
+    "icon",
+    "items",
+    "itemProps",
+    "iconProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "BreadcrumbsItem": [
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Button": [
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Card": [
+    "selectorActiveColor",
+    "divider",
+    "headerProps",
+    "bodyProps",
+    "footerProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Chip": [],
+  "Col": [
+    "span",
+    "offset",
+    "order"
+  ],
+  "Container": [
+    "width",
+    "height",
+    "variant",
+    "color"
+  ],
+  "Content": [
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Dock": [
+    "position",
+    "order"
+  ],
+  "Form": [],
+  "Icon": [
+    "icon",
+    "loading",
+    "iconLoading",
+    "mode",
+    "color",
+    "flip",
+    "rotate",
+    "inline",
+    "height",
+    "width"
+  ],
+  "Image": [
+    "src",
+    "alt",
+    "iconLoadingProps"
+  ],
+  "Link": [
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom"
+  ],
+  "List": [
+    "itemProps",
+    "divider",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "ListItem": [
+    "expandIcon",
+    "collapseIcon",
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "iconProps",
+    "onClick",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text",
+    "title",
+    "subtitle",
+    "text"
+  ],
+  "Main": [],
+  "Navbar": [
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "Row": [
+    "dense",
+    "direction",
+    "wrap",
+    "align",
+    "justify",
+    "layout"
+  ],
+  "Select": [],
+  "Sheet": [
+    "divider",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "Sidebar": [
+    "location",
+    "duration",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent"
+  ],
+  "TransitionCollapse": [
+    "duration"
+  ],
+  "TransitionFade": [
+    "duration",
+    "mode",
+    "leaveAbsolute"
+  ],
+  "TransitionSlide": [
+    "location",
+    "duration"
+  ]
+}
+
+export const useVuiDefaults = <T extends keyof VuiComponents>(name: T): InferDefaults<LooseRequired<VuiComponents[T]>> => {
+  const { options } = useVuiConfig()
+
+  const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {})
+
+  return Object.entries(componentDefaults).reduce((acc, [key, value]) => {
+    if (COMPONENTS_KEYS[name].includes(key)) {
+      acc[key] = value
+    }
+    return acc
+  }, {} as InferDefaults<LooseRequired<VuiComponents[T]>>)
+}

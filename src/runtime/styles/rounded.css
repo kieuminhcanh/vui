@@ -1,0 +1,30 @@
+@layer base {
+  
+  [ui-rounded="none"] {
+    @apply rounded-none!;
+  }
+
+  [ui-rounded="sm"] {
+    @apply rounded-sm!;
+  }
+
+  [ui-rounded="md"] {
+    @apply rounded-md!;
+  }
+
+  [ui-rounded="lg"] {
+    @apply rounded-lg!;
+  }
+
+  [ui-rounded="xl"] {
+    @apply rounded-xl!;
+  }
+
+  [ui-rounded="2xl"] {
+    @apply rounded-2xl!;
+  }  
+
+  [ui-rounded="full"] {
+    @apply rounded-full!;
+  }
+}

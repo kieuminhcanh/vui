@@ -1,13 +1,13 @@
 <template>
   <div
-    class="k-card"
-    :class="{
-      [`w-${width}`]: width,
-      [`rounded${`-${rounded}`}`]: rounded,
-      ['divide-y']: divider,
-    }"
+    class="card"
+    v-bind="useVuiBind(props, { defaultProps: { colorContent: false }, omit: ['size'], ifProps: [[selectorActiveColor === 'all', { color, variant }]] })"
   >
-    <div v-if="$slots.header || title || subtitle" class="k-card-header" :class="ui?.header">
+    <div
+      v-if="$slots.header || title || subtitle"
+      class="card-header"
+      v-bind="useVuiBind(headerProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'header', { color, variant }]] })"
+    >
       <slot name="header">
         <h2 class="title">
           {{ title }}
@@ -17,43 +17,89 @@
         </span>
       </slot>
     </div>
-
-    <Transition name="expand-y">
-      <div
-        v-if="$slots.default"
-        class="k-card-body"
-        :class="ui?.body"
-      >
-        <slot />
-      </div>
-    </Transition>
-    <Transition name="expand-y">
-      <div
-        v-if="$slots.footer"
-        class="k-card-footer"
-        :class="ui?.footer"
-      >
-        <slot name="footer" />
-      </div>
-    </Transition>
+    <div
+      v-if="$slots.default"
+      class="card-body"
+      v-bind="useVuiBind(bodyProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'body', { color, variant }]] })"
+    >
+      <slot />
+    </div>
+    <div
+      v-if="$slots.footer"
+      class="card-footer"
+      v-bind="useVuiBind(footerProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'footer', { color, variant }]] })"
+    >
+      <slot name="footer" />
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-defineProps<{
-  title?: string
-  subtitle?: string
-  width?: string | number
-  rounded?: string
-  divider?: boolean
-  ui?: {
-    header?: string
-    body?: string
-    footer?: string
-  }
-}>()
+import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import type { BaseContentProps, BaseDivider, BaseProps } from '#vui/types'
+
+export interface CardProps extends BaseProps, BaseContentProps {
+  selectorActiveColor?: 'all' | 'header' | 'body' | 'footer'
+  divider?: BaseDivider
+  headerProps?: BaseProps
+  bodyProps?: BaseProps
+  footerProps?: BaseProps
+}
+
+const props = withDefaults(defineProps<CardProps>(), useVuiDefaults('Card'))
 </script>
 
-<style scoped>
+<style>
+  @reference "../styles/index.css";
 
+  @layer base {
+    .card {
+      .card-body {
+        @apply overflow-hidden;
+      }
+
+      &[ui-size='xs'] {
+        *:not(:empty) {
+          @apply px-2 py-1 text-xs;
+        }
+      }
+
+      &[ui-size='sm'] {
+        > :not(:empty) {
+          @apply px-3 py-1.5;
+        }
+      }
+
+      &[ui-size='md'] {
+        > :not(:empty) {
+          @apply px-4 py-2;
+        }
+      }
+
+      &[ui-size='lg'] {
+        > :not(:empty) {
+          @apply px-5 py-3;
+        }
+      }
+
+      &[ui-size='xl'] {
+        > :not(:empty) {
+          @apply px-6 py-4;
+        }
+      }
+
+      &[ui-size='2xl'] {
+        > :not(:empty) {
+          @apply px-8 py-5;
+        }
+      }
+
+      &[ui-size='3xl'] {
+        > :not(:empty) {
+          @apply px-10 py-6;
+        }
+      }
+    }
+
+  }
 </style>

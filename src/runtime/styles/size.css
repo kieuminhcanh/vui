@@ -1,0 +1,54 @@
+@layer base {
+  [ui-aspect="square"] {
+    @apply aspect-square;
+  }
+
+  [ui-aspect="video"] {
+    @apply aspect-video;
+  }
+
+  [ui-aspect="auto"] {
+    @apply aspect-auto;
+  }
+
+
+  [ui-size="xs"] {
+    @apply px-2 py-1;
+  }
+
+  [ui-size="sm"] {
+    @apply px-3 py-2;
+  }
+
+  [ui-size="md"] {
+    @apply px-4 py-2;
+  }
+
+  [ui-size="lg"] {
+    @apply px-5 py-3;
+  }
+
+  [ui-size="xl"] {
+    @apply px-6 py-4;
+  }
+
+  [ui-size="2xl"] {
+    @apply px-8 py-5;
+  }  
+
+  [ui-width="full"] {
+    @apply w-full;
+  }
+
+  [ui-width="screen"] {
+    @apply w-screen;
+  }
+
+  [ui-height="full"] {
+    @apply h-full;
+  }
+
+  [ui-height="screen"] {
+    @apply h-screen;
+  }
+}

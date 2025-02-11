@@ -1,13 +1,20 @@
 <template>
-  <div :id="id" v-on-click-outside="() => state.isOpen = false" class="relative inline-block">
-    <KButton block @click="state.isOpen = !state.isOpen">
+  <div
+    :id="id"
+    v-on-click-outside="() => state.isOpen = false"
+    class="relative inline-block"
+  >
+    <VButton
+      block
+      @click="state.isOpen = !state.isOpen"
+    >
       <template v-if="!selected">
         Open Menu
       </template>
       <template v-else>
         {{ itemTitle ? selected[itemTitle] : selected }}
       </template>
-    </KButton>
+    </VButton>
     <input
       v-model="selected"
       class="hidden"
@@ -21,10 +28,13 @@
     >
       <div
         v-if="state.isOpen"
-        class="absolute mt-1 bg-white text-gray-800 border border-gray-300 rounded-lg shadow-lg z-50 w-full max-h-[400px] overflow-y-auto overflow-x-hidden"
+        class="absolute mt-1 bg-white text-gray-800 border border-gray-300 shadow-lg z-50 w-full max-h-[400px] overflow-y-auto overflow-x-hidden"
       >
-        <template v-for="(item, index) in items" :key="`${id}-${index}`">
-          <KListItem
+        <template
+          v-for="(item, index) in items"
+          :key="`${id}-${index}`"
+        >
+          <VListItem
             :avatar="item.avatar"
             :icon="item.icon"
             :title="item.name"
@@ -40,7 +50,7 @@
 
 <script setup lang="ts">
 import { vOnClickOutside } from '@vueuse/components'
-import KListItem from './ListItem.vue'
+import KListItem from './List/Item.vue'
 
 const { items = [], itemValue, itemTitle } = defineProps<Partial<{
 
@@ -67,8 +77,8 @@ const selected = defineModel({
 })
 </script>
 
-<style lang="scss">
-  .k-select {
-    @apply cursor-pointer text-gray-800 bg-white border border-gray-300 rounded-lg shadow-sm px-3 py-1.5 focus:outline-none focus:ring focus:ring-blue-500;
-  }
+<style>
+  /* .k-select {
+    @apply cursor-pointer text-gray-800 bg-white border border-gray-300 shadow-sm px-3 py-1.5 focus:outline-none focus:ring focus:ring-blue-500;
+  } */
 </style>

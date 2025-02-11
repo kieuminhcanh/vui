@@ -1,64 +1,55 @@
 <template>
-  <KCard>
-    <KCard
-      v-for="variant in variants"
-      :key="variant"
-      :title="`Button ${variant}`"
-      :ui="{ body: 'flex flex-col gap-2' }"
-    >
-      <div class="flex gap-2 ">
-        <KButton
-          v-for="color in colors"
-          :key="color"
-          :color="color"
-          :text="color"
+  <template v-for="variant in variants" :key="variant">
+    <VContainer class="flex items-center justify-center space-x-1">
+      <template v-for="size in sizes" :key="size">
+        <VButton
+          icon="$calendar"
+          color="default"
+          :size="size"
           :variant="variant"
-          class="capitalize"
         />
-      </div>
-      <div class="flex gap-2">
-        <KButton
-          v-for="color in colors"
-          :key="color"
-          :color="color"
-          :text="color"
+      </template>
+    </VContainer>
+  </template>
+  <template v-for="variant in variants" :key="variant">
+    <VContainer class="flex items-center justify-center space-x-1">
+      <template v-for="size in sizes" :key="size">
+        <VButton
+          icon="$calendar"
+          color="default"
+          :size="size"
           :variant="variant"
-          prepend-icon="i-mdi-arrow-left"
-          class="capitalize"
+          text="Button"
         />
-      </div>
-      <div class="flex gap-2">
-        <KButton
-          v-for="color in colors"
-          :key="color"
-          :color="color"
-          :text="color"
-          :variant="variant"
-          append-icon="i-mdi-arrow-right"
-          class="capitalize"
-        />
-      </div>
-      <div class="flex gap-2">
-        <KButton
-          v-for="color in colors"
-          :key="color"
+      </template>
+    </VContainer>
+  </template>
+  <template v-for="variant in variants" :key="variant">
+    <VContainer class="flex items-center justify-center space-x-1">
+      <template v-for="color in colors" :key="color">
+        <VButton
+          icon="$calendar"
           :color="color"
           :variant="variant"
-          icon="i-mdi-arrow-right"
-          class="capitalize"
+          text="Button"
         />
-      </div>
-    </KCard>
-  </KCard>
+      </template>
+    </VContainer>
+  </template>
+  <template v-for="variant in variants" :key="variant">
+    <VContainer class="flex items-center justify-center space-x-1">
+      <template v-for="color in colors" :key="color">
+        <VButton
+          :avatar="src"
+          :color="color"
+          :variant="variant"
+          text="Button"
+        />
+      </template>
+    </VContainer>
+  </template>
 </template>
 
 <script lang="ts" setup>
-import type { ButtonVariant } from '@/types'
-
-const colors = ['default', 'primary', 'secondary', 'success', 'info', 'warning', 'error']
-const variants: Array<ButtonVariant> = ['text', 'solid', 'tonal', 'outlined']
+const { colors, sizes, src, variants } = useVuiTest()
 </script>
-
-<style lang="scss">
-
-</style>

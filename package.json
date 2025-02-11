@@ -22,33 +22,44 @@
     "dev": "nuxi dev playground",
     "dev:build": "nuxi build playground",
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
+    "docs": "vitepress dev docs",
     "release": "npm run lint && npm run test && npm run prepack && changelogen --release && npm publish && git push --follow-tags",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest watch",
-    "test:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit"
+    "test:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit",
+    "docs:dev": "vitepress dev docs",
+    "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
-    "@nuxt/kit": "^3.15.0"
+    "@nuxt/kit": "latest"
   },
   "devDependencies": {
-    "@nuxt/devtools": "^1.6.4",
-    "@nuxt/eslint-config": "^0.7.4",
-    "@nuxt/icon": "1.10.3",
-    "@nuxt/module-builder": "^0.8.4",
-    "@nuxt/schema": "^3.15.0",
-    "@nuxt/test-utils": "^3.15.1",
-    "@nuxtjs/tailwindcss": "6.12.2",
+    "@iconify/vue": "latest",
+    "@nuxt/content": "latest",
+    "@nuxt/devtools": "latest",
+    "@nuxt/eslint": "latest",
+    "@nuxt/icon": "latest",
+    "@nuxt/module-builder": "latest",
+    "@nuxt/schema": "latest",
+    "@nuxt/test-utils": "latest",
+    "@tailwindcss/cli": "latest",
+    "@tailwindcss/postcss": "latest",
+    "@tailwindcss/vite": "latest",
     "@types/node": "latest",
-    "@vueuse/components": "^12.2.0",
-    "@vueuse/nuxt": "^12.2.0",
-    "changelogen": "^0.5.7",
-    "eslint": "^9.17.0",
-    "nuxt": "^3.15.0",
-    "sass-embedded": "^1.83.0",
-    "typescript": "~5.7.2",
-    "vitest": "^2.1.8",
-    "vue-tsc": "^2.2.0"
+    "@vueuse/components": "latest",
+    "@vueuse/nuxt": "latest",
+    "changelogen": "latest",
+    "eslint": "latest",
+    "nuxi": "latest",
+    "nuxt": "latest",
+    "sass": "^1.84.0",
+    "tailwindcss": "latest",
+    "tsx": "^4.19.2",
+    "typescript": "latest",
+    "vitepress": "latest",
+    "vitest": "latest",
+    "vue-tsc": "latest"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "yarn@4.6.0"
 }

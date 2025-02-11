@@ -1,0 +1,30 @@
+/* Layer: Shadow  */
+@layer base {
+  [ui-shadow="none"] {
+    @apply shadow-none;
+  }
+
+  [ui-shadow="xs"] {
+    @apply shadow-xs;
+  }
+
+  [ui-shadow="sm"] {
+    @apply shadow-sm;
+  }
+
+  [ui-shadow="md"] {
+    @apply shadow-md;
+  }
+
+  [ui-shadow="lg"] {
+    @apply shadow-lg;
+  }
+
+  [ui-shadow="xl"] {
+    @apply shadow-xl;
+  }
+
+  [ui-shadow="2xl"] {
+    @apply shadow-2xl;
+  }
+}

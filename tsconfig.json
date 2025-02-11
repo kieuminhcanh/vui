@@ -1,8 +1,22 @@
 {
   "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "vite/client"
+    ],    
+    "plugins": [
+      {
+        "transform": "./src/scrips/vui.ts"
+      }
+    ]
+  },
   "exclude": [
-    "dist",
-    "node_modules",
     "playground",
-  ]
+    "docs"
+  ],
+  "vueCompilerOptions": {
+    "vitePressExtensions": [
+      ".md"
+    ],
+  },
 }

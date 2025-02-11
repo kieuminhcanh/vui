@@ -1,0 +1,134 @@
+import type { VuiComponents } from '#vui/types'
+
+/**
+ * module.ts defaults sẽ parse kiểu theo khai báo, nên cần phải export từ giá trị defaults.
+ */
+export type VuiDefaultsOptions = typeof defaults & Partial<VuiComponents>
+
+export const defaults: Partial<VuiComponents> = {
+  Base: {
+
+  },
+  App: {
+    layout: 'row',
+  },
+  Dock: {
+    order: 0,
+  },
+  Avatar: {
+    size: 'lg',
+    rounded: 'full',
+    variant: 'tonal',
+    aspect: 'square',
+  },
+  Image: {
+    iconLoadingProps: {
+      variant: 'tonal',
+      color: 'primary',
+    },
+  },
+  Alert: {
+    variant: 'tonal',
+    size: 'sm',
+    shadow: 'md',
+    color: 'default',
+    icon: '$info',
+    iconClose: '$close',
+    iconProps: {
+      size: 'md',
+    },
+    closeProps: {
+      variant: 'text',
+      aspect: 'square',
+      size: 'xs',
+    },
+  },
+  Badge: {
+    variant: 'tonal',
+    color: 'default',
+    size: 'xs',
+    rounded: 'sm',
+    iconClose: '$close',
+    closeButtonProps: {
+      variant: 'text',
+      size: 'none',
+      iconProps: {
+        size: 'none',
+      },
+    },
+  },
+  Button: {
+    hover: true,
+    size: 'md',
+    variant: 'solid',
+    color: 'default',
+    iconLoading: '$loading',
+    iconProps: {
+      variant: 'none',
+    },
+  },
+  Accordions: {
+    divider: 'y',
+    shadow: 'sm',
+    size: 'none',
+  },
+  AccordionsItem: {
+    opened: false,
+    variant: 'text',
+    size: 'sm',
+    rounded: 'none',
+    expandIcon: '$expand',
+    collapseIcon: '$collapse',
+    headerProps: {
+      variant: 'text',
+    },
+    contentProps: {
+      rounded: 'none',
+    },
+  },
+  Card: {
+    rounded: 'sm',
+    shadow: 'sm',
+    selectorActiveColor: 'all',
+    divider: 'y',
+    variant: 'tonal',
+  },
+  Breadcrumbs: {
+    icon: '$next',
+    variant: 'text',
+    size: 'xl',
+    items: [],
+  },
+  BreadcrumbsItem: {
+
+  },
+  List: {
+    variant: 'text',
+    color: 'none',
+  },
+  ListItem: {
+    variant: 'text',
+    color: 'none',
+    shadow: 'none',
+    rounded: 'none',
+    hover: true,
+    size: 'sm',
+    expandIcon: '$expand',
+    collapseIcon: '$collapse',
+  },
+  Icon: {
+    iconLoading: '$loading',
+  },
+  Navbar: {
+    shadow: 'md',
+    size: 'sm',
+    variant: 'solid',
+  },
+  Row: {
+    layout: 'flex',
+  },
+  Sidebar: {
+    location: 'left',
+
+  },
+}
