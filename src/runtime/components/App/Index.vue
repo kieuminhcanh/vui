@@ -1,22 +1,24 @@
 <template>
-  <div v-bind="useVuiBind(props)" class="app" :style="gridStyle">
+  <div
+    v-bind="useVuiBind(props)"
+    class="app"
+    :style="[gridStyle, gridTemplate]"
+  >
     <VMain>
       <slot />
     </VMain>
   </div>
 </template>
 
-
 <script lang="ts" setup>
-import { computed} from 'vue'
-import { useAppLayout, useVuiBind, useVuiDefaults, VUI_APP_LAYOUT_ITEMS } from '#vui/composables'
+import { computed, onUnmounted } from 'vue'
+
+import { useAppLayout, useVuiBind, useVuiDefaults } from '#vui/composables'
 import type { AppLayoutItem } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
-import { onUnmounted } from 'vue'
 
 export interface AppProps {
-  layout?: 'row' | 'column' | 'custom'
   height?: BaseHeight
 }
 
@@ -33,7 +35,17 @@ interface LayoutItem {
   cols: number
 }
 
-const layout = computed<LayoutItem>(() => {
+interface LayoutGridItem extends LayoutItem {
+  gridRows: string[][]
+  gridCols: string[]
+}
+
+interface GridTemplate {
+  gridTemplateRows: string
+  gridTemplateColumns: string
+}
+
+const layoutComputed = computed<LayoutGridItem>(() => {
   const top = getPositionItem('top')
   const left = getPositionItem('left')
   const right = getPositionItem('right')
@@ -41,35 +53,30 @@ const layout = computed<LayoutItem>(() => {
 
   const rows = [top, bottom].map(item => item.length).reduce((a, b) => a + b, 0)
   const cols = [left, right].map(item => item.length).reduce((a, b) => a + b, 0)
-  return { rows, cols, top, right, bottom, left }
-})
 
-interface GridTemplate {
-  gridRows: string[][]
-  gridCols: string[]
-  gridRowsTemplate: string[]
-  gridColsTemplate: string[]
-}
-const gridTemplate = computed<GridTemplate>(() => {
-  const { rows, cols, top, left, right, bottom } = layout.value
-  const gridRows = getGridRows(layout.value)
+  const gridRows = getGridRows({ rows, cols, top, left, right, bottom })
   const gridCols = getGridCols(cols, left)
 
-  const gridRowsTemplate = gridRows.map((_, row) => top.length > row || bottom.length > (rows - row) ? 'auto' : '1fr')
-  const gridColsTemplate = gridCols.map((_, col) => col === left.length ? '1fr' : 'auto')
-  return { gridRows, gridCols, gridRowsTemplate, gridColsTemplate }
+  return { rows, cols, top, right, bottom, left, gridRows, gridCols }
 })
 
-const gridStyle = computed(() => {
+const gridTemplate = computed<GridTemplate>(() => {
+  const { gridRows, gridCols, top, bottom, left, rows } = layoutComputed.value
+  const gridTemplateColumns = gridCols.map((_, col) => col === left.length ? '1fr' : 'auto').join(' ')
+  const gridTemplateRows = gridRows.map((_, row) => top.length > row || bottom.length > (rows - row) ? 'auto' : '1fr').join(' ')
+
   return {
-    grid: convertToGridStyle(gridTemplate.value)
+    gridTemplateRows,
+    gridTemplateColumns,
   }
 })
 
-function convertToGridStyle({ gridRows, gridRowsTemplate, gridColsTemplate }: GridTemplate) {
-  return gridRows.map((row, index) => JSON.stringify(row.join(' ')).concat(' ').concat(gridRowsTemplate[index]))
-    .join(' ').concat(' / ').concat(gridColsTemplate.join(' '))
-}
+const gridStyle = computed(() => {
+  const { gridRows } = layoutComputed.value
+  return {
+    grid: gridRows.map(row => JSON.stringify(row.join(' '))).join(' '),
+  }
+})
 
 function getGridRows({ rows, cols, top, left, right, bottom }: LayoutItem) {
   return Array.from({ length: rows + 1 })
@@ -95,10 +102,16 @@ function getGridRows({ rows, cols, top, left, right, bottom }: LayoutItem) {
             return right[cols - col].id
           }
           else {
-            if (left[col] && Number(left[col].order) < 0) {
+            if (left[col]) {
+              if (bottom[rows - row] && col - bottom[rows - row].order >= left.length) {
+                return bottom[rows - row].id
+              }
               return left[col].id
             }
-            else if (right[cols - col] && Number(right[cols - col].order) < 0) {
+            else if (right[cols - col]) {
+              if (col + (bottom[rows - row].order) <= right.length) {
+                return bottom[rows - row].id
+              }
               return right[cols - col].id
             }
             return bottom[rows - row].id
@@ -115,7 +128,7 @@ function getGridCols(cols: number, left: AppLayoutItem[]) {
     return 'auto'
   })
 }
-123
+
 function getPositionItem(position: string) {
   return items.value.filter(item => item.position === position).sort((a, b) => a.order - b.order)
 }

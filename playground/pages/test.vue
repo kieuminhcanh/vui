@@ -40,17 +40,17 @@
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom">
-      <VNavbar>This is bottom bar {{ state.bottom }}</VNavbar>
+    <VDock position="bottom" :order="state.bottom1">
+      <VNavbar>This is bottom bar {{ state.bottom1 }}</VNavbar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom">
-      <VNavbar>This is bottom bar {{ state.bottom }}</VNavbar>
+    <VDock position="bottom" :order="state.bottom2">
+      <VNavbar>This is bottom bar {{ state.bottom2 }}</VNavbar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom">
-      <VNavbar>This is bottom bar {{ state.bottom }}</VNavbar>
+    <VDock position="bottom" :order="state.bottom3">
+      <VNavbar>This is bottom bar {{ state.bottom3 }}</VNavbar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom">
-      <VNavbar>This is bottom bar {{ state.bottom }}</VNavbar>
+    <VDock position="bottom" :order="state.bottom4">
+      <VNavbar>This is bottom bar {{ state.bottom4 }}</VNavbar>
     </VDock>
     <VContainer>
       <VButton @click="state.left1--">
@@ -93,7 +93,39 @@
       </VButton>
     </VContainer>
     <VContainer>
-      <VSheet size="lg" variant="tonal" color="primary">Hello</VSheet>
+      <VButton @click="state.bottom1--">
+        Bottom1--
+      </VButton>
+      <VButton @click="state.bottom1++">
+        Bottom1++
+      </VButton>
+      <VButton @click="state.bottom2--">
+        Bottom2--
+      </VButton>
+      <VButton @click="state.bottom2++">
+        Bottom2++
+      </VButton>
+      <VButton @click="state.bottom3--">
+        Bottom3--
+      </VButton>
+      <VButton @click="state.bottom3++">
+        Bottom3++
+      </VButton>
+      <VButton @click="state.bottom4--">
+        Bottom4--
+      </VButton>
+      <VButton @click="state.bottom4++">
+        Bottom4++
+      </VButton>
+    </VContainer>
+    <VContainer>
+      <VSheet
+        size="lg"
+        variant="tonal"
+        color="primary"
+      >
+        Hello
+      </VSheet>
     </VContainer>
   </VApp>
 </template>
@@ -111,7 +143,10 @@ const state = reactive({
   right1: -1,
   right2: -2,
   right3: -3,
-  bottom: 0,
+  bottom1: -1,
+  bottom2: 0,
+  bottom3: 0,
+  bottom4: 0,
 })
 </script>
 

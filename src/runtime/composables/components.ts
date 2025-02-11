@@ -142,7 +142,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "AppHeader": [],
   "AppIndecopy": [],
   "App": [
-    "layout",
     "height"
   ],
   "AppMain": [],
