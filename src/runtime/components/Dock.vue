@@ -1,15 +1,19 @@
 <template>
   <Teleport defer to=".app">
-    <div v-bind="useVuiBind(props)" :id="`${position}-${id}`" class="dock" :style="{ gridArea: `${position}-${id}` }">
+    <div
+      v-bind="useVuiBind(props)"
+      :id="`${position}-${id}`"
+      class="dock"
+      :style="{ gridArea: `${position}-${id}` }"
+    >
       <slot />
     </div>
   </Teleport>
 </template>
 
 <script lang="ts" setup>
-import { useId, watch, onMounted } from 'vue'
+import { useId, watch } from 'vue'
 import { useVuiBind, useVuiDefaults, useAppLayout } from '#vui/composables'
-import { onUnmounted } from 'vue'
 
 export interface DockProps {
   position?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end'
@@ -24,28 +28,11 @@ export interface Item {
   order: number
   id: string
 }
-const { addLayoutItem, updateLayoutItem, removeLayoutItem } = useAppLayout()
+const { updateLayoutItem } = useAppLayout()
 
 watch(() => props.order, () => {
-  updateLayoutItem(`${props.position}-${id}`, {
-    position: props.position,
-    order: props.order,
-    id: `${props.position}-${id}`,
-  })
+  updateLayoutItem()
 })
-
-onMounted(() => {
-  if (addLayoutItem) {
-    addLayoutItem({
-      position: props.position,
-      order: props.order,
-      id: `${props.position}-${id}`,
-    })
-  }
-})
-
-
-
 </script>
 
 <style>

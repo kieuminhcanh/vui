@@ -1,6 +1,7 @@
 <template>
   <div
     v-bind="useVuiBind(props)"
+    ref="app"
     class="app"
     :style="[gridStyle, gridTemplate]"
   >
@@ -11,12 +12,13 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onUnmounted } from 'vue'
+import { computed, provide, useTemplateRef, ref } from 'vue'
 
-import { useAppLayout, useVuiBind, useVuiDefaults } from '#vui/composables'
-import type { AppLayoutItem } from '#vui/composables'
+import { useVuiBind, useVuiDefaults, VUI_APP_LAYOUT } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
+
+import type { AppLayoutItem } from '~/dist/runtime/composables'
 
 export interface AppProps {
   height?: BaseHeight
@@ -24,7 +26,42 @@ export interface AppProps {
 
 const props = withDefaults(defineProps<AppProps>(), useVuiDefaults('App'))
 
-const { items, clearLayoutItems } = useAppLayout()
+const app = useTemplateRef('app')
+
+const count = ref(0)
+
+const items = computed<AppLayoutItem[]>(() => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+  count.value
+  return Array.from(app.value?.children || []).map((child: Element) => ({
+    position: child.getAttribute('ui-position') as string,
+    order: Number(child.getAttribute('order') || '0') as number,
+    id: child.id as string,
+  }))
+})
+
+const updateLayoutItem = () => {
+  count.value++
+  // const index = items.value.findIndex(item => item.id === id)
+  // if (index !== -1) {
+  //   items.value[index] = item
+  // }
+}
+
+const removeLayoutItem = (id: string) => {
+  const node = Array.from(app.value?.children || []).find((child: Element) => child.id === id)
+  if (node) {
+    app.value?.removeChild(node)
+  }
+}
+
+const clearLayoutItems = () => {}
+
+provide(VUI_APP_LAYOUT, {
+  updateLayoutItem,
+  removeLayoutItem,
+  clearLayoutItems,
+})
 
 interface LayoutItem {
   top: AppLayoutItem[]
@@ -132,8 +169,6 @@ function getGridCols(cols: number, left: AppLayoutItem[]) {
 function getPositionItem(position: string) {
   return items.value.filter(item => item.position === position).sort((a, b) => a.order - b.order)
 }
-
-onUnmounted(() => clearLayoutItems())
 </script>
 
 <style>

@@ -1,13 +1,28 @@
 import type { InjectionKey } from 'vue'
 import { inject, useSlots } from 'vue'
 import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
-import type { VuiOptions, VuiState, BaseKeys, VuiComponentName, VuiComponents, VuiComponentDefaults } from '#vui/types'
+import type { VuiOptions, VuiState, BaseKeys } from '#vui/types'
 import { useAppConfig } from '#app'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
 export const VUI_UI_KEYS: BaseKeys = ['rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position']
 export const VUI_UI_IGNORE_KEYS = ['iconLoading']
+export const VUI_APP_LAYOUT: InjectionKey<AppLayout> = Symbol('app:AppLayout')
+
+export interface AppLayout {
+  updateLayoutItem: () => void
+  removeLayoutItem: (id: string) => void
+  clearLayoutItems: () => void
+}
+
+export interface AppLayoutItem {
+  position: string
+  order: number
+  id: string
+}
+
+export const useAppLayout = () => inject(VUI_APP_LAYOUT, {} as AppLayout)
 export const useVui = () => inject(VUI_APP)
 
 export const useVuiConfig = () => {
