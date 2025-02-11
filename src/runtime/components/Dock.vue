@@ -1,14 +1,22 @@
 <template>
-  <Teleport defer :to="to">
-    <div class="dock" v-bind="useVuiBind(props)">
-      <slot />
-    </div>
+  <Teleport defer to=".app">
+    <VTransitionFade mode="default" duration="500">
+      <div
+        v-bind="useVuiBind(props)"
+        :id="`${position}-${id}`"
+        :key="`${position}-${order}`"
+        class="dock"
+        :style="{ gridArea: `${position}-${id}` }"
+      >
+        <slot />
+      </div>
+    </VTransitionFade>
   </Teleport>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import { useId, watch, onMounted } from 'vue'
+import { useVuiBind, useVuiDefaults, useAppLayoutEvents } from '#vui/composables'
 
 export interface DockProps {
   position?: 'top' | 'bottom' | 'left' | 'right' | 'start' | 'end'
@@ -16,21 +24,32 @@ export interface DockProps {
 }
 
 const props = withDefaults(defineProps<DockProps>(), useVuiDefaults('Dock'))
+const id = useId()
 
-const to = computed(() => {
-  switch (props.position) {
-    case 'top':
-    case 'bottom':
-    case 'left':
-    case 'right':
-    case 'start':
-    case 'end':
-      return props.order < 0 ? '.app' : '.app-main'
-    default:
-      return '.app'
+export interface Item {
+  position: 'top' | 'bottom' | 'left' | 'right'
+  order: number
+  id: string
+}
+const { addLayoutItem, updateLayoutItem } = useAppLayoutEvents()
+
+watch(() => props.order, () => {
+  updateLayoutItem(`${props.position}-${id}`, {
+    position: props.position,
+    order: props.order,
+    id: `${props.position}-${id}`,
+  })
+})
+
+onMounted(() => {
+  if (addLayoutItem) {
+    addLayoutItem({
+      position: props.position,
+      order: props.order,
+      id: `${props.position}-${id}`,
+    })
   }
 })
-console.log(props)
 </script>
 
 <style>
@@ -38,24 +57,7 @@ console.log(props)
 
   @layer base {
     .dock {
-      @apply flex flex-col;
-      order: v-bind('props.order');
 
-      &[ui-position="top"] {
-          @apply w-full order-first;
-        }
-
-        &[ui-position="left"] {
-          @apply inline-flex order-first;
-        }
-
-        &[ui-position="right"] {
-          @apply inline-flex order-last;
-        }
-
-        &[ui-position="bottom"] {
-          @apply w-full shrink order-last;
-        }
     }
   }
 </style>

@@ -21,6 +21,8 @@ const props = defineProps<MainProps>()
   @reference "../styles/index.css";
 
   @layer base {
-    main {}
+    .main {
+      grid-area: main;
+    }
   }
 </style>

@@ -6,12 +6,22 @@ import { useAppConfig } from '#app'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
-
 export const VUI_UI_KEYS: BaseKeys = ['rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position']
-export const VUI_UI_IGNORE_KEYS = ['iconLoading']
-export const useVui = () => {
-  return inject(VUI_APP)
+
+export interface AppLayoutItem {
+  position: string
+  order: number
+  id: string
 }
+
+interface AppLayoutEvents {
+  addLayoutItem: (item: AppLayoutItem) => void
+  updateLayoutItem: (id: string, item: AppLayoutItem) => void
+}
+export const VUI_APP_LAYOUT_ITEMS: InjectionKey<AppLayoutEvents> = Symbol('app:AppLayoutItems')
+export const VUI_UI_IGNORE_KEYS = ['iconLoading']
+export const useVui = () => inject(VUI_APP)
+export const useAppLayoutEvents = () => inject(VUI_APP_LAYOUT_ITEMS, {} as AppLayoutEvents)
 
 export const useVuiConfig = () => {
   // Use in dev mode
