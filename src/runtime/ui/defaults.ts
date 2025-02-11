@@ -10,7 +10,6 @@ export const defaults: Partial<VuiComponents> = {
 
   },
   App: {
-    layout: 'row',
   },
   Dock: {
     order: 0,
@@ -56,6 +55,9 @@ export const defaults: Partial<VuiComponents> = {
         size: 'none',
       },
     },
+  },
+  ButtonGroup: {
+    hover: true,
   },
   Button: {
     hover: true,

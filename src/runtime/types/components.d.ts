@@ -2,14 +2,13 @@
  * This is generated file. Do not modify this file manually.
  */
 // @ts-expect-error This is a placeholder for the VuiComponents type
-import type { AlertProps, BadgeProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps, ListProps, ListItemProps, BreadcrumbsProps, BreadcrumbsItemProps, BaseContentProps, BaseSlotProps, BaseWrapProps, AvatarGroupProps, AvatarProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AccordionsProps, AccordionsItemProps, BaseProps } from './index'
+import type { AlertProps, BadgeProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps, ListProps, ListItemProps, ButtonGroupProps, ButtonProps, BreadcrumbsProps, BreadcrumbsItemProps, BaseContentProps, BaseSlotProps, BaseWrapProps, AvatarGroupProps, AvatarProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AccordionsProps, AccordionsItemProps, BaseProps } from './index'
 
 export type VuiComponentName = keyof VuiComponents
 
 export interface VuiComponents {
   Alert: AlertProps
   Badge: BadgeProps
-  Button: ButtonProps
   Card: CardProps
   Chip: ChipProps
   Col: ColProps
@@ -31,6 +30,8 @@ export interface VuiComponents {
   TransitionSlide: TransitionSlideProps
   List: ListProps
   ListItem: ListItemProps
+  ButtonGroup: ButtonGroupProps
+  Button: ButtonProps
   Breadcrumbs: BreadcrumbsProps
   BreadcrumbsItem: BreadcrumbsItemProps
   BaseContent: BaseContentProps
