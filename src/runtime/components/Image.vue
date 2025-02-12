@@ -48,7 +48,7 @@ function onChange(el: any) {
       @apply grid relative;
 
       >img {
-        @apply w-full h-auto;
+        @apply w-full object-contain;
       }
 
       >.avatar {

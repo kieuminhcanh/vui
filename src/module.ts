@@ -1,4 +1,4 @@
-import { writeFileSync, readFileSync, promises } from 'fs'
+import { writeFileSync, readFileSync } from 'fs'
 import { addComponentsDir, addImportsDir, addPlugin, addTemplate, createResolver, defineNuxtModule } from '@nuxt/kit'
 import { iconAliases } from './runtime/utils/icons'
 import { defaults } from './runtime/ui/defaults'
@@ -33,7 +33,7 @@ export default defineNuxtModule<VuiOptions>({
     ])
 
     addTemplate({
-      filename: 'vui.config.ts',
+      filename: 'vui.components.ts',
       getContents: async ({ app }) => {
         const templateContent = readFileSync(resolve(root, 'utils', 'templates', 'components.ts'), 'utf-8')
         const components = app.components.filter(component => component.filePath.startsWith(root))
@@ -52,26 +52,26 @@ export default defineNuxtModule<VuiOptions>({
       },
     })
 
-    _nuxt.hook('prepare:types', async () => {
-      const filePath = resolve(root, 'types', 'components.d.ts')
-      try {
-        const files = await promises.readdir(resolve(root, 'components'), { recursive: true })
-        const components = files.filter(file => file.endsWith('.vue'))
-          .map(file => file.replace('\\Index', '').replace('.vue', '').replace('\\', ''))
-          .concat('Base')
-          .reduce((items, name: string) => ({ ...items, [name]: `${name}Props` }), {} as Record<string, any>)
+    // _nuxt.hook('prepare:types', async () => {
+    //   const filePath = resolve(root, 'types', 'components.d.ts')
+    //   try {
+    //     const files = await promises.readdir(resolve(root, 'components'), { recursive: true })
+    //     const components = files.filter(file => file.endsWith('.vue'))
+    //       .map(file => file.replace('\\Index', '').replace('.vue', '').replace('\\', ''))
+    //       .concat('Base')
+    //       .reduce((items, name: string) => ({ ...items, [name]: `${name}Props` }), {} as Record<string, any>)
 
-        const baseContent = readFileSync(resolve(root, 'ui', 'templates', 'components.d.ts'), 'utf-8')
-        const importsContent = Object.values(components).join(', ')
-        const componentsContent = JSON.stringify(components, null, 2).replaceAll('"', '').replaceAll(',', '')
+    //     const baseContent = readFileSync(resolve(root, 'ui', 'templates', 'components.d.ts'), 'utf-8')
+    //     const importsContent = Object.values(components).join(', ')
+    //     const componentsContent = JSON.stringify(components, null, 2).replaceAll('"', '').replaceAll(',', '')
 
-        writeFileSync(filePath, baseContent.replace('/** IMPORTS */', importsContent).replace('{ /** CONTENT */ }', componentsContent))
-        console.log(`Components generated: ${filePath}:`)
-      }
-      catch (error) {
-        console.error(`Error when trying to generate components types: ${filePath}:`, error)
-      }
-    })
+    //     writeFileSync(filePath, baseContent.replace('/** IMPORTS */', importsContent).replace('{ /** CONTENT */ }', componentsContent))
+    //     console.log(`Components generated: ${filePath}:`)
+    //   }
+    //   catch (error) {
+    //     console.error(`Error when trying to generate components types: ${filePath}:`, error)
+    //   }
+    // })
     addPlugin(resolve(root, 'plugin'))
   },
 })

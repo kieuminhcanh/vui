@@ -18,7 +18,6 @@ declare module 'nuxt/schema' {
 
 // #region Export all base types
 export * from './base'
-export * from './components'
 // #endregion
 
 // #region Export all base types

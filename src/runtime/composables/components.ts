@@ -3,11 +3,14 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, ContentProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
-export interface VuiComponents {
+interface BaseComponent{
+  Base: BaseProps
+}
+export interface VuiComponents extends BaseComponent {
   Accordions: AccordionsProps
   AccordionsItem: AccordionsItemProps
   Alert: AlertProps
@@ -350,6 +353,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "Card": [
     "selectorActiveColor",
     "divider",
+    "mediaProps",
     "headerProps",
     "bodyProps",
     "footerProps",
@@ -367,7 +371,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent",
     "title",
     "subtitle",
-    "text"
+    "text",
+    "src",
+    "alt",
+    "iconLoadingProps"
   ],
   "Chip": [],
   "Col": [
@@ -551,7 +558,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ]
 }
 
-export const useVuiDefaults = <T extends keyof VuiComponents>(name: T): InferDefaults<LooseRequired<VuiComponents[T]>> => {
+export const useVuiDefaults = <T extends keyof VuiComponents>(name: T): InferDefaults<VuiComponents[T]> => {
   const { options } = useVuiConfig()
 
   const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {})
@@ -561,5 +568,5 @@ export const useVuiDefaults = <T extends keyof VuiComponents>(name: T): InferDef
       acc[key] = value
     }
     return acc
-  }, {} as InferDefaults<LooseRequired<VuiComponents[T]>>)
+  }, {} as InferDefaults<VuiComponents[T]>)
 }

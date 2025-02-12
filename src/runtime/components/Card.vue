@@ -1,7 +1,7 @@
 <template>
   <div
     class="card"
-    v-bind="useVuiBind(props, { defaultProps: { colorContent: false }, omit: ['size'], ifProps: [[selectorActiveColor === 'all', { color, variant }]] })"
+    v-bind="useVuiBind(props, { defaultProps: { colorContent: false, shadow }, omit: ['size'], ifProps: [[selectorActiveColor === 'all', { color, variant }]] })"
   >
     <div
       v-if="$slots.header || title || subtitle"
@@ -18,11 +18,23 @@
       </slot>
     </div>
     <div
-      v-if="$slots.default"
+      v-if="$slots.media || src"
+      class="card-media"
+    >
+      <slot name="media">
+        <VImage
+          :src="src"
+          :alt="alt"
+          v-bind="useVuiBind(mediaProps)"
+        />
+      </slot>
+    </div>
+    <div
+      v-if="$slots.default || text"
       class="card-body"
       v-bind="useVuiBind(bodyProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'body', { color, variant }]] })"
     >
-      <slot />
+      <slot>{{ text }}</slot>
     </div>
     <div
       v-if="$slots.footer"
@@ -36,11 +48,12 @@
 
 <script lang="ts" setup>
 import { useVuiDefaults, useVuiBind } from '#vui/composables'
-import type { BaseContentProps, BaseDivider, BaseProps } from '#vui/types'
+import type { BaseContentProps, BaseDivider, BaseProps, ImageProps } from '#vui/types'
 
-export interface CardProps extends BaseProps, BaseContentProps {
+export interface CardProps extends BaseProps, BaseContentProps, ImageProps {
   selectorActiveColor?: 'all' | 'header' | 'body' | 'footer'
   divider?: BaseDivider
+  mediaProps?: ImageProps
   headerProps?: BaseProps
   bodyProps?: BaseProps
   footerProps?: BaseProps

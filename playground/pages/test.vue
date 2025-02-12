@@ -2,25 +2,17 @@
 <template>
   <VApp height="screen">
     <VContainer>
-      <VButtonGroup
-        variant="tonal"
-        color="primary"
-        divider="x"
+      <VCard
+        title="Noteworthy technology acquisitions 2021"
+        text="Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order."
+        src="https://picsum.photos/300/200"
       >
-        <VButton>Button 1</VButton>
-        <VButton>Button 2</VButton>
-        <VButton>Button 3</VButton>
-      </VButtonGroup>
-      <VButtonGroup
-        variant="tonal"
-        color="primary"
-        direction="vertical"
-        divider="y"
-      >
-        <VButton>Button 1</VButton>
-        <VButton>Button 2</VButton>
-        <VButton>Button 3</VButton>
-      </VButtonGroup>
+        <template #footer>
+          <VButton color="primary">
+            Go somewhere
+          </VButton>
+        </template>
+      </VCard>
     </VContainer>
   </VApp>
 </template>

@@ -1,4 +1,4 @@
-import type { VuiComponents } from '#vui/types'
+import type { VuiComponents } from '#vui/composables'
 
 /**
  * module.ts defaults sẽ parse kiểu theo khai báo, nên cần phải export từ giá trị defaults.
@@ -7,7 +7,7 @@ export type VuiDefaultsOptions = typeof defaults & Partial<VuiComponents>
 
 export const defaults: Partial<VuiComponents> = {
   Base: {
-
+    size: 'md',
   },
   App: {
   },
