@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<NavbarProps>(), useVuiDefaults('Navbar'))
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .navbar {

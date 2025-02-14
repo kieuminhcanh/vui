@@ -44,7 +44,7 @@
 </template>
 
 <script lang="ts" setup>
-import Link from '#vui/components/Link.vue'
+import Link from '#vui/components/Link/Index.vue'
 import type { BaseBoolean, BaseContentProps, BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, AvatarProps } from '#vui/types'
 import { useVuiBind, useVuiBindObject, useVuiDefaults } from '#vui/composables'
 

@@ -30,5 +30,5 @@ const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
 </script>
 
 <style>
-  @reference '../styles/index.css';
+  @reference "../../styles/index.css";
 </style>

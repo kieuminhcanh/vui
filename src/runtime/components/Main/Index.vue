@@ -11,6 +11,7 @@
 
 <script lang="ts" setup>
 import type { BaseProps } from '#vui/types'
+import { useVuiBind } from '#vui/composables'
 
 export interface MainProps extends Partial<Pick<BaseProps, 'width' | 'height'>> {}
 
@@ -18,7 +19,7 @@ const props = defineProps<MainProps>()
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .main {

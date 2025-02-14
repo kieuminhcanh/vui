@@ -20,48 +20,42 @@ declare module 'nuxt/schema' {
 export * from './base'
 // #endregion
 
-// #region Export all base types
+// #region Export all components
 
-// #endregion
-
-// #region Export all group components
-
+export * from '../components/Accordions/Index.vue'
+export * from '../components/Accordions/Item.vue'
+export * from '../components/Alert/Index.vue'
 export * from '../components/App/Index.vue'
 export * from '../components/App/Header.vue'
 export * from '../components/App/Main.vue'
 export * from '../components/App/Footer.vue'
-
-export * from '../components/Accordions/Index.vue'
-export * from '../components/Accordions/Item.vue'
 export * from '../components/Avatar/Index.vue'
 export * from '../components/Avatar/Group.vue'
+export * from '../components/Badge/Index.vue'
 export * from '../components/Base/Content.vue'
+export * from '../components/Base/Slot.vue'
+export * from '../components/Base/Wrap.vue'
 export * from '../components/Breadcrumbs/Index.vue'
 export * from '../components/Breadcrumbs/Item.vue'
-export * from '../components/List/Index.vue'
-export * from '../components/List/Item.vue'
-export * from '../components/Transition/Collapse.vue'
-export * from '../components/Transition/Slide.vue'
-// #endregion
-
-// #region Export all single components
-export * from '../components/Alert.vue'
-export * from '../components/Badge.vue'
 export * from '../components/Button/Index.vue'
 export * from '../components/Button/Group.vue'
-export * from '../components/Card.vue'
-export * from '../components/Chip.vue'
-export * from '../components/Col.vue'
-export * from '../components/Container.vue'
-export * from '../components/Content.vue'
-export * from '../components/Form.vue'
-export * from '../components/Icon.vue'
-export * from '../components/Image.vue'
-export * from '../components/Link.vue'
-export * from '../components/Main.vue'
-export * from '../components/Navbar.vue'
-export * from '../components/Row.vue'
-export * from '../components/Select.vue'
-export * from '../components/Sheet.vue'
-export * from '../components/Sidebar.vue'
+export * from '../components/Card/Index.vue'
+export * from '../components/Chip/Index.vue'
+export * from '../components/Col/Index.vue'
+export * from '../components/Container/Index.vue'
+export * from '../components/Dock/Index.vue'
+export * from '../components/Form/Index.vue'
+export * from '../components/Icon/Index.vue'
+export * from '../components/Image/Index.vue'
+export * from '../components/Link/Index.vue'
+export * from '../components/List/Index.vue'
+export * from '../components/List/Item.vue'
+export * from '../components/Main/Index.vue'
+export * from '../components/Navbar/Index.vue'
+export * from '../components/Row/Index.vue'
+export * from '../components/Select/Index.vue'
+export * from '../components/Sheet/Index.vue'
+export * from '../components/Sidebar/Index.vue'
+export * from '../components/Transition/Collapse.vue'
+export * from '../components/Transition/Slide.vue'
 // #endregion

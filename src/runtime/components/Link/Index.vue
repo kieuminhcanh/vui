@@ -6,6 +6,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useVuiDefaults } from '#vui/composables'
 
 export interface LinkProps {
   to?: any
@@ -26,7 +27,7 @@ const isExternal = computed(() => props.href || (typeof props.to === 'string' &&
 </script>
 
 <style>
-@reference "../styles/index.css";
+@reference "../../styles/index.css";
 
 @layer base {
   a{

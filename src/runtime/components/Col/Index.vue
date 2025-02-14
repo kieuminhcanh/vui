@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<ColProps>(), useVuiDefaults('Col'))
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .col {

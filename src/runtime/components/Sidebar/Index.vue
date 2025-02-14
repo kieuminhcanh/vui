@@ -24,7 +24,7 @@ const modelValue = defineModel({ default: true, type: Boolean })
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .sidebar {

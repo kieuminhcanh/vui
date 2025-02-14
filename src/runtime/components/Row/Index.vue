@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<RowProps>(), useVuiDefaults('Row'))
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .row {

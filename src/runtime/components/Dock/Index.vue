@@ -36,7 +36,7 @@ watch(() => props.order, () => {
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .dock {}

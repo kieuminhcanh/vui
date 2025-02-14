@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<ContainerProps>(), useVuiDefaults('Contai
 </script>
 
 <style>
-  @reference "../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .container {
