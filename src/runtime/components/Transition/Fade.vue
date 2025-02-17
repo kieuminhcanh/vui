@@ -1,39 +1,55 @@
 <template>
-  <VBaseWrap :is="leaveAbsolute">
+  <VBaseWrap :when="leaveAbsolute">
     <template #wrapper>
-      <div ref="el" class="transition-fade" />
+      <div
+        ref="el"
+        class="transition-fade"
+        v-bind="$attrs"
+      />
     </template>
-    <Transition
+    <component
+      v-bind="$attrs"
+      :is="group ? TransitionGroup : Transition"
       :mode="mode"
       appear
-      enter-from-class="enter-from opacity-0"
-      enter-to-class="enter-to opacity-100"
+      enter-from-class="opacity-0"
+      :enter-to-class="enterToClass"
       enter-active-class="transition-all"
-      leave-from-class="leave-from opacity-100"
+      :leave-from-class="leaveFromClass"
       leave-to-class="opacity-0"
       leave-active-class="transition-all"
-
       :style="{
         '--tw-duration': `${duration}ms`,
       }"
+      @after-enter="$emit('afterEnter')"
       @before-leave="onBeforeLeave"
     >
       <slot />
-    </Transition>
+    </component>
   </VBaseWrap>
 </template>
 
 <script lang="ts" setup>
-import { useTemplateRef } from 'vue'
+import { Transition, TransitionGroup, useTemplateRef } from 'vue'
 
 export interface TransitionFadeProps {
   duration?: number | string
   mode?: 'in-out' | 'out-in' | 'default'
   leaveAbsolute?: boolean
+  group?: boolean
+  tag?: string
+  enterToClass?: string
+  leaveFromClass?: string
 }
 
-const { duration = 150, mode = 'out-in' } = defineProps<TransitionFadeProps>()
+const { duration = 150, mode = 'out-in', enterToClass = 'opacity-100', leaveFromClass = 'opacity-100' } = defineProps<TransitionFadeProps>()
 const el = useTemplateRef('el')
+
+defineEmits(['afterEnter'])
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 function onBeforeLeave(element: any) {
   if (el.value) {

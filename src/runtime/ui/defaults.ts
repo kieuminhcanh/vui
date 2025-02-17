@@ -95,6 +95,9 @@ export const defaults: Partial<VuiComponents> = {
     divider: 'y',
     variant: 'tonal',
   },
+  Carousel: {
+    duration: 3000,
+  },
   Breadcrumbs: {
     icon: '$next',
     variant: 'text',
@@ -131,6 +134,5 @@ export const defaults: Partial<VuiComponents> = {
   },
   Sidebar: {
     location: 'left',
-
   },
 }

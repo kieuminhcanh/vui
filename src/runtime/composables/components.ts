@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, ChipProps, ColProps, ContainerProps, DockProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -21,6 +21,7 @@ export interface VuiComponents extends BaseComponent {
   AppMain: AppMainProps
   AvatarGroup: AvatarGroupProps
   Avatar: AvatarProps
+  Backdrop: BackdropProps
   Badge: BadgeProps
   BaseContent: BaseContentProps
   BaseSlot: BaseSlotProps
@@ -30,10 +31,13 @@ export interface VuiComponents extends BaseComponent {
   ButtonGroup: ButtonGroupProps
   Button: ButtonProps
   Card: CardProps
+  Carousel: CarouselProps
+  CarouselItem: CarouselItemProps
   Chip: ChipProps
   Col: ColProps
   Container: ContainerProps
   Dock: DockProps
+  Drawer: DrawerProps
   Form: FormProps
   Icon: IconProps
   Image: ImageProps
@@ -181,6 +185,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "disabled",
     "colorContent"
   ],
+  "Backdrop": [],
   "Badge": [
     "closeable",
     "iconClose",
@@ -375,6 +380,14 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "alt",
     "iconLoadingProps"
   ],
+  "Carousel": [
+    "items",
+    "src"
+  ],
+  "CarouselItem": [
+    "src",
+    "alt"
+  ],
   "Chip": [],
   "Col": [
     "span",
@@ -389,8 +402,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Dock": [
     "position",
-    "order"
+    "order",
+    "drawer"
   ],
+  "Drawer": [],
   "Form": [],
   "Icon": [
     "icon",
@@ -544,7 +559,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "TransitionFade": [
     "duration",
     "mode",
-    "leaveAbsolute"
+    "leaveAbsolute",
+    "group",
+    "tag",
+    "enterToClass",
+    "leaveFromClass"
   ],
   "TransitionSlide": [
     "location",

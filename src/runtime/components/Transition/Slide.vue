@@ -1,17 +1,20 @@
 <template>
   <Transition
-    class="transition-all ease-linear"
     :style="transitionDuration"
     :enter-from-class="activeClass"
     :enter-to-class="inActiveClass"
+    enter-active-class="transition-all ease-linear"
     :leave-from-class="inActiveClass"
     :leave-to-class="activeClass"
+    leave-active-class="transition-all ease-linear"
   >
     <slot />
   </Transition>
 </template>
 
 <script lang="ts" setup>
+import { computed } from 'vue'
+
 export interface TransitionSlideProps {
   location?: 'left' | 'right'
   duration?: number | string
