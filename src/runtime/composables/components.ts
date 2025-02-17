@@ -538,7 +538,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent"
   ],
   "Sidebar": [
-    "location",
+    "position",
     "duration",
     "rounded",
     "shadow",

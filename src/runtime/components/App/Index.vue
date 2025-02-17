@@ -3,22 +3,20 @@
     v-bind="useVuiBind(props)"
     ref="app"
     class="app"
-    :style="[gridStyle, gridTemplate]"
+    :style="[gridStyle, gridTemplateColumns, gridTemplateRows]"
   >
-    <VMain>
-      <slot />
-    </VMain>
+    <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed, provide, useTemplateRef, ref } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 
-import { useVuiBind, useVuiDefaults, VUI_APP_LAYOUT } from '#vui/composables'
+import { useAppLayout, useVuiBind, useVuiDefaults } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
 
-import type { AppLayoutItem } from '~/dist/runtime/composables'
+import type { AppLayoutItem } from '#vui/composables'
 
 export interface AppProps {
   height?: BaseHeight
@@ -28,40 +26,11 @@ const props = withDefaults(defineProps<AppProps>(), useVuiDefaults('App'))
 
 const app = useTemplateRef('app')
 
-const count = ref(0)
+const { items, clearLayoutItems } = useAppLayout()
 
-const items = computed<AppLayoutItem[]>(() => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-  count.value
-  return Array.from(app.value?.children || []).map((child: Element) => ({
-    position: child.getAttribute('ui-position') as string,
-    order: Number(child.getAttribute('order') || '0') as number,
-    id: child.id as string,
-  }))
-})
-
-const updateLayoutItem = () => {
-  count.value++
-  // const index = items.value.findIndex(item => item.id === id)
-  // if (index !== -1) {
-  //   items.value[index] = item
-  // }
+if (import.meta.hot) {
+  clearLayoutItems()
 }
-
-const removeLayoutItem = (id: string) => {
-  const node = Array.from(app.value?.children || []).find((child: Element) => child.id === id)
-  if (node) {
-    app.value?.removeChild(node)
-  }
-}
-
-const clearLayoutItems = () => {}
-
-provide(VUI_APP_LAYOUT, {
-  updateLayoutItem,
-  removeLayoutItem,
-  clearLayoutItems,
-})
 
 interface LayoutItem {
   top: AppLayoutItem[]
@@ -75,11 +44,6 @@ interface LayoutItem {
 interface LayoutGridItem extends LayoutItem {
   gridRows: string[][]
   gridCols: string[]
-}
-
-interface GridTemplate {
-  gridTemplateRows: string
-  gridTemplateColumns: string
 }
 
 const layoutComputed = computed<LayoutGridItem>(() => {
@@ -97,15 +61,16 @@ const layoutComputed = computed<LayoutGridItem>(() => {
   return { rows, cols, top, right, bottom, left, gridRows, gridCols }
 })
 
-const gridTemplate = computed<GridTemplate>(() => {
-  const { gridRows, gridCols, top, bottom, left, rows } = layoutComputed.value
+const gridTemplateColumns = computed(() => {
+  const { gridCols, left } = layoutComputed.value
   const gridTemplateColumns = gridCols.map((_, col) => col === left.length ? '1fr' : 'auto').join(' ')
-  const gridTemplateRows = gridRows.map((_, row) => top.length > row || bottom.length > (rows - row) ? 'auto' : '1fr').join(' ')
+  return { gridTemplateColumns }
+})
 
-  return {
-    gridTemplateRows,
-    gridTemplateColumns,
-  }
+const gridTemplateRows = computed(() => {
+  const { gridRows, top, bottom, rows } = layoutComputed.value
+  const gridTemplateRows = gridRows.map((_, row) => top.length > row || bottom.length > (rows - row) ? 'auto' : '1fr').join(' ')
+  return { gridTemplateRows }
 })
 
 const gridStyle = computed(() => {

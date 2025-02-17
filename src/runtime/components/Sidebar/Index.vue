@@ -1,5 +1,9 @@
 <template>
-  <VTransitionSlide v-bind="{ duration, location }">
+  <VDock
+    :position="position"
+    :order="order"
+    :drawer="drawer"
+  >
     <aside
       v-if="modelValue"
       class="sidebar"
@@ -7,15 +11,15 @@
     >
       <slot />
     </aside>
-  </VTransitionSlide>
+  </VDock>
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
+import type { BaseProps, DockProps } from '#vui/types'
 import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
-export interface SidebarProps extends BaseProps {
-  location?: 'left' | 'right'
+export interface SidebarProps extends BaseProps, Pick<DockProps, 'order' | 'drawer'> {
+  position?: 'left' | 'right'
   duration?: number | string
 }
 

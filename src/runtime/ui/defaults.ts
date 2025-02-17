@@ -11,9 +11,6 @@ export const defaults: Partial<VuiComponents> = {
   },
   App: {
   },
-  Dock: {
-    order: 0,
-  },
   Avatar: {
     size: 'lg',
     rounded: 'full',
@@ -133,6 +130,6 @@ export const defaults: Partial<VuiComponents> = {
     layout: 'flex',
   },
   Sidebar: {
-    location: 'left',
+    position: 'left',
   },
 }

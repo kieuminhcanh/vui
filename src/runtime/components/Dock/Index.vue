@@ -1,39 +1,18 @@
 <template>
-  <Teleport defer to=".app">
-    <VBaseWrap :when="drawer">
-      <template #wrapper>
-        <VTransitionFade
-          enter-to-class="opacity-70"
-          leave-from-class="opacity-70"
-          @after-enter="showContent = true"
-        >
-          <VBackdrop v-if="modelValue" @click="modelValue = false">
-            <VTransitionSlide
-              appear
-              class="dock-content"
-              name="content"
-            >
-              <slot v-if="showContent && modelValue" />
-            </VTransitionSlide>
-          </VBackdrop>
-        </VTransitionFade>
-      </template>
-      <div
-        v-if="modelValue"
-        v-bind="useVuiBind(props)"
-        :id="`${position}-${id}`"
-        :key="`${position}-${id}`"
-        class="dock"
-        :style="{ gridArea: `${position}-${id}` }"
-      >
-        <slot />
-      </div>
-    </VBaseWrap>
-  </Teleport>
+  <div
+    v-if="modelValue"
+    v-once
+    v-bind="useVuiBind(props)"
+    :id="position + '-' + id"
+    class="dock"
+    :style="{ gridArea: `${position}-${id}` }"
+  >
+    <slot />
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { useId, watch, ref } from 'vue'
+import { useId, watch, onUnmounted } from 'vue'
 import { useVuiBind, useVuiDefaults, useAppLayout } from '#vui/composables'
 
 export interface DockProps {
@@ -44,18 +23,31 @@ export interface DockProps {
 
 const props = withDefaults(defineProps<DockProps>(), useVuiDefaults('Dock'))
 const id = useId()
-const modelValue = defineModel({ default: false, type: Boolean })
+const modelValue = defineModel({ default: true, type: Boolean })
 
 export interface Item {
   position: 'top' | 'bottom' | 'left' | 'right'
   order: number
   id: string
 }
-const { updateLayoutItem } = useAppLayout()
-const showContent = ref(false)
+const { addLayoutItem, updateLayoutItem, removeLayoutItem } = useAppLayout()
+
+if (typeof addLayoutItem !== 'undefined') {
+  addLayoutItem({
+    position: props.position,
+    order: props.order,
+    id: props.position + '-' + id,
+  })
+}
+
+onUnmounted(() => {
+  removeLayoutItem(props.position + '-' + id)
+})
 
 watch(() => props.order, () => {
-  updateLayoutItem()
+  updateLayoutItem(props.position + '-' + id, {
+    order: props.order,
+  })
 })
 </script>
 
