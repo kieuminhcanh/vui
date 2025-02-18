@@ -1,15 +1,19 @@
 <template>
   <VDock
+
     :position="position"
     :order="order"
     disabled
   >
-    <aside
-      class="sidebar"
-      v-bind="useVuiBind(props)"
-    >
-      <slot />
-    </aside>
+    <VTransitionCollapse direction="horizontal">
+      <aside
+        v-if="modelValue"
+        class="sidebar"
+        v-bind="useVuiBind(props)"
+      >
+        <slot />
+      </aside>
+    </VTransitionCollapse>
   </VDock>
 </template>
 
@@ -37,7 +41,7 @@ const modelValue = defineModel({ default: true, type: Boolean })
 
   @layer base {
     .sidebar {
-      @apply h-full w-xs;
+      @apply h-full w-xs text-nowrap;
 
       &[ui-location="left"] {
         @apply order-first;
