@@ -125,6 +125,7 @@ export const defaults: Partial<VuiComponents> = {
     shadow: 'md',
     size: 'sm',
     variant: 'solid',
+    position: 'top',
   },
   Row: {
     layout: 'flex',

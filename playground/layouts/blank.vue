@@ -1,5 +1,5 @@
 <template>
-  <NuxtPage />
+  <slot />
 </template>
 
 <script lang="ts" setup>

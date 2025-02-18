@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormProps, IconProps, ImageProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormProps, IconProps, ImageProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -41,6 +41,7 @@ export interface VuiComponents extends BaseComponent {
   Form: FormProps
   Icon: IconProps
   Image: ImageProps
+  Layout: LayoutProps
   Link: LinkProps
   List: ListProps
   ListItem: ListItemProps
@@ -403,7 +404,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "Dock": [
     "position",
     "order",
-    "drawer"
+    "drawer",
+    "disabled"
   ],
   "Drawer": [],
   "Form": [],
@@ -424,6 +426,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "alt",
     "iconLoadingProps"
   ],
+  "Layout": [],
   "Link": [
     "to",
     "href",
@@ -500,6 +503,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Main": [],
   "Navbar": [
+    "position",
     "rounded",
     "shadow",
     "size",
@@ -540,6 +544,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "Sidebar": [
     "position",
     "duration",
+    "order",
+    "drawer",
     "rounded",
     "shadow",
     "size",

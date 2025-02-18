@@ -1,5 +1,5 @@
 <template>
-  <VDock position="top" :order="order">
+  <VDock position="top" disabled>
     <nav
       class="navbar"
       v-bind="useVuiBind(props)"
@@ -21,11 +21,16 @@
 import type { BaseProps, DockProps } from '#vui/types'
 import { useVuiDefaults, useVuiBind } from '#vui/composables'
 
-export interface NavbarProps extends BaseProps, Pick<DockProps, 'order'> {
-
+export interface NavbarProps extends BaseProps, Pick<DockProps, 'position' | 'order'> {
+  position?: 'top' | 'bottom'
 }
 
 const props = withDefaults(defineProps<NavbarProps>(), useVuiDefaults('Navbar'))
+defineOptions({
+  inheritAttrs: false,
+})
+
+// const { style } = useLayout(props)
 </script>
 
 <style>

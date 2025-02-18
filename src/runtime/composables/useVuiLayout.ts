@@ -17,8 +17,7 @@ interface AppLayout {
 export const VUI_APP_LAYOUT: InjectionKey<AppLayout> = Symbol('app:AppLayout')
 export const useAppLayout = () => inject(VUI_APP_LAYOUT, {} as AppLayout)
 
-export const useVuiLayoutProvider = () => {
-  const items = ref<AppLayoutItem[]>([])
+export const useVuiLayoutProvider = (items: Ref<AppLayoutItem[]>) => {
   const addLayoutItem = (item: AppLayoutItem) => {
     items.value.push(item)
   }

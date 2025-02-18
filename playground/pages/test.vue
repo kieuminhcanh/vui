@@ -1,29 +1,37 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
-  <VApp height="screen">
-    <VNavbar v-if="showNavbar">
-      This is navbar 1
-    </VNavbar>
-    <VNavbar v-if="showNavbar">
-      This is navbar 2
-    </VNavbar>
-    <VSidebar :order="order">
-      This is sidebar 1
-    </VSidebar>
-    <VSidebar>
-      This is sidebar 2
-    </VSidebar>
-    <VMain>
-      <VContainer>
-        <VButton @click="showNavbar=!showNavbar">
-          Hide Navbar
-        </VButton>
-        <VButton @click="order--">
-          Order--
-        </VButton>
-      </VContainer>
-    </VMain>
-  </VApp>
+  <VNavbar>
+    This is navbar 1
+  </VNavbar>
+  <VNavbar>
+    This is navbar 2
+  </VNavbar>
+  <VSidebar color="primary" variant="solid">
+    This is sidebar 1
+  </VSidebar>
+  <VSidebar color="secondary" variant="solid">
+    This is sidebar 2
+  </VSidebar>
+  <VMain>
+    Xin chao
+    <VLayout>
+      <VNavbar>
+        This is navbar 3
+      </VNavbar>
+      <VNavbar>
+        This is navbar 4 d
+      </VNavbar>
+      <VSidebar color="primary" variant="solid">
+        This is sidebar 3
+      </VSidebar>
+      <VSidebar color="secondary" variant="solid">
+        This is sidebar 4
+      </VSidebar>
+      <VMain>
+        This is main content
+      </VMain>
+    </VLayout>
+  </VMain>
 </template>
 
 <script lang="ts" setup>

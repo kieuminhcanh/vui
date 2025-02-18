@@ -2,10 +2,9 @@
   <VDock
     :position="position"
     :order="order"
-    :drawer="drawer"
+    disabled
   >
     <aside
-      v-if="modelValue"
       class="sidebar"
       v-bind="useVuiBind(props)"
     >
@@ -15,15 +14,21 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps, DockProps } from '#vui/types'
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import type { BaseProps } from '#vui/types'
+import { useVuiBind } from '#vui/composables'
 
-export interface SidebarProps extends BaseProps, Pick<DockProps, 'order' | 'drawer'> {
+export interface SidebarProps extends BaseProps {
   position?: 'left' | 'right'
   duration?: number | string
+  order?: number
+  drawer?: boolean
 }
 
-const props = withDefaults(defineProps<SidebarProps>(), useVuiDefaults('Sidebar'))
+const props = withDefaults(defineProps<SidebarProps>(), {
+  position: 'left',
+  order: 0,
+  drawer: false,
+})
 const modelValue = defineModel({ default: true, type: Boolean })
 </script>
 
