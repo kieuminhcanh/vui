@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@iconify/vue": "latest",
+    "@midudev/tailwind-animations": "^0.1.0",
     "@nuxt/content": "latest",
     "@nuxt/devtools": "latest",
     "@nuxt/eslint": "latest",

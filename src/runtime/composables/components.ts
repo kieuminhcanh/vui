@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormProps, IconProps, ImageProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormProps, IconProps, ImageProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, RowProps, SelectProps, SheetProps, SidebarProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -47,6 +47,7 @@ export interface VuiComponents extends BaseComponent {
   ListItem: ListItemProps
   Main: MainProps
   Navbar: NavbarProps
+  Overlay: OverlayProps
   Row: RowProps
   Select: SelectProps
   Sheet: SheetProps
@@ -517,6 +518,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "disabled",
     "colorContent"
   ],
+  "Overlay": [
+    "zIndex",
+    "animation",
+    "duration"
+  ],
   "Row": [
     "dense",
     "direction",
@@ -560,7 +566,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent"
   ],
   "TransitionCollapse": [
-    "duration"
+    "duration",
+    "direction"
   ],
   "TransitionFade": [
     "duration",

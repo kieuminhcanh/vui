@@ -1,4 +1,6 @@
 @import "tailwindcss";
+
+@plugin "@midudev/tailwind-animations";
 @import "./animate.css";
 @import "./base.css";
 
@@ -10,7 +12,7 @@
 @import "./utilities.css";
 @import "./variant.css";
 
-
+/* @import "./keyframes.css"; */
 
 @theme {
   --color-default: var(--color-white);
@@ -30,6 +32,7 @@
   
   --text-md: var(--text-base); /* Tailwindcss default doesn'not have text-md */
 }
+
 
 
 

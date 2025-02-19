@@ -31,7 +31,9 @@
     This is sidebar 2
   </VSidebar>
   <VMain>
-    Xin chao
+    <VOverlay animation="slide-right">
+      <h1>Hello</h1>
+    </VOverlay>
     <VLayout>
       <VNavbar>
         This is navbar 3

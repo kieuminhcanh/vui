@@ -1,0 +1,42 @@
+@theme {
+  --animate-fade-in: fade-in var(--tw-duration, var(--default-transition-duration)) ease-out;
+  --animate-fade-out: fade-out var(--tw-duration, var(--default-transition-duration)) ease-out;
+  --animate-slide-left: slide-left var(--tw-duration, var(--default-transition-duration)) ease-out;
+  --animate-slide-right: slide-right var(--tw-duration, var(--default-transition-duration)) ease-out;
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide-left {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-right {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}

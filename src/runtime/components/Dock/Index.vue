@@ -16,9 +16,9 @@
 
 <script lang="ts" setup>
 import { useId, onMounted, ref, onUnmounted, watch, inject } from 'vue'
-import type { InjectionKey, Ref } from 'vue'
+import type { Ref } from 'vue'
 
-import type { AppLayoutItem, useAppLayout } from '#vui/composables'
+import type { AppLayoutItem } from '#vui/composables'
 
 export interface DockProps {
   position?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end'

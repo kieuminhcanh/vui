@@ -1665,6 +1665,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@midudev/tailwind-animations@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@midudev/tailwind-animations@npm:0.1.0"
+  peerDependencies:
+    tailwindcss: ^3.0.0
+  checksum: 10c0/83d964ad0c832f9f082085a25d669644cf33124542f803d116c3fdfe2a3102e970e2f1796e39d1b309abced9779e9a9282a4d8ad9ed5dfda8c2d9e0f530bd858
+  languageName: node
+  linkType: hard
+
 "@netlify/functions@npm:^2.8.2":
   version: 2.8.2
   resolution: "@netlify/functions@npm:2.8.2"
@@ -13467,6 +13476,7 @@ __metadata:
   resolution: "vui@workspace:."
   dependencies:
     "@iconify/vue": "npm:latest"
+    "@midudev/tailwind-animations": "npm:^0.1.0"
     "@nuxt/content": "npm:latest"
     "@nuxt/devtools": "npm:latest"
     "@nuxt/eslint": "npm:latest"
