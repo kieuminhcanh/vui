@@ -39,7 +39,7 @@ export interface OverlayProps {
 
 const props = withDefaults(defineProps<OverlayProps>(), {
   zIndex: 50,
-  duration: 2000,
+  duration: 300,
   position: '',
   hideBackdrop: false,
   enterAnimate: 'animate-fade-in',
