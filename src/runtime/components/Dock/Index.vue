@@ -4,13 +4,14 @@
     v-bind="$attrs"
     :drawer="drawer"
     :style="style"
+    :class="$attrs.class"
   >
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { useId, onMounted, ref, onUnmounted, watch, inject } from 'vue'
+import { useId, onMounted, ref, onUnmounted, watch, inject, computed } from 'vue'
 import type { Ref, CSSProperties } from 'vue'
 
 import type { AppLayoutItem } from '#vui/composables'

@@ -12,7 +12,7 @@
 @import "./utilities.css";
 @import "./variant.css";
 
-@import "./keyframes.css";
+
 
 @theme {
   --color-default: var(--color-white);
@@ -37,4 +37,4 @@
 
 
 
-
+@import "./keyframes.css";

@@ -3,19 +3,21 @@
     <Transition
       :duration="duration"
       appear
-      :class="`animate-fade-in`"
-      :leave-active-class="`animate-fade-out`"
       mode="out-in"
       :style="{
-        '--tw-duration': `${duration}ms`,
         'animation-duration': `${duration}ms`,
         'z-index': zIndex,
       }"
+      class="animate-fade-in"
+      leave-active-class="animate-fade-out"
+      @enter="onEnter"
+      @leave="onLeave"
     >
       <div
         v-if="modelValue"
         class="overlay"
-        @click="modelValue = false"
+        :ui-hide-backdrop="hideBackdrop"
+        @click="!hideBackdrop ? modelValue = false : undefined"
       >
         <slot />
       </div>
@@ -24,13 +26,12 @@
 </template>
 
 <script lang="ts" setup>
-import { useCssVar } from '@vueuse/core'
-
 export type Animate = 'fade' | 'slide'
 
 export interface OverlayProps {
   zIndex?: number
   duration?: number
+  hideBackdrop?: boolean
   position?: 'left' | 'right' | 'top' | 'bottom' | ''
   enterAnimate?: string
   leaveAnimate?: string
@@ -38,16 +39,25 @@ export interface OverlayProps {
 
 const props = withDefaults(defineProps<OverlayProps>(), {
   zIndex: 50,
-  duration: 300,
+  duration: 2000,
   position: '',
+  hideBackdrop: false,
   enterAnimate: 'animate-fade-in',
   leaveAnimate: 'animate-fade-out',
 })
 
-const modelValue = defineModel<boolean>({ default: true, type: Boolean })
+function onEnter(element: Element) {
+  Array.from(element.children).forEach((child) => {
+    child.classList.add(props.enterAnimate);
+    (child as HTMLElement).style.animationDuration = `${props.duration}ms`
+  })
+}
 
-const enterAnimate = useCssVar(`--${props.enterAnimate}`)
-const leaveAnimate = useCssVar(`--${props.leaveAnimate}`)
+function onLeave(element: Element) {
+  element.children[0].classList.add(props.leaveAnimate)
+}
+
+const modelValue = defineModel<boolean>({ default: true, type: Boolean })
 </script>
 
 <style>
@@ -55,18 +65,10 @@ const leaveAnimate = useCssVar(`--${props.leaveAnimate}`)
 
   @layer base {
     .overlay {
-      @apply fixed inset-0 bg-black/50 backdrop-blur-xs;
+      @apply fixed inset-0 bg-black/50 backdrop-blur-xs select-none;
 
-      &.v-enter-to, & {
-        >*{
-          animation: v-bind(enterAnimate)
-        }
-      }
-
-      &.v-leave-to {
-        >* {
-          animation: v-bind(leaveAnimate)
-        }
+      &[ui-hide-backdrop="true"] {
+        @apply bg-transparent backdrop-blur-none pointer-events-none;
       }
     }
   }

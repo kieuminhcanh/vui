@@ -523,6 +523,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "Overlay": [
     "zIndex",
     "duration",
+    "hideBackdrop",
     "position",
     "enterAnimate",
     "leaveAnimate"

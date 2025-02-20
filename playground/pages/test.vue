@@ -1,8 +1,6 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
   <VNavbar>This is navbar 1</VNavbar>
-  <VNavbar>This is navbar 2</VNavbar>
-  <VNavbar>This is navbar 3</VNavbar>
   <VNavbar>
     <template #start>
       <VButton
@@ -27,9 +25,7 @@ definePageMeta({
   layout: 'blank',
 })
 
-const showNavbar = ref(true)
 const showSidebar = ref(true)
-const order = ref(0)
 </script>
 
 <style lang="scss"></style>
