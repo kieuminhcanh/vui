@@ -1,5 +1,8 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
+  <VNavbar>This is navbar 1</VNavbar>
+  <VNavbar>This is navbar 2</VNavbar>
+  <VNavbar>This is navbar 3</VNavbar>
   <VNavbar>
     <template #start>
       <VButton
@@ -12,45 +15,10 @@
       This is title
     </template>
   </VNavbar>
-  <VNavbar>
-    This is navbar 2
-  </VNavbar>
-  <VSidebar
 
-    color="primary"
-    variant="solid"
-  >
-    This is sidebar 1
-  </VSidebar>
-  <VSidebar
-    v-model="showSidebar"
-    color="secondary"
-    variant="solid"
-    :order="1"
-  >
-    This is sidebar 2
-  </VSidebar>
+  <VDrawer v-model="showSidebar" position="right" />
   <VMain>
-    <VOverlay animation="slide-right">
-      <h1>Hello</h1>
-    </VOverlay>
-    <VLayout>
-      <VNavbar>
-        This is navbar 3
-      </VNavbar>
-      <VNavbar>
-        This is navbar 4 d
-      </VNavbar>
-      <VSidebar color="primary" variant="solid">
-        This is sidebar 3
-      </VSidebar>
-      <VSidebar color="secondary" variant="solid">
-        This is sidebar 4
-      </VSidebar>
-      <VMain>
-        This is main content
-      </VMain>
-    </VLayout>
+    This is main content
   </VMain>
 </template>
 

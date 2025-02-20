@@ -1,22 +1,17 @@
 <template>
-  <Teleport
-    v-if="mounted"
-    defer
-    to=".app"
-    :disabled="disabled"
+  <div
+    class="dock"
+    v-bind="$attrs"
+    :drawer="drawer"
+    :style="style"
   >
-    <div
-      class="dock"
-      :style="{ gridArea: `${position}-${id}` }"
-    >
-      <slot />
-    </div>
-  </Teleport>
+    <slot />
+  </div>
 </template>
 
 <script lang="ts" setup>
 import { useId, onMounted, ref, onUnmounted, watch, inject } from 'vue'
-import type { Ref } from 'vue'
+import type { Ref, CSSProperties } from 'vue'
 
 import type { AppLayoutItem } from '#vui/composables'
 
@@ -34,7 +29,9 @@ const props = withDefaults(defineProps<DockProps>(), {
   disabled: false,
 })
 const id = useId()
-// const modelValue = defineModel({ default: true, type: Boolean })
+defineOptions({
+  inheritAttrs: false,
+})
 
 export interface Item {
   position: 'top' | 'bottom' | 'left' | 'right'
@@ -49,6 +46,45 @@ interface AppLayout {
   removeLayoutItem: (id: string) => void
   clearLayoutItems: () => void
 }
+
+const style = computed<CSSProperties>(() => {
+  if (!props.drawer) {
+    return { gridArea: `${props.position}-${id}` }
+  }
+  const drawerStyle: CSSProperties = { position: 'absolute' }
+  switch (props.position) {
+    case 'left':
+      return {
+        ...drawerStyle,
+        left: 0,
+        top: 0,
+        bottom: 0,
+      }
+    case 'right':
+      return {
+        ...drawerStyle,
+        right: 0,
+        top: 0,
+        bottom: 0,
+      }
+    case 'top':
+      return {
+        ...drawerStyle,
+        top: 0,
+        left: 0,
+        right: 0,
+      }
+    case 'bottom':
+      return {
+        ...drawerStyle,
+        bottom: 0,
+        left: 0,
+        right: 0,
+      }
+    default:
+      return drawerStyle
+  }
+})
 
 const mounted = ref(false)
 
@@ -82,7 +118,7 @@ onMounted(() => {
   @layer base {
     .dock {
       &[drawer="true"] {
-        @apply fixed h-screen top-0 left-0 z-50;
+        @apply absolute;
       }
 
     }

@@ -3,59 +3,51 @@
     <Transition
       :duration="duration"
       appear
-      leave-active-class="animate-fade-out"
+      :class="`animate-fade-in`"
+      :leave-active-class="`animate-fade-out`"
       mode="out-in"
       :style="{
         '--tw-duration': `${duration}ms`,
         'animation-duration': `${duration}ms`,
+        'z-index': zIndex,
       }"
     >
       <div
         v-if="modelValue"
         class="overlay"
-        :style="{
-          zIndex: zIndex,
-        }"
         @click="modelValue = false"
       >
-        <Transition
-          :duration="duration"
-          appear
-          enter-active-class="animate-slide-in-left"
-          :style="{
-            '--tw-duration': `${duration}ms`,
-            'animation-duration': `${duration}ms`,
-          }"
-        >
-          <div v-show="modelValue" class="h-full w-40 bg-amber-300">
-            <div class="h-50 bg-blue-200" />
-            <slot />
-          </div>
-        </Transition>
+        <slot />
       </div>
     </Transition>
   </Teleport>
 </template>
 
 <script lang="ts" setup>
-export type Animation = 'fade-in' | 'fade-out' | 'slide-left' | 'slide-right'
+import { useCssVar } from '@vueuse/core'
+
+export type Animate = 'fade' | 'slide'
 
 export interface OverlayProps {
   zIndex?: number
-  animation?: Animation
   duration?: number
+  position?: 'left' | 'right' | 'top' | 'bottom' | ''
+  enterAnimate?: string
+  leaveAnimate?: string
 }
 
-withDefaults(defineProps<OverlayProps>(), {
+const props = withDefaults(defineProps<OverlayProps>(), {
   zIndex: 50,
-  animation: 'fade-in',
   duration: 300,
+  position: '',
+  enterAnimate: 'animate-fade-in',
+  leaveAnimate: 'animate-fade-out',
 })
 
 const modelValue = defineModel<boolean>({ default: true, type: Boolean })
 
-// const animate = useCssVar(`--animate-${props.animation}`)
-// const duration = useCssVar('--tw-duration', null, { initialValue: `${props.duration}ms` })
+const enterAnimate = useCssVar(`--${props.enterAnimate}`)
+const leaveAnimate = useCssVar(`--${props.leaveAnimate}`)
 </script>
 
 <style>
@@ -63,7 +55,19 @@ const modelValue = defineModel<boolean>({ default: true, type: Boolean })
 
   @layer base {
     .overlay {
-      @apply fixed inset-0 bg-black/50 backdrop-blur-xs animate-fade-in;
+      @apply fixed inset-0 bg-black/50 backdrop-blur-xs;
+
+      &.v-enter-to, & {
+        >*{
+          animation: v-bind(enterAnimate)
+        }
+      }
+
+      &.v-leave-to {
+        >* {
+          animation: v-bind(leaveAnimate)
+        }
+      }
     }
   }
 </style>

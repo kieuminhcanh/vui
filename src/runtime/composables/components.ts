@@ -408,7 +408,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "drawer",
     "disabled"
   ],
-  "Drawer": [],
+  "Drawer": [
+    "position"
+  ],
   "Form": [],
   "Icon": [
     "icon",
@@ -520,8 +522,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Overlay": [
     "zIndex",
-    "animation",
-    "duration"
+    "duration",
+    "position",
+    "enterAnimate",
+    "leaveAnimate"
   ],
   "Row": [
     "dense",
