@@ -1,5 +1,5 @@
 <template>
-  <div class="app" v-bind="useVuiBind(props)">
+  <div class="v-app" v-bind="useVuiBind(props)">
     <template v-if="layout==='row'">
       <VAppHeader v-if="$slots.top || $slots.header">
         <slot name="top" />
@@ -50,7 +50,7 @@ const props = withDefaults(defineProps<AppProps>(), useVuiDefaults('App'))
   @reference "../../styles/index.css";
 
   @layer base {
-    .app {
+    .v-app {
       @apply grid;
 
       &[data-ui~="layout:row"] {

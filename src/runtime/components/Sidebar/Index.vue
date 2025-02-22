@@ -8,7 +8,7 @@
     <VTransitionCollapse direction="horizontal">
       <aside
         v-if="modelValue"
-        class="sidebar"
+        class="v-sidebar"
         v-bind="useVuiBind(props)"
       >
         <slot />
@@ -40,7 +40,7 @@ const modelValue = defineModel({ default: true, type: Boolean })
   @reference "../../styles/index.css";
 
   @layer base {
-    .sidebar {
+    .v-sidebar {
       @apply h-full w-xs text-nowrap;
 
       &[data-ui~="location:left"] {

@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="modelValue"
-    class="alert"
+    class="v-alert"
     v-bind="useVuiBind(props)"
   >
     <slot name="start">
@@ -52,10 +52,10 @@ function onClose() {
   @reference "../../styles/index.css";
 
   @layer base {
-    .alert {
+    .v-alert {
       @apply flex items-center justify-between gap-2 px-2 py-1 rounded-md;
 
-      .content {
+      .v-content {
         @apply grow;
       }
     }

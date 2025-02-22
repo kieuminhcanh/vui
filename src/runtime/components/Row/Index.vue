@@ -30,7 +30,7 @@ const props = withDefaults(defineProps<RowProps>(), useVuiDefaults('Row'))
   @reference "../../styles/index.css";
 
   @layer base {
-    .row {
+    .v-row {
       @apply gap-4;
 
       &[data-layout='flex'] {

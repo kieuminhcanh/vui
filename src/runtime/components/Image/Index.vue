@@ -1,5 +1,5 @@
 <template>
-  <div class="image">
+  <div class="v-image">
     <img
       :ref="onChange"
       :src="src"
@@ -44,14 +44,14 @@ function onChange(el: any) {
   @reference "../../styles/index.css";
 
   @layer base {
-    .image {
+    .v-image {
       @apply grid relative;
 
       >img {
         @apply w-full object-contain;
       }
 
-      >.avatar {
+      >.v-avatar {
         @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center;
       }
 

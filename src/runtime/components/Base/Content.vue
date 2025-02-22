@@ -1,16 +1,16 @@
 <template>
   <div
     v-if="title || subtitle || text"
-    class="content"
+    class="v-content"
   >
     <slot v-if="title" name="title">
-      <p class="title">
+      <p class="v-title">
         {{ title }}
       </p>
     </slot>
 
     <slot v-if="subtitle" name="subtitle">
-      <p class="subtitle">
+      <p class="v-subtitle">
         {{ subtitle }}
       </p>
     </slot>
@@ -33,11 +33,11 @@ defineProps<BaseContentProps>()
   @reference "../../styles/index.css";
 
   @layer base {
-    .title {
+    .v-title {
       @apply text-inherit font-semibold;
     }
 
-    .subtitle {
+    .v-subtitle {
       @apply text-inherit opacity-70;
     }
   }

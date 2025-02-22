@@ -1,6 +1,6 @@
 <template>
   <main
-    class="main"
+    class="v-main"
     v-bind="useVuiBind(props)"
   >
     <slot name="left-sidebar" />
@@ -22,7 +22,7 @@ const props = defineProps<MainProps>()
   @reference "../../styles/index.css";
 
   @layer base {
-    .main {
+    .v-main {
       grid-area: main;
     }
   }

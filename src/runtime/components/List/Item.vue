@@ -1,6 +1,6 @@
 <template>
   <div
-    class="list-item-container"
+    class="v-list-item-container"
   >
     <VButton
       v-bind="useVuiBindObject(props, {
@@ -17,7 +17,7 @@
     <VTransitionCollapse>
       <VList
         v-if="$slots.items && state.open"
-        class="list-sub-items"
+        class="v-list-sub-items"
         :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * ${icon ? 6 : 2} )` }"
       >
         <slot name="items" />

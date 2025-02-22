@@ -1,7 +1,7 @@
 <template>
   <span
     v-if="modelValue"
-    class="badge"
+    class="v-badge"
     v-bind="useVuiBind(props)"
   >
     <slot>{{ text }}</slot>

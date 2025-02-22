@@ -1,7 +1,7 @@
 <template>
   <div
     v-bind="useVuiBind(props)"
-    class="list"
+    class="v-list"
   >
     <slot />
   </div>
@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
   @reference "../../styles/index.css";
 
   @layer base {
-    .list {
+    .v-list {
       @apply flex flex-col;
     }
   }

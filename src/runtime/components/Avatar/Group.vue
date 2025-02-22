@@ -1,5 +1,5 @@
 <template>
-  <div class="avatar-group">
+  <div class="v-avatar-group">
     <VAvatar
       v-for="item in items"
       :key="item.id"
@@ -36,7 +36,7 @@ const items = slots.default?.({}).reduce((items: any[], item: any, index: number
     .avatar-group {
       @apply flex -space-x-3;
 
-      .avatar {
+      .v-avatar {
         @apply border-2 border-default bg-default!;
       }
     }

@@ -1,25 +1,25 @@
 <template>
   <div
-    class="card"
+    class="v-card"
     v-bind="useVuiBind(props, { defaultProps: { colorContent: false, shadow }, omit: ['size'], ifProps: [[selectorActiveColor === 'all', { color, variant }]] })"
   >
     <div
       v-if="$slots.header || title || subtitle"
-      class="card-header"
+      class="v-card-header"
       v-bind="useVuiBind(headerProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'header', { color, variant }]] })"
     >
       <slot name="header">
-        <h2 class="title">
+        <h2 class="v-title">
           {{ title }}
         </h2>
-        <span class="subtitle">
+        <span class="v-subtitle">
           {{ subtitle }}
         </span>
       </slot>
     </div>
     <div
       v-if="$slots.media || src"
-      class="card-media"
+      class="v-card-media"
     >
       <slot name="media">
         <VImage
@@ -31,14 +31,14 @@
     </div>
     <div
       v-if="$slots.default || text"
-      class="card-body"
+      class="v-card-body"
       v-bind="useVuiBind(bodyProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'body', { color, variant }]] })"
     >
       <slot>{{ text }}</slot>
     </div>
     <div
       v-if="$slots.footer"
-      class="card-footer"
+      class="v-card-footer"
       v-bind="useVuiBind(footerProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'footer', { color, variant }]] })"
     >
       <slot name="footer" />
@@ -66,7 +66,7 @@ const props = withDefaults(defineProps<CardProps>(), useVuiDefaults('Card'))
   @reference "../../styles/index.css";
 
   @layer base {
-    .card {
+    .v-card {
       .card-body {
         @apply overflow-hidden;
       }

@@ -1,5 +1,5 @@
 <template>
-  <header class="app-header">
+  <header class="v-app-header">
     <slot />
   </header>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="overlay">
+  <div class="v-overlay">
     <!-- @vue-expect-error -->
     <template v-for="(_, slot) in $slots">
       <slot :name="slot" />
@@ -15,7 +15,7 @@ defineEmits(['afterEnter'])
   @reference "../../styles/index.css";
 
   @layer base {
-    .overlay {
+    .v-overlay {
       @apply bg-gray-900 opacity-70 fixed inset-0 z-30;
     }
   }

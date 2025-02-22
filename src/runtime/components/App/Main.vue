@@ -1,5 +1,5 @@
 <template>
-  <main class="app-main">
+  <main class="v-app-main">
     <slot />
   </main>
 </template>

@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<ColProps>(), useVuiDefaults('Col'))
   @reference "../../styles/index.css";
 
   @layer base {
-    .col {
+    .v-col {
       @apply px-2 py-1;
     }
   }

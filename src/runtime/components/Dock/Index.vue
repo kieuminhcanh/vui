@@ -1,6 +1,6 @@
 <template>
   <div
-    class="dock"
+    class="v-dock"
     v-bind="$attrs"
     :drawer="drawer"
     :style="style"
@@ -117,7 +117,7 @@ onMounted(() => {
   @reference "../../styles/index.css";
 
   @layer base {
-    .dock {
+    .v-dock {
       &[drawer="true"] {
         @apply absolute;
       }

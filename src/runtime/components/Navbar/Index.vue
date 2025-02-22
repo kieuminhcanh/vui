@@ -1,7 +1,7 @@
 <template>
   <VDock position="top" disabled>
     <nav
-      class="navbar"
+      class="v-navbar"
       v-bind="useVuiBind(props)"
     >
       <div v-if="$slots.start">
@@ -37,7 +37,7 @@ defineOptions({
   @reference "../../styles/index.css";
 
   @layer base {
-    .navbar {
+    .v-navbar {
       @apply flex items-center justify-between;
 
       & * {

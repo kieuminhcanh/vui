@@ -1,6 +1,6 @@
 <template>
   <div
-    class="accordion-item group"
+    class="v-accordion-item group"
     v-bind="useVuiBind(props, {
       omit: ['size'],
     })"
@@ -8,7 +8,7 @@
   >
     <VButton
       v-if="$slots.header || title || subtitle"
-      class="accordion-item-header transition-all border-b-0"
+      class="v-accordion-item-header transition-all border-b-0"
       v-bind="useVuiBindObject(headerProps, {
         defaultProps: { size, color },
         ifProps: [
@@ -72,7 +72,7 @@ const isExpand = computed(() => Boolean(items.value[index]))
   @reference "../../styles/index.css";
 
   @layer base {
-    .accordion {
+    .v-accordion {
       .accordion-item {
         @apply flex flex-col;
 

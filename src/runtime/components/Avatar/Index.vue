@@ -1,6 +1,6 @@
 <template>
   <div
-    class="avatar"
+    class="v-avatar"
     v-bind="useVuiBind(props, { pick: ['size', 'rounded', 'variant', 'color'] })"
     :class="{
       'p-1': variant !== 'none' && !src,
@@ -49,7 +49,7 @@ const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
   @reference "../../styles/index.css";
 
   @layer base {
-    .avatar {
+    .v-avatar {
       @apply p-0 aspect-square inline-flex items-center justify-center overflow-hidden h-(--icon-size) w-(--icon-size);
       --text-md: var(--text-base);
 

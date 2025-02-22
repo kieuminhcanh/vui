@@ -1,11 +1,11 @@
 <template>
   <div
     :id="id"
-    class="carousel"
+    class="v-carousel"
     @mouseenter="pause"
     @mouseleave="resume"
   >
-    <div class="carousel-items">
+    <div class="v-carousel-items">
       <template v-for="(item, index) in carouselItems" :key="`${id}-${index}`">
         <VCarouselItem
           v-bind="item"
@@ -15,13 +15,13 @@
     </div>
     <VButton
       v-if="!hideArrows"
-      class="carousel-control prev text-white"
+      class="v-carousel-control prev text-white"
       icon="$prev"
       @click="!modelValue ? modelValue = carouselItems.length - 1 : modelValue--"
     />
     <VButton
       v-if="!hideArrows"
-      class="carousel-control next text-white"
+      class="v-carousel-control next text-white"
       icon="$next"
       @click="modelValue < carouselItems.length - 1 ? modelValue++ : modelValue = 0"
     />
@@ -75,7 +75,7 @@ const { pause, resume } = useIntervalFn(() => {
 <style>
   @reference "../../styles/index.css";
 
-  .carousel {
+  .v-carousel {
     @apply grid place-items-center place-content-center overflow-hidden;
 
     grid-template: "carousel" 1fr;
@@ -84,12 +84,12 @@ const { pause, resume } = useIntervalFn(() => {
       grid-area: carousel;
     }
 
-    .carousel-control.prev {
+    .carousel-control.v-prev {
       @apply ml-4;
       place-self: center left;
     }
 
-    .carousel-control.next {
+    .carousel-control.v-next {
       @apply mr-4;
       place-self: center right;
     }

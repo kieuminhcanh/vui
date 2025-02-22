@@ -1,5 +1,5 @@
 <template>
-  <div class="button-group" v-bind="useVuiBind(props, { pick: ['direction', 'divider'] })">
+  <div class="v-button-group" v-bind="useVuiBind(props, { pick: ['direction', 'divider'] })">
     <buttons />
   </div>
 </template>

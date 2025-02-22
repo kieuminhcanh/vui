@@ -1,7 +1,7 @@
 <template>
   <component
     :is="to || href ? Link : 'button'"
-    class="button"
+    class="v-button"
     :type="type"
     v-bind="useVuiBind(props, {
       defaultProps: events,
@@ -87,7 +87,7 @@ const events = {
   @reference "../../styles/index.css";
 
   @layer base {
-    .button {
+    .v-button {
       @apply rounded-sm inline-flex space-x-1 items-center cursor-pointer select-none;
 
       &[ui-size='xs'] {

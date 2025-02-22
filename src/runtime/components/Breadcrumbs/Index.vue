@@ -1,6 +1,6 @@
 <template>
   <div
-    class="breadcrumbs"
+    class="v-breadcrumbs"
     aria-label="breadcrumbs"
     v-bind="useVuiBind(props)"
   >
@@ -52,7 +52,7 @@ const id = useId()
   @reference "../../styles/index.css";
 
   @layer base {
-    .breadcrumbs {
+    .v-breadcrumbs {
       @apply inline-flex items-center space-x-1;
     }
   }

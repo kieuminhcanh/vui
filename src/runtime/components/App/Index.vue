@@ -1,5 +1,5 @@
 <template>
-  <VLayout class="app">
+  <VLayout class="v-app">
     <slot />
   </VLayout>
 </template>
@@ -133,7 +133,7 @@
   @reference "../../styles/index.css";
 
   @layer base {
-    .app {
+    .v-app {
       @apply grid h-screen;
     }
 

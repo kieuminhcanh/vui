@@ -2,7 +2,7 @@
   <Suspense>
     <div
       v-bind="useVuiBind(props, { defaultProps: $attrs })"
-      class="layout"
+      class="v-layout"
       :style="[gridStyle, gridTemplateColumns, gridTemplateRows]"
     >
       <slot />
@@ -170,7 +170,7 @@ function getPositionItem(position: string) {
   @reference "../../styles/index.css";
 
   @layer base {
-    .layout {
+    .v-layout {
       @apply grid;
     }
 

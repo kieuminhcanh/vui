@@ -1,5 +1,5 @@
 <template>
-  <div class="container" v-bind="useVuiBind(props)">
+  <div class="v-container" v-bind="useVuiBind(props)">
     <slot />
   </div>
 </template>
@@ -22,7 +22,7 @@ const props = withDefaults(defineProps<ContainerProps>(), useVuiDefaults('Contai
   @reference "../../styles/index.css";
 
   @layer base {
-    .container {
+    .v-container {
       @apply p-4;
 
       &[ui-width='full'] {

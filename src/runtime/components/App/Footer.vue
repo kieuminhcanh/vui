@@ -1,5 +1,5 @@
 <template>
-  <footer class="app-header">
+  <footer class="v-app-header">
     <slot />
   </footer>
 </template>

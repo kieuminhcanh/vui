@@ -1,6 +1,6 @@
 <template>
   <div
-    class="sheet"
+    class="v-sheet"
     v-bind="useVuiBind(props)"
   >
     <slot />

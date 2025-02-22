@@ -1,6 +1,6 @@
 <template>
   <div
-    class="accordion"
+    class="v-accordion"
     v-bind="useVuiBind(props)"
     :style="{
       '--accordion-rounded': `var(--radius-${rounded})`,
@@ -55,7 +55,7 @@ provide('toggle', toogle)
 
   @layer base {
 
-    .accordion {
+    .v-accordion {
       @apply flex flex-col;
     }
 
