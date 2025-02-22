@@ -1,145 +1,145 @@
 @layer base {
-  [ui-variant="text"] {
-    &[ui-color="none"] {
+  [data-ui~="variant:text"] {
+    &[data-ui~="color:none"] {
       @apply bg-transparent;
     }
-    &[ui-color="default"] {
+    &[data-ui~="color:default"] {
       @apply text-default-surface;
     }
-    &[ui-color="primary"] {
+    &[data-ui~="color:primary"] {
       @apply text-primary;
     }
-    &[ui-color="secondary"] {
+    &[data-ui~="color:secondary"] {
       @apply text-secondary;
     }
-    &[ui-color="success"] {
+    &[data-ui~="color:success"] {
       @apply text-success;
     }
-    &[ui-color="warning"] {
+    &[data-ui~="color:warning"] {
       @apply text-warning;
     }
-    &[ui-color="error"] {
+    &[data-ui~="color:error"] {
       @apply text-error;
     }
-    &[ui-color="info"] {
+    &[data-ui~="color:info"] {
       @apply text-info;
     }
 
-    &[ui-color]:not([ui-color="none"], [ui-size="none"]) {
+    &[ui-color]:not([data-ui~="color:none"], [data-ui~="size:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
-      &[ui-hover="true"]:hover,
+      &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
-      &[ui-active="true"] {
+      &[data-ui~="active:true"] {
         @apply bg-current/5;
       }
     }
   }  
 
-  [ui-variant="tonal"] {
-    &[ui-color="none"] {
+  [data-ui~="variant:tonal"] {
+    &[data-ui~="color:none"] {
       @apply bg-transparent text-default-surface;
     }
-    &[ui-color="default"] {
+    &[data-ui~="color:default"] {
       @apply bg-default-surface/5 text-default-surface;
     }
-    &[ui-color="primary"] {
+    &[data-ui~="color:primary"] {
       @apply bg-primary/5 text-primary;
     }
-    &[ui-color="secondary"] {
+    &[data-ui~="color:secondary"] {
       @apply bg-secondary/5 text-secondary;
     }
-    &[ui-color="success"] {
+    &[data-ui~="color:success"] {
       @apply bg-success/5 text-success;
     }
-    &[ui-color="warning"] {
+    &[data-ui~="color:warning"] {
       @apply bg-warning/5 text-warning;
     }
-    &[ui-color="error"] {
+    &[data-ui~="color:error"] {
       @apply bg-error/5 text-error;
     }
-    &[ui-color="info"] {
+    &[data-ui~="color:info"] {
       @apply bg-info/5 text-info;
     }
 
-    &[ui-color]:not([ui-color="none"]) {
+    &[ui-color]:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
-      &[ui-hover="true"]:hover,
+      &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
-      &[ui-active="true"] {
+      &[data-ui~="active:true"] {
         @apply bg-current/10;
       }
     }
   }
 
-  [ui-variant="outlined"] {
+  [data-ui~="variant:outlined"] {
     @apply ring ring-inset;
 
-    &[ui-color="none"] {
+    &[data-ui~="color:none"] {
       @apply bg-transparent text-default-surface/50;
     }
-    &[ui-color="default"] {
+    &[data-ui~="color:default"] {
       @apply ring-default-surface/70 text-default-surface/70;
     }
-    &[ui-color="primary"] {
+    &[data-ui~="color:primary"] {
       @apply ring-primary/50 text-primary;
     }
-    &[ui-color="secondary"] {
+    &[data-ui~="color:secondary"] {
       @apply ring-secondary/50 text-secondary;
     }
-    &[ui-color="success"] {
+    &[data-ui~="color:success"] {
       @apply ring-success/50 text-success;
     }
-    &[ui-color="warning"] {
+    &[data-ui~="color:warning"] {
       @apply ring-warning/50 text-warning;
     }
-    &[ui-color="error"] {
+    &[data-ui~="color:error"] {
       @apply ring-error/50 text-error;
     }
-    &[ui-color="info"] {
+    &[data-ui~="color:info"] {
       @apply ring-info/50 text-info;
     }
 
-    &[ui-color]:not([ui-color="none"]) {
+    &[ui-color]:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
-      &[ui-hover="true"]:hover,
+      &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
-      &[ui-active="true"] {
+      &[data-ui~="active:true"] {
         @apply ring-current/80;
       }
     }
   }
 
-  [ui-variant="solid"] {
-    &[ui-color="none"] {
+  [data-ui~="variant:solid"] {
+    &[data-ui~="color:none"] {
       @apply bg-transparent text-default-surface;
     }
-    &[ui-color="default"] {
+    &[data-ui~="color:default"] {
       @apply bg-default-surface/30 text-default-surface;
     }
-    &[ui-color="primary"] {
+    &[data-ui~="color:primary"] {
       @apply bg-primary text-primary-surface;
     }
-    &[ui-color="secondary"] {
+    &[data-ui~="color:secondary"] {
       @apply bg-secondary text-secondary-surface;
     }
-    &[ui-color="success"] {
+    &[data-ui~="color:success"] {
       @apply bg-success text-success-surface;
     }
-    &[ui-color="warning"] {
+    &[data-ui~="color:warning"] {
       @apply bg-warning text-warning-surface;
     }
-    &[ui-color="error"] {
+    &[data-ui~="color:error"] {
       @apply bg-error text-error-surface;
     }
-    &[ui-color="info"] {
+    &[data-ui~="color:info"] {
       @apply bg-info text-info-surface;
     }
 
-    &[ui-color]:not([ui-color="none"]) {
+    &[ui-color]:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
-      &[ui-hover="true"]:hover,
+      &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
-      &[ui-active="true"] {
+      &[data-ui~="active:true"] {
         @apply opacity-80;
       }
     }

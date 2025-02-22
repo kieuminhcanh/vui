@@ -20,10 +20,7 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
-
-      - name: Dev Prepare
-        run: npm run dev:prepare  
+        run: npx nypm@latest i
 
       - name: Lint
         run: npm run lint
@@ -39,10 +36,10 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npx nypm@latest i
 
-      - name: Dev Prepare
-        run: npm run dev:prepare  
+      - name: Playground prepare
+        run: npm run dev:prepare
 
       - name: Test
         run: npm run test

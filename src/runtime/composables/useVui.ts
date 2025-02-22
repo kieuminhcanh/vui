@@ -38,37 +38,40 @@ export function useVuiSlotsChildren(...slotNames: Array<LiteralUnion<'default'>>
   return slotNames.map((name: string) => useVuiSlotChildren(name))
 }
 
-interface VuiBindOptions<T extends Record<string, any>> {
-  defaultProps?: Partial<T> | Record<string, any>
+interface VuiBindOptions<T extends Record<string, any>, K extends Partial<T>> {
+  defaultProps?: K
   ifProps?: Array<[boolean | undefined, Partial<T>]>
-  omit?: Array<keyof T | string>
-  pick?: Array<keyof T | string>
+  omit?: Array<keyof T | keyof K>
+  pick?: Array<keyof T | keyof K>
   returnType?: 'ui' | 'object'
 
   onlyVuiKeys?: boolean
 }
 
-function useVuiBindItem(items: any, [key, value]: [string, any], returnType: 'ui' | 'object') {
-  if (returnType === 'ui' && VUI_UI_KEYS.includes(key)) {
-    return { ...items, [`ui-${key}`]: value }
-  }
-  return { ...items, [key]: value }
-}
-export function useVuiBind<T extends Record<string, any>>(props?: T, options?: VuiBindOptions<T>): T {
-  const { defaultProps = {}, omit = [], pick = [], ifProps = [], returnType = 'ui' } = options ?? {}
-  const extraProps = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps)
-
-  return Object.entries({ ...props, ...extraProps })
+export function useVuiPropsFilter<T extends Record<string, any>>(props: T, { omit = [], pick = [] }: Pick<VuiBindOptions<T, any>, 'omit' | 'pick'>) {
+  return Object.entries(props)
     .filter(([, value]) => value) // Filter empty values
     .filter(([key]) => !omit.includes(key)) // Filter omit keys
-    // .filter(([key]) => !VUI_UI_IGNORE_KEYS.includes(key)) // Filter ignore keys
     .filter(([key]) => !key.match(/(Props|Loading|Icon|items|opened)$/)) // Filter props keys
-    .filter(([key]) => !pick.length || pick.includes(key) || Object.keys(extraProps).includes(key)) // Filter pick keys
-    .reduce((items, [key, value]) => {
-      return useVuiBindItem(items, [key, value], returnType)
-    }, {} as T)
+    .filter(([key]) => !pick.length || pick.includes(key)) // Filter pick keys
 }
 
-export function useVuiBindObject<T extends Record<string, any>>(props?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
-  return useVuiBind(props, { ...options, returnType: 'object', onlyVuiKeys: false })
+export function useVuiPrepareProps<T extends Record<string, any>, K extends Partial<T>>(props?: T, options?: VuiBindOptions<T, K>) {
+  const { defaultProps = {}, omit = [], pick = [], ifProps = [] } = options ?? {}
+  const extraProps = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps) as K
+  return useVuiPropsFilter({ ...props, ...extraProps }, { omit, pick: pick.concat(Object.keys(extraProps)) })
+}
+export function useVuiBind<T extends Record<string, any>, K extends Partial<T>>(propsInput?: T, options?: VuiBindOptions<T, K>) {
+  const { ui, ...props } = useVuiPrepareProps(propsInput, options)
+    .reduce((items, [key, value]) => {
+      if (VUI_UI_KEYS.includes(key)) {
+        return { ...items, ui: [...(items['ui'] ?? []), `${key}:${value}`] }
+      }
+      return items
+    }, {} as T)
+  return { ...props, 'data-ui': ui?.join(' ') }
+}
+
+export function useVuiBindObject<T extends Record<string, any>, K extends Partial<T>>(props?: T, options?: Omit<VuiBindOptions<T, K>, 'returnType'>): any {
+  return useVuiPrepareProps(props, options).reduce((items, item) => ({ ...items, item }), {} as T)
 }

@@ -9,7 +9,7 @@
 
 <script lang="ts" setup>
 import type { BaseDivider, BaseProps } from '#vui/types'
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
 export interface SheetProps extends BaseProps {
   divider?: BaseDivider

@@ -43,11 +43,11 @@ const modelValue = defineModel({ default: true, type: Boolean })
     .sidebar {
       @apply h-full w-xs text-nowrap;
 
-      &[ui-location="left"] {
+      &[data-ui~="location:left"] {
         @apply order-first;
       }
 
-      &[ui-location="right"] {
+      &[data-ui~="location:right"] {
         @apply order-last;
       }
     }

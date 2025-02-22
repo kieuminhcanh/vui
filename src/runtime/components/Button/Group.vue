@@ -31,7 +31,7 @@ const buttons = () => children.map(item => h(item, {
     .button-group {
       @apply inline-flex flex-row flex-nowrap;
 
-      &[ui-direction="vertical"] {
+      &[data-ui~="direction:vertical"] {
         flex-direction: column;
 
         &>* {
@@ -47,7 +47,7 @@ const buttons = () => children.map(item => h(item, {
         }
       }
 
-      &:not([ui-direction="vertical"])>* {
+      &:not([data-ui~="direction:vertical"])>* {
         @apply rounded-none;
 
         &:first-child {

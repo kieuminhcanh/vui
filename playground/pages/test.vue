@@ -1,23 +1,18 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
-  <VNavbar>This is navbar 1</VNavbar>
-  <VNavbar>
-    <template #start>
-      <VButton
-        icon="$menu"
-        variant="text"
-        aspect="square"
-        size="xs"
-        @click="showSidebar = !showSidebar"
-      />
-      This is title
-    </template>
-  </VNavbar>
-
-  <VDrawer v-model="showSidebar" position="right" />
-  <VMain>
-    This is main content
-  </VMain>
+  <VSheet
+    :color="color"
+    variant="solid"
+    aspect="square"
+    hover="true"
+    title="Hello World"
+    class="w-40 h-40 mx-auto"
+  >
+    Hello World
+  </VSheet>
+  <button @click="onClick">
+    Primary
+  </button>
 </template>
 
 <script lang="ts" setup>
@@ -25,7 +20,17 @@ definePageMeta({
   layout: 'blank',
 })
 
-const showSidebar = ref(true)
+const color = ref('primary')
+function onClick() {
+  console.log('click')
+
+  if (color.value === 'primary') {
+    color.value = 'secondary'
+  }
+  else {
+    color.value = 'primary'
+  }
+}
 </script>
 
 <style lang="scss"></style>

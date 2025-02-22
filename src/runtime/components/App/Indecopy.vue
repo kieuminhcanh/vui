@@ -53,15 +53,15 @@ const props = withDefaults(defineProps<AppProps>(), useVuiDefaults('App'))
     .app {
       @apply grid;
 
-      &[ui-layout="row"] {
+      &[data-ui~="layout:row"] {
         @apply grid-rows-1;
       }
 
-      &[ui-layout="column"] {
+      &[data-ui~="layout:column"] {
         @apply grid-cols-1;
       }
 
-      &[data-layout="custom"] {}
+      &[data-ui~="layout:custom"] {}
     }
 
   }
