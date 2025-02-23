@@ -67,7 +67,7 @@ const props = withDefaults(defineProps<CardProps>(), useVuiDefaults('Card'))
 
   @layer base {
     .v-card {
-      .card-body {
+      .v-card-body {
         @apply overflow-hidden;
       }
 

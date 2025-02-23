@@ -94,7 +94,7 @@ const { pause, resume } = useIntervalFn(() => {
       place-self: center right;
     }
 
-    .carousel-dots {
+    .v-carousel-dots {
       @apply mb-4;
 
       place-self: end center;

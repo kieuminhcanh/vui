@@ -6,7 +6,6 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useVuiDefaults } from '#vui/composables'
 
 export interface LinkProps {
   to?: any
@@ -21,7 +20,9 @@ export interface LinkProps {
   // custom?: boolean
 }
 
-const props = withDefaults(defineProps<LinkProps>(), useVuiDefaults('Link'))
+const props = withDefaults(defineProps<LinkProps>(), {
+  to: '',
+})
 
 const isExternal = computed(() => props.href || (typeof props.to === 'string' && props.to.startsWith('http')))
 </script>

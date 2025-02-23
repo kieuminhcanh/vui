@@ -20,12 +20,6 @@ export default defineNuxtConfig({
     },
     plugins: [
       tailwindcss(),
-      () => ({
-        name: 'nuxt-vite-plugin',
-        transform(code, id) {
-          console.log(id)
-        },
-      }),
     ],
   },
   eslint: {

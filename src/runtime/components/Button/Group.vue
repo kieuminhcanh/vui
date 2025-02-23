@@ -28,7 +28,7 @@ const buttons = () => children.map(item => h(item, {
   @reference "../../styles/index.css";
 
   @layer base {
-    .button-group {
+    .v-button-group {
       @apply inline-flex flex-row flex-nowrap;
 
       &[data-ui~="direction:vertical"] {

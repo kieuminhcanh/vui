@@ -8,6 +8,7 @@
   >
     <VButton
       v-if="$slots.header || title || subtitle"
+      width="full"
       class="v-accordion-item-header transition-all border-b-0"
       v-bind="useVuiBindObject(headerProps, {
         defaultProps: { size, color },
@@ -22,7 +23,7 @@
       @click="toggle(index)"
     >
       <slot name="header">
-        <VContent class="grow text-start" v-bind="{ title, subtitle }" />
+        <VBaseContent class="grow text-start" v-bind="{ title, subtitle }" />
       </slot>
     </VButton>
 
@@ -73,15 +74,15 @@ const isExpand = computed(() => Boolean(items.value[index]))
 
   @layer base {
     .v-accordion {
-      .accordion-item {
+      .v-accordion-item {
         @apply flex flex-col;
 
-        .accordion-item-header {
+        .v-accordion-item-header {
           @apply rounded-none group-first:rounded-t-(--accordion-rounded)! group-last:rounded-b-(--accordion-rounded)!;
         }
 
         &[expanded='true'] {
-          & .accordion-item-header {
+          & .v-accordion-item-header {
             @apply rounded-b-none!;
           }
         }

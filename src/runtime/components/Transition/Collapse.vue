@@ -1,9 +1,10 @@
 <template>
   <Transition
-    class="overflow-hidden transition-all ease-linear"
     :style="{
       '--tw-duration': `${duration}ms`,
     }"
+    enter-active-class="overflow-hidden transition-all ease-linear"
+    leave-active-class="overflow-hidden transition-all ease-linear"
     @before-enter="onBeforeEnter"
     @enter="onEnter"
     @before-leave="onBeforeLeave"
@@ -25,7 +26,7 @@ const { duration = 150, direction = 'vertical' } = defineProps<TransitionCollaps
 function onBeforeEnter(element: any) {
   if (direction === 'vertical') {
     element.style.height = 0
-    element.style.width = `${element.scrollWidth}px`
+    element.style.width = '100%'
   }
   else {
     element.style.width = 0
@@ -43,12 +44,8 @@ function onEnter(element: any) {
 }
 
 function onAfterEnter(element: any) {
-  if (direction === 'vertical') {
-    element.style.removeProperty('height')
-  }
-  else {
-    element.style.removeProperty('width')
-  }
+  element.style.removeProperty('height')
+  element.style.removeProperty('width')
 }
 
 function onBeforeLeave(element: any) {

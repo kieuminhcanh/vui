@@ -41,7 +41,6 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
-console.log(props)
 
 const state = reactive({
   open: false,
@@ -52,7 +51,7 @@ const state = reactive({
   @reference "../../styles/index.css";
 
   @layer components {
-    .list-item-container {
+    .v-list-item-container {
       @apply flex flex-col ;
 
       .content{

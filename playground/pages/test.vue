@@ -5,7 +5,6 @@
     variant="solid"
     aspect="square"
     hover="true"
-    title="Hello World"
     class="w-40 h-40 mx-auto"
   >
     Hello World

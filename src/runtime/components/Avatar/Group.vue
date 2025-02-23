@@ -33,7 +33,7 @@ const items = slots.default?.({}).reduce((items: any[], item: any, index: number
 
   @layer base {
 
-    .avatar-group {
+    .v-avatar-group {
       @apply flex -space-x-3;
 
       .v-avatar {
