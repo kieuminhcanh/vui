@@ -1,17 +1,22 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
-  <VSheet
-    :color="color"
-    variant="solid"
-    aspect="square"
-    hover="true"
-    class="w-40 h-40 mx-auto"
-  >
-    Hello World
-  </VSheet>
-  <button @click="onClick">
-    Primary
-  </button>
+  <VContainer>
+    <VForm
+      v-slot="{ loading }"
+      @submit="onSubmit"
+    >
+      <input
+        v-model="form.name"
+        type="text"
+      >
+      <VButton
+        :loading="loading"
+        type="submit"
+      >
+        Submit
+      </VButton>
+    </VForm>
+  </VContainer>
 </template>
 
 <script lang="ts" setup>
@@ -19,16 +24,12 @@ definePageMeta({
   layout: 'blank',
 })
 
-const color = ref('primary')
-function onClick() {
-  console.log('click')
+const form = reactive({
+  name: '',
+})
 
-  if (color.value === 'primary') {
-    color.value = 'secondary'
-  }
-  else {
-    color.value = 'primary'
-  }
+function onSubmit() {
+  return new Promise(res => setTimeout(() => res('p1'), 1000))
 }
 </script>
 

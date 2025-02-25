@@ -12,6 +12,11 @@
   }
 
 
+  [data-ui~="padless:true"] {
+    @apply p-0!;
+  }
+
+
   [data-ui~="size:xs"] {
     @apply px-2 py-1;
   }

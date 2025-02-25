@@ -12,15 +12,16 @@
   >
     <slot name="start">
       <VAvatar
-        v-if="startIcon || avatar || icon"
+        v-if="startIcon || avatar || icon || loading"
         v-bind="useVuiBindObject(iconProps, {
           defaultProps: {
+            loading,
+            iconLoading,
             size,
             src: startAvatar || avatar,
-            icon: loading ? iconLoading : startIcon || icon,
+            icon: startIcon || icon,
           },
         })"
-        :class="{ 'animate-spin': loading }"
       />
     </slot>
     <slot>
@@ -88,7 +89,11 @@ const events = {
 
   @layer base {
     .v-button {
-      @apply rounded-sm inline-flex space-x-1 items-center cursor-pointer select-none;
+      @apply rounded-sm inline-block space-x-1  cursor-pointer select-none;
+
+      >* {
+        @apply align-text-bottom;
+      }
 
       &[ui-size='xs'] {
         @apply text-xs;

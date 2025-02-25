@@ -6,7 +6,7 @@ import { useAppConfig } from '#app'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
-export const VUI_UI_KEYS: BaseKeys = ['rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position', 'direction']
+export const VUI_UI_KEYS: BaseKeys = ['padless', 'rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position', 'direction']
 export const VUI_UI_IGNORE_KEYS = ['iconLoading']
 
 export const useVui = () => inject(VUI_APP)
@@ -49,6 +49,8 @@ interface VuiBindOptions<T extends Record<string, any>, K extends Partial<T>> {
 }
 
 export function useVuiPropsFilter<T extends Record<string, any>>(props: T, { defaultKeys = [], omit = [], pick = [] }: { [key: string]: Array<keyof T> }) {
+  // const { type } = getCurrentInstance() || {}
+
   const items = Object.entries(props)
     .filter(([, value]) => value) // Filter empty values
     .filter(([key]) => defaultKeys.includes(key) || !omit.includes(key)) // Filter omit keys

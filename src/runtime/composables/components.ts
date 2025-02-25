@@ -75,7 +75,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "AccordionsItem": [
     "opened",
@@ -109,6 +110,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "to",
     "href",
     "type",
@@ -144,6 +146,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "title",
     "subtitle",
     "text"
@@ -168,7 +171,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "Avatar": [
     "src",
@@ -186,7 +190,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "Backdrop": [],
   "Badge": [
@@ -205,7 +210,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "BaseContent": [
     "title",
@@ -230,7 +236,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "BreadcrumbsItem": [
     "icon",
@@ -259,6 +266,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "to",
     "href",
     "type",
@@ -302,6 +310,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "to",
     "href",
     "type",
@@ -343,6 +352,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "to",
     "href",
     "type",
@@ -376,6 +386,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "title",
     "subtitle",
     "text",
@@ -457,7 +468,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "ListItem": [
     "expandIcon",
@@ -488,6 +500,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert",
     "disabled",
     "colorContent",
+    "padless",
     "to",
     "href",
     "type",
@@ -519,7 +532,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "Overlay": [
     "zIndex",
@@ -551,7 +565,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "Sidebar": [
     "position",
@@ -569,7 +584,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "hover",
     "inert",
     "disabled",
-    "colorContent"
+    "colorContent",
+    "padless"
   ],
   "Table": [],
   "TransitionCollapse": [

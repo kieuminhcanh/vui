@@ -6,7 +6,7 @@ export type BaseHeight = LiteralUnion<'auto' | 'full' | 'screen' | number>
 export type BaseSize = LiteralUnion<'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'>
 export type BaseShadow = LiteralUnion<'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'inner' | 'outline'>
 export type BaseRounded = LiteralUnion<'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'>
-export type BaseBoolean = 'true' | 'false' | boolean
+export type BaseBoolean = boolean | 'true' | 'false'
 
 export type BaseEffect = LiteralUnion<'ripple' | 'click' | 'none'>
 
@@ -30,4 +30,5 @@ export interface BaseProps {
   inert?: BaseBoolean
   disabled?: BaseBoolean
   colorContent?: BaseBoolean
+  padless?: BaseBoolean
 }
