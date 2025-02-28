@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormProps, IconProps, ImageProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseInputProps, BaseInputEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextAreaProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -24,6 +24,8 @@ export interface VuiComponents extends BaseComponent {
   Backdrop: BackdropProps
   Badge: BadgeProps
   BaseContent: BaseContentProps
+  BaseInput: BaseInputProps
+  BaseInputEvent: BaseInputEventProps
   BaseSlot: BaseSlotProps
   BaseWrap: BaseWrapProps
   Breadcrumbs: BreadcrumbsProps
@@ -38,9 +40,11 @@ export interface VuiComponents extends BaseComponent {
   Container: ContainerProps
   Dock: DockProps
   Drawer: DrawerProps
+  FormGroup: FormGroupProps
   Form: FormProps
   Icon: IconProps
   Image: ImageProps
+  Input: InputProps
   Layout: LayoutProps
   Link: LinkProps
   List: ListProps
@@ -48,11 +52,13 @@ export interface VuiComponents extends BaseComponent {
   Main: MainProps
   Navbar: NavbarProps
   Overlay: OverlayProps
+  Progress: ProgressProps
   Row: RowProps
   Select: SelectProps
   Sheet: SheetProps
   Sidebar: SidebarProps
   Table: TableProps
+  TextArea: TextAreaProps
   TransitionCollapse: TransitionCollapseProps
   TransitionFade: TransitionFadeProps
   TransitionSlide: TransitionSlideProps
@@ -97,6 +103,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "activeColor",
     "iconProps",
     "onClick",
+    "event",
+    "onClick",
+    "event",
     "event",
     "rounded",
     "shadow",
@@ -218,6 +227,36 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "subtitle",
     "text"
   ],
+  "BaseInput": [
+    "name",
+    "label",
+    "placeholder",
+    "required",
+    "readOnly",
+    "autoFocus",
+    "clearable",
+    "loading",
+    "type",
+    "buttonProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "padless"
+  ],
+  "BaseInputEvent": [
+    "clearable",
+    "loading",
+    "size"
+  ],
   "BaseSlot": [],
   "BaseWrap": [],
   "Breadcrumbs": [
@@ -253,6 +292,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "activeColor",
     "iconProps",
     "onClick",
+    "event",
+    "onClick",
+    "event",
     "event",
     "rounded",
     "shadow",
@@ -298,6 +340,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconProps",
     "onClick",
     "event",
+    "onClick",
+    "event",
+    "event",
     "rounded",
     "shadow",
     "size",
@@ -339,6 +384,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "activeColor",
     "iconProps",
     "onClick",
+    "event",
+    "onClick",
+    "event",
     "event",
     "rounded",
     "shadow",
@@ -423,7 +471,19 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "Drawer": [
     "position"
   ],
-  "Form": [],
+  "FormGroup": [
+    "label",
+    "description",
+    "hint",
+    "help",
+    "error",
+    "required"
+  ],
+  "Form": [
+    "direction",
+    "onSubmit",
+    "event"
+  ],
   "Icon": [
     "icon",
     "loading",
@@ -440,6 +500,31 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "src",
     "alt",
     "iconLoadingProps"
+  ],
+  "Input": [
+    "name",
+    "label",
+    "placeholder",
+    "required",
+    "readOnly",
+    "autoFocus",
+    "clearable",
+    "loading",
+    "type",
+    "buttonProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "padless"
   ],
   "Layout": [],
   "Link": [
@@ -488,6 +573,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconProps",
     "onClick",
     "event",
+    "onClick",
+    "event",
+    "event",
     "rounded",
     "shadow",
     "size",
@@ -511,9 +599,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "exactHash",
     "inactiveClass",
     "custom",
-    "title",
-    "subtitle",
-    "text",
     "title",
     "subtitle",
     "text"
@@ -543,6 +628,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "enterAnimate",
     "leaveAnimate"
   ],
+  "Progress": [
+    "value",
+    "color",
+    "indeterminate"
+  ],
   "Row": [
     "dense",
     "direction",
@@ -551,7 +641,32 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "justify",
     "layout"
   ],
-  "Select": [],
+  "Select": [
+    "items",
+    "name",
+    "label",
+    "placeholder",
+    "required",
+    "readOnly",
+    "autoFocus",
+    "clearable",
+    "loading",
+    "type",
+    "buttonProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "padless"
+  ],
   "Sheet": [
     "divider",
     "rounded",
@@ -588,6 +703,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "padless"
   ],
   "Table": [],
+  "TextArea": [
+    "text"
+  ],
   "TransitionCollapse": [
     "duration",
     "direction"

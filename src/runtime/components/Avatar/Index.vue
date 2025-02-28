@@ -15,7 +15,6 @@
         v-bind="useVuiBindObject(props, { pick: ['icon', 'loading', 'iconLoading', 'mode', 'flip', 'rotate', 'inline', 'iconLoading'] })"
         :key="icon"
         height="none"
-        class="animate-spin"
       />
       <component
         :is="src ? 'img' : 'span'"

@@ -40,7 +40,7 @@ defineProps<BaseContentProps>()
 
   @layer base {
     .v-content {
-      @apply grow text-inherit;
+      @apply grow text-inherit text-start;
 
       .v-title {
         @apply font-semibold;

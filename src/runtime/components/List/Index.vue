@@ -3,7 +3,9 @@
     v-bind="useVuiBind(props)"
     class="v-list"
   >
+    <slot name="header" />
     <slot />
+    <slot name="footers" />
   </div>
 </template>
 

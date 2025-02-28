@@ -104,6 +104,15 @@ export const defaults: Partial<VuiComponents> = {
   BreadcrumbsItem: {
 
   },
+  Input: {
+    buttonProps: {
+      padless: true,
+      variant: 'text',
+    },
+  },
+  Progress: {
+    color: 'primary',
+  },
   List: {
     variant: 'text',
     color: 'none',

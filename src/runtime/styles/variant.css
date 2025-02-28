@@ -25,7 +25,7 @@
       @apply text-info;
     }
 
-    &[ui-color]:not([data-ui~="color:none"], [data-ui~="size:none"]) {
+    &:not([data-ui~="color:none"], [data-ui~="size:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
@@ -61,7 +61,7 @@
       @apply bg-info/5 text-info;
     }
 
-    &[ui-color]:not([data-ui~="color:none"]) {
+    &:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
@@ -78,33 +78,33 @@
       @apply bg-transparent text-default-surface/50;
     }
     &[data-ui~="color:default"] {
-      @apply ring-default-surface/70 text-default-surface/70;
+      @apply ring-default-surface/30 text-default-surface/70;
     }
     &[data-ui~="color:primary"] {
-      @apply ring-primary/50 text-primary;
+      @apply ring-primary/30 text-primary;
     }
     &[data-ui~="color:secondary"] {
-      @apply ring-secondary/50 text-secondary;
+      @apply ring-secondary/30 text-secondary;
     }
     &[data-ui~="color:success"] {
-      @apply ring-success/50 text-success;
+      @apply ring-success/30 text-success;
     }
     &[data-ui~="color:warning"] {
-      @apply ring-warning/50 text-warning;
+      @apply ring-warning/30 text-warning;
     }
     &[data-ui~="color:error"] {
-      @apply ring-error/50 text-error;
+      @apply ring-error/30 text-error;
     }
     &[data-ui~="color:info"] {
-      @apply ring-info/50 text-info;
+      @apply ring-info/30 text-info;
     }
 
-    &[ui-color]:not([data-ui~="color:none"]) {
+    &:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),
       &[data-ui~="active:true"] {
-        @apply ring-current/80;
+        @apply ring-current;
       }
     }
   }
@@ -114,7 +114,10 @@
       @apply bg-transparent text-default-surface;
     }
     &[data-ui~="color:default"] {
-      @apply bg-default-surface/30 text-default-surface;
+      @apply bg-default/30 text-default-surface;
+    }
+    &[data-ui~="color:white"] {
+      @apply bg-white text-default-surface;
     }
     &[data-ui~="color:primary"] {
       @apply bg-primary text-primary-surface;
@@ -135,7 +138,7 @@
       @apply bg-info text-info-surface;
     }
 
-    &[ui-color]:not([data-ui~="color:none"]) {
+    &:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
       &:focus:not([active="false"]),

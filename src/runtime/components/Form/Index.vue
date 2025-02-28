@@ -1,34 +1,50 @@
 <template>
-  <form v-bind="{ ...events }">
+  <form
+    v-bind="useVuiBind(props, {
+      defaultProps: events,
+    })"
+    class="v-form"
+  >
     <slot v-bind="state" />
   </form>
 </template>
 
 <script lang="ts" setup>
-defineEmits(['submit'])
+import { reactive } from 'vue'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
-const props = defineProps<Partial<{
-  onSubmit: (event: Event) => unknown | Promise<unknown>
-}>>()
+export interface FormProps {
+  direction?: 'horizontal' | 'vertical'
+  onSubmit?: (event: Event) => Promise<unknown>
+}
 
-const id = useId()
+const props = withDefaults(defineProps<FormProps>(), useVuiDefaults('Form'))
 
 const state = reactive({
   loading: false,
 })
 
 const events = {
-  id,
-  onSubmit,
-}
-
-provide('form', state)
-
-async function onSubmit(event: Event) {
-  event.preventDefault()
-  state.loading = true
-  return Promise.all([props.onSubmit].map(fn => fn?.(event))).finally(() => state.loading = false)
+  onSubmit: (event: Event) => {
+    event.preventDefault()
+    state.loading = true
+    return Promise.all([props.onSubmit].map(fn => fn?.(event))).finally(() => state.loading = false)
+  },
 }
 </script>
 
-<style lang="scss"></style>
+<style>
+  @reference '../../styles/index.css';
+
+  @layer base {
+    .v-form, .v-form-container {
+      @apply grid;
+
+      grid-template-columns: auto 1fr;
+
+      > * {
+        @apply grid-cols-subgrid col-span-full;
+      }
+    }
+  }
+</style>

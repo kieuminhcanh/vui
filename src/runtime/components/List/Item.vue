@@ -11,7 +11,6 @@
         },
       })"
       class="justify-between"
-
       @click="state.open = !state.open"
     />
     <VTransitionCollapse>
@@ -28,10 +27,10 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
-import type { ButtonProps, BaseContentProps } from '#vui/types'
+import type { ButtonProps } from '#vui/types'
 import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
-export interface ListItemProps extends ButtonProps, BaseContentProps {
+export interface ListItemProps extends ButtonProps {
   expandIcon?: string
   collapseIcon?: string
 }

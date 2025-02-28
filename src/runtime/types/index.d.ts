@@ -3,7 +3,7 @@ import type { VuiOptions } from './vui'
 export * from './vui'
 
 declare global {
-  type LiteralUnion<T extends string> = T | (string & {})
+  type LiteralUnion<T extends string | number | symbol> = T | (string & {})
 }
 
 declare module 'nuxt/schema' {
@@ -34,6 +34,7 @@ export * from '../components/Avatar/Group.vue'
 export * from '../components/Backdrop/Index.vue'
 export * from '../components/Badge/Index.vue'
 export * from '../components/Base/Content.vue'
+export * from '../components/Base/Input.vue'
 export * from '../components/Base/Slot.vue'
 export * from '../components/Base/Wrap.vue'
 export * from '../components/Breadcrumbs/Index.vue'
@@ -46,18 +47,26 @@ export * from '../components/Chip/Index.vue'
 export * from '../components/Col/Index.vue'
 export * from '../components/Container/Index.vue'
 export * from '../components/Dock/Index.vue'
+export * from '../components/Drawer/Index.vue'
 export * from '../components/Form/Index.vue'
+export * from '../components/Form/Group.vue'
 export * from '../components/Icon/Index.vue'
 export * from '../components/Image/Index.vue'
+export * from '../components/Input/Index.vue'
 export * from '../components/Link/Index.vue'
 export * from '../components/List/Index.vue'
 export * from '../components/List/Item.vue'
 export * from '../components/Main/Index.vue'
 export * from '../components/Navbar/Index.vue'
+export * from '../components/Overlay/Index.vue'
+export * from '../components/Progress/Index.vue'
 export * from '../components/Row/Index.vue'
 export * from '../components/Select/Index.vue'
 export * from '../components/Sheet/Index.vue'
 export * from '../components/Sidebar/Index.vue'
+export * from '../components/Table/Index.vue'
+export * from '../components/Text/Area.vue'
 export * from '../components/Transition/Collapse.vue'
 export * from '../components/Transition/Slide.vue'
+export * from '../components/Transition/Fade.vue'
 // #endregion

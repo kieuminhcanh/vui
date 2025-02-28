@@ -1,4 +1,8 @@
 @layer base {  
+  input:focus-visible {
+    outline: none;
+  }
+  
   [data-ui~="divider:x"] {
     @apply divide-x divide-current/10;
   }

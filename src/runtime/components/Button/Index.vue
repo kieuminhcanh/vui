@@ -8,6 +8,7 @@
       ifProps: [
         [active, { color: activeColor || color }],
       ],
+      inheritPropName: 'buttonProps',
     })"
   >
     <slot name="start">
@@ -49,7 +50,10 @@ import Link from '#vui/components/Link/Index.vue'
 import type { BaseBoolean, BaseContentProps, BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, AvatarProps } from '#vui/types'
 import { useVuiBind, useVuiBindObject, useVuiDefaults } from '#vui/composables'
 
-defineEmits(['click'])
+defineOptions({
+  name: 'VButton',
+})
+defineEmits(['click', 'focus', 'blur'])
 
 export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
   icon?: BaseIcon
@@ -64,7 +68,9 @@ export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
   iconLoading?: BaseIcon
   activeColor?: BaseColor
   iconProps?: AvatarProps
-  onClick?: (event: MouseEvent) => unknown | Promise<unknown>
+  // onClick?: (event: MouseEvent) => unknown | Promise<unknown>
+  onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
+
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
@@ -74,11 +80,15 @@ const loading = defineModel<boolean>('loading')
 const type = !props.to ? 'button' : undefined
 
 const events = {
-  onClick: (event: MouseEvent) => {
-    const callback = props.onClick?.(event)
-    if (callback instanceof Promise && 'then' in callback) {
+  onClick: async (event: MouseEvent) => {
+    const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick]
+
+    try {
       loading.value = true
-      callback.finally(() => loading.value = false)
+      await Promise.all(callbacks.map(fn => fn?.(event)))
+    }
+    finally {
+      loading.value = false
     }
   },
 }
@@ -89,11 +99,7 @@ const events = {
 
   @layer base {
     .v-button {
-      @apply rounded-sm inline-block space-x-1  cursor-pointer select-none;
-
-      >* {
-        @apply align-text-bottom;
-      }
+      @apply rounded-sm inline-flex items-center space-x-1 cursor-pointer select-none;
 
       &[ui-size='xs'] {
         @apply text-xs;

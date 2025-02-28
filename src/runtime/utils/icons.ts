@@ -22,7 +22,7 @@ export const iconAliases = {
   $first: 'page-first',
   $info: 'information',
   $last: 'page-last',
-  $loading: 'cached',
+  $loading: 'loading',
   $menu: 'menu',
   $minus: 'minus',
   $next: 'chevron-right',

@@ -2,7 +2,9 @@
 
 @source "../components/";
 /* @plugin "@midudev/tailwind-animations"; */
-@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/forms" {
+  strategy: class
+}
 
 @import "./animate.css";
 @import "./base.css";
@@ -14,6 +16,7 @@
 @import "./status.css";
 @import "./utilities.css";
 @import "./variant.css";
+@import "./input.css";
 
 @import "./keyframes.css";
 

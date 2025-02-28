@@ -1,8 +1,9 @@
 import type { InjectionKey } from 'vue'
-import { inject, useSlots } from 'vue'
+import { getCurrentInstance, inject, useSlots } from 'vue'
 import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
 import type { VuiOptions, VuiState, BaseKeys } from '#vui/types'
 import { useAppConfig } from '#app'
+import { useEmitAsProps } from '#vui/composables'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
@@ -38,14 +39,13 @@ export function useVuiSlotsChildren(...slotNames: Array<LiteralUnion<'default'>>
   return slotNames.map((name: string) => useVuiSlotChildren(name))
 }
 
-interface VuiBindOptions<T extends Record<string, any>, K extends Partial<T>> {
-  defaultProps?: K
+interface VuiBindOptions<T extends Record<string, any>> {
+  defaultProps?: Record<string, any>
   ifProps?: Array<[boolean | undefined, Partial<T>]>
-  omit?: Array<keyof T | keyof K>
-  pick?: Array<keyof T | keyof K>
-  returnType?: 'ui' | 'object'
-
-  onlyVuiKeys?: boolean
+  omit?: Array<keyof T>
+  pick?: Array<keyof T>
+  emit?: any
+  inheritPropName?: string
 }
 
 export function useVuiPropsFilter<T extends Record<string, any>>(props: T, { defaultKeys = [], omit = [], pick = [] }: { [key: string]: Array<keyof T> }) {
@@ -60,13 +60,19 @@ export function useVuiPropsFilter<T extends Record<string, any>>(props: T, { def
   return items
 }
 
-export function useVuiPrepareProps<T extends Record<string, any>, K extends Partial<T>>(props?: T, options?: VuiBindOptions<T, K>) {
-  const { defaultProps = {}, omit = [], pick = [], ifProps = [] } = options ?? {}
-  const extraProps = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps) as K
+export function useVuiPrepareProps<T extends Record<string, any>>(props?: T, options?: VuiBindOptions<T>) {
+  const { defaultProps = {}, omit = [], pick = [], ifProps = [], inheritPropName, emit } = options ?? {}
+  const vm = getCurrentInstance()
 
-  return useVuiPropsFilter({ ...props, ...extraProps }, { defaultKeys: Object.keys(defaultProps), omit, pick })
+  const parentProps = (vm?.parent?.props && inheritPropName ? vm?.parent?.props[inheritPropName] : {}) as T
+
+  const extraProps: any = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps) as T
+
+  const emitProps = emit ? useEmitAsProps(emit) : {}
+
+  return useVuiPropsFilter({ ...props, ...emitProps, ...extraProps, ...parentProps }, { defaultKeys: Object.keys(defaultProps), omit, pick })
 }
-export function useVuiBind<T extends Record<string, any>, K extends Partial<T>>(propsInput?: T, options?: VuiBindOptions<T, K>) {
+export function useVuiBind<T extends Record<string, any>>(propsInput?: T, options?: VuiBindOptions<T>) {
   const { ui, ...props } = useVuiPrepareProps(propsInput, options)
     .reduce((items, [key, value]) => {
       if (VUI_UI_KEYS.includes(key)) {
@@ -78,6 +84,6 @@ export function useVuiBind<T extends Record<string, any>, K extends Partial<T>>(
   return { ...props, 'data-ui': ui?.join(' ') }
 }
 
-export function useVuiBindObject<T extends Record<string, any>, K extends Partial<T>>(props?: T, options?: Omit<VuiBindOptions<T, K>, 'returnType'>): any {
+export function useVuiBindObject<T extends Record<string, any>>(props?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
   return useVuiPrepareProps(props, options).reduce((items, [key, value]) => ({ ...items, [key]: value }), {} as T)
 }

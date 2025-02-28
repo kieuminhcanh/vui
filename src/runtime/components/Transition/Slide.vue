@@ -1,6 +1,6 @@
 <template>
   <Transition
-    :style="transitionDuration"
+    :style="{ '--tw-duration': `${duration}ms` }"
     :enter-from-class="activeClass"
     :enter-to-class="inActiveClass"
     enter-active-class="transition-all ease-linear"
@@ -18,13 +18,10 @@ import { computed } from 'vue'
 export interface TransitionSlideProps {
   location?: 'left' | 'right'
   duration?: number | string
+
 }
 
-const { location = 'left', duration } = defineProps<TransitionSlideProps>()
-
-const transitionDuration = computed(() => ({
-  '--tw-duration': duration ? `${duration}ms` : undefined,
-}))
+const { location = 'left', duration = 150 } = defineProps<TransitionSlideProps>()
 
 const activeClass = computed(() => location === 'left' ? '-translate-x-full' : 'translate-x-full')
 

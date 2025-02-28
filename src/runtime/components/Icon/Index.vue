@@ -27,7 +27,6 @@ export interface IconProps {
 }
 
 const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
-console.log(props)
 </script>
 
 <style>

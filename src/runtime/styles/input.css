@@ -1,0 +1,6 @@
+@layer base {
+  ::placeholder,
+  .placeholder {
+    @apply opacity-30!;
+  }
+}

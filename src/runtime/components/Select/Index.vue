@@ -1,84 +1,112 @@
 <template>
-  <div
-    :id="id"
-    v-on-click-outside="() => state.isOpen = false"
-    class="relative inline-block"
+  <VBaseInput
+    :clearable="!!selected"
+    v-bind="{ size }"
+    @clear="selected = ''"
   >
     <VButton
-      block
-      @click="state.isOpen = !state.isOpen"
-    >
-      <template v-if="!selected">
-        Open Menu
-      </template>
-      <template v-else>
-        {{ itemTitle ? selected[itemTitle] : selected }}
-      </template>
-    </VButton>
+      class="v-input ps-0"
+      :text="selected || placeholder"
+      color="none"
+      :class="{ placeholder: placeholder && !selected }"
+      v-bind="{ size }"
+      @click="onClick"
+      @focus="onFocus(true)"
+      @blur="onFocus(false)"
+    />
     <input
       v-model="selected"
+      hidden
+      type="text"
       class="hidden"
       v-bind="{ ...$attrs }"
-      @focus="state.isOpen=true"
-      @focusout="state.isOpen=false"
     >
-    <Transition
-      enter-from-class="-translate-y-3 opacity-0"
-      enter-active-class="transition duration-100"
+    <VList
+      v-if="state.opened"
+      padless
+      variant="solid"
+      color="white"
+      rounded="md"
+      class="v-input-items absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-1  overflow-y-auto overflow-x-hidden drop-shadow-xl"
     >
-      <div
-        v-if="state.isOpen"
-        class="absolute mt-1 bg-white text-gray-800 border border-gray-300 shadow-lg z-50 w-full max-h-[400px] overflow-y-auto overflow-x-hidden"
+      <template
+        v-for="(item, index) in items"
+        :key="`${id}-${index}`"
       >
-        <template
-          v-for="(item, index) in items"
-          :key="`${id}-${index}`"
-        >
-          <VListItem
-            :avatar="item.avatar"
-            :icon="item.icon"
-            :title="item.name"
-            :subtitle="item.email"
-            class="px-3 py-1.5 hover:backdrop-brightness-95 cursor-pointer"
-            @click="selected = item"
-          />
-        </template>
-      </div>
-    </Transition>
-  </div>
+        <VListItem
+          :avatar="item.avatar"
+          :icon="item.icon"
+          :title="item.name"
+          :subtitle="item.email"
+          :text="item.text || item"
+          class="px-3 py-1.5 hover:backdrop-brightness-95 cursor-pointer"
+          @click="onSelect(item)"
+        />
+      </template>
+    </VList>
+  </VBaseInput>
 </template>
 
 <script setup lang="ts">
-import { vOnClickOutside } from '@vueuse/components'
-import KListItem from './List/Item.vue'
+import { reactive, useId } from 'vue'
+import type { BaseInputProps } from '#vui/types'
+import { useVuiDefaults } from '#vui/composables'
 
-const { items = [], itemValue, itemTitle } = defineProps<Partial<{
+export interface SelectItem {
+  value: string | number
+  label: string
+}
 
+export interface SelectProps extends BaseInputProps {
   items: Array<any>
-  itemValue: string
-  itemText: string
-  itemTitle: string
-}>>()
+}
+
+const emit = defineEmits(['open', 'close'])
+
+const props = withDefaults(defineProps<SelectProps>(), useVuiDefaults('Select'))
 
 const id = useId()
+
 const state = reactive({
-  isOpen: true,
+  focused: false,
+  opened: false,
+  itemValue: '',
 })
 
 const selected = defineModel({
   type: [String, Number, Object, Boolean],
 
   get(v) {
-    return typeof v === 'object' ? v : items.find(item => itemValue && item[itemValue] === v)
+    return typeof v !== 'object' ? v : props.items.find(item => state.itemValue && item[state.itemValue] === v)
   },
   set(v) {
-    return itemValue ? v[itemValue] : v
+    return state.itemValue ? v[state.itemValue] : v
   },
 })
+
+function onFocus(status: boolean = true) {
+  state.focused = status
+  state.opened = status
+  if (status) {
+    emit('open')
+  }
+  else {
+    emit('close')
+  }
+}
+
+function onClick() {
+  if (state.focused) {
+    return state.focused = false
+  }
+  state.opened = !state.opened
+}
+
+function onSelect(item: any) {
+  selected.value = item
+  state.opened = false
+  state.focused = false
+}
 </script>
 
-<style>
-  /* .k-select {
-    @apply cursor-pointer text-gray-800 bg-white border border-gray-300 shadow-sm px-3 py-1.5 focus:outline-none focus:ring focus:ring-blue-500;
-  } */
-</style>
+<style></style>
