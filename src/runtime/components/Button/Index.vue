@@ -9,6 +9,7 @@
         [active, { color: activeColor || color }],
       ],
       inheritPropName: 'buttonProps',
+      emit,
     })"
   >
     <slot name="start">
@@ -53,7 +54,7 @@ import { useVuiBind, useVuiBindObject, useVuiDefaults } from '#vui/composables'
 defineOptions({
   name: 'VButton',
 })
-defineEmits(['click', 'focus', 'blur'])
+const emit = defineEmits(['focus', 'blur'])
 
 export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
   icon?: BaseIcon

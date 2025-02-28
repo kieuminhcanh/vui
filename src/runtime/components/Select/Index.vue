@@ -86,12 +86,15 @@ const selected = defineModel({
 
 function onFocus(status: boolean = true) {
   state.focused = status
-  state.opened = status
   if (status) {
     emit('open')
+    state.opened = status
   }
   else {
     emit('close')
+    setTimeout(() => {
+      state.opened = status
+    }, 100)
   }
 }
 
@@ -103,6 +106,8 @@ function onClick() {
 }
 
 function onSelect(item: any) {
+  console.log('OnSelect', item)
+
   selected.value = item
   state.opened = false
   state.focused = false
