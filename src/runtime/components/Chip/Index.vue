@@ -10,12 +10,11 @@
         {{ text }}
       </span>
     </slot>
-    <VAvatar
-      v-bind="{ ...endIcon, size }"
-    />
+    <VAvatar v-bind="{ ...endIcon, size }" />
     <VButton
       v-if="closable"
       icon="$close"
+      aspect="square"
       v-bind="buttonProps"
       @click="modelValue = false"
     />
@@ -23,6 +22,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 import type { AvatarProps, BaseBoolean, BaseProps, ButtonProps } from '#vui/types'
 
 export interface ChipProps extends BaseProps {
@@ -43,11 +43,16 @@ const modelValue = defineModel<boolean>({ default: true })
 
   @layer base {
     .v-chip {
-      @apply inline-flex items-center px-3 py-1 space-x-0.5 text-sm font-medium;
+      @apply inline-flex items-center px-2 py-1 space-x-0.5 text-sm font-medium;
 
-      &:has(.v-button) {
-        @apply pe-2.5;
+      &:has(> *:first-child:is(.v-avatar)){
+        @apply ps-0.5 py-0.5;
+      }
+
+      &:has(> *:last-child:is(.v-avatar)){
+        @apply pe-0.5 py-0.5;
       }
     }
+
   }
 </style>

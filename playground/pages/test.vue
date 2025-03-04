@@ -10,7 +10,7 @@
         :key="color"
       >
         <VChip
-          :start-icon="{ icon: '$calendar' }"
+          :start-icon="{ src: src }"
           :end-icon="{ icon: '$complete' }"
           :variant="variant"
           :color="color"
@@ -27,7 +27,7 @@ definePageMeta({
   layout: 'blank',
 })
 
-const { colors, variants } = useVuiTest()
+const { colors, variants, src } = useVuiTest()
 </script>
 
 <style></style>
