@@ -1,6 +1,6 @@
 <template>
   <IconifyIcon
-    ui-variant="text"
+    data-ui="variant:text padless:true"
     v-bind="useVuiBindObject(props, {
       defaultProps: { icon: useVuiIcon(!loading ? icon : iconLoading) },
     })"

@@ -1,5 +1,8 @@
 <template>
-  <div class="v-container" v-bind="useVuiBind(props)">
+  <div
+    class="v-container"
+    v-bind="useVuiBind(props)"
+  >
     <slot />
   </div>
 </template>
@@ -25,7 +28,7 @@ const props = withDefaults(defineProps<ContainerProps>(), useVuiDefaults('Contai
     .v-container {
       @apply p-4;
 
-      &[ui-width='full'] {
+      &[data-ui~='ui-width'] {
         @apply min-w-full;
       }
 

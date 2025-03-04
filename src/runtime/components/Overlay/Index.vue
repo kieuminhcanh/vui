@@ -16,7 +16,7 @@
       <div
         v-if="modelValue"
         class="v-overlay"
-        :ui-hide-backdrop="hideBackdrop"
+        :data-ui="{ 'hide-backdrop': hideBackdrop }"
         @click="!hideBackdrop ? modelValue = false : undefined"
       >
         <slot />
@@ -67,7 +67,7 @@ const modelValue = defineModel<boolean>({ default: true, type: Boolean })
     .v-overlay {
       @apply fixed inset-0 bg-black/50 backdrop-blur-xs select-none;
 
-      &[ui-hide-backdrop="true"] {
+      &[data-ui~="hide-backdrop:true"] {
         @apply bg-transparent backdrop-blur-none pointer-events-none;
       }
     }

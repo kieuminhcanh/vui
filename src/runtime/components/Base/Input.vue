@@ -8,7 +8,7 @@
     </div>
     <div
       class="v-form-input py-0 flex relative"
-      v-bind="useVuiBind(props, { pick: ['variant', 'color', 'hover', 'size'] })"
+      v-bind="useVuiBind(props, { pick: ['variant', 'color', 'hover', 'size', 'rounded'] })"
     >
       <slot name="start-inner" />
       <slot />

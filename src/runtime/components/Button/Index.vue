@@ -102,27 +102,27 @@ const events = {
     .v-button {
       @apply rounded-sm inline-flex items-center space-x-1 cursor-pointer select-none;
 
-      &[ui-size='xs'] {
+      &[data-ui~='size:xs'] {
         @apply text-xs;
       }
 
-      &[ui-size='sm'] {
+      &[data-ui~='size:sm'] {
         @apply text-sm;
       }
 
-      &[ui-size='md'] {
+      &[data-ui~='size:md'] {
         @apply text-base;
       }
 
-      &[ui-size='lg'] {
+      &[data-ui~='size:lg'] {
         @apply text-lg;
       }
 
-      &[ui-size='xl'] {
+      &[data-ui~='size:xl'] {
         @apply text-xl;
       }
 
-      &[ui-size='2xl'] {
+      &[data-ui~='size:2xl'] {
         @apply text-2xl;
       }
     }

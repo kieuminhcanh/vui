@@ -85,6 +85,17 @@ export const defaults: Partial<VuiComponents> = {
       rounded: 'none',
     },
   },
+  Chip: {
+    size: 'xs',
+    variant: 'tonal',
+    color: 'default',
+    rounded: 'full',
+    hover: true,
+    buttonProps: {
+      variant: 'text',
+      padless: true,
+    },
+  },
   Card: {
     rounded: 'sm',
     shadow: 'sm',

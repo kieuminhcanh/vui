@@ -69,8 +69,9 @@ export function useVuiPrepareProps<T extends Record<string, any>>(props?: T, opt
   const extraProps: any = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps) as T
 
   const emitProps = emit ? useEmitAsProps(emit) : {}
+  console.log({ parentProps, props, emitProps, extraProps })
 
-  return useVuiPropsFilter({ ...props, ...emitProps, ...extraProps, ...parentProps }, { defaultKeys: Object.keys(defaultProps), omit, pick })
+  return useVuiPropsFilter({ ...parentProps, ...props, ...emitProps, ...extraProps }, { defaultKeys: Object.keys(defaultProps), omit, pick })
 }
 export function useVuiBind<T extends Record<string, any>>(propsInput?: T, options?: VuiBindOptions<T>) {
   const { ui, ...props } = useVuiPrepareProps(propsInput, options)

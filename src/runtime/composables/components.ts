@@ -450,7 +450,26 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "src",
     "alt"
   ],
-  "Chip": [],
+  "Chip": [
+    "text",
+    "closable",
+    "buttonProps",
+    "startIcon",
+    "endIcon",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "padless"
+  ],
   "Col": [
     "span",
     "offset",

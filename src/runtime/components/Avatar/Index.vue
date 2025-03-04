@@ -53,7 +53,7 @@ const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
       @apply p-0 aspect-square inline-flex items-center justify-center overflow-hidden h-(--icon-size) w-(--icon-size);
       --text-md: var(--text-base);
 
-      &[ui-variant]:not([data-ui~="variant:text"]) {
+      &:not([data-ui~="variant:text"]) {
         svg {
           /* @apply m-0.5; */
         }
@@ -67,7 +67,7 @@ const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
         @apply bg-amber-300
       }
 
-      &[ui-variant]:not([data-ui~="variant:none"]) {
+      &:not([data-ui~="variant:none"]) {
 
         &[data-ui~="size:xs"] {
           @apply w-6 h-6;

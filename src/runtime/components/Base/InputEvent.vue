@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="clearable || loading"
-    class="overflow-hidden flex items-center"
+    class="overflow-hidden flex items-center space-x-1"
     v-bind="useVuiBind({ size })"
   >
     <VButton

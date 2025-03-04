@@ -1,5 +1,5 @@
 <template>
-  <table class="w-full text-left" ui-size="lg">
+  <table class="w-full text-left">
     <slot name="header">
       <thead>
         <tr>

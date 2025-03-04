@@ -1,18 +1,18 @@
 <template>
   <VBaseInput
     :clearable="!!selected"
-    v-bind="{ size }"
+    v-bind="{ variant, color, size, rounded, loading }"
     @clear="selected = ''"
   >
     <VButton
       class="v-input ps-0"
       :text="selected || placeholder"
-      color="none"
       :class="{ placeholder: placeholder && !selected }"
-      v-bind="{ size }"
-      @click="onClick"
-      @focus="onFocus(true)"
-      @blur="onFocus(false)"
+      variant="none"
+      color="none"
+      @click="onFocus"
+      @focus="onFocus"
+      @blur="onFocus"
     />
     <input
       v-model="selected"
@@ -27,7 +27,7 @@
       variant="solid"
       color="white"
       rounded="md"
-      class="v-input-items absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-1  overflow-y-auto overflow-x-hidden drop-shadow-xl"
+      class="v-input-items absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-10  overflow-y-auto overflow-x-hidden drop-shadow-xl"
     >
       <template
         v-for="(item, index) in items"
@@ -84,30 +84,30 @@ const selected = defineModel({
   },
 })
 
-function onFocus(status: boolean = true) {
-  state.focused = status
-  if (status) {
-    emit('open')
-    state.opened = status
+function onFocus(event: Event) {
+  switch (event.type) {
+    case 'focus':
+      emit('open')
+      state.focused = true
+      state.opened = true
+      break
+    case 'blur':
+      emit('close')
+      state.focused = false
+      setTimeout(() => {
+        state.opened = false
+      }, 150)
+      break
+    case 'click':
+      if (state.focused) {
+        return state.focused = false
+      }
+      state.opened = !state.opened
+      break
   }
-  else {
-    emit('close')
-    setTimeout(() => {
-      state.opened = status
-    }, 100)
-  }
-}
-
-function onClick() {
-  if (state.focused) {
-    return state.focused = false
-  }
-  state.opened = !state.opened
 }
 
 function onSelect(item: any) {
-  console.log('OnSelect', item)
-
   selected.value = item
   state.opened = false
   state.focused = false
