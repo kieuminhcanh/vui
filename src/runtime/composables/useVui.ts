@@ -7,7 +7,7 @@ import { useEmitAsProps } from '#vui/composables'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
-export const VUI_UI_KEYS: BaseKeys = ['padless', 'rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position', 'direction']
+export const VUI_UI_KEYS: BaseKeys = ['padless', 'rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position', 'direction', 'active']
 export const VUI_UI_IGNORE_KEYS = ['iconLoading']
 
 export const useVui = () => inject(VUI_APP)
@@ -60,29 +60,42 @@ export function useVuiPropsFilter<T extends Record<string, any>>(props: T, { def
   return items
 }
 
+function getParentProps<T extends Record<string, any>>(inheritPropName?: string) {
+  try {
+    const vm = getCurrentInstance()
+    return (vm?.parent?.props && inheritPropName ? vm.parent.props[inheritPropName] : {}) as T
+  }
+  catch (error) {
+    throw new Error(`[VUI] Error in getParentProps: ${error}`)
+  }
+}
+
 export function useVuiPrepareProps<T extends Record<string, any>>(props?: T, options?: VuiBindOptions<T>) {
   const { defaultProps = {}, omit = [], pick = [], ifProps = [], inheritPropName, emit } = options ?? {}
-  const vm = getCurrentInstance()
-
-  const parentProps = (vm?.parent?.props && inheritPropName ? vm?.parent?.props[inheritPropName] : {}) as T
 
   const extraProps: any = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps) as T
 
   const emitProps = emit ? useEmitAsProps(emit) : {}
-  console.log({ parentProps, props, emitProps, extraProps })
+  const parentProps = getParentProps<T>(inheritPropName)
 
   return useVuiPropsFilter({ ...parentProps, ...props, ...emitProps, ...extraProps }, { defaultKeys: Object.keys(defaultProps), omit, pick })
 }
 export function useVuiBind<T extends Record<string, any>>(propsInput?: T, options?: VuiBindOptions<T>) {
-  const { ui, ...props } = useVuiPrepareProps(propsInput, options)
-    .reduce((items, [key, value]) => {
-      if (VUI_UI_KEYS.includes(key)) {
-        return { ...items, ui: [...(items['ui'] ?? []), `${key}:${value}`] }
-      }
-      return { ...items, [key]: value }
-    }, {} as T)
+  try {
+    const { ui, ...props } = useVuiPrepareProps(propsInput, options)
+      .reduce((items, [key, value]) => {
+        if (VUI_UI_KEYS.includes(key)) {
+          return { ...items, ui: [...(items['ui'] ?? []), `${key}:${value}`] }
+        }
+        return { ...items, [key]: value }
+      }, {} as T)
 
-  return { ...props, 'data-ui': ui?.join(' ') }
+    return { ...props, 'data-ui': ui?.join(' ') }
+  }
+  catch (error) {
+    const vm = getCurrentInstance()
+    console.error(`[VUI] Error in useVuiBind: ${vm?.proxy?.$options.name}`, error)
+  }
 }
 
 export function useVuiBindObject<T extends Record<string, any>>(props?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {

@@ -1,35 +1,24 @@
 <template>
-  <div class="v-form-item">
-    <div
-      v-if="$slots.start"
-      class="v-form-item-start"
+  <div class="v-input-container">
+    <slot name="start" />
+    <VBaseInputItem
+      v-bind="props"
+      @clear="$emit('clear')"
     >
-      <slot name="start" />
-    </div>
-    <div
-      class="v-form-input py-0 flex relative"
-      v-bind="useVuiBind(props, { pick: ['variant', 'color', 'hover', 'size', 'rounded'] })"
-    >
-      <slot name="start-inner" />
+      <template #start-inner>
+        <slot name="start-inner" />
+      </template>
       <slot />
-      <slot name="end-inner" />
-      <VBaseInputEvent
-        v-bind="{ loading, clearable }"
-        @clear="$emit('clear')"
-      />
-    </div>
-    <div
-      v-if="$slots.end"
-      class="v-form-item-end"
-    >
-      <slot name="end" />
-    </div>
+      <template #end-inner>
+        <slot name="end-inner" />
+      </template>
+    </VBaseInputItem>
+    <slot name="end" />
   </div>
 </template>
 
 <script lang="ts" setup>
 import type { BaseBoolean, BaseProps, ButtonProps } from '#vui/types'
-import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputProps extends BaseProps {
   name?: string
@@ -66,20 +55,8 @@ const props = withDefaults(defineProps<BaseInputProps>(), {
 
   @layer base {
 
-    .v-form-item {
+    .v-input-container {
       @apply flex space-x-2 items-center ;
-
-      .v-form-input {
-        @apply grow flex space-x-1;
-
-        &:has(:focus) {
-          /* @apply ; */
-        }
-
-        .v-input {
-          @apply grow;
-        }
-      }
     }
 
   }

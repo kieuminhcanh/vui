@@ -37,7 +37,7 @@ const modelValue = defineModel<string>({ default: '' })
 
   @layer base {
 
-    .v-form-item {
+    .v-input-container {
       @apply flex space-x-2 items-center ;
 
       .v-form-input {

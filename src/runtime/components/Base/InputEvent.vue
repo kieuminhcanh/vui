@@ -1,7 +1,6 @@
 <template>
   <div
-    v-if="clearable || loading"
-    class="overflow-hidden flex items-center space-x-1"
+    class="overflow-hidden flex items-center space-x-1 ps-0"
     v-bind="useVuiBind({ size })"
   >
     <VButton
@@ -15,7 +14,6 @@
     />
     <VButton
       v-if="loading"
-      icon="$loading"
       aspect="square"
       variant="text"
       padless="true"
@@ -26,12 +24,12 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseSize } from '#vui/types'
+import type { BaseBoolean, BaseSize } from '#vui/types'
 import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputEventProps {
-  clearable?: boolean
-  loading?: boolean
+  clearable?: BaseBoolean
+  loading?: BaseBoolean
   size?: BaseSize
 }
 

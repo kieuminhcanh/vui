@@ -1,55 +1,112 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
   <VApp height="screen">
-    <VDock position="top" :order="2">
+    <VDock
+      position="top"
+      :order="2"
+    >
       <VNavbar>Navbar</VNavbar>
     </VDock>
-    <VDock position="top" :order="0">
+    <VDock
+      position="top"
+      :order="0"
+    >
       <VNavbar>Navbar</VNavbar>
     </VDock>
-    <VDock position="top" :order="1">
+    <VDock
+      position="top"
+      :order="1"
+    >
       <VNavbar>Navbar</VNavbar>
     </VDock>
-    <VDock position="left" :order="state.left1">
-      <VSidebar variant="tonal" color="primary">
+    <VDock
+      position="left"
+      :order="state.left1"
+    >
+      <VSidebar
+        variant="tonal"
+        color="primary"
+      >
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="left" :order="state.left2">
-      <VSidebar variant="tonal" color="success">
+    <VDock
+      position="left"
+      :order="state.left2"
+    >
+      <VSidebar
+        variant="tonal"
+        color="success"
+      >
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="left" :order="state.left3">
-      <VSidebar variant="tonal" color="info">
+    <VDock
+      position="left"
+      :order="state.left3"
+    >
+      <VSidebar
+        variant="tonal"
+        color="info"
+      >
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="right" :order="state.right1">
-      <VSidebar variant="tonal" color="secondary">
+    <VDock
+      position="right"
+      :order="state.right1"
+    >
+      <VSidebar
+        variant="tonal"
+        color="secondary"
+      >
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="right" :order="state.right2">
-      <VSidebar variant="tonal" color="warning">
+    <VDock
+      position="right"
+      :order="state.right2"
+    >
+      <VSidebar
+        variant="tonal"
+        color="warning"
+      >
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="right" :order="state.right3">
-      <VSidebar variant="tonal" color="error">
+    <VDock
+      position="right"
+      :order="state.right3"
+    >
+      <VSidebar
+        variant="tonal"
+        color="error"
+      >
         <VNavbar>Sidebar</VNavbar>
       </VSidebar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom1">
+    <VDock
+      position="bottom"
+      :order="state.bottom1"
+    >
       <VNavbar>This is bottom bar {{ state.bottom1 }}</VNavbar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom2">
+    <VDock
+      position="bottom"
+      :order="state.bottom2"
+    >
       <VNavbar>This is bottom bar {{ state.bottom2 }}</VNavbar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom3">
+    <VDock
+      position="bottom"
+      :order="state.bottom3"
+    >
       <VNavbar>This is bottom bar {{ state.bottom3 }}</VNavbar>
     </VDock>
-    <VDock position="bottom" :order="state.bottom4">
+    <VDock
+      position="bottom"
+      :order="state.bottom4"
+    >
       <VNavbar>This is bottom bar {{ state.bottom4 }}</VNavbar>
     </VDock>
     <VContainer>

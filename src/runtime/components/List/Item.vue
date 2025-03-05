@@ -6,13 +6,13 @@
       v-bind="useVuiBindObject(props, {
         defaultProps: {
           endIcon: !$slots.items ? undefined : state.open ? collapseIcon : expandIcon,
-          inert: !to && !href && !onClick && !$slots.items,
           ...$attrs,
         },
       })"
       class="justify-between"
       @click="state.open = !state.open"
     />
+    <!-- inert: !to && !href && !onClick && !$slots.items, -->
     <VTransitionCollapse>
       <VList
         v-if="$slots.items && state.open"

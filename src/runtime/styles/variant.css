@@ -27,8 +27,7 @@
 
     &:not([data-ui~="color:none"], [data-ui~="size:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
-      &[data-ui~="hover:true"]:hover,
-      &:focus:not([active="false"]),
+      &[data-ui~="hover:true"]:hover,      
       &[data-ui~="active:true"] {
         @apply bg-current/5;
       }

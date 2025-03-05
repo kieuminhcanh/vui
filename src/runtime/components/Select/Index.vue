@@ -1,28 +1,31 @@
 <template>
   <VBaseInput
-    :clearable="!!selected"
+    :clearable="clearable && !!selectedItems"
     v-bind="{ variant, color, size, rounded, loading }"
-    @clear="selected = ''"
+    @clear="onClear"
   >
     <VButton
-      class="v-input ps-0"
-      :text="selected || placeholder"
-      :class="{ placeholder: placeholder && !selected }"
+
+      class="v-input relative"
+      :text="Array.isArray(selectedItems) && selectedItems.length > 0 ? selectedItems.join(', ') : selectedItems?.toString() || placeholder"
+      :class="{ placeholder: placeholder && !selectedItems }"
+      :size="size"
       variant="none"
       color="none"
-      @click="onFocus"
-      @focus="onFocus"
-      @blur="onFocus"
+      @click.stop="onClick"
+      @keydown.up="onSelectIndex(false)"
+      @keydown.down="onSelectIndex(true)"
+      @keydown.esc="onBlur"
     />
     <input
       v-model="selected"
       hidden
       type="text"
       class="hidden"
-      v-bind="{ ...$attrs }"
     >
     <VList
       v-if="state.opened"
+      v-on-click-outside="[() => onBlur(), { capture: false }]"
       padless
       variant="solid"
       color="white"
@@ -35,12 +38,14 @@
       >
         <VListItem
           :avatar="item.avatar"
+          :size="size"
           :icon="item.icon"
           :title="item.name"
+          color="default"
+          :active="index === state.index || (Array.isArray(selected) ? selected.includes(index) : selected === index)"
           :subtitle="item.email"
           :text="item.text || item"
-          class="px-3 py-1.5 hover:backdrop-brightness-95 cursor-pointer"
-          @click="onSelect(item)"
+          @click.stop="onSelect(index)"
         />
       </template>
     </VList>
@@ -48,7 +53,9 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, useId } from 'vue'
+import { reactive, useId, computed } from 'vue'
+import { vOnClickOutside } from '@vueuse/components'
+
 import type { BaseInputProps } from '#vui/types'
 import { useVuiDefaults } from '#vui/composables'
 
@@ -58,7 +65,8 @@ export interface SelectItem {
 }
 
 export interface SelectProps extends BaseInputProps {
-  items: Array<any>
+  items?: Array<any>
+  multiple?: boolean
 }
 
 const emit = defineEmits(['open', 'close'])
@@ -68,49 +76,91 @@ const props = withDefaults(defineProps<SelectProps>(), useVuiDefaults('Select'))
 const id = useId()
 
 const state = reactive({
-  focused: false,
   opened: false,
   itemValue: '',
+  index: -1,
+  keep: false,
 })
 
-const selected = defineModel({
-  type: [String, Number, Object, Boolean],
+const selected = defineModel<number | number[]>()
 
-  get(v) {
-    return typeof v !== 'object' ? v : props.items.find(item => state.itemValue && item[state.itemValue] === v)
-  },
-  set(v) {
-    return state.itemValue ? v[state.itemValue] : v
-  },
+const selectedItems = computed(() => {
+  if (selected.value === undefined) {
+    return undefined
+  }
+  if (Array.isArray(selected.value)) {
+    return selected.value.map(v => props.items[v])
+  }
+
+  return props.items[selected.value]
 })
 
-function onFocus(event: Event) {
-  switch (event.type) {
-    case 'focus':
-      emit('open')
-      state.focused = true
-      state.opened = true
-      break
-    case 'blur':
-      emit('close')
-      state.focused = false
-      setTimeout(() => {
-        state.opened = false
-      }, 150)
-      break
-    case 'click':
-      if (state.focused) {
-        return state.focused = false
-      }
-      state.opened = !state.opened
-      break
+function onBlur() {
+  console.log('onBlur')
+  onOpen(false)
+}
+
+function onClick() {
+  if (state.index > -1) {
+    return onSelect(props.items[state.index])
+  }
+
+  onOpen(!state.opened)
+}
+
+function onOpen(opened = true) {
+  state.opened = opened
+  if (opened) {
+    emit('open')
+  }
+  else {
+    emit('close')
   }
 }
 
-function onSelect(item: any) {
-  selected.value = item
-  state.opened = false
-  state.focused = false
+function onSelect(index: number) {
+  console.log('onSelect', index)
+  if (props.multiple) {
+    if (Array.isArray(selected.value)) {
+      if (selected.value.includes(index)) {
+        selected.value = selected.value.filter(v => v !== index)
+      }
+      else {
+        selected.value = [...selected.value, index]
+      }
+    }
+    else {
+      selected.value = [index]
+    }
+  }
+  else {
+    selected.value = index
+  }
+  state.index = -1
+  if (!props.multiple) {
+    onOpen(false)
+  }
+}
+
+function onSelectIndex(next: boolean) {
+  console.log('onSelectIndex', next)
+
+  if (next) {
+    state.index = Math.min(state.index + 1, props.items.length - 1)
+  }
+  else {
+    state.index = Math.max(state.index - 1, 0)
+  }
+}
+
+function onClear() {
+  console.log('onClear')
+  if (Array.isArray(selected.value)) {
+    selected.value = []
+  }
+  else {
+    selected.value = undefined
+  }
 }
 </script>
 
