@@ -4,20 +4,18 @@
     v-bind="useVuiBind(props, { pick: ['variant', 'color', 'hover', 'rounded'] })"
   >
     <slot name="start-inner" />
-    <slot />
+    <div class="v-input">
+      <slot />
+    </div>
     <slot name="end-inner" />
-    <VBaseInputEvent
-      v-bind="{ loading, clearable, size }"
-      @clear="$emit('clear')"
-    />
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { BaseBoolean, BaseProps, ButtonProps } from '#vui/types'
+import type { BaseBoolean, BaseInputEventProps, ButtonProps, BaseProps } from '#vui/types'
 import { useVuiBind } from '#vui/composables'
 
-export interface BaseInputProps extends BaseProps {
+export interface BaseInputItemProps extends BaseInputEventProps, BaseProps {
   name?: string
   label?: string
   placeholder?: string
@@ -32,7 +30,7 @@ export interface BaseInputProps extends BaseProps {
 
 defineEmits(['clear'])
 
-const props = withDefaults(defineProps<BaseInputProps>(), {
+const props = withDefaults(defineProps<BaseInputItemProps>(), {
   color: 'default',
   variant: 'tonal',
   size: 'md',
@@ -61,7 +59,7 @@ const props = withDefaults(defineProps<BaseInputProps>(), {
         }
 
         .v-input {
-          @apply grow;
+          @apply grow flex flex-col;
         }
       }
     }

@@ -153,4 +153,8 @@ export const defaults: Partial<VuiComponents> = {
   Sidebar: {
     position: 'left',
   },
+  Select: {
+    itemValue: 'value',
+    itemText: 'text',
+  },
 }

@@ -4,19 +4,25 @@
     class="v-chip"
     v-bind="useVuiBind(props)"
   >
-    <VAvatar v-bind="{ ...startIcon, size }" />
+    <VAvatar
+      v-if="startIcon"
+      v-bind="{ ...startIcon, size }"
+    />
     <slot>
       <span>
         {{ text }}
       </span>
     </slot>
-    <VAvatar v-bind="{ ...endIcon, size }" />
+    <VAvatar
+      v-if="endIcon"
+      v-bind="{ ...endIcon, size }"
+    />
     <VButton
       v-if="closable"
       icon="$close"
       aspect="square"
       v-bind="buttonProps"
-      @click="modelValue = false"
+      @click="onClose"
     />
   </span>
 </template>
@@ -33,9 +39,15 @@ export interface ChipProps extends BaseProps {
   endIcon?: AvatarProps
 }
 
+const emit = defineEmits(['close'])
 const props = withDefaults(defineProps<ChipProps>(), useVuiDefaults('Chip'))
 
 const modelValue = defineModel<boolean>({ default: true })
+
+function onClose(e: Event) {
+  modelValue.value = false
+  emit('close', e)
+}
 </script>
 
 <style>

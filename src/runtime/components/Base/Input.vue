@@ -5,12 +5,12 @@
       v-bind="props"
       @clear="$emit('clear')"
     >
-      <template #start-inner>
-        <slot name="start-inner" />
-      </template>
-      <slot />
-      <template #end-inner>
-        <slot name="end-inner" />
+      <template
+        v-for="slot in ['start-inner', 'default', 'end-inner']"
+        :key="slot"
+        #[slot]
+      >
+        <slot :name="slot" />
       </template>
     </VBaseInputItem>
     <slot name="end" />
@@ -18,9 +18,9 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseBoolean, BaseProps, ButtonProps } from '#vui/types'
+import type { BaseBoolean, BaseInputItemProps, BaseProps, ButtonProps } from '#vui/types'
 
-export interface BaseInputProps extends BaseProps {
+export interface BaseInputProps extends BaseProps, BaseInputItemProps {
   name?: string
   label?: string
   placeholder?: string
@@ -54,9 +54,8 @@ const props = withDefaults(defineProps<BaseInputProps>(), {
   @reference '../../styles/index.css';
 
   @layer base {
-
     .v-input-container {
-      @apply flex space-x-2 items-center ;
+      @apply flex items-center space-x-1;
     }
 
   }

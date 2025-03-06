@@ -1,25 +1,26 @@
 <template>
   <div
-    class="overflow-hidden flex items-center space-x-1 ps-0"
+    class="overflow-hidden flex items-center space-x-1 "
     v-bind="useVuiBind({ size })"
   >
+    <VButton
+      v-if="loading"
+      aspect="square"
+      variant="text"
+      padless
+      loading
+      class="opacity-50"
+    />
     <VButton
       v-if="clearable"
       icon="$delete"
       aspect="square"
       variant="text"
-      padless="true"
+      padless
       class="opacity-50"
       @click.stop="$emit('clear')"
     />
-    <VButton
-      v-if="loading"
-      aspect="square"
-      variant="text"
-      padless="true"
-      loading
-      class="opacity-50"
-    />
+    <slot />
   </div>
 </template>
 
@@ -29,6 +30,7 @@ import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputEventProps {
   clearable?: BaseBoolean
+  opened?: BaseBoolean
   loading?: BaseBoolean
   size?: BaseSize
 }
