@@ -1,10 +1,10 @@
 // @ts-check
+import oxlint from 'eslint-plugin-oxlint'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 // Run `npx @eslint/config-inspector` to inspect the resolved config interactively
 export default withNuxt({
-  rules: {
-  },
+  ...oxlint.configs['flat/recommended']
 }).override('nuxt/vue/rules', {
   rules: {
     'vue/multi-word-component-names': 'off',

@@ -2,9 +2,9 @@
 
 @source "../components/";
 /* @plugin "@midudev/tailwind-animations"; */
-@plugin "@tailwindcss/forms" {
+/* @plugin "@tailwindcss/forms" {
   strategy: class
-}
+} */
 
 @import "./animate.css";
 @import "./base.css";

@@ -1,37 +1,14 @@
 <template>
-  <VBaseInput
-    :clearable="clearable && !isEmpty"
-    v-bind="{ variant, color, size, rounded, loading }"
-  >
-    <VButton
-      :id="id"
-      :size="size"
-      variant="none"
-      color="none"
-      @click.stop="onClick"
-      @keydown.up="onSelectIndex(false)"
-      @keydown.down="onSelectIndex(true)"
-      @keydown.esc="onBlur"
-    >
+  <VBaseInput :clearable="clearable && !isEmpty" v-bind="{ variant, color, size, rounded, loading }">
+    <VButton :id="id" :size="size" variant="none" color="none" @click.stop="onClick" @keydown.up="onSelectIndex(false)"
+      @keydown.down="onSelectIndex(true)" @keydown.esc="onBlur">
       <template #end>
-        <VBaseInputEvent
-          v-bind="{ loading, clearable: isClearable }"
-          @clear="onClear"
-        >
-          <VButton
-            :icon="!state.opened ? '$expand' : '$collapse'"
-            color="none"
-            variant="text"
-            padless
-            aspect="square"
-            @click.stop="onClick"
-          />
+        <VBaseInputEvent v-bind="{ loading, clearable: isClearable }" @clear="onClear">
+          <VButton :icon="!state.opened ? '$expand' : '$collapse'" color="none" variant="text" padless aspect="square"
+            @click.stop="onClick" />
         </VBaseInputEvent>
       </template>
-      <div
-        class="grow text-start space-x-1"
-        :class="{ placeholder: placeholder && isEmpty }"
-      >
+      <div class="grow text-start space-x-1" :class="{ placeholder: placeholder && isEmpty }">
         <template v-if="isEmpty">
           {{ placeholder }}
         </template>
@@ -42,56 +19,28 @@
           {{ selectedItems.join(', ') }}
         </template>
         <template v-else>
-          <template
-            v-for="item in selected"
-            :key="item"
-          >
-            <VChip
-              :text="items[item].text || items[item]"
-              closable
-              size="xs"
-              @close.stop="onSelect(item)"
-            />
+          <template v-for="item in selected" :key="item">
+            <VChip :text="items[item].text || items[item]" closable size="xs" @close.stop="onSelect(item)" />
           </template>
         </template>
       </div>
     </VButton>
-    <input
-      v-model="selected"
-      hidden
-      type="text"
-      class="hidden"
-    >
-    <VList
-      v-if="state.opened"
-      v-on-click-outside="[() => onBlur(), { ignore: [`#${id}`] }]"
-      padless
-      variant="solid"
-      color="white"
-      rounded="md"
-      class="v-input-items"
-    >
-      <template
-        v-for="(item, index) in items"
-        :key="`${id}-${index}`"
-      >
-        <VListItem
-          :avatar="item.avatar"
-          :size="size"
-          :icon="item.icon"
-          :title="item.name"
-          color="default"
+    <input v-model="selected" hidden type="text" class="hidden">
+    <VList v-if="state.opened" v-on-click-outside="[() => onBlur(), { ignore: [`#${id}`] }]" padless variant="solid"
+      color="white" rounded="md" class="v-input-items">
+      <template v-for="(item, index) in items" :key="`${id}-${index}`">
+        <VListItem v-bind="{ ...item, size, color: 'default' }"
           :active="index === state.index || (Array.isArray(selected) ? selected.includes(index) : selected === index)"
-          :subtitle="item.email"
-          :text="item.text || item"
-          @click.stop="onSelect(index)"
-        />
+          :subtitle="item.email" :text="item.text || item" @click.stop="onSelect(index)" />
       </template>
     </VList>
   </VBaseInput>
 </template>
 
-<script setup lang="ts">
+<script
+  setup
+  lang="ts"
+>
 import { reactive, useId, computed } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
 
