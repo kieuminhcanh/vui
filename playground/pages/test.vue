@@ -1,7 +1,26 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
   <VContainer class="space-y-4">
-    <VSelect
+    <!-- <VSheet
+      v-hover="(value) => isHovered = value"
+      class="w-full h-30"
+      color="error"
+      variant="solid"
+    >
+      Hello
+    </VSheet>
+    {{ isHovered }} -->
+    <VHover v-slot="{ isHovering }">
+      <VSheet
+        class="w-full h-30"
+        color="error"
+        variant="solid"
+      >
+        {{ isHovering }}
+      </VSheet>
+    </VHover>
+
+    <!-- <VSelect
       v-model="country"
       :items="['United States', 'Canada', 'Mexico']"
       placeholder="Select country"
@@ -52,14 +71,18 @@
       placeholder="Select country"
       clearable
       multiple
-    />
+    /> -->
   </VContainer>
 </template>
 
 <script lang="ts" setup>
+import { vHover } from '#vui/directives'
+
 definePageMeta({
   layout: 'blank',
 })
+
+const isHovered = ref(false)
 
 const country = ref('Canada')
 const countries = ref()

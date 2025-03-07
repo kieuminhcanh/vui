@@ -29,6 +29,7 @@ export default defineNuxtModule<VuiOptions>({
     addComponentsDir({ path: resolve(root, 'components'), prefix: 'v', watch: true })
     addImportsDir([
       resolve(root, 'composables'),
+      resolve(root, 'directives'),
       resolve(root, 'utils'),
     ])
 
