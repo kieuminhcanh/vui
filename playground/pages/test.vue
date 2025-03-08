@@ -1,11 +1,20 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
-  <VContainer>
-    <VTextarea />
+  <VContainer class="space-y-4">
+
+    <VTextarea clearable  auto-grow
+      icon-end-outer="$checkboxIndeterminate" icon-start="$checkboxOn" icon-end="$info" :max-height="300" />
+    <VInput clearable />
+    <VSelect :items="['US', 'Mexico', 'Canada']" clearable loading icon-start-outer="$calendar"
+      icon-end-outer="$checkboxIndeterminate" icon-start="$checkboxOn" icon-end="$info" />
+
   </VContainer>
 </template>
 
-<script lang="ts" setup>
+<script
+  lang="ts"
+  setup
+>
 definePageMeta({
   layout: 'blank',
 })

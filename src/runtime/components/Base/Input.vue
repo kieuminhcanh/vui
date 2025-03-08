@@ -1,24 +1,24 @@
 <template>
   <div class="v-input-container">
-    <slot name="start" />
-    <VBaseInputItem
-      v-bind="props"
-      @clear="$emit('clear')"
-    >
-      <template
-        v-for="slot in ['start-inner', 'default', 'end-inner']"
-        :key="slot"
-        #[slot]
-      >
+    <slot name="start-outer">
+      <VButton padless v-if="startOuterButton" v-bind="startOuterButton" />
+    </slot>
+    <VBaseInputItem v-bind="props" @clear="$emit('clear')">
+      <template v-for="slot in ['start', 'default', 'end']" :key="slot" #[slot]>
         <slot :name="slot" />
       </template>
     </VBaseInputItem>
-    <slot name="end" />
+    <slot name="end-outer">
+      <VButton padless v-if="endOuterButton" v-bind="endOuterButton" />      
+    </slot>
   </div>
 </template>
 
-<script lang="ts" setup>
-import type { BaseBoolean, BaseInputItemProps, BaseProps, ButtonProps } from '#vui/types'
+<script
+  lang="ts"
+  setup
+>
+import type { BaseBoolean, BaseIcon, BaseInputItemProps, BaseProps, ButtonProps } from '#vui/types'
 
 export interface BaseInputProps extends BaseProps, BaseInputItemProps {
   name?: string
@@ -30,6 +30,8 @@ export interface BaseInputProps extends BaseProps, BaseInputItemProps {
   clearable?: BaseBoolean
   loading?: BaseBoolean
   type?: 'text' | 'password' | 'email' | 'number' | 'tel' | 'url'
+  startOuterButton?: ButtonProps
+  endOuterButton?: ButtonProps
   buttonProps?: ButtonProps
 }
 
@@ -48,6 +50,7 @@ const props = withDefaults(defineProps<BaseInputProps>(), {
   loading: false,
   type: 'text',
 })
+
 </script>
 
 <style>
@@ -55,8 +58,15 @@ const props = withDefaults(defineProps<BaseInputProps>(), {
 
   @layer base {
     .v-input-container {
-      @apply flex items-center space-x-1;
-    }
+      @apply flex items-stretch **:place-content-center space-x-1 *:space-x-2 ;
 
+      .v-input-item {
+        @apply grow flex items-stretch relative *:first:ms-2 *:last:me-2;
+
+        .v-input {
+          @apply grow flex items-stretch *:grow ;
+        }
+      }
+    }
   }
 </style>

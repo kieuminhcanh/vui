@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextAreaProps, TextareaProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -27,6 +27,7 @@ export interface VuiComponents extends BaseComponent {
   BaseInput: BaseInputProps
   BaseInputEvent: BaseInputEventProps
   BaseInputItem: BaseInputItemProps
+  BaseSelectEvent: BaseSelectEventProps
   BaseSlot: BaseSlotProps
   BaseWrap: BaseWrapProps
   Breadcrumbs: BreadcrumbsProps
@@ -60,7 +61,6 @@ export interface VuiComponents extends BaseComponent {
   Sheet: SheetProps
   Sidebar: SidebarProps
   Table: TableProps
-  TextArea: TextAreaProps
   Textarea: TextareaProps
   TransitionCollapse: TransitionCollapseProps
   TransitionFade: TransitionFadeProps
@@ -105,8 +105,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconLoading",
     "activeColor",
     "iconProps",
-    "onClick",
-    "event",
     "onClick",
     "event",
     "event",
@@ -240,6 +238,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "clearable",
     "loading",
     "type",
+    "startOuterButton",
+    "endOuterButton",
     "buttonProps",
     "rounded",
     "shadow",
@@ -264,6 +264,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "loading",
     "type",
     "buttonProps",
+    "startButton",
+    "endButton",
     "clearable",
     "opened",
     "loading",
@@ -299,6 +301,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "loading",
     "type",
     "buttonProps",
+    "startButton",
+    "endButton",
     "clearable",
     "opened",
     "loading",
@@ -317,6 +321,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent",
     "padless"
   ],
+  "BaseSelectEvent": [],
   "BaseSlot": [],
   "BaseWrap": [],
   "Breadcrumbs": [
@@ -351,8 +356,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconLoading",
     "activeColor",
     "iconProps",
-    "onClick",
-    "event",
     "onClick",
     "event",
     "event",
@@ -400,8 +403,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconProps",
     "onClick",
     "event",
-    "onClick",
-    "event",
     "event",
     "rounded",
     "shadow",
@@ -443,8 +444,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconLoading",
     "activeColor",
     "iconProps",
-    "onClick",
-    "event",
     "onClick",
     "event",
     "event",
@@ -593,6 +592,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "clearable",
     "loading",
     "type",
+    "startOuterButton",
+    "endOuterButton",
     "buttonProps",
     "rounded",
     "shadow",
@@ -617,6 +618,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "loading",
     "type",
     "buttonProps",
+    "startButton",
+    "endButton",
     "clearable",
     "opened",
     "loading",
@@ -680,8 +683,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "iconLoading",
     "activeColor",
     "iconProps",
-    "onClick",
-    "event",
     "onClick",
     "event",
     "event",
@@ -766,6 +767,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "clearable",
     "loading",
     "type",
+    "startOuterButton",
+    "endOuterButton",
     "buttonProps",
     "rounded",
     "shadow",
@@ -790,6 +793,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "loading",
     "type",
     "buttonProps",
+    "startButton",
+    "endButton",
     "clearable",
     "opened",
     "loading",
@@ -844,10 +849,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "padless"
   ],
   "Table": [],
-  "TextArea": [
-    "text"
-  ],
   "Textarea": [
+    "autoGrow",
+    "rows",
+    "maxHeight",
+    "minHeight",
     "name",
     "label",
     "placeholder",
@@ -857,6 +863,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "clearable",
     "loading",
     "type",
+    "startOuterButton",
+    "endOuterButton",
     "buttonProps",
     "rounded",
     "shadow",
@@ -881,6 +889,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "loading",
     "type",
     "buttonProps",
+    "startButton",
+    "endButton",
     "clearable",
     "opened",
     "loading",

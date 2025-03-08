@@ -1,9 +1,8 @@
 <template>
-  <VBaseInput>
+  <VBaseInput v-bind="props" :clearable="clearable && !!modelValue" @clear="modelValue = undefined">
     <input
       v-model="modelValue"
       v-bind="useVuiBindObject(props, { pick: ['autoFocus', 'disabled', 'label', 'name', 'placeholder', 'readOnly', 'type'] })"
-      class="v-input"
     >
   </VBaseInput>
 </template>
@@ -29,7 +28,7 @@ const props = withDefaults(defineProps<InputProps>(), {
   loading: false,
   type: 'text',
 })
-const modelValue = defineModel<string>({ default: '' })
+const modelValue = defineModel<string>()
 </script>
 
 <style>
@@ -37,21 +36,6 @@ const modelValue = defineModel<string>({ default: '' })
 
   @layer base {
 
-    .v-input-container {
-      @apply flex space-x-2 items-center ;
-
-      .v-form-input {
-        @apply grow flex space-x-1;
-
-        &:has(:focus) {
-          /* @apply ; */
-        }
-
-        .v-input {
-          @apply grow;
-        }
-      }
-    }
-
+   
   }
 </style>

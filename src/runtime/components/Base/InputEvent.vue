@@ -3,12 +3,14 @@
     class="overflow-hidden flex items-center space-x-1 "
     v-bind="useVuiBind({ size })"
   >
+  <slot name="start"></slot>
     <VButton
       v-if="loading"
       aspect="square"
       variant="text"
-      padless
+      padless      
       loading
+      inert
       class="opacity-50"
     />
     <VButton
@@ -21,6 +23,7 @@
       @click.stop="$emit('clear')"
     />
     <slot />
+    <slot name="end"></slot>
   </div>
 </template>
 

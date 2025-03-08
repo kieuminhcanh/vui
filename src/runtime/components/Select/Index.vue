@@ -1,14 +1,17 @@
 <template>
-  <VBaseInput :clearable="clearable && !isEmpty" v-bind="{ variant, color, size, rounded, loading }">
-    <VButton :id="id" :size="size" variant="none" color="none" @click.stop="onClick" @keydown.up="onSelectIndex(false)"
+  <VBaseInput v-bind="props">
+    <template #end>      
+      <VBaseInputEvent v-bind="{ loading, clearable: isClearable }" @clear="onClear">
+        <template #start>
+          <VIcon v-if="iconEnd" :icon="iconEnd" />
+        </template>
+        <VButton :icon="!state.opened ? '$expand' : '$collapse'" color="none" variant="text" padless aspect="square"
+          @click.stop="onClick" />
+      </VBaseInputEvent>
+    </template>
+    <button :id="id" class="cursor-pointer" @click.stop="onClick" @keydown.up="onSelectIndex(false)"
       @keydown.down="onSelectIndex(true)" @keydown.esc="onBlur">
-      <template #end>
-        <VBaseInputEvent v-bind="{ loading, clearable: isClearable }" @clear="onClear">
-          <VButton :icon="!state.opened ? '$expand' : '$collapse'" color="none" variant="text" padless aspect="square"
-            @click.stop="onClick" />
-        </VBaseInputEvent>
-      </template>
-      <div class="grow text-start space-x-1" :class="{ placeholder: placeholder && isEmpty }">
+      <div class="text-start" :class="{ placeholder: placeholder && isEmpty }">
         <template v-if="isEmpty">
           {{ placeholder }}
         </template>
@@ -24,12 +27,12 @@
           </template>
         </template>
       </div>
-    </VButton>
+    </button>
     <input v-model="selected" hidden type="text" class="hidden">
     <VList v-if="state.opened" v-on-click-outside="[() => onBlur(), { ignore: [`#${id}`] }]" padless variant="solid"
       color="white" rounded="md" class="v-input-items">
       <template v-for="(item, index) in items" :key="`${id}-${index}`">
-        <VListItem v-bind="{ ...item, size, color: 'default' }"
+        <VListItem v-bind="{ color: 'default', ...(isObjectItems? item : undefined) }"
           :active="index === state.index || (Array.isArray(selected) ? selected.includes(index) : selected === index)"
           :subtitle="item.email" :text="item.text || item" @click.stop="onSelect(index)" />
       </template>
