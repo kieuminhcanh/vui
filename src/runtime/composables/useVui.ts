@@ -4,6 +4,7 @@ import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
 import type { VuiOptions, VuiState, BaseKeys } from '#vui/types'
 import { useAppConfig } from '#app'
 import { useEmitAsProps } from '#vui/composables'
+import type { IconifyIcon } from '@iconify/vue/dist/iconify.js'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
@@ -21,9 +22,8 @@ export const useVuiConfig = () => {
   // return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiOptions
 }
 
-export function useVuiIcon(name?: string) {
-  if (!name) return '$empty'
-  if (!name?.startsWith('$')) return name
+export function useVuiIcon(name: string){
+  if (!name.startsWith('$')) return name
 
   const icon = useAppConfig().vui.icons.items[name]
   const provider = useAppConfig().vui.icons.provider
@@ -55,7 +55,7 @@ export function useVuiPropsFilter<T extends Record<string, any>>(props: T, { def
     .filter(([, value]) => value) // Filter empty values
     .filter(([key]) => defaultKeys.includes(key) || !omit.includes(key)) // Filter omit keys
     .filter(([key]) => !key.match(/(Props|Loading|Icon|items|opened)$/)) // Filter props keys
-    .filter(([key]) => !pick.length || pick.includes(key)) // Filter pick keys
+    .filter(([key]) => !pick.length || pick.includes(key) || defaultKeys.includes(key)) // Filter pick keys
 
   return items
 }

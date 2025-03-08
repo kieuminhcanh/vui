@@ -1,36 +1,49 @@
 <template>
-  <component :is="to || href ? Link : 'button'" class="v-button" :type="type" v-bind="useVuiBind(props, {
-    defaultProps: events,
-    ifProps: [
-      [active, { color: activeColor || color }],
-    ],
-    inheritPropName: 'buttonProps',
-    emit,
-  })" :class="{ 'cursor-pointer': hasEvents }">
+  <component
+    :is="to || href ? Link : 'button'"
+    class="v-button"
+    :type="type"
+    v-bind="useVuiBind(props, {
+      defaultProps: events,
+      ifProps: [
+        [active, { color: activeColor || color }],
+      ],
+      inheritPropName: 'buttonProps',
+      emit,
+    })"
+    :class="{ 'cursor-pointer': hasEvents }"
+  >
     <slot name="start">
-      <VAvatar v-if="startIcon || avatar || icon || loading" v-bind="useVuiBindObject(iconProps, {
-        defaultProps: {
-          loading,
-          iconLoading,
-          size,
-          src: startAvatar || avatar,
-          icon: startIcon || icon,
-        },
-      })" />
+      <VAvatar
+        v-if="startIcon || avatar || icon || loading"
+        v-bind="useVuiBindObject(iconProps, {
+          defaultProps: {
+            loading,
+            iconLoading,
+            src: startAvatar || avatar,
+            icon: startIcon || icon,
+          },
+        })"
+        :size="!text && !$slots.default ? size : 'none'"
+        :class="{ '-mb-0.5': !startAvatar && !avatar }"
+      />
     </slot>
     <slot>
       <VBaseContent v-bind="{ title, subtitle, text }" />
     </slot>
     <slot name="end">
-      <VAvatar v-if="endIcon || endAvatar" v-bind="useVuiBindObject(iconProps, {
-        defaultProps: {
-          size,
-          src: endAvatar,
-          icon: endIcon,
-        },
-      })
+      <VAvatar
+        v-if="endIcon || endAvatar"
+        v-bind="useVuiBindObject(iconProps, {
+          defaultProps: {
+            size,
+            src: endAvatar,
+            icon: endIcon,
+          },
+        })
 
-        " />
+        "
+      />
     </slot>
   </component>
 </template>
@@ -64,8 +77,6 @@ export interface ButtonProps extends BaseProps, LinkProps, BaseContentProps {
   onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
 }
 
-
-
 const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
 const attrs = useAttrs()
 const loading = defineModel<boolean>('loading')
@@ -74,8 +85,8 @@ const hasEvents = computed(() => {
   if (props.to || props.href) {
     return true
   }
-  
-  return Object.entries({ ...attrs, ...props }).some(([key,value]) => key.match(/^on[A-Z]/) && value)
+
+  return Object.entries({ ...attrs, ...props }).some(([key, value]) => key.match(/^on[A-Z]/) && value)
 })
 
 const type = !props.to ? 'button' : undefined
@@ -100,31 +111,44 @@ const events = {
 
   @layer base {
     .v-button {
-      @apply rounded-sm inline-flex items-center space-x-1 select-none;
+      @apply inline-flex items-center select-none;
+
+      &[data-ui~='size:none'] {
+        @apply text-inherit;
+      }
 
       &[data-ui~='size:xs'] {
-        @apply text-xs;
+        @apply h-6 text-xs px-2 gap-1;
+
+        .v-avatar{
+          height: var(--text-xs);
+        }
       }
 
       &[data-ui~='size:sm'] {
-        @apply text-sm;
+        @apply h-8 text-sm px-3 gap-1;
       }
 
       &[data-ui~='size:md'] {
-        @apply text-base;
+        @apply h-10 text-md px-4 gap-1.5;
       }
 
       &[data-ui~='size:lg'] {
-        @apply text-lg;
+        @apply h-12 text-lg px-5 gap-1.5;
       }
 
       &[data-ui~='size:xl'] {
-        @apply text-xl;
+        @apply h-14 text-xl px-6 gap-2;
       }
 
       &[data-ui~='size:2xl'] {
-        @apply text-2xl;
+        @apply h-16 text-2xl px-7 gap-2;
+
+        .v-avatar{
+          height: var(--text-2xl);
+        }
       }
+
     }
   }
 </style>

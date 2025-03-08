@@ -11,8 +11,7 @@ export const defaults: Partial<VuiComponents> = {
   },
   App: {
   },
-  Avatar: {
-    size: 'lg',
+  Avatar: {    
     rounded: 'full',
     variant: 'tonal',
     aspect: 'square',
@@ -38,6 +37,15 @@ export const defaults: Partial<VuiComponents> = {
       aspect: 'square',
       size: 'xs',
     },
+  },
+  BaseInput:{
+    buttonProps:{
+      padless:true,
+      size: 'none',
+    },
+    startButton:{
+      size: 'none',
+    }
   },
   Badge: {
     variant: 'tonal',

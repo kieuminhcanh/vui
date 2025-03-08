@@ -1,10 +1,16 @@
 <template>
-  <component :is="isExternal ? 'a' : 'router-link'" v-bind="$props">
+  <component
+    :is="isExternal ? 'a' : 'router-link'"
+    v-bind="$props"
+  >
     <slot />
   </component>
 </template>
 
-<script setup lang="ts">
+<script
+  setup
+  lang="ts"
+>
 import { computed } from 'vue'
 
 export interface LinkProps {
@@ -28,14 +34,15 @@ const isExternal = computed(() => props.href || (typeof props.to === 'string' &&
 </script>
 
 <style>
-@reference "../../styles/index.css";
+  @reference "../../styles/index.css";
 
-@layer base {
-  a{
-    @apply cursor-pointer;
+  @layer base {
+    a {
+      @apply cursor-pointer;
+    }
+
+    .router-link-active {
+      @apply bg-current/10;
+    }
   }
-  .router-link-active {
-    @apply bg-current/10;
-  }
-}
 </style>

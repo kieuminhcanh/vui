@@ -189,6 +189,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "icon",
     "alt",
     "text",
+    "loading",
     "rounded",
     "shadow",
     "size",
@@ -569,13 +570,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "icon",
     "loading",
     "iconLoading",
-    "mode",
-    "color",
-    "flip",
-    "rotate",
-    "inline",
-    "height",
-    "width"
+    "size"
   ],
   "Image": [
     "src",

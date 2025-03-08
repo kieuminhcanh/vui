@@ -17,7 +17,7 @@
   }
 
 
-  [data-ui~="size:xs"] {
+  /* [data-ui~="size:xs"] {
     @apply px-2 py-1;
   }
 
@@ -39,7 +39,7 @@
 
   [data-ui~="size:2xl"] {
     @apply px-8 py-5;
-  }  
+  }   */
 
   [data-ui~="width:full"] {
     @apply w-full;

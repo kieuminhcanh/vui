@@ -1,6 +1,6 @@
 <template>
   <div
-    class="v-list-item-container"
+    class="v-list-item"
   >
     <VButton
       v-bind="useVuiBindObject(props, {
@@ -40,6 +40,8 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+console.log(props);
+
 
 const state = reactive({
   open: false,
@@ -50,13 +52,8 @@ const state = reactive({
   @reference "../../styles/index.css";
 
   @layer components {
-    .v-list-item-container {
-      @apply flex flex-col ;
-
-      .content{
-        @apply grow text-start;
-      }
-
+    .v-list-item {
+      @apply flex flex-col *:grow;
     }
   }
 </style>

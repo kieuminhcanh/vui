@@ -13,9 +13,9 @@ import type { BaseBoolean, BaseSize } from '#vui/types'
 import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputEventProps {
-  clearable?: BaseBoolean
+  clearable?: boolean
   opened?: BaseBoolean
-  loading?: BaseBoolean
+  loading?: boolean
   size?: BaseSize
 }
 

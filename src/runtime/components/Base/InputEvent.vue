@@ -3,13 +3,14 @@
     class="overflow-hidden flex items-center space-x-1 "
     v-bind="useVuiBind({ size })"
   >
-  <slot name="start"></slot>
+    <slot name="start" />
     <VButton
       v-if="loading"
       aspect="square"
       variant="text"
-      padless      
+      padless
       loading
+      size="none"
       inert
       class="opacity-50"
     />
@@ -19,11 +20,12 @@
       aspect="square"
       variant="text"
       padless
+      size="none"
       class="opacity-50"
       @click.stop="$emit('clear')"
     />
     <slot />
-    <slot name="end"></slot>
+    <slot name="end" />
   </div>
 </template>
 
@@ -32,9 +34,9 @@ import type { BaseBoolean, BaseSize } from '#vui/types'
 import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputEventProps {
-  clearable?: BaseBoolean
+  clearable?: boolean
   opened?: BaseBoolean
-  loading?: BaseBoolean
+  loading?: boolean
   size?: BaseSize
 }
 

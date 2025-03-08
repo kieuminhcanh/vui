@@ -36,9 +36,6 @@ function onInput(event: Event) {
   if (props.autoGrow) {
     element.style.height = element.scrollHeight + 'px'
   }
-
-
-
 }
 </script>
 
