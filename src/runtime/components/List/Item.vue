@@ -1,16 +1,16 @@
 <template>
-  <div
-    class="v-list-item"
-  >
-    <VButton
+  <div class="v-list-item" v-bind="useVuiBind(props, { pick: ['size'] })">
+    <VBaseButton
       v-bind="useVuiBindObject(props, {
-        defaultProps: {
-          endIcon: !$slots.items ? undefined : state.open ? collapseIcon : expandIcon,
-          ...$attrs,
-        },
+        ifProps: [
+          [$slots.items, {
+            endIcon: !state.open ? props.expandIcon : props.collapseIcon,
+            onClick: () => state.open = !state.open,
+          }],
+        ],
+        omit: ['size'],
       })"
       class="justify-between"
-      @click="state.open = !state.open"
     />
     <!-- inert: !to && !href && !onClick && !$slots.items, -->
     <VTransitionCollapse>
@@ -25,10 +25,13 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script
+  lang="ts"
+  setup
+>
 import { reactive } from 'vue'
 import type { ButtonProps } from '#vui/types'
-import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
+import { useVuiDefaults, useVuiBindObject, useVuiBind } from '#vui/composables'
 
 export interface ListItemProps extends ButtonProps {
   expandIcon?: string
@@ -40,8 +43,7 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
-console.log(props);
-
+console.log(props)
 
 const state = reactive({
   open: false,
@@ -53,7 +55,7 @@ const state = reactive({
 
   @layer components {
     .v-list-item {
-      @apply flex flex-col *:grow;
+      @apply grid;
     }
   }
 </style>

@@ -20,7 +20,7 @@
   lang="ts"
   setup
 >
-import type { BaseBoolean, BaseInputEventProps, ButtonProps, BaseProps, BaseIcon } from '#vui/types'
+import type { BaseBoolean, BaseInputEventProps, ButtonProps, BaseProps } from '#vui/types'
 import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputItemProps extends BaseInputEventProps, BaseProps {

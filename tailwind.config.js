@@ -1,5 +1,4 @@
 const plugin = require('tailwindcss/plugin')
-const theme = require('tailwindcss/theme')
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {

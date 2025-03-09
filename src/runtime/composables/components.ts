@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -23,7 +23,10 @@ export interface VuiComponents extends BaseComponent {
   Avatar: AvatarProps
   Backdrop: BackdropProps
   Badge: BadgeProps
+  BaseAvatar: BaseAvatarProps
+  BaseButton: BaseButtonProps
   BaseContent: BaseContentProps
+  BaseIcon: BaseIconProps
   BaseInput: BaseInputProps
   BaseInputEvent: BaseInputEventProps
   BaseInputItem: BaseInputItemProps
@@ -104,7 +107,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "active",
     "iconLoading",
     "activeColor",
-    "iconProps",
+    "avatarProps",
+    "iconOnly",
+    "loading",
     "onClick",
     "event",
     "event",
@@ -190,6 +195,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "alt",
     "text",
     "loading",
+    "iconLoading",
+    "iconProps",
     "rounded",
     "shadow",
     "size",
@@ -224,10 +231,83 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "colorContent",
     "padless"
   ],
+  "BaseAvatar": [
+    "src",
+    "icon",
+    "alt",
+    "text",
+    "loading",
+    "iconLoading",
+    "iconProps",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "padless"
+  ],
+  "BaseButton": [
+    "icon",
+    "startIcon",
+    "avatar",
+    "startAvatar",
+    "endIcon",
+    "endAvatar",
+    "block",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "avatarProps",
+    "iconOnly",
+    "loading",
+    "onClick",
+    "event",
+    "event",
+    "rounded",
+    "shadow",
+    "size",
+    "variant",
+    "color",
+    "width",
+    "height",
+    "aspect",
+    "hover",
+    "inert",
+    "disabled",
+    "colorContent",
+    "padless",
+    "to",
+    "href",
+    "type",
+    "disabled",
+    "active",
+    "exact",
+    "exactQuery",
+    "exactHash",
+    "inactiveClass",
+    "custom",
+    "title",
+    "subtitle",
+    "text"
+  ],
   "BaseContent": [
     "title",
     "subtitle",
     "text"
+  ],
+  "BaseIcon": [
+    "icon",
+    "loading",
+    "iconLoading",
+    "size"
   ],
   "BaseInput": [
     "name",
@@ -356,7 +436,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "active",
     "iconLoading",
     "activeColor",
-    "iconProps",
+    "avatarProps",
+    "iconOnly",
+    "loading",
     "onClick",
     "event",
     "event",
@@ -401,7 +483,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "active",
     "iconLoading",
     "activeColor",
-    "iconProps",
+    "avatarProps",
+    "iconOnly",
+    "loading",
     "onClick",
     "event",
     "event",
@@ -444,7 +528,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "active",
     "iconLoading",
     "activeColor",
-    "iconProps",
+    "avatarProps",
+    "iconOnly",
+    "loading",
     "onClick",
     "event",
     "event",
@@ -677,7 +763,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "active",
     "iconLoading",
     "activeColor",
-    "iconProps",
+    "avatarProps",
+    "iconOnly",
+    "loading",
     "onClick",
     "event",
     "event",

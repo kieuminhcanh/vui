@@ -18,7 +18,7 @@
   lang="ts"
   setup
 >
-import type { BaseBoolean, BaseIcon, BaseInputItemProps, BaseProps, ButtonProps } from '#vui/types'
+import type { BaseBoolean, BaseInputItemProps, BaseProps, ButtonProps } from '#vui/types'
 import { useVuiBind } from '#vui/composables'
 
 export interface BaseInputProps extends BaseProps, BaseInputItemProps {
@@ -58,48 +58,14 @@ const props = withDefaults(defineProps<BaseInputProps>(), {
 
   @layer base {
     .v-input-container {
-      @apply flex items-stretch space-x-1 *:space-x-2 ;
+      @apply flex items-stretch space-x-1 *:space-x-2;
 
       .v-input-item {
-        @apply grow flex items-stretch relative bg-amber-300 *:bg-amber-500 ;
+        @apply grow flex items-stretch relative;
 
         .v-input {
-          @apply grow flex items-stretch *:grow ;
+          @apply grow flex items-stretch *:grow;
         }
-      }
-    }
-
-    .v-input-item {
-      @apply px-3;
-    }
-
-    .v-input-container {
-      &[data-ui~='size:none'] {
-        @apply text-inherit;
-      }
-
-      &[data-ui~='size:xs'] {
-        @apply h-6 text-xs;
-      }
-
-      &[data-ui~='size:sm'] {
-        @apply h-8 text-sm;
-      }
-
-      &[data-ui~='size:md'] {
-        @apply h-10 text-md;
-      }
-
-      &[data-ui~='size:lg'] {
-        @apply h-12 text-lg;
-      }
-
-      &[data-ui~='size:xl'] {
-        @apply h-14 text-xl;
-      }
-
-      &[data-ui~='size:2xl'] {
-        @apply h-16 text-2xl;
       }
     }
   }

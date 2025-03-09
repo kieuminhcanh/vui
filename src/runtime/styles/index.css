@@ -21,7 +21,8 @@
 @import "./keyframes.css";
 
 @theme {
-  --color-default: var(--color-white);
+  --color-background-default: var(--color-white);
+  --color-default: var(--color-gray-200);
   --color-default-surface: var(--color-black);
   --color-primary: var(--color-blue-500);
   --color-primary-surface: var(--color-white);

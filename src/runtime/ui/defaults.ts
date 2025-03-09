@@ -11,10 +11,8 @@ export const defaults: Partial<VuiComponents> = {
   },
   App: {
   },
-  Avatar: {    
+  Avatar: {
     rounded: 'full',
-    variant: 'tonal',
-    aspect: 'square',
   },
   Image: {
     iconLoadingProps: {
@@ -38,14 +36,14 @@ export const defaults: Partial<VuiComponents> = {
       size: 'xs',
     },
   },
-  BaseInput:{
-    buttonProps:{
-      padless:true,
+  BaseInput: {
+    buttonProps: {
+      padless: true,
       size: 'none',
     },
-    startButton:{
+    startButton: {
       size: 'none',
-    }
+    },
   },
   Badge: {
     variant: 'tonal',
@@ -56,7 +54,7 @@ export const defaults: Partial<VuiComponents> = {
     closeButtonProps: {
       variant: 'text',
       size: 'none',
-      iconProps: {
+      avatarProps: {
         size: 'none',
       },
     },
@@ -65,13 +63,10 @@ export const defaults: Partial<VuiComponents> = {
     hover: true,
   },
   Button: {
-    hover: true,
-    size: 'md',
     variant: 'solid',
     color: 'default',
-    iconLoading: '$loading',
-    iconProps: {
-      variant: 'none',
+    avatarProps: {
+      rounded: 'full',
     },
   },
   Accordions: {
@@ -137,17 +132,9 @@ export const defaults: Partial<VuiComponents> = {
     color: 'none',
   },
   ListItem: {
-    variant: 'text',
-    color: 'none',
-    shadow: 'none',
-    rounded: 'none',
-    hover: true,
-    size: 'sm',
-    expandIcon: '$expand',
-    collapseIcon: '$collapse',
-  },
-  Icon: {
-    iconLoading: '$loading',
+    avatarProps: {
+      size: 'md',
+    },
   },
   Navbar: {
     shadow: 'md',

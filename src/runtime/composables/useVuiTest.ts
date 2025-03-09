@@ -1,8 +1,10 @@
+import type { BaseColor, BaseSize, BaseVariant } from '#vui/types'
+
 export const useVuiTest = () => {
-  const variants = ['none', 'text', 'tonal', 'outlined', 'solid']
-  const sizes = ['xs', 'sm', 'md', 'lg', 'xl', '2xl']
+  const variants: BaseVariant[] = ['text', 'tonal', 'outlined', 'solid']
+  const sizes: BaseSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl']
   const src = 'https://picsum.photos/200/300'
-  const colors = ['default', 'primary', 'secondary', 'success', 'info', 'warning', 'error']
+  const colors: BaseColor[] = ['default', 'primary', 'secondary', 'success', 'info', 'warning', 'error']
 
   return {
     variants,

@@ -1,31 +1,18 @@
 <template>
-  <IconifyIcon
-    v-bind="useVuiBind(props, { defaultProps: { class: $attrs.class }, pick: ['size'] })"
-    :icon="useVuiIcon(!loading ? icon : iconLoading)"
-    class="v-icon"
-    :class="{ 'animate-spin': loading }"
-  />
+  <VBaseIcon v-bind="props" />
 </template>
 
 <script
   lang="ts"
   setup
 >
-import { Icon as IconifyIcon, type IconifyRenderMode, type IconProps as IconifyIconProps } from '@iconify/vue'
-import { useVuiIcon, useVuiDefaults, useVuiBindObject, useVuiBind } from '#vui/composables'
-import type { BaseBoolean, BaseIcon, BaseSize } from '#vui/types'
+import { useVuiDefaults } from '#imports'
+import type { BaseIconProps } from '#vui/types'
 
-export interface IconProps extends IconifyIconProps {
-  icon: string
-  loading?: boolean
-  iconLoading?: BaseIcon
-  size?: BaseSize
+export interface IconProps extends BaseIconProps {
 }
 
-const { icon = '$blank', iconLoading = '$loading', ...props } = defineProps<IconProps>()
-defineOptions({
-  inheritAttrs: false,
-})
+const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
 </script>
 
 <style>
