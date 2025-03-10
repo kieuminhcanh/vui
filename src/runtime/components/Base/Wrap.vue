@@ -1,7 +1,6 @@
 <template>
   <slot v-if="when" name="wrapper">
-    <!-- @vue-expect-error -->
-    <template v-for="(_, slot) in $slots">
+    <template v-for="(_, slot) in $slots" :key="slot">
       <slot :name="slot" />
     </template>
   </slot>

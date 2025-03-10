@@ -1,7 +1,7 @@
 <template>
   <div
-    v-if="title || subtitle || text"
     class="v-content"
+    :style="{ textAlign }"
   >
     <slot
       v-if="title"
@@ -26,10 +26,13 @@
 </template>
 
 <script lang="ts" setup>
+import type { CSSProperties } from 'vue'
+
 export interface BaseContentProps {
   title?: string
   subtitle?: string
   text?: string
+  textAlign?: CSSProperties['textAlign']
 }
 
 defineProps<BaseContentProps>()
@@ -40,7 +43,7 @@ defineProps<BaseContentProps>()
 
   @layer base {
     .v-content {
-      @apply grow text-inherit text-start;
+      @apply text-inherit text-start overflow-hidden select-text;
 
       .v-title {
         @apply font-semibold;
@@ -48,6 +51,7 @@ defineProps<BaseContentProps>()
 
       .v-subtitle {
         @apply opacity-70;
+        font-size: calc(var(--text-base) * 0.9);
       }
     }
 

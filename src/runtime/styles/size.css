@@ -21,8 +21,7 @@
     @apply px-3;
   }
 
-  .v-input-container,
-  .v-list-item {
+  .v-input-container{
     &[data-ui~='size:none'] {
       @apply text-inherit;
     }

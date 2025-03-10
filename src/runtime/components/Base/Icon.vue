@@ -1,12 +1,12 @@
 <template>
   <IconifyIcon
-    v-bind="{ ...props, ...$attrs }"
     :data-ui="useDataUi<BaseIconProps>({
       size,
     })"
     :icon="useVuiIcon(!loading ? icon : iconLoading)"
     class="v-icon"
     :class="{ 'animate-spin': loading }"
+    :v-bind="useDataFilter(props)"
   />
 </template>
 
@@ -15,7 +15,7 @@
   setup
 >
 import { Icon as IconifyIcon, type IconProps as IconifyIconProps } from '@iconify/vue'
-import { useVuiIcon, useDataUi } from '#vui/composables'
+import { useVuiIcon, useDataUi, useDataFilter } from '#vui/composables'
 import type { BaseIcon, BaseSize } from '#vui/types'
 
 export interface BaseIconProps extends Omit<IconifyIconProps, 'icon'> {
@@ -26,9 +26,6 @@ export interface BaseIconProps extends Omit<IconifyIconProps, 'icon'> {
 }
 
 const { icon = '$blank', iconLoading = '$loading', loading, size, ...props } = defineProps<BaseIconProps>()
-defineOptions({
-  inheritAttrs: false,
-})
 </script>
 
 <style>

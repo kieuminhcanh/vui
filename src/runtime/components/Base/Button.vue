@@ -4,44 +4,20 @@
     class="v-button"
     :type="type"
     :data-ui="useDataUi({
-      ...(isLink ? { } : { variant, block, padless, rounded }),
+      variant,
+      padless,
+      rounded,
+      size,
       color: active ? activeColor || color : color,
-      size: !iconOnly ? size : undefined,
     })"
-    v-bind="{
+    v-bind="useDataFilter({
       to, href,
-    }"
+    })"
+    :style="{ userSelect }"
     :class="{ 'cursor-pointer': hasEvents }"
     @click="events.onClick"
   >
-    <slot name="start">
-      <VBaseAvatar
-        v-if="startIcon || avatar || icon || loading"
-        :loading
-        v-bind="{
-          iconLoading,
-          size: !text && !$slots.default ? size : 'none',
-          src: startAvatar || avatar,
-          icon: startIcon || icon,
-          ...avatarProps,
-        }"
-      />
-    </slot>
-    <slot>
-      <VBaseContent v-bind="{ title, subtitle, text }" />
-    </slot>
-    <slot name="end">
-      <VBaseAvatar
-        v-if="endIcon || endAvatar"
-        v-bind="{
-          size: !text && !$slots.default ? size : 'none',
-          src: endAvatar,
-          icon: endIcon,
-          ...avatarProps,
-        }
-        "
-      />
-    </slot>
+    <slot v-bind="{ loading }" />
   </component>
 </template>
 
@@ -50,33 +26,22 @@
   setup
 >
 import { useModel, computed, useAttrs } from 'vue'
+import type { CSSProperties } from 'vue'
 import Link from '#vui/components/Link/Index.vue'
-import type { BaseBoolean, BaseContentProps, BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, AvatarProps } from '#vui/types'
-import { useDataUi } from '#vui/composables'
-
-defineOptions({
-  inheritAttrs: false,
-})
+import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps } from '#vui/types'
+import { useDataUi, useDataFilter } from '#vui/composables'
 
 export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps {
-  icon?: BaseIcon
-  startIcon?: BaseIcon
-  avatar?: string
-  startAvatar?: string
-  endIcon?: BaseIcon
-  endAvatar?: string
-  block?: BaseBoolean
   effect?: BaseEffect
   active?: boolean
   iconLoading?: BaseIcon
   activeColor?: BaseColor
-  avatarProps?: AvatarProps
-  iconOnly?: boolean
   loading?: boolean
   onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
+  userSelect?: CSSProperties['userSelect']
 }
 
-const { title, subtitle, text, icon, ...props } = defineProps<BaseButtonProps>()
+const { ...props } = defineProps<BaseButtonProps>()
 const attrs = useAttrs()
 
 const loading = useModel(props, 'loading') // defineModel<boolean>('loading')
@@ -91,13 +56,11 @@ const events = {
   onClick: async (event: MouseEvent) => {
     const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick]
 
-    try {
-      loading.value = true
-      await Promise.all(callbacks.map(fn => fn?.(event)))
-    }
-    finally {
-      loading.value = false
-    }
+    await Promise.all(callbacks.map((fn) => {
+      const callback = fn?.(event)
+      loading.value = callback instanceof Promise && 'then' in callback
+      return callback
+    })).finally(() => loading.value = false)
   },
 }
 </script>
@@ -107,9 +70,9 @@ const events = {
 
   @layer base {
     .v-button {
-      @apply inline-flex items-center select-none gap-1;
+      @apply inline-flex items-center gap-1;
 
-      .v-avatar:has(svg){
+      .v-avatar:has(svg) {
         @apply -mb-0.5;
       }
 

@@ -73,7 +73,6 @@ export function useVuiPrepareProps<T>(props?: T, options?: VuiBindOptions<T>) {
   const { defaultProps = {}, omit = [], pick = [], ifProps = [], inheritPropName, emit } = options ?? {}
 
   const extraProps: any = ifProps.reduce((items, [status, trueProps]) => status ? { ...items, ...trueProps } : items, defaultProps) as T
-  console.log('extraProps', extraProps)
 
   const emitProps = emit ? useEmitAsProps(emit) : {}
   const parentProps = getParentProps<T>(inheritPropName)
@@ -81,27 +80,34 @@ export function useVuiPrepareProps<T>(props?: T, options?: VuiBindOptions<T>) {
   return useVuiPropsFilter({ ...parentProps, ...props, ...emitProps, ...extraProps }, { defaultKeys: Object.keys(extraProps), omit, pick })
 }
 export function useVuiBind<T extends Record<string, any>>(propsInput?: T, options?: VuiBindOptions<T>): any {
-  try {
-    const { ui, ...props } = useVuiPrepareProps(propsInput, options)
-      .reduce((items, [key, value]) => {
-        if (VUI_UI_KEYS.includes(key)) {
-          return { ...items, ui: [...(items['ui'] ?? []), `${key}:${value}`] }
-        }
-        return { ...items, [key]: value }
-      }, {} as T)
+  const { ui, ...props } = useVuiPrepareProps(propsInput, options)
+    .reduce((items, [key, value]) => {
+      if (VUI_UI_KEYS.includes(key)) {
+        return { ...items, ui: [...(items['ui'] ?? []), `${key}:${value}`] }
+      }
+      return { ...items, [key]: value }
+    }, {} as T)
 
-    return { ...props, 'data-ui': ui?.join(' ') }
-  }
-  catch (error) {
-    const vm = getCurrentInstance()
-    console.error(`[VUI] Error in useVuiBind: ${vm?.proxy?.$options.name}`, error)
-  }
+  return { ...props, 'data-ui': ui?.join(' ') }
 }
 
-export function useDataUi<T extends Record<string, any>>(props: T) {
-  return Object.entries(props).filter(([, value]) => value).map(([key, value]) => `${key}:${value}`).join(' ')
+function useNullishFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
+  const { propsIf = [] } = options
+  const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource)
+  return Object.entries(props).filter(([, value]) => value)
 }
 
-export function useVuiBindObject<T>(props?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
-  return useVuiPrepareProps(props, options).reduce((items, [key, value]) => ({ ...items, [key]: value }), {} as T)
+interface DataUiOptions<T> {
+  propsIf?: [boolean | any, Partial<T>?, Partial<T>?][]
+}
+export function useDataUi<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
+  return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ')
+}
+
+export function useDataFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
+  return useNullishFilter(propsSource, options).reduce((items, [key, value]) => ({ ...items, ...{ [key]: value } }), {} as Partial<T>)
+}
+
+export function useVuiBindObject<T>(propsSource?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
+  return useVuiPrepareProps(propsSource, options).reduce((items, [key, value]) => ({ ...items, [key]: value }), {} as T)
 }

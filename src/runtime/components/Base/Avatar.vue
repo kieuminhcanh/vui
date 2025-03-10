@@ -7,22 +7,21 @@
       variant,
       color,
     })"
-    v-bind="$attrs"
   >
     <VTransitionFade>
       <VBaseIcon
         v-if="icon || loading"
-        v-bind="{ ...iconProps, size, color, loading, icon }"
+        v-bind="useDataFilter({ ...iconProps, size, color, loading, icon })"
         :key="icon"
         :class="{ 'scale-80': !!color }"
       />
       <component
         :is="src ? 'img' : 'span'"
         v-else
-        v-bind="{
+        v-bind="useDataFilter({
           src,
           alt,
-        }"
+        })"
       >
         <slot>{{ text }}</slot>
       </component>
@@ -35,7 +34,7 @@
   setup
 >
 import type { BaseIcon, BaseIconProps, BaseProps } from '#vui/types'
-import { useDataUi } from '#vui/composables'
+import { useDataFilter, useDataUi } from '#vui/composables'
 
 export interface BaseAvatarProps extends BaseProps {
   src?: string
@@ -48,10 +47,6 @@ export interface BaseAvatarProps extends BaseProps {
 }
 
 defineProps<BaseAvatarProps>()
-
-defineOptions({
-  inheritAttrs: false,
-})
 </script>
 
 <style>
@@ -69,16 +64,16 @@ defineOptions({
       }
 
       &[data-ui~='size:xs'] {
-        @apply h-6 w-6;
+        @apply min-h-6 min-w-6;
       }
 
       &[data-ui~='size:sm'] {
-        @apply h-8 w-8;
+        @apply min-h-8 min-w-8;
 
       }
 
       &[data-ui~='size:md'] {
-        @apply h-10 w-10;
+        @apply min-h-10 min-w-10;
 
         svg {
           @apply -mb-0.5;
@@ -86,7 +81,7 @@ defineOptions({
       }
 
       &[data-ui~='size:lg'] {
-        @apply h-14 w-14;
+        @apply min-h-14 min-w-14;
 
         svg {
           @apply -mb-0.5;
@@ -94,7 +89,7 @@ defineOptions({
       }
 
       &[data-ui~='size:xl'] {
-        @apply h-18 w-18;
+        @apply min-h-18 min-w-18;
 
         svg {
           @apply -mb-1;
@@ -102,7 +97,7 @@ defineOptions({
       }
 
       &[data-ui~='size:2xl'] {
-        @apply h-24 w-24;
+        @apply min-h-24 min-w-24;
 
         svg {
           @apply -mb-1.5;
