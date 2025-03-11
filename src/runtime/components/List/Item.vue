@@ -1,28 +1,14 @@
 <template>
   <div class="v-list-item" :data-ui="useDataUi({ size })">
     <VBaseButton
-      v-bind="useDataFilter({
-        rounded,
-        variant,
-        color,
-        to,
-        href,
-        onClick,
+      v-bind="useDataFilter($props, {
+        omit: ['size'],
         ...$attrs,
       })"
-      :style="{ alignItems }"
     >
-      <slot name="start">
-        <VBaseAvatar v-if="avatar || icon" v-bind="{ ...avatarProps, ...avatar, icon }" />
-      </slot>
-
-      <VBaseContent v-bind="{ title, subtitle, text }" align="start">
-        <slot />
-      </VBaseContent>
-
-      <slot name="end">
-        <VBaseAvatar v-if="endIcon || endAvatar" v-bind="{ ...avatarProps, ...endAvatar, icon: endIcon }" />
-      </slot>
+      <template v-for="(_, slot) in $slots" :key="slot">
+        <slot :name="slot" />
+      </template>
     </VBaseButton>
     <VTransitionCollapse>
       <VList
@@ -41,19 +27,12 @@
   setup
 >
 import { reactive } from 'vue'
-import type { CSSProperties } from 'vue'
-import type { BaseAvatarProps, BaseButtonProps, BaseIcon } from '#vui/types'
+import type { BaseButtonProps } from '#vui/types'
 import { useDataFilter, useDataUi, useVuiDefaults } from '#vui/composables'
 
 export interface ListItemProps extends BaseButtonProps {
   expandIcon?: string
   collapseIcon?: string
-  avatar?: BaseAvatarProps
-  endAvatar?: BaseAvatarProps
-  icon?: BaseIcon
-  endIcon?: BaseIcon
-  avatarProps?: BaseAvatarProps
-  alignItems?: CSSProperties['alignItems']
 }
 
 defineOptions({
@@ -75,15 +54,11 @@ const state = reactive({
       @apply grid;
 
       .v-button {
-        @apply gap-4;
+        @apply gap-4 text-start;
       }
 
       .v-list-item-content {
         @apply grow select-text;
-      }
-
-      &[data-ui~='size:none'] {
-        @apply text-inherit;
       }
 
       &[data-ui~='size:xs'] {

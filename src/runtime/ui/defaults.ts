@@ -85,9 +85,6 @@ export const defaults: Partial<VuiComponents> = {
     headerProps: {
       variant: 'text',
     },
-    contentProps: {
-      rounded: 'none',
-    },
   },
   Chip: {
     size: 'xs',
@@ -135,6 +132,9 @@ export const defaults: Partial<VuiComponents> = {
   ListItem: {
     avatarProps: {
       size: 'md',
+    },
+    contentProps: {
+      textAlign: 'start',
     },
   },
   Navbar: {

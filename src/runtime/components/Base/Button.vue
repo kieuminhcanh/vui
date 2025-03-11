@@ -2,7 +2,6 @@
   <component
     :is="isLink ? Link : 'button'"
     class="v-button"
-    :type="type"
     :data-ui="useDataUi({
       variant,
       padless,
@@ -10,14 +9,31 @@
       size,
       color: active ? activeColor || color : color,
     })"
-    v-bind="useDataFilter({
-      to, href,
-    })"
-    :style="{ userSelect }"
+    v-bind="useDataFilter({ to, href }, { propsIf: [[!isLink, { type: 'button' }]] })"
+    :style="{ userSelect: !hasEvents ? userSelect : 'none' }"
     :class="{ 'cursor-pointer': hasEvents }"
     @click="events.onClick"
   >
-    <slot v-bind="{ loading }" />
+    <slot name="start" v-bind="{ loading }">
+      <VBaseAvatar
+        v-if="avatar || icon || loading"
+        v-bind="{
+          ...avatarProps, src: avatar, icon, loading, iconLoading,
+        }"
+      />
+    </slot>
+    <slot v-bind="{ loading }">
+      <VBaseContent v-if="title|| subtitle|| text" v-bind="{ title, subtitle, text, ...contentProps }" />
+    </slot>
+    <slot name="end" v-bind="{ loading }">
+      <VBaseAvatar
+        v-if="endIcon || endAvatar"
+        v-bind="{
+          ...avatarProps, endIcon, endAvatar,
+        }
+        "
+      />
+    </slot>
   </component>
 </template>
 
@@ -28,7 +44,7 @@
 import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from '#vui/components/Link/Index.vue'
-import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps } from '#vui/types'
+import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
 import { useDataUi, useDataFilter } from '#vui/composables'
 
 export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps {
@@ -39,14 +55,18 @@ export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps 
   loading?: boolean
   onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
   userSelect?: CSSProperties['userSelect']
+  icon?: BaseIcon
+  avatar?: string
+  endIcon?: BaseIcon
+  endAvatar?: string
+  avatarProps?: AvatarProps
+  contentProps?: BaseContentProps
 }
 
-const { ...props } = defineProps<BaseButtonProps>()
+const props = defineProps<BaseButtonProps>()
 const attrs = useAttrs()
 
 const loading = useModel(props, 'loading') // defineModel<boolean>('loading')
-
-const type = !props.to ? 'button' : undefined
 
 const hasEvents = computed(() => Object.entries({ ...props, ...attrs }).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value))
 

@@ -40,7 +40,7 @@ export function useVuiSlotsChildren(...slotNames: Array<LiteralUnion<'default'>>
 
 interface VuiBindOptions<T> {
   defaultProps?: T | Record<string, any>
-  ifProps?: Array<[boolean | any, Partial<T>]>
+  ifProps?: Array<[boolean | any, Partial<T | Record<string, any>>]>
   omit?: Array<keyof T>
   pick?: Array<keyof T>
   emit?: any
@@ -92,13 +92,15 @@ export function useVuiBind<T extends Record<string, any>>(propsInput?: T, option
 }
 
 function useNullishFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
-  const { propsIf = [] } = options
+  const { propsIf = [], omit = [], ...rest } = options
+
   const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource)
-  return Object.entries(props).filter(([, value]) => value)
+  return Object.entries({ ...props, ...rest }).filter(([, value]) => value).filter(([key]) => !omit.includes(key))
 }
 
 interface DataUiOptions<T> {
-  propsIf?: [boolean | any, Partial<T>?, Partial<T>?][]
+  propsIf?: [boolean | any, Partial<T | Record<string, any>>?, Partial<T | Record<string, any>>?][]
+  omit?: Array<keyof T>
 }
 export function useDataUi<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
   return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ')

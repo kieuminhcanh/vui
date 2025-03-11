@@ -54,26 +54,26 @@ defineProps<BaseAvatarProps>()
 
   @layer base {
     .v-avatar {
-      @apply inline-flex items-center justify-center overflow-hidden;
+      @apply inline-flex items-center justify-center overflow-hidden aspect-square;
 
-      &[data-ui~='size:none'] {
+      &:not([data-ui*='size:']){
 
         &:has(img) {
-          @apply h-1/2 aspect-square;
+          @apply h-1/2;
         }
       }
 
       &[data-ui~='size:xs'] {
-        @apply min-h-6 min-w-6;
+        @apply h-6 w-6;
       }
 
       &[data-ui~='size:sm'] {
-        @apply min-h-8 min-w-8;
+        @apply h-8 w-8;
 
       }
 
       &[data-ui~='size:md'] {
-        @apply min-h-10 min-w-10;
+        @apply h-10 w-10;
 
         svg {
           @apply -mb-0.5;
@@ -81,7 +81,7 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:lg'] {
-        @apply min-h-14 min-w-14;
+        @apply h-14 w-14;
 
         svg {
           @apply -mb-0.5;
@@ -89,7 +89,7 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:xl'] {
-        @apply min-h-18 min-w-18;
+        @apply h-18 w-18;
 
         svg {
           @apply -mb-1;
@@ -97,7 +97,7 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:2xl'] {
-        @apply min-h-24 min-w-24;
+        @apply h-24 w-24;
 
         svg {
           @apply -mb-1.5;
