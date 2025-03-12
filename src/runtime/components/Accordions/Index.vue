@@ -1,7 +1,7 @@
 <template>
   <div
     class="v-accordion"
-    v-bind="useVuiBind(props)"
+
     :style="{
       '--accordion-rounded': `var(--radius-${rounded})`,
     }"
@@ -56,35 +56,8 @@ provide('toggle', toogle)
   @layer base {
 
     .v-accordion {
-      @apply flex flex-col;
+      @apply grid border-collapse;
     }
 
-    [data-shadow='none'] {
-      @apply shadow-none;
-    }
-
-    [data-shadow='xs'] {
-      @apply shadow-xs;
-    }
-
-    [data-shadow='sm'] {
-      @apply shadow-sm;
-    }
-
-    [data-shadow='md'] {
-      @apply shadow-md;
-    }
-
-    [data-shadow='lg'] {
-      @apply shadow-lg;
-    }
-
-    [data-shadow='xl'] {
-      @apply shadow-xl;
-    }
-
-    [data-shadow='2xl'] {
-      @apply shadow-2xl;
-    }
   }
 </style>

@@ -93,6 +93,7 @@ export function useVuiBind<T extends Record<string, any>>(propsInput?: T, option
 
 function useNullishFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
   const { propsIf = [], omit = [], ...rest } = options
+  // console.log(propsSource)
 
   const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource)
   return Object.entries({ ...props, ...rest }).filter(([, value]) => value).filter(([key]) => !omit.includes(key))
@@ -100,7 +101,7 @@ function useNullishFilter<T extends Record<string, any>>(propsSource: T, options
 
 interface DataUiOptions<T> {
   propsIf?: [boolean | any, Partial<T | Record<string, any>>?, Partial<T | Record<string, any>>?][]
-  omit?: Array<keyof T>
+  omit?: Array<keyof T | string>
 }
 export function useDataUi<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
   return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ')

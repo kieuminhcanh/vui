@@ -14,6 +14,7 @@ export interface AvatarProps extends BaseAvatarProps {
 }
 
 const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
+console.log(props)
 </script>
 
 <style></style>

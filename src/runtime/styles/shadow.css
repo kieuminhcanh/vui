@@ -1,30 +1,30 @@
 /* Layer: Shadow  */
 @layer base {
   [data-ui~="shadow:none"] {
-    @apply shadow-none;
+    @apply drop-shadow-none;
   }
 
   [data-ui~="shadow:xs"] {
-    @apply shadow-xs;
+    @apply drop-shadow-xs;
   }
 
   [data-ui~="shadow:sm"] {
-    @apply shadow-sm;
+    @apply drop-shadow-sm;
   }
 
   [data-ui~="shadow:md"] {
-    @apply shadow-md;
+    @apply drop-shadow-md;
   }
 
   [data-ui~="shadow:lg"] {
-    @apply shadow-lg;
+    @apply drop-shadow-lg;
   }
 
   [data-ui~="shadow:xl"] {
-    @apply shadow-xl;
+    @apply drop-shadow-xl;
   }
 
   [data-ui~="shadow:2xl"] {
-    @apply shadow-2xl;
+    @apply drop-shadow-2xl;
   }
 }

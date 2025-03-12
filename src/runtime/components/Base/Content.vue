@@ -43,7 +43,7 @@ defineProps<BaseContentProps>()
 
   @layer base {
     .v-content {
-      @apply text-inherit text-start overflow-hidden select-text;
+      @apply text-inherit text-start overflow-hidden;
 
       .v-title {
         @apply font-semibold;

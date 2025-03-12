@@ -1,49 +1,44 @@
 <template>
   <div
-    v-if="modelValue"
+    v-if="show"
     class="v-alert"
-    v-bind="useVuiBind(props)"
   >
-    <slot name="start">
-      <VIcon
-        :icon="icon"
-        :style="{
-          fontSize: `calc(var(--text-${size}) * 2)`,
-        }"
-      />
-    </slot>
-    <VBaseContent v-bind="{ title, subtitle, text }" />
-    <slot
-      v-if="closeable"
-      name="end"
-    >
-      <VButton
-        v-bind="useVuiBindObject(closeProps, { defaultProps: { icon: iconClose, color: 'none' } })"
-        @click="onClose"
-      />
-    </slot>
+    <VBaseButton v-bind="useDataFilter(props, { omit: ['modelValue'] })" tag="div">
+      <template v-for="(_, slot) in $slots" :key="slot">
+        <slot :name="slot" />
+      </template>
+
+      <template #end>
+        <slot name="end" />
+        <VBaseButton
+          v-if="closeable"
+          v-bind="{ icon: iconClose, ...closeProps }"
+          @click="onClose"
+        />
+      </template>
+    </VBaseButton>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { useVuiDefaults, useVuiBind, useVuiBindObject } from '#vui/composables'
-import type { BaseProps, BaseContentProps, BaseIcon, BaseBoolean, ButtonProps, AvatarProps } from '#vui/types'
+import { useDataFilter, useVuiDefaults } from '#vui/composables'
+import type { BaseIcon, BaseBoolean, ButtonProps, AvatarProps, BaseButtonProps } from '#vui/types'
 
-export interface AlertProps extends BaseProps, BaseContentProps, Partial<Pick<BaseContentProps, 'title' | 'text'>> {
-  icon?: BaseIcon
-  iconProps?: AvatarProps
+export interface AlertProps extends BaseButtonProps {
   iconClose?: BaseIcon
-  closeProps?: ButtonProps
   closeable?: BaseBoolean
+  avatarProps?: AvatarProps
+  closeProps?: ButtonProps
 }
 
-const props = withDefaults(defineProps<AlertProps>(), useVuiDefaults('Alert'))
+const propsWithDefaults = withDefaults(defineProps<AlertProps>(), useVuiDefaults('Alert'))
+const { iconClose, closeable, avatarProps, closeProps, ...props } = propsWithDefaults
 
-const modelValue = defineModel({ type: Boolean, default: true })
+const show = defineModel({ type: Boolean, default: true })
 const emit = defineEmits(['close'])
 
 function onClose() {
-  modelValue.value = false
+  show.value = false
   emit('close')
 }
 </script>
@@ -53,7 +48,7 @@ function onClose() {
 
   @layer base {
     .v-alert {
-      @apply flex items-center justify-between gap-2 px-2 py-1 rounded-md;
+      @apply grid;
 
       .v-content {
         @apply grow;

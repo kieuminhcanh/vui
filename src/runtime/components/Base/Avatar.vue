@@ -1,7 +1,7 @@
 <template>
   <div
     class="v-avatar"
-    :data-ui="useDataUi<BaseAvatarProps>({
+    :data-ui="useDataUi({
       size,
       rounded,
       variant,
@@ -9,18 +9,12 @@
     })"
   >
     <VTransitionFade>
-      <VBaseIcon
-        v-if="icon || loading"
-        v-bind="useDataFilter({ ...iconProps, size, color, loading, icon })"
-        :key="icon"
-        :class="{ 'scale-80': !!color }"
-      />
       <component
-        :is="src ? 'img' : 'span'"
-        v-else
-        v-bind="useDataFilter({
-          src,
-          alt,
+        :is="tag"
+        v-bind="useDataFilter(props, {
+          propsIf: [
+            [tag === 'img', { src, alt }, { icon, size }],
+          ],
         })"
       >
         <slot>{{ text }}</slot>
@@ -33,6 +27,8 @@
   lang="ts"
   setup
 >
+import { computed } from 'vue'
+import Icon from './Icon.vue'
 import type { BaseIcon, BaseIconProps, BaseProps } from '#vui/types'
 import { useDataFilter, useDataUi } from '#vui/composables'
 
@@ -46,7 +42,19 @@ export interface BaseAvatarProps extends BaseProps {
   iconProps?: BaseIconProps
 }
 
-defineProps<BaseAvatarProps>()
+const { src, icon, alt, text, size, rounded, variant, color, ...props } = defineProps<BaseAvatarProps>()
+const tag = computed(() => {
+  if (props.loading) {
+    return Icon
+  }
+  if (src) {
+    return 'img'
+  }
+  if (icon) {
+    return Icon
+  }
+  return 'span'
+})
 </script>
 
 <style>
@@ -54,9 +62,13 @@ defineProps<BaseAvatarProps>()
 
   @layer base {
     .v-avatar {
-      @apply inline-flex items-center justify-center overflow-hidden aspect-square;
+      @apply inline-flex items-center justify-center overflow-hidden;
 
-      &:not([data-ui*='size:']){
+      img {
+        @apply object-center object-cover w-full h-full aspect-square;
+      }
+
+      &:not([data-ui*='size:']) {
 
         &:has(img) {
           @apply h-1/2;
@@ -64,16 +76,16 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:xs'] {
-        @apply h-6 w-6;
+        @apply h-6 w-6 min-h-6 min-w-6;
       }
 
       &[data-ui~='size:sm'] {
-        @apply h-8 w-8;
+        @apply h-8 w-8 min-h-8 min-w-8;
 
       }
 
       &[data-ui~='size:md'] {
-        @apply h-10 w-10;
+        @apply h-10 w-10 min-h-10 min-w-10;
 
         svg {
           @apply -mb-0.5;
@@ -81,7 +93,7 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:lg'] {
-        @apply h-14 w-14;
+        @apply h-14 w-14 min-h-14 min-w-14;
 
         svg {
           @apply -mb-0.5;
@@ -89,7 +101,7 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:xl'] {
-        @apply h-18 w-18;
+        @apply h-18 w-18 min-h-18 min-w-18;
 
         svg {
           @apply -mb-1;
@@ -97,16 +109,13 @@ defineProps<BaseAvatarProps>()
       }
 
       &[data-ui~='size:2xl'] {
-        @apply h-24 w-24;
+        @apply h-24 w-24 min-h-24 min-w-24;
 
         svg {
           @apply -mb-1.5;
         }
       }
 
-      img {
-        @apply object-center object-cover w-full h-full;
-      }
     }
   }
 </style>

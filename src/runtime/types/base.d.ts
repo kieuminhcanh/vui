@@ -1,3 +1,5 @@
+import type { BaseProps } from '#vui/types'
+
 export type BaseVariant = LiteralUnion<'text' | 'outlined' | 'solid' | 'tonal'>
 export type BaseColor = LiteralUnion<'none' | 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'>
 export type BaseDivider = LiteralUnion<'x' | 'y' | 'both'>
@@ -16,19 +18,3 @@ export { VuiIcons as BaseIcon } from '#vui/utils/icons'
 
 export type BaseKey = keyof BaseProps
 export type BaseKeys = LiteralUnion<BaseKey>[]
-
-export interface BaseProps {
-  rounded?: BaseRounded
-  shadow?: BaseShadow
-  size?: BaseSize
-  variant?: BaseVariant
-  color?: BaseColor
-  width?: BaseWidth
-  height?: BaseHeight
-  aspect?: BaseAspect
-  hover?: BaseBoolean
-  inert?: BaseBoolean
-  disabled?: BaseBoolean
-  colorContent?: BaseBoolean
-  padless?: BaseBoolean
-}

@@ -1,66 +1,49 @@
 <template>
-  <VBaseInput v-bind="props">
-    <template #end>
-      <VBaseInputEvent v-bind="{ loading, clearable: isClearable }" @clear="onClear">
-        <template #start>
-          <VButton v-if="endButton" padless v-bind="endButton" size="none" />
-        </template>
-        <VButton
-          :icon="!state.opened ? '$expand' : '$collapse'"
-          color="none"
-          variant="text"
-          padless
-          size="none"
-          aspect="square"
-          @click.stop="onClick"
-        />
-      </VBaseInputEvent>
-    </template>
-    <button
-      :id="id"
-      class="cursor-pointer"
-      @click.stop="onClick"
-      @keydown.up="onSelectIndex(false)"
-      @keydown.down="onSelectIndex(true)"
-      @keydown.esc="onBlur"
-    >
-      <div class="text-start" :class="{ placeholder: placeholder && isEmpty }">
-        <template v-if="isEmpty">
-          {{ placeholder }}
-        </template>
-        <template v-else-if="!Array.isArray(selected)">
-          {{ selectedItems }}
-        </template>
-        <template v-else-if="!chip">
-          {{ selectedItems.join(', ') }}
-        </template>
-        <template v-else>
-          <template v-for="item in selected" :key="item">
-            <VChip :text="items[item].text || items[item]" closable size="xs" @close.stop="onSelect(item)" />
-          </template>
-        </template>
-      </div>
-    </button>
-    <input v-model="selected" hidden type="text" class="hidden">
-    <VList
-      v-if="state.opened"
-      v-on-click-outside="[() => onBlur(), { ignore: [`#${id}`] }]"
-      padless
-      variant="solid"
-      color="white"
-      rounded="md"
-      class="v-input-items"
-    >
-      <template v-for="(item, index) in items" :key="`${id}-${index}`">
-        <VListItem
-          v-bind="{ size, color: 'default', ...(isObjectItems ? item : undefined) }"
-          :active="index === state.index || (Array.isArray(selected) ? selected.includes(index) : selected === index)"
-          :subtitle="item.email"
-          :text="item.text || item"
-          @click.stop="onSelect(index)"
-        />
+  <VBaseInput
+
+    :contenteditable="contenteditable"
+    v-bind="{ ...props, clearable: isClearable, endIcon: !state.opened ? '$expand' : '$collapse' }"
+    class="cursor-pointer *:cursor-pointer"
+    @clear="onClear"
+    @click.stop="onClick"
+    @keydown.up="onSelectIndex(false)"
+    @keydown.down="onSelectIndex(true)"
+    @keydown.esc="onBlur"
+  >
+    <div class="text-start" :class="{ placeholder: placeholder && isEmpty }">
+      <template v-if="isEmpty">
+        {{ placeholder }}
       </template>
-    </VList>
+      <template v-else-if="!Array.isArray(selected)">
+        {{ selectedItems }}
+      </template>
+      <template v-else-if="!chip">
+        {{ selectedItems.join(', ') }}
+      </template>
+      <template v-else>
+        <template v-for="item in selected" :key="item">
+          <VChip :text="items[item].text || items[item]" closable size="xs" @close.stop="onSelect(item)" />
+        </template>
+      </template>
+    </div>
+    <input v-model="selected" hidden type="text" class="hidden">
+    <template #popup="{ el }">
+      <VList
+        v-if="state.opened"
+        v-on-click-outside="[() => onBlur(), { ignore: [el] }]"
+      >
+        <template v-for="(item, index) in items" :key="index">
+          <VListItem
+            v-bind="{ size, color: 'default', ...(isObjectItems ? item : undefined) }"
+            :active="index === state.index || (Array.isArray(selected) ? selected.includes(index) : selected === index)"
+            :subtitle="item.email"
+            :text="item.text || item"
+            :size="size"
+            @click.stop="onSelect(index)"
+          />
+        </template>
+      </VList>
+    </template>
   </VBaseInput>
 </template>
 
@@ -68,10 +51,10 @@
   setup
   lang="ts"
 >
-import { reactive, useId, computed } from 'vue'
+import { reactive, computed } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
 
-import type { BaseInputProps } from '#vui/types'
+import type { BaseSelectProps } from '#vui/types'
 import { useVuiDefaults } from '#vui/composables'
 
 export interface SelectItem {
@@ -79,7 +62,7 @@ export interface SelectItem {
   label: string
 }
 
-export interface SelectProps extends BaseInputProps {
+export interface SelectProps extends BaseSelectProps {
   items?: Array<any>
   multiple?: boolean
   chip?: boolean
@@ -90,9 +73,8 @@ export interface SelectProps extends BaseInputProps {
 
 const emit = defineEmits(['open', 'close'])
 
-const props = withDefaults(defineProps<SelectProps>(), useVuiDefaults('Select'))
-
-const id = useId()
+const propsWithDefaults = withDefaults(defineProps<SelectProps>(), useVuiDefaults('Select'))
+const { contenteditable = true, items, multiple, clearable, itemValue, itemText, returnObject, ...props } = propsWithDefaults
 
 const state = reactive({
   opened: false,
@@ -106,14 +88,14 @@ const modelValue = defineModel<string | number | object | Array<string | number 
 const selected = computed({
   get: () => {
     if (!modelValue.value) {
-      return props.multiple ? [] : undefined
+      return multiple ? [] : undefined
     }
 
     const findIndex = (item: any) => {
       if (isObjectItems.value) {
-        return props.items.findIndex(i => i[props.itemValue!] === (props.returnObject ? item[props.itemValue!] : item))
+        return items.findIndex(i => i[itemValue!] === (returnObject ? item[itemValue!] : item))
       }
-      return props.items.findIndex(i => i === item)
+      return items.findIndex(i => i === item)
     }
 
     if (Array.isArray(modelValue.value)) {
@@ -126,9 +108,9 @@ const selected = computed({
       if (v === undefined) {
         return undefined
       }
-      const item = props.items[v]
+      const item = items[v]
       if (isObjectItems.value) {
-        return props.returnObject ? item : item[props.itemText!]
+        return returnObject ? item : item[itemText!]
       }
       return item
     }
@@ -143,16 +125,16 @@ const selected = computed({
 })
 
 const isEmpty = computed(() => selected.value === undefined || (Array.isArray(selected.value) && selected.value.length === 0))
-const isClearable = computed(() => props.clearable && !isEmpty.value)
-const isObjectItems = computed(() => props.items.every(item => typeof item === 'object'))
+const isClearable = computed(() => clearable && !isEmpty.value)
+const isObjectItems = computed(() => items.every(item => typeof item === 'object'))
 
 const selectedItems = computed(() => {
   if (selected.value === undefined) {
     return undefined
   }
 
-  const getItem = (index: number) => props.items[index]
-  const getText = (item: any) => isObjectItems.value ? item[props.itemText!] : item
+  const getItem = (index: number) => items[index]
+  const getText = (item: any) => isObjectItems.value ? item[itemText!] : item
 
   if (Array.isArray(selected.value)) {
     return selected.value.map(getItem).map(getText)
@@ -167,7 +149,7 @@ function onBlur() {
 
 function onClick() {
   if (state.index > -1) {
-    return onSelect(props.items[state.index])
+    return onSelect(items[state.index])
   }
 
   onOpen(!state.opened)
@@ -184,7 +166,7 @@ function onOpen(opened = true) {
 }
 
 function onSelect(index: number) {
-  if (props.multiple) {
+  if (multiple) {
     if (Array.isArray(selected.value)) {
       if (selected.value.includes(index)) {
         selected.value = selected.value.filter(v => v !== index)
@@ -201,14 +183,14 @@ function onSelect(index: number) {
     selected.value = index
   }
   state.index = -1
-  if (!props.multiple) {
+  if (!multiple) {
     onOpen(false)
   }
 }
 
 function onSelectIndex(next: boolean) {
   if (next) {
-    state.index = Math.min(state.index + 1, props.items.length - 1)
+    state.index = Math.min(state.index + 1, items.length - 1)
   }
   else {
     state.index = Math.max(state.index - 1, 0)
@@ -229,8 +211,8 @@ function onClear() {
   @reference '../../styles/index.css';
 
   @layer base {
-    .v-input-items {
-      @apply absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-10 overflow-y-auto overflow-x-hidden drop-shadow-xl;
-    }
+    /* .v-input-items {
+      @apply ;
+    } */
   }
 </style>

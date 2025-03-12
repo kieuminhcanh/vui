@@ -1,5 +1,5 @@
 <template>
-  <div class="v-input-item" v-bind="useVuiBind(props, { pick: ['variant', 'color', 'hover', 'rounded'] })">
+  <div class="v-base-input-item" v-bind="useVuiBind(props, { pick: ['variant', 'color', 'hover', 'rounded'] })">
     <slot name="start">
       <VButton v-if="startButton" padless size="none" v-bind="startButton" />
     </slot>

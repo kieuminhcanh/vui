@@ -2,36 +2,33 @@
   <VContainer>
     <VSheet class="w-1/2 space-y-4">
       <template
-        v-for="variant in variants"
-        :key="variant"
+        v-for="size in sizes"
+        :key="size"
       >
-        <VInput
-          placeholder="Name"
-          :variant="variant"
-          color="default"
-          size="md"
-        />
-      </template>
-    </VSheet>
-    <VSheet class="w-1/2 space-x-4">
-      <template
-        v-for="variant in variants"
-        :key="variant"
-      >
-        <VButton
-          placeholder="Name"
-          :variant="variant"
-          color="default"
-          size="md"
-          text="Button"
-        />
+        <template
+          v-for="variant in variants"
+          :key="variant"
+        >
+          <VInput
+            placeholder="Name"
+            :variant="variant"
+            color="default"
+            :size="size"
+            start-outer-icon="$calendar"
+            end-outer-icon="$complete"
+            icon="$plus"
+            end-icon="$edit"
+            loading
+            clearable
+          />
+        </template>
       </template>
     </VSheet>
   </VContainer>
 </template>
 
 <script lang="ts" setup>
-const { variants } = useVuiTest()
+const { variants, sizes } = useVuiTest()
 </script>
 
 <style lang="scss"></style>

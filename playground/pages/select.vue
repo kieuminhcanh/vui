@@ -1,17 +1,26 @@
 <template>
-  <VContainer>
-    <VSheet class="w-1/2 space-y-4">
+  <VContainer class="grid grid-cols-2 gap-10">
+    <VSheet
+      v-for="variant in variants"
+      :key="variant"
+      class="bg-gray-100"
+    >
       <template
-        v-for="variant in variants"
-        :key="variant"
+        v-for="size in sizes"
+        :key="size"
       >
         <VSelect
-          placeholder="Input Name"
+          placeholder="Name"
+          :items="variants"
           :variant="variant"
           color="default"
-          size="md"
-          :items="colors"
-          name="Name"
+          :size="size"
+          start-outer-icon="$calendar"
+          end-outer-icon="$complete"
+          icon="$plus"
+          end-icon="$edit"
+          loading
+          clearable
         />
       </template>
     </VSheet>
@@ -19,7 +28,7 @@
 </template>
 
 <script lang="ts" setup>
-const { variants, colors } = useVuiTest()
+const { variants, sizes } = useVuiTest()
 </script>
 
 <style lang="scss">

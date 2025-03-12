@@ -1,13 +1,19 @@
 <template>
-  <div class="v-accordion-item group" :expanded="isExpand" :data-ui="useDataUi({ size })">
+  <VBase class="v-accordion-item group" v-bind="useDataFilter({}, { propsIf: [[variant ==='outlined', { variant, color }]] })">
     <VBaseButton
-      v-bind="useDataFilter($props, {
-        omit: ['size'],
+      class="v-accordion-item-header"
+      v-bind="useDataFilter({
+        ...headerProps,
+        endIcon: !expanded ? expandIcon : collapseIcon,
+        size,
+
+        active: expanded,
         ...$attrs,
+      }, {
+        propsIf: [
+          [variant !== 'outlined', { variant, color }],
+        ],
       })"
-      :end-icon="!isExpand ? expandIcon : collapseIcon"
-      :active="isExpand"
-      :style="{ '--icon-size': `calc(var(--text-${size}) * 1.5)` }"
       @click="toggle(index)"
     >
       <slot name="header">
@@ -16,22 +22,21 @@
     </VBaseButton>
 
     <VTransitionCollapse>
-      <VSheet
-        v-if="isExpand"
-        v-bind="useVuiBindObject(contentProps, {
-          defaultProps: { color, size },
-          ifProps: [
-            [variant !== 'outlined', { variant }],
-          ],
-        })"
-        class="border-t-0"
-      >
-        <slot>
-          {{ text }}
-        </slot>
-      </VSheet>
+      <div v-if="expanded" class="v-accordion-item-content">
+        <VBase
+          v-bind="useDataFilter({ color, size, contentProps }, {
+            propsIf: [
+              [variant !== 'outlined', { variant }],
+            ],
+          })"
+        >
+          <slot>
+            {{ text }}
+          </slot>
+        </VBase>
+      </div>
     </VTransitionCollapse>
-  </div>
+  </VBase>
 </template>
 
 <script
@@ -50,17 +55,15 @@ export interface AccordionsItemProps extends ButtonProps {
   headerProps?: ButtonProps
 }
 
-defineOptions({
-  inheritAttrs: false,
-})
-const props = withDefaults(defineProps<AccordionsItemProps>(), useVuiDefaults('AccordionsItem'))
+const propsWithDefaults = withDefaults(defineProps<AccordionsItemProps>(), useVuiDefaults('AccordionsItem'))
+const { ...props } = propsWithDefaults
 
 const items = inject('items') as Ref<boolean[]>
 const add = inject('add') as (value: boolean) => number
 const toggle = inject('toggle') as (index: number) => void
 const index = add(props.opened)
 
-const isExpand = computed(() => Boolean(items.value[index]))
+const expanded = computed(() => Boolean(items.value[index]))
 </script>
 
 <style>
@@ -69,7 +72,11 @@ const isExpand = computed(() => Boolean(items.value[index]))
   @layer base {
     .v-accordion {
       .v-accordion-item {
-        @apply grid px-3;
+        @apply grid;
+
+        &:first-child{
+          @apply border-b-0;
+        }
 
         &[data-ui~='size:xs'] {
           @apply text-xs;
@@ -95,7 +102,7 @@ const isExpand = computed(() => Boolean(items.value[index]))
           @apply text-2xl;
         }
 
-        .v-accordion-item-header {
+        /* .v-accordion-item-header {
           @apply rounded-none group-first:rounded-t-(--accordion-rounded)! group-last:rounded-b-(--accordion-rounded)!;
         }
 
@@ -103,7 +110,7 @@ const isExpand = computed(() => Boolean(items.value[index]))
           & .v-accordion-item-header {
             @apply rounded-b-none!;
           }
-        }
+        } */
       }
     }
   }

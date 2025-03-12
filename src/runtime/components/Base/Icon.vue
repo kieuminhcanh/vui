@@ -6,7 +6,7 @@
     :icon="useVuiIcon(!loading ? icon : iconLoading)"
     class="v-icon"
     :class="{ 'animate-spin': loading }"
-    :v-bind="useDataFilter(props)"
+    v-bind="useDataFilter(props)"
   />
 </template>
 

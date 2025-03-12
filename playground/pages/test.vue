@@ -1,6 +1,18 @@
 <template>
   <div class="h-screen w-screen flex justify-center items-center">
-    <VButton :avatar="src" variant="outlined" size="2xl" />
+    <div class="h-100 w-100 ">
+      <VSelect
+        :items="['one', 'two', 'three']"
+        placeholder="Select"
+        loading
+        start-outer-icon="$calendar"
+        end-outer-icon="$complete"
+        icon="$plus"
+        end-icon="$edit"
+        clearable
+        size="2xl"
+      />
+    </div>
   </div>
 </template>
 

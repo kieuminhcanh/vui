@@ -22,23 +22,16 @@ export const defaults: Partial<VuiComponents> = {
   },
   Alert: {
     variant: 'tonal',
-    size: 'sm',
     shadow: 'md',
-    color: 'default',
     icon: '$info',
     iconClose: '$close',
-    iconProps: {
-      size: 'md',
-    },
     closeProps: {
       variant: 'text',
-      aspect: 'square',
       size: 'xs',
     },
   },
   BaseInput: {
     buttonProps: {
-      padless: true,
       size: 'none',
     },
     startButton: {

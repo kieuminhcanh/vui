@@ -1,17 +1,21 @@
 <template>
-  <component
-    :is="isLink ? Link : 'button'"
-    class="v-button"
-    :data-ui="useDataUi({
+  <VBase
+    :tag="tagName"
+    class="v-base-button"
+    v-bind="useDataFilter({
       variant,
-      padless,
       rounded,
       size,
       color: active ? activeColor || color : color,
-    })"
-    v-bind="useDataFilter({ to, href }, { propsIf: [[!isLink, { type: 'button' }]] })"
-    :style="{ userSelect: !hasEvents ? userSelect : 'none' }"
-    :class="{ 'cursor-pointer': hasEvents }"
+    }, { propsIf: [
+      [isLink, { to, href }],
+      [tagName==='button', { type: 'button' }],
+    ] })"
+    :class="{
+      'cursor-pointer': hasEvents,
+      'select-text': !hasEvents,
+    }"
+
     @click="events.onClick"
   >
     <slot name="start" v-bind="{ loading }">
@@ -29,12 +33,12 @@
       <VBaseAvatar
         v-if="endIcon || endAvatar"
         v-bind="{
-          ...avatarProps, endIcon, endAvatar,
+          ...avatarProps, icon: endIcon, src: endAvatar,
         }
         "
       />
     </slot>
-  </component>
+  </VBase>
 </template>
 
 <script
@@ -43,9 +47,9 @@
 >
 import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
-import Link from '#vui/components/Link/Index.vue'
+// import Link from '#vui/components/Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
-import { useDataUi, useDataFilter } from '#vui/composables'
+import { useDataFilter } from '#vui/composables'
 
 export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps {
   effect?: BaseEffect
@@ -61,9 +65,11 @@ export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps 
   endAvatar?: string
   avatarProps?: AvatarProps
   contentProps?: BaseContentProps
+  tag?: keyof HTMLElementTagNameMap
 }
 
 const props = defineProps<BaseButtonProps>()
+
 const attrs = useAttrs()
 
 const loading = useModel(props, 'loading') // defineModel<boolean>('loading')
@@ -71,6 +77,8 @@ const loading = useModel(props, 'loading') // defineModel<boolean>('loading')
 const hasEvents = computed(() => Object.entries({ ...props, ...attrs }).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value))
 
 const isLink = computed(() => props.to || props.href)
+
+const tagName = computed<keyof HTMLElementTagNameMap>(() => props.tag || (isLink.value ? 'a' : 'button'))
 
 const events = {
   onClick: async (event: MouseEvent) => {
@@ -89,7 +97,7 @@ const events = {
   @reference "../../styles/index.css";
 
   @layer base {
-    .v-button {
+    .v-base-button {
       @apply inline-flex items-center gap-1;
 
       .v-avatar:has(svg) {
@@ -101,27 +109,27 @@ const events = {
       }
 
       &[data-ui~='size:xs'] {
-        @apply h-6 text-xs px-2;
+        @apply text-xs px-1;
       }
 
       &[data-ui~='size:sm'] {
-        @apply h-8 text-sm px-3;
+        @apply text-sm px-2;
       }
 
       &[data-ui~='size:md'] {
-        @apply h-10 text-md px-4 gap-1.5;
+        @apply text-md px-3;
       }
 
       &[data-ui~='size:lg'] {
-        @apply h-12 text-lg px-5 gap-1.5;
+        @apply text-lg px-4 gap-1.5;
       }
 
       &[data-ui~='size:xl'] {
-        @apply h-14 text-xl px-6 gap-2;
+        @apply text-xl px-5 gap-2;
       }
 
       &[data-ui~='size:2xl'] {
-        @apply h-16 text-2xl px-7 gap-2;
+        @apply text-2xl px-6 gap-2;
       }
     }
   }

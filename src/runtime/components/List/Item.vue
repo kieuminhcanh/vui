@@ -35,10 +35,6 @@ export interface ListItemProps extends BaseButtonProps {
   collapseIcon?: string
 }
 
-defineOptions({
-  inheritAttrs: false,
-})
-
 withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
 
 const state = reactive({
