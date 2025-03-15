@@ -53,7 +53,6 @@ export const defaults: Partial<VuiComponents> = {
     },
   },
   ButtonGroup: {
-    hover: true,
   },
   Button: {
     variant: 'solid',
@@ -84,10 +83,8 @@ export const defaults: Partial<VuiComponents> = {
     variant: 'tonal',
     color: 'default',
     rounded: 'full',
-    hover: true,
     buttonProps: {
       variant: 'text',
-      padless: true,
     },
   },
   Card: {
@@ -102,8 +99,6 @@ export const defaults: Partial<VuiComponents> = {
   },
   Breadcrumbs: {
     icon: '$next',
-    variant: 'text',
-    size: 'xl',
     items: [],
   },
   BreadcrumbsItem: {
@@ -111,7 +106,6 @@ export const defaults: Partial<VuiComponents> = {
   },
   Input: {
     buttonProps: {
-      padless: true,
       variant: 'text',
     },
   },

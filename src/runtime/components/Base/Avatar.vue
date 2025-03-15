@@ -1,6 +1,6 @@
 <template>
   <div
-    class="v-avatar"
+    class="v-avatar v-icon-size"
     :data-ui="useDataUi({
       size,
       rounded,
@@ -72,47 +72,6 @@ const tag = computed(() => {
 
         &:has(img) {
           @apply h-1/2;
-        }
-      }
-
-      &[data-ui~='size:xs'] {
-        @apply h-6 w-6 min-h-6 min-w-6;
-      }
-
-      &[data-ui~='size:sm'] {
-        @apply h-8 w-8 min-h-8 min-w-8;
-
-      }
-
-      &[data-ui~='size:md'] {
-        @apply h-10 w-10 min-h-10 min-w-10;
-
-        svg {
-          @apply -mb-0.5;
-        }
-      }
-
-      &[data-ui~='size:lg'] {
-        @apply h-14 w-14 min-h-14 min-w-14;
-
-        svg {
-          @apply -mb-0.5;
-        }
-      }
-
-      &[data-ui~='size:xl'] {
-        @apply h-18 w-18 min-h-18 min-w-18;
-
-        svg {
-          @apply -mb-1;
-        }
-      }
-
-      &[data-ui~='size:2xl'] {
-        @apply h-24 w-24 min-h-24 min-w-24;
-
-        svg {
-          @apply -mb-1.5;
         }
       }
 

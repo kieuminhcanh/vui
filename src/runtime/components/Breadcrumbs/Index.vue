@@ -1,35 +1,30 @@
 <template>
-  <div
-    class="v-breadcrumbs"
+  <VBase
+    class="v-breadcrumbs v-base-size"
     aria-label="breadcrumbs"
-    v-bind="useVuiBind(props)"
+    v-bind="{ variant, size, color }"
   >
     <slot>
-      <template v-for="(item, index) in items" :key="`breadcrumb-${id}-${index}-item`">
+      <template v-for="(item, index) in items" :key="index">
         <slot name="item">
           <VBreadcrumbsItem
-            v-bind="useVuiBindObject(itemProps, {
-              defaultProps: item,
-            })"
-            :disabled="index === items.length - 1"
+            v-bind="{ ...itemProps, ...item, disabled: index === items.length - 1 }"
           />
         </slot>
         <slot name="icon">
-          <VIcon
+          <VBaseButton
             v-if="index < items.length - 1"
-            v-bind="useVuiBindObject(iconProps, { defaultProps: { icon } })"
-            inert
+            v-bind="{ ...iconProps, icon }"
           />
         </slot>
       </template>
     </slot>
-  </div>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import { useId } from 'vue'
 import type { BaseProps, BaseIcon, BreadcrumbsItemProps, IconProps } from '#vui/types'
-import { useVuiDefaults, useVuiBindObject, useVuiBind } from '#vui/composables'
+import { useVuiDefaults } from '#vui/composables'
 
 export interface BreadcrumbsProps extends BaseProps {
   icon?: BaseIcon
@@ -38,14 +33,7 @@ export interface BreadcrumbsProps extends BaseProps {
   iconProps?: IconProps
 }
 
-const props = withDefaults(defineProps<BreadcrumbsProps>(), useVuiDefaults('Breadcrumbs'))
-// console.log('breadcrums', props)
-// const items = defineModel<Array<Record<string, any> | string>>('items', {
-//   default: () => [],
-// })
-
-// const items = useComponentChildren(useSlots())
-const id = useId()
+withDefaults(defineProps<BreadcrumbsProps>(), useVuiDefaults('Breadcrumbs'))
 </script>
 
 <style>

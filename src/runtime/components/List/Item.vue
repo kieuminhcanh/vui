@@ -1,20 +1,28 @@
 <template>
-  <div class="v-list-item" :data-ui="useDataUi({ size })">
+  <div class="v-list-item">
     <VBaseButton
-      v-bind="useDataFilter($props, {
-        omit: ['size'],
+      v-bind="useDataFilter(props, {
+        propsIf: [
+          [items.length > 0, { endButton: { icon: !state.open ? '$dropdown' : '$collapse' }, onClick: () => state.open = !state.open }],
+        ],
         ...$attrs,
       })"
     >
-      <template v-for="(_, slot) in $slots" :key="slot">
-        <slot :name="slot" />
+      <template #start>
+        <slot name="start" />
+      </template>
+      <div v-if="$slots.default" class="grow">
+        <slot />
+      </div>
+      <template #end>
+        <slot name="end" />
       </template>
     </VBaseButton>
     <VTransitionCollapse>
       <VList
-        v-if="$slots.items && state.open"
+        v-if="state.open"
         class="v-list-sub-items"
-        :style="{ paddingLeft: `calc(var(--text-${size}) + var(--spacing) * ${icon ? 6 : 2} )` }"
+        v-bind="{ items }"
       >
         <slot name="items" />
       </VList>
@@ -22,20 +30,30 @@
   </div>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import { reactive } from 'vue'
-import type { BaseButtonProps } from '#vui/types'
-import { useDataFilter, useDataUi, useVuiDefaults } from '#vui/composables'
+import type { BaseButtonProps, BaseIcon } from '#vui/types'
+import { useDataFilter, useVuiDefaults } from '#vui/composables'
+
+export type ListItem = {
+  title?: string
+  subtitle?: string
+  text?: string
+  icon?: BaseIcon
+  endIcon?: BaseIcon
+  avatar?: string
+  endAvatar?: string
+  items?: Array<ListItem>
+} | string
 
 export interface ListItemProps extends BaseButtonProps {
   expandIcon?: string
   collapseIcon?: string
+  items?: Array<ListItem>
 }
 
-withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+const defaultProps = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+const { items = [], size, ...props } = defaultProps
 
 const state = reactive({
   open: false,
@@ -47,39 +65,7 @@ const state = reactive({
 
   @layer components {
     .v-list-item {
-      @apply grid;
-
-      .v-button {
-        @apply gap-4 text-start;
-      }
-
-      .v-list-item-content {
-        @apply grow select-text;
-      }
-
-      &[data-ui~='size:xs'] {
-        @apply text-xs;
-      }
-
-      &[data-ui~='size:sm'] {
-        @apply text-sm;
-      }
-
-      &[data-ui~='size:md'] {
-        @apply text-md;
-      }
-
-      &[data-ui~='size:lg'] {
-        @apply text-lg;
-      }
-
-      &[data-ui~='size:xl'] {
-        @apply text-xl;
-      }
-
-      &[data-ui~='size:2xl'] {
-        @apply text-2xl;
-      }
+      @apply flex flex-col;
     }
   }
 </style>

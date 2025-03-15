@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSelectProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSelectProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -67,6 +67,7 @@ export interface VuiComponents extends BaseComponent {
   Sidebar: SidebarProps
   Table: TableProps
   Textarea: TextareaProps
+  Tooltip: TooltipProps
   TransitionCollapse: TransitionCollapseProps
   TransitionFade: TransitionFadeProps
   TransitionSlide: TransitionSlideProps
@@ -83,8 +84,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "AccordionsItem": [
     "opened",
@@ -102,8 +102,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "userSelect",
     "icon",
     "avatar",
+    "button",
     "endIcon",
     "endAvatar",
+    "endButton",
     "avatarProps",
     "contentProps",
     "tag",
@@ -114,16 +116,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "to",
-    "href",
-    "type",
-    "disabled",
     "active",
     "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
     "title",
     "subtitle",
     "text",
@@ -145,8 +139,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "userSelect",
     "icon",
     "avatar",
+    "button",
     "endIcon",
     "endAvatar",
+    "endButton",
     "avatarProps",
     "contentProps",
     "tag",
@@ -157,16 +153,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "to",
-    "href",
-    "type",
-    "disabled",
     "active",
     "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
     "title",
     "subtitle",
     "text",
@@ -186,8 +174,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Avatar": [
     "src",
@@ -202,8 +189,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Backdrop": [],
   "Badge": [
@@ -216,8 +202,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BaseAvatar": [
     "src",
@@ -232,8 +217,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BaseButton": [
     "effect",
@@ -247,8 +231,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "userSelect",
     "icon",
     "avatar",
+    "button",
     "endIcon",
     "endAvatar",
+    "endButton",
     "avatarProps",
     "contentProps",
     "tag",
@@ -259,16 +245,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "to",
-    "href",
-    "type",
-    "disabled",
     "active",
     "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
     "title",
     "subtitle",
     "text",
@@ -292,8 +270,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BaseInput": [
     "name",
@@ -324,8 +301,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BaseInputEvent": [
     "clearable",
@@ -355,8 +331,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BaseSelect": [
     "items",
@@ -393,8 +368,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BaseSelectEvent": [],
   "BaseSlot": [],
@@ -409,47 +383,12 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "BreadcrumbsItem": [
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "loading",
-    "onClick",
-    "event",
-    "event",
-    "userSelect",
-    "icon",
-    "avatar",
-    "endIcon",
-    "endAvatar",
-    "avatarProps",
-    "contentProps",
-    "tag",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert",
-    "disabled",
-    "to",
-    "href",
-    "type",
     "disabled",
     "active",
-    "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
-    "title",
-    "subtitle",
-    "text",
-    "textAlign"
+    "exact"
   ],
   "ButtonGroup": [
     "direction",
@@ -465,8 +404,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "userSelect",
     "icon",
     "avatar",
+    "button",
     "endIcon",
     "endAvatar",
+    "endButton",
     "avatarProps",
     "contentProps",
     "tag",
@@ -477,16 +418,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "to",
-    "href",
-    "type",
-    "disabled",
     "active",
     "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
     "title",
     "subtitle",
     "text",
@@ -504,8 +437,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "userSelect",
     "icon",
     "avatar",
+    "button",
     "endIcon",
     "endAvatar",
+    "endButton",
     "avatarProps",
     "contentProps",
     "tag",
@@ -516,16 +451,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "to",
-    "href",
-    "type",
-    "disabled",
     "active",
     "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
     "title",
     "subtitle",
     "text",
@@ -544,7 +471,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "color",
     "shadow",
     "inert",
-    "disabled",
     "title",
     "subtitle",
     "text",
@@ -572,8 +498,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Col": [
     "span",
@@ -651,36 +576,29 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Layout": [],
   "Link": [
-    "to",
-    "href",
-    "type",
     "disabled",
     "active",
-    "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom"
+    "exact"
   ],
   "List": [
     "itemProps",
     "divider",
+    "items",
     "variant",
     "rounded",
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "ListItem": [
     "expandIcon",
     "collapseIcon",
+    "items",
     "effect",
     "active",
     "iconLoading",
@@ -692,8 +610,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "userSelect",
     "icon",
     "avatar",
+    "button",
     "endIcon",
     "endAvatar",
+    "endButton",
     "avatarProps",
     "contentProps",
     "tag",
@@ -704,16 +624,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "to",
-    "href",
-    "type",
-    "disabled",
     "active",
     "exact",
-    "exactQuery",
-    "exactHash",
-    "inactiveClass",
-    "custom",
     "title",
     "subtitle",
     "text",
@@ -727,8 +639,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Overlay": [
     "zIndex",
@@ -792,8 +703,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Sheet": [
     "divider",
@@ -802,8 +712,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Sidebar": [
     "position",
@@ -815,8 +724,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
   ],
   "Table": [],
   "Textarea": [
@@ -852,8 +760,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert",
-    "disabled"
+    "inert"
+  ],
+  "Tooltip": [
+    "text",
+    "options"
   ],
   "TransitionCollapse": [
     "duration",

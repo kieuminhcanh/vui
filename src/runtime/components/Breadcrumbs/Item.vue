@@ -1,17 +1,14 @@
 <template>
-  <VLink
-    v-bind="useVuiBindObject(props)"
-  />
+  <VLink v-bind="props" />
 </template>
 
 <script lang="ts" setup>
-import type { ButtonProps } from '#vui/types'
-import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
+import type { LinkProps } from '#vui/types'
+import { useVuiDefaults } from '#vui/composables'
 
-export interface BreadcrumbsItemProps extends ButtonProps {}
+export interface BreadcrumbsItemProps extends LinkProps {}
 
 const props = withDefaults(defineProps<BreadcrumbsItemProps>(), useVuiDefaults('BreadcrumbsItem'))
-// console.log('BreadcrumbsItem', props)
 </script>
 
 <style lang="scss"></style>

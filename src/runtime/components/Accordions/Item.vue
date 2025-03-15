@@ -1,7 +1,7 @@
 <template>
   <VBase class="v-accordion-item group" v-bind="useDataFilter({}, { propsIf: [[variant ==='outlined', { variant, color }]] })">
     <VBaseButton
-      class="v-accordion-item-header"
+      class="v-accordion-item-header v-base-size"
       v-bind="useDataFilter({
         ...headerProps,
         endIcon: !expanded ? expandIcon : collapseIcon,
@@ -24,6 +24,7 @@
     <VTransitionCollapse>
       <div v-if="expanded" class="v-accordion-item-content">
         <VBase
+          class="v-base-size"
           v-bind="useDataFilter({ color, size, contentProps }, {
             propsIf: [
               [variant !== 'outlined', { variant }],
@@ -46,7 +47,7 @@
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
 import type { ButtonProps, BaseIcon } from '#vui/types'
-import { useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useVuiDefaults } from '#vui/composables'
 
 export interface AccordionsItemProps extends ButtonProps {
   opened?: boolean
@@ -76,30 +77,6 @@ const expanded = computed(() => Boolean(items.value[index]))
 
         &:first-child{
           @apply border-b-0;
-        }
-
-        &[data-ui~='size:xs'] {
-          @apply text-xs;
-        }
-
-        &[data-ui~='size:sm'] {
-          @apply text-sm;
-        }
-
-        &[data-ui~='size:md'] {
-          @apply text-md;
-        }
-
-        &[data-ui~='size:lg'] {
-          @apply text-lg;
-        }
-
-        &[data-ui~='size:xl'] {
-          @apply text-xl;
-        }
-
-        &[data-ui~='size:2xl'] {
-          @apply text-2xl;
         }
 
         /* .v-accordion-item-header {

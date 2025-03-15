@@ -4,7 +4,7 @@
       size,
     })"
     :icon="useVuiIcon(!loading ? icon : iconLoading)"
-    class="v-icon"
+    class="v-icon v-icon-size"
     :class="{ 'animate-spin': loading }"
     v-bind="useDataFilter(props)"
   />
@@ -34,30 +34,6 @@ const { icon = '$blank', iconLoading = '$loading', loading, size, ...props } = d
   @layer base {
     .v-icon {
       @apply inline text-inherit;
-
-      &[data-ui~='size:xs'] {
-        @apply h-6 w-6;
-      }
-
-      &[data-ui~='size:sm'] {
-        @apply h-8 w-8;
-      }
-
-      &[data-ui~='size:md'] {
-        @apply h-10 w-10;
-      }
-
-      &[data-ui~='size:lg'] {
-        @apply h-14 w-14;
-      }
-
-      &[data-ui~='size:xl'] {
-        @apply h-18 w-18;
-      }
-
-      &[data-ui~='size:2xl'] {
-        @apply h-24 w-24;
-      }
     }
   }
 </style>

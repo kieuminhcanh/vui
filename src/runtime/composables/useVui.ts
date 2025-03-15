@@ -104,7 +104,7 @@ interface DataUiOptions<T> {
   omit?: Array<keyof T | string>
 }
 export function useDataUi<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
-  return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ')
+  return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ') || undefined
 }
 
 export function useDataFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {

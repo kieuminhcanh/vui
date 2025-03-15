@@ -1,23 +1,27 @@
 <template>
-  <VList>
-    <VListItem
-      icon="$calendar"
-      end-icon="$eyeDropper"
-      title="This is title"
-      text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus vehicula per fermentum vivamus consequat tempus sit sapien"
-    />
-    <VListItem
-      title="This is title"
-      subtitle="This is subtitle"
-    />
-    <VListItem
-      icon="$calendar"
-      end-icon="$eyeDropper"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus vehicula per fermentum vivamus consequat tempus
-      sit sapien
-    </VListItem>
-  </VList>
+  <VList
+    :items="[
+      {
+        text: 'Item 1',
+        icon: '$calendar',
+        endIcon: '$next',
+        items: [
+          { text: 'Item 1.1', icon: '$calendar', endIcon: '$next' },
+          { text: 'Item 1.2',
+            icon: '$calendar',
+            endIcon: '$next',
+            items: [
+              { text: 'Item 1.1', icon: '$calendar', endIcon: '$next' },
+              { text: 'Item 1.2', icon: '$calendar', endIcon: '$next' },
+            ] },
+        ],
+      },
+      { text: 'Item 2', icon: '$calendar', endIcon: '$next' },
+      { text: 'Item 3', icon: '$calendar', endIcon: '$next' },
+      'Item 4',
+      { text: 'Item 5', icon: '$calendar', endIcon: '$next' },
+    ]"
+  />
 </template>
 
 <script

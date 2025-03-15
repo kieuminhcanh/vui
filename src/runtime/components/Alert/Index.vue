@@ -3,7 +3,7 @@
     v-if="show"
     class="v-alert"
   >
-    <VBaseButton v-bind="useDataFilter(props, { omit: ['modelValue'] })" tag="div">
+    <VBaseButton v-bind="useDataFilter(props, { omit: ['modelValue'] })" tag="div" class="v-base-size">
       <template v-for="(_, slot) in $slots" :key="slot">
         <slot :name="slot" />
       </template>

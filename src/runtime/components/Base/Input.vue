@@ -1,5 +1,5 @@
 <template>
-  <VBase class="v-base-input-item p-0" v-bind="{ size }">
+  <VBase class="v-base-input-item v-text-size v-gap-size" v-bind="{ size }">
     <slot name="start-outer">
       <VBaseButton
         v-if="startOuterButton || startOuterIcon || startOuterAvatar"
@@ -7,7 +7,7 @@
       />
     </slot>
 
-    <VBase v-bind="{ variant, color, size, ...$attrs }" ref="el" class="v-base-input v-input-size px-3">
+    <VBase v-bind="{ variant, color, size, ...$attrs }" ref="el" class="v-base-input v-input-size">
       <slot name="start">
         <VBaseButton v-if="icon || avatar" v-bind="{ icon, avatar, ...startButton }" />
       </slot>
@@ -38,7 +38,7 @@
   lang="ts"
   setup
 >
-import { ref, useTemplateRef } from 'vue'
+import { useTemplateRef } from 'vue'
 import type { BaseBoolean, BaseIcon, BaseProps, ButtonProps } from '#vui/types'
 
 export interface BaseInputProps extends BaseProps {
@@ -88,32 +88,6 @@ const el = useTemplateRef('el')
 
         .v-input {
           @apply grow flex items-stretch *:grow place-self-center;
-        }
-      }
-
-      .v-input-size{
-        &[data-ui~='size:xs'] {
-          @apply h-6 text-xs;
-        }
-
-        &[data-ui~='size:sm'] {
-          @apply h-8 text-sm;
-        }
-
-        &[data-ui~='size:md'] {
-          @apply h-10 text-md;
-        }
-
-        &[data-ui~='size:lg'] {
-          @apply h-12 text-lg;
-        }
-
-        &[data-ui~='size:xl'] {
-          @apply h-14 text-xl;
-        }
-
-        &[data-ui~='size:2xl'] {
-          @apply h-16 text-2xl;
         }
       }
 

@@ -63,56 +63,5 @@ const props = withDefaults(defineProps<CardProps>(), useVuiDefaults('Card'))
 </script>
 
 <style>
-  @reference "../../styles/index.css";
 
-  @layer base {
-    .v-card {
-      .v-card-body {
-        @apply overflow-hidden;
-      }
-
-      &[data-ui~='size:xs'] {
-        *:not(:empty) {
-          @apply px-2 py-1 text-xs;
-        }
-      }
-
-      &[data-ui~='size:sm'] {
-        > :not(:empty) {
-          @apply px-3 py-1.5;
-        }
-      }
-
-      &[data-ui~='size:md'] {
-        > :not(:empty) {
-          @apply px-4 py-2;
-        }
-      }
-
-      &[data-ui~='size:lg'] {
-        > :not(:empty) {
-          @apply px-5 py-3;
-        }
-      }
-
-      &[data-ui~='size:xl'] {
-        > :not(:empty) {
-          @apply px-6 py-4;
-        }
-      }
-
-      &[data-ui~='size:2xl'] {
-        > :not(:empty) {
-          @apply px-8 py-5;
-        }
-      }
-
-      &[data-ui~='size:3xl'] {
-        > :not(:empty) {
-          @apply px-10 py-6;
-        }
-      }
-    }
-
-  }
 </style>

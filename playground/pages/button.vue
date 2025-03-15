@@ -1,19 +1,26 @@
 <template>
   <template v-for="variant in variants" :key="variant">
-    <VContainer class="flex items-end justify-center space-x-1">
-      <template v-for="size in sizes" :key="size">
-        <VButton
-          icon="$calendar"
-          color="default"
-          :size="size"
-          :variant="variant"
-          icon-only
-        />
-      </template>
+    <VContainer class="space-x-2">
+      <div class="flex">
+        <div class="flex-1/3">
+          {{ variant }}
+        </div>
+        <div class="grow flex">
+          <template v-for="size in sizes" :key="size">
+            <VButton
+              icon="$calendar"
+              color="default"
+              :size="size"
+              :variant="variant"
+              icon-only
+            />
+          </template>
+        </div>
+      </div>
     </VContainer>
   </template>
   <template v-for="variant in variants" :key="variant">
-    <VContainer class="flex items-center justify-center space-x-1">
+    <VContainer class="space-x-2">
       <template v-for="size in sizes" :key="size">
         <VButton
           icon="$calendar"
@@ -26,7 +33,7 @@
     </VContainer>
   </template>
   <template v-for="variant in variants" :key="variant">
-    <VContainer class="flex items-center justify-center space-x-1">
+    <VContainer class="space-x-2">
       <template v-for="color in colors" :key="color">
         <VButton
           icon="$calendar"
@@ -38,7 +45,7 @@
     </VContainer>
   </template>
   <template v-for="variant in variants" :key="variant">
-    <VContainer class="flex items-center justify-center space-x-1">
+    <VContainer class="space-x-2">
       <template v-for="color in colors" :key="color">
         <VButton
           :avatar="src"

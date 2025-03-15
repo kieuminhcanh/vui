@@ -1,24 +1,32 @@
 <template>
-  <div
-    v-bind="useVuiBind(props)"
-    class="v-list"
-  >
-    <slot name="header" />
-    <slot />
-    <slot name="footers" />
-  </div>
+  <VBase class="v-list v-base-size" v-bind="props">
+    <slot>
+      <VListItem
+        v-for="(item, index) in items"
+        :key="index"
+        v-bind="useDataFilter({}, {
+          propsIf: [
+            [typeof item === 'string', { text: item }],
+            [typeof item === 'object', item],
+          ],
+        })"
+      />
+    </slot>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import type { BaseDivider, BaseProps, ListItemProps } from '#vui/types'
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import type { BaseDivider, BaseProps, ListItem, ListItemProps } from '#vui/types'
+import { useVuiDefaults } from '#vui/composables'
 
 export interface ListProps extends BaseProps {
   itemProps?: ListItemProps
   divider?: BaseDivider
+  items?: Array<ListItem>
 }
 
-const props = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
+const propsWithDefaults = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
+const { items = [], ...props } = propsWithDefaults
 </script>
 
 <style>

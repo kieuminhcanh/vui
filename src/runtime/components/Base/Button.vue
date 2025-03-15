@@ -7,15 +7,16 @@
       rounded,
       size,
       color: active ? activeColor || color : color,
-    }, { propsIf: [
-      [isLink, { to, href }],
-      [tagName==='button', { type: 'button' }],
-    ] })"
+    }, {
+      propsIf: [
+        [isLink, { to, href }],
+        [tagName === 'button', { type: 'button' }],
+      ],
+    })"
     :class="{
       'cursor-pointer': hasEvents,
       'select-text': !hasEvents,
     }"
-
     @click="events.onClick"
   >
     <slot name="start" v-bind="{ loading }">
@@ -27,13 +28,13 @@
       />
     </slot>
     <slot v-bind="{ loading }">
-      <VBaseContent v-if="title|| subtitle|| text" v-bind="{ title, subtitle, text, ...contentProps }" />
+      <VBaseContent v-if="title || subtitle || text" v-bind="{ title, subtitle, text, ...contentProps }" />
     </slot>
     <slot name="end" v-bind="{ loading }">
       <VBaseAvatar
         v-if="endIcon || endAvatar"
         v-bind="{
-          ...avatarProps, icon: endIcon, src: endAvatar,
+          ...avatarProps, icon: endIcon, src: endAvatar, ...endButton,
         }
         "
       />
@@ -47,7 +48,7 @@
 >
 import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
-// import Link from '#vui/components/Link/Index.vue'
+import Link from '../Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
 
@@ -61,14 +62,16 @@ export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps 
   userSelect?: CSSProperties['userSelect']
   icon?: BaseIcon
   avatar?: string
+  button?: BaseButtonProps
   endIcon?: BaseIcon
   endAvatar?: string
+  endButton?: BaseButtonProps
   avatarProps?: AvatarProps
   contentProps?: BaseContentProps
   tag?: keyof HTMLElementTagNameMap
 }
 
-const props = defineProps<BaseButtonProps>()
+const { tag = 'div', ...props } = defineProps<BaseButtonProps>()
 
 const attrs = useAttrs()
 
@@ -78,7 +81,7 @@ const hasEvents = computed(() => Object.entries({ ...props, ...attrs }).some(([k
 
 const isLink = computed(() => props.to || props.href)
 
-const tagName = computed<keyof HTMLElementTagNameMap>(() => props.tag || (isLink.value ? 'a' : 'button'))
+const tagName = computed(() => !hasEvents.value ? tag : (isLink.value ? Link : 'button'))
 
 const events = {
   onClick: async (event: MouseEvent) => {
@@ -102,34 +105,6 @@ const events = {
 
       .v-avatar:has(svg) {
         @apply -mb-0.5;
-      }
-
-      &[data-ui~='size:none'] {
-        @apply text-inherit;
-      }
-
-      &[data-ui~='size:xs'] {
-        @apply text-xs px-1;
-      }
-
-      &[data-ui~='size:sm'] {
-        @apply text-sm px-2;
-      }
-
-      &[data-ui~='size:md'] {
-        @apply text-md px-3;
-      }
-
-      &[data-ui~='size:lg'] {
-        @apply text-lg px-4 gap-1.5;
-      }
-
-      &[data-ui~='size:xl'] {
-        @apply text-xl px-5 gap-2;
-      }
-
-      &[data-ui~='size:2xl'] {
-        @apply text-2xl px-6 gap-2;
       }
     }
   }
