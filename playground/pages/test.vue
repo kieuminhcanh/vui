@@ -16,19 +16,21 @@
           Bottom tooltip
         </div>
       </VTooltip>
-      <VTooltip text="Xin chao cac ban" :options="{ position: 'right' }">
+      <div v-tooltip="'Xin chao cac ban'" class="bg-amber-200">
+        Bottom tooltip directive
+      </div>
+      <!-- <VTooltip text="Xin chao cac ban" :options="{ position: 'right' }">
         <div class="bg-amber-200">
           Bottom tooltip
         </div>
-      </VTooltip>
+      </VTooltip> -->
     </div>
   </div>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
+import { vTooltip } from '#vui/directives'
+
 definePageMeta({
   layout: 'blank',
 })
