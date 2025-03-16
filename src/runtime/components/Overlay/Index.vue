@@ -1,43 +1,38 @@
 <template>
-  <Teleport to="body">
-    <Transition
-      :duration="duration"
-      appear
-      mode="out-in"
-      :style="{
-        'animation-duration': `${duration}ms`,
-        'z-index': zIndex,
-      }"
-      class="animate-fade-in"
-      leave-active-class="animate-fade-out"
-      @enter="onEnter"
-      @leave="onLeave"
+  <Teleport :to="target">
+    <div
+      v-if="modelValue"
+      class="v-overlay"
+      :data-ui="useDataUi({ 'hide-backdrop': hideBackdrop })"
+      v-bind="$attrs"
+      @click="onClose"
     >
-      <div
-        v-if="modelValue"
-        class="v-overlay"
-        :data-ui="{ 'hide-backdrop': hideBackdrop }"
-        @click="!hideBackdrop ? modelValue = false : undefined"
-      >
-        <slot />
-      </div>
-    </Transition>
+      <slot />
+    </div>
   </Teleport>
 </template>
 
 <script lang="ts" setup>
+import type { MaybeRefOrGetter } from 'vue'
+import { useDataUi } from '#vui/composables'
+
 export type Animate = 'fade' | 'slide'
 
 export interface OverlayProps {
+  target?: MaybeRefOrGetter<EventTarget | HTMLElement | string>
   zIndex?: number
   duration?: number
   hideBackdrop?: boolean
-  position?: 'left' | 'right' | 'top' | 'bottom' | ''
   enterAnimate?: string
   leaveAnimate?: string
 }
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 const props = withDefaults(defineProps<OverlayProps>(), {
+  target: 'body',
   zIndex: 50,
   duration: 300,
   position: '',
@@ -46,15 +41,10 @@ const props = withDefaults(defineProps<OverlayProps>(), {
   leaveAnimate: 'animate-fade-out',
 })
 
-function onEnter(element: Element) {
-  Array.from(element.children).forEach((child) => {
-    child.classList.add(props.enterAnimate);
-    (child as HTMLElement).style.animationDuration = `${props.duration}ms`
-  })
-}
-
-function onLeave(element: Element) {
-  element.children[0].classList.add(props.leaveAnimate)
+function onClose() {
+  if (!props.hideBackdrop) {
+    modelValue.value = false
+  }
 }
 
 const modelValue = defineModel<boolean>({ default: true, type: Boolean })

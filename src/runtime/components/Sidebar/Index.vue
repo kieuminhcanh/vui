@@ -3,7 +3,6 @@
     :position="position"
     :order="order"
     :drawer="drawer"
-    disabled
   >
     <VTransitionCollapse direction="horizontal">
       <aside

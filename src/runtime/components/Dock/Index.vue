@@ -16,8 +16,10 @@ import type { Ref, CSSProperties } from 'vue'
 
 import type { AppLayoutItem } from '#vui/composables'
 
+export type DockPosition = 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end' | 'center'
+
 export interface DockProps {
-  position?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end'
+  position?: LiteralUnion<DockPosition>
   order?: number
   drawer?: boolean
   disabled?: boolean
@@ -29,6 +31,9 @@ const props = withDefaults(defineProps<DockProps>(), {
   drawer: false,
   disabled: false,
 })
+
+console.log(props)
+
 const id = useId()
 defineOptions({
   inheritAttrs: false,
@@ -82,6 +87,14 @@ const style = computed<CSSProperties>(() => {
         left: 0,
         right: 0,
       }
+    case 'center':
+      return {
+        ...drawerStyle,
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+
+      }
     default:
       return drawerStyle
   }
@@ -100,7 +113,9 @@ if (addLayoutItem) {
 }
 
 onUnmounted(() => {
-  removeLayoutItem(props.position + '-' + id)
+  if (removeLayoutItem) {
+    removeLayoutItem(props.position + '-' + id)
+  }
 })
 
 watch(() => props.order, () => {
