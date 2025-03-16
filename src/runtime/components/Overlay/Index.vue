@@ -13,13 +13,13 @@
 </template>
 
 <script lang="ts" setup>
-import type { MaybeRefOrGetter } from 'vue'
+import type { RendererElement } from 'vue'
 import { useDataUi } from '#vui/composables'
 
 export type Animate = 'fade' | 'slide'
 
 export interface OverlayProps {
-  target?: MaybeRefOrGetter<EventTarget | HTMLElement | string>
+  target?: string | RendererElement | null | undefined
   zIndex?: number
   duration?: number
   hideBackdrop?: boolean
@@ -42,9 +42,11 @@ const props = withDefaults(defineProps<OverlayProps>(), {
 })
 
 function onClose() {
-  if (!props.hideBackdrop) {
-    modelValue.value = false
-  }
+  console.log('overlay close')
+
+  // if (!props.hideBackdrop) {
+  modelValue.value = false
+  // }
 }
 
 const modelValue = defineModel<boolean>({ default: true, type: Boolean })

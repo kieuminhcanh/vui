@@ -134,7 +134,7 @@ onMounted(() => {
   @layer base {
     .v-dock {
       &[drawer="true"] {
-        @apply absolute;
+        @apply absolute bg-default;
       }
 
     }

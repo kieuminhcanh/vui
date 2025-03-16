@@ -11,21 +11,19 @@
           <p>This is content</p>
         </VCard>
       </VModal>
-      <!-- <VButton>
+      <VButton>
         Open Dialog
         <VModal activator="parent">
           <VCard title="This is title" subtitle="This is subtitle">
             <p>This is content</p>
           </VCard>
         </VModal>
-      </VButton> -->
+      </VButton>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { vTooltip } from '#vui/directives'
-
 definePageMeta({
   layout: 'blank',
 })

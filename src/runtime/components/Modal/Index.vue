@@ -1,13 +1,15 @@
 <template>
   <slot name="activator" v-bind="{ open, close, toggle }" />
-  <VOverlay v-model="modelValue" :target="activator">
-    <VDock :position="position" drawer>
-      <slot />
+  <VOverlay v-model="modelValue" :target="target">
+    <VDock position="center" drawer>
+      <slot v-bind="{ ...props, ...$attrs }" />
     </vdock>
   </VOverlay>
 </template>
 
 <script lang="ts" setup>
+import { useParentElement } from '@vueuse/core'
+import { computed, onMounted } from 'vue'
 import VOverlay from '#vui/components/Overlay/Index.vue'
 
 export interface ModalProps {
@@ -16,14 +18,26 @@ export interface ModalProps {
   position?: LiteralUnion<'top' | 'bottom' | 'left' | 'right' | 'center'>
 }
 
-const props = withDefaults(defineProps<ModalProps>(), {
-  position: 'center',
-})
-console.log(props)
-
+const { activator, ...props } = defineProps<ModalProps>()
 const modelValue = defineModel<boolean>({ default: false })
+const parent = useParentElement()
+
+const target = computed(() => activator === 'parent' ? undefined : activator)
+
+onMounted(() => {
+  if (activator === 'parent') {
+    parent.value?.addEventListener('click', open)
+    parent.value?.style.setProperty('cursor', 'pointer')
+  }
+})
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 function open() {
+  console.log('open from modal')
+
   modelValue.value = true
 }
 
@@ -34,51 +48,4 @@ function close() {
 function toggle() {
   modelValue.value = !modelValue.value
 }
-
-// export default defineComponent<ModalProps>({
-//   slots: ['activator', 'default'],
-//   props: {
-//     activator: {
-//       type: String,
-//       default: 'parent',
-//     },
-//     position: {
-//       type: String,
-//       default: 'center',
-//     },
-//     modalValue: {
-//       type: Boolean,
-//       default: false,
-//     },
-//   },
-//   emits: ['update:modelValue'],
-//   setup(props, { slots, emit, expose }) {
-//     const activatorSlot = slots.activator?.({}).shift()
-//     const show = ref(props.modalValue)
-
-//     function onClick() {
-//       show.value = !show.value
-//       emit('update:modelValue', show.value)
-//     }
-//     expose({ onClick })
-
-//     return () => {
-//       if (activatorSlot) {
-//         return [h(activatorSlot, { onClick })].concat(show.value ? h(VOverlay, { ...props, 'onUpdate:modelValue': onClick }, () => slots.default?.()) : [])
-//       }
-//       return (show.value ? h(VOverlay, { ...props, 'onUpdate:modelValue': onClick }, () => slots.default?.()) : [])
-//     }
-//   },
-//   mounted() {
-//     if (this.$slots.activator?.({})) {
-//       return
-//     }
-
-//     if (this.$props.activator === 'parent') {
-//       this.$el.parentElement?.addEventListener('click', () => {
-//         this.$.exposed?.onClick()
-//       })
-//     }
-//   },
-// })
 </script>
