@@ -1,20 +1,23 @@
 <template>
   <div class="h-screen w-screen flex justify-center items-center">
     <div class="h-100 w-100 space-y-10">
-      <VButton variant="outlined" color="primary" @click="modelValue=!modelValue">
-        {{ modelValue }}
-      </VButton>
-      <VBaseWrap :wrap-if="modelValue">
-        <template #wrapper>
-          <VBase variant="solid" color="error" class="w-100 h-100">
-            Hello
-            <VBase variant="solid" color="success" class="w-50 h-50">
-              <slot />
-            </VBase>
-          </VBase>
+      <VModal>
+        <template #activator="{ open }">
+          <VButton @click="open">
+            Open Modal
+          </VButton>
         </template>
-        <h1>Hello world</h1>
-      </VBaseWrap>
+
+        This is a modal
+      </VModal>
+      <VDrawer position="left" animate="animate-slide-in-left">
+        <template #activator="{ open }">
+          <VButton @click="open">
+            Open Drawer
+          </VButton>
+        </template>
+        This is sidebar
+      </VDrawer>
     </div>
   </div>
 </template>
@@ -23,6 +26,4 @@
 definePageMeta({
   layout: 'blank',
 })
-
-const modelValue = defineModel({ type: Boolean })
 </script>

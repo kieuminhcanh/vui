@@ -1,8 +1,8 @@
 <template>
   <slot name="activator" v-bind="{ open, close, toggle }" />
-  <VOverlay v-model="modelValue" :target="target" :style="style">
-    <Transition appear :enter-active-class="animate">
-      <VBase class="v-drawer" v-bind="useDataFilter({ rounded, shadow, size })">
+  <VOverlay v-model="modelValue" :style="style" v-bind="{ duration, hideBackdrop, zIndex, target }">
+    <Transition appear :enter-active-class="animate" :style="{ 'animation-duration': `${duration}ms` }">
+      <VBase class="v-drawer" v-bind="useDataFilter({ rounded, shadow, size, ...$attrs })">
         <slot v-bind="{ open, close, toggle }" />
       </VBase>
     </Transition>
@@ -14,15 +14,16 @@ import { computed, onMounted } from 'vue'
 import { useParentElement } from '@vueuse/core'
 import type { CSSProperties } from 'vue'
 import VOverlay from '#vui/components/Overlay/Index.vue'
-import type { BaseProps } from '#vui/types'
+import type { BaseAnimate, BaseProps, OverlayProps } from '#vui/types'
+import { useDataFilter } from '#vui/composables'
 
-export interface DrawerProps extends BaseProps {
+export interface DrawerProps extends BaseProps, Pick<OverlayProps, 'duration' | 'hideBackdrop' | 'zIndex'> {
   activator?: string
   position?: LiteralUnion<'top' | 'bottom' | 'left' | 'right' | 'center'>
-  animate?: string
+  animate?: BaseAnimate
 }
 
-const { activator, position = 'center', animate = 'animate-fade-in' } = defineProps<DrawerProps>()
+const { activator, position = 'center', animate = 'animate-fade-in', duration = 150 } = defineProps<DrawerProps>()
 const modelValue = defineModel({ type: Boolean })
 const parent = useParentElement()
 defineOptions({

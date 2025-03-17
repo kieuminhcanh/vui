@@ -1,6 +1,6 @@
 <template>
   <Teleport :to="target">
-    <Transition enter-active-class="animate-fade-in" leave-active-class="animate-fade-out">
+    <Transition enter-active-class="animate-fade-in" leave-active-class="animate-fade-out" :style="{ 'animation-duration': `${duration}ms` }">
       <div
         v-if="modelValue"
         class="v-overlay"
@@ -16,7 +16,8 @@
 
 <script lang="ts" setup>
 import type { RendererElement } from 'vue'
-import { useDataUi } from '#vui/composables'
+import { useDataUi, useVuiDefaults } from '#vui/composables'
+import type { BaseAnimate } from '#vui/types'
 
 export type Animate = 'fade' | 'slide'
 
@@ -25,28 +26,20 @@ export interface OverlayProps {
   zIndex?: number
   duration?: number
   hideBackdrop?: boolean
-  enterAnimate?: string
-  leaveAnimate?: string
+  enterAnimate?: BaseAnimate
+  leaveAnimate?: BaseAnimate
 }
 
 defineOptions({
   inheritAttrs: false,
 })
 
-withDefaults(defineProps<OverlayProps>(), {
-  target: 'body',
-  zIndex: 50,
-  duration: 300,
-  position: '',
-  hideBackdrop: false,
-  enterAnimate: 'animate-fade-in',
-  leaveAnimate: 'animate-fade-out',
-})
+const props = withDefaults(defineProps<OverlayProps>(), useVuiDefaults('Overlay'))
 
 function onClose() {
-  // if (!props.hideBackdrop) {
+  if (props.hideBackdrop) return
+
   modelValue.value = false
-  // }
 }
 
 const modelValue = defineModel({ default: false, type: Boolean })

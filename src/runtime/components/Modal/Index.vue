@@ -1,5 +1,5 @@
 <template>
-  <VDrawer v-model="modelValue" :position="position" :animate="animate">
+  <VDrawer v-model="modelValue" v-bind="useDataFilter(props)">
     <template #activator="activatorProps">
       <slot name="activator" v-bind="activatorProps" />
     </template>
@@ -8,16 +8,15 @@
 </template>
 
 <script lang="ts" setup>
-export interface ModalProps {
-  position?: LiteralUnion<'top' | 'bottom' | 'left' | 'right' | 'center'>
-  animate?: string
+import { useDataFilter, useVuiDefaults } from '#vui/composables'
+import type { DrawerProps } from '#vui/types'
+
+export interface ModalProps extends DrawerProps {
+
 }
 
-const { position = 'center', animate = 'animate-fade-in' } = defineProps<ModalProps>()
+const props = withDefaults(defineProps<ModalProps>(), useVuiDefaults('Modal'))
 
-defineOptions({
-  inheritAttrs: false,
-})
 defineEmits(['update:modelValue'])
 
 const modelValue = defineModel({ type: Boolean })

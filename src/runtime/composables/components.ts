@@ -578,8 +578,15 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Main": [],
   "Modal": [
+    "activator",
     "position",
-    "animate"
+    "animate",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert"
   ],
   "Navbar": [
     "position",

@@ -38,6 +38,17 @@ export const defaults: Partial<VuiComponents> = {
       size: 'none',
     },
   },
+  Overlay: {
+    target: 'body',
+    zIndex: 50,
+    duration: 150,
+    enterAnimate: 'animate-fade-in',
+    leaveAnimate: 'animate-fade-out',
+  },
+  Modal: {
+    animate: 'animate-fade-in',
+    position: 'center',
+  },
   Badge: {
     variant: 'tonal',
     color: 'default',
