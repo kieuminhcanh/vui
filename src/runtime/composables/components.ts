@@ -303,7 +303,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "BaseSelectEvent": [],
   "BaseSlot": [],
-  "BaseWrap": [],
+  "BaseWrap": [
+    "wrapIf"
+  ],
   "Breadcrumbs": [
     "icon",
     "items",

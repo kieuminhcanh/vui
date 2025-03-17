@@ -1,64 +1,20 @@
 <template>
   <div class="h-screen w-screen flex justify-center items-center">
     <div class="h-100 w-100 space-y-10">
-      <VModal animate="animate-bounce-fade-in">
-        <template #activator="{ open }">
-          <VButton @click="open">
-            Open Modal
-          </VButton>
+      <VButton variant="outlined" color="primary" @click="modelValue=!modelValue">
+        {{ modelValue }}
+      </VButton>
+      <VBaseWrap :wrap-if="modelValue">
+        <template #wrapper>
+          <VBase variant="solid" color="error" class="w-100 h-100">
+            Hello
+            <VBase variant="solid" color="success" class="w-50 h-50">
+              <slot />
+            </VBase>
+          </VBase>
         </template>
-        <VCard title="This is title" subtitle="This is subtitle">
-          <p>This is content</p>
-        </VCard>
-      </VModal>
-      <VButton>
-        Open Dialog
-        <VDrawer activator="parent" animate="animate-bounce-fade-in">
-          <VCard title="This is title" subtitle="This is subtitle">
-            <p>This is content</p>
-          </VCard>
-        </VDrawer>
-      </VButton>
-      <!-- <VButton>
-        Open Left
-        <VDrawer activator="parent" position="left" animate="animate-slide-in-left">
-          <VCard title="This is title" subtitle="This is subtitle">
-            <p>This is content</p>
-          </VCard>
-        </VDrawer>
-      </VButton>
-      <VButton>
-        Open Right
-        <VDrawer activator="parent" position="right" animate="animate-slide-in-right">
-          <VCard title="This is title" subtitle="This is subtitle">
-            <p>This is content</p>
-          </VCard>
-        </VDrawer>
-      </VButton>
-      <VButton>
-        Open Top
-        <VDrawer activator="parent" position="top" animate="animate-slide-in-top">
-          <VCard title="This is title" subtitle="This is subtitle">
-            <p>This is content</p>
-          </VCard>
-        </VDrawer>
-      </VButton>
-      <VButton>
-        Open Bottom
-        <VDrawer activator="parent" position="bottom" animate="animate-slide-in-bottom">
-          <VCard title="This is title" subtitle="This is subtitle">
-            <p>This is content</p>
-          </VCard>
-        </VDrawer>
-      </VButton>
-      <VButton>
-        Open Center
-        <VDrawer activator="parent" position="center" animate="animate-bounce-fade-in">
-          <VCard title="This is title" subtitle="This is subtitle">
-            <p>This is content</p>
-          </VCard>
-        </VDrawer>
-      </VButton> -->
+        <h1>Hello world</h1>
+      </VBaseWrap>
     </div>
   </div>
 </template>
@@ -67,4 +23,6 @@
 definePageMeta({
   layout: 'blank',
 })
+
+const modelValue = defineModel({ type: Boolean })
 </script>

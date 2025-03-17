@@ -1,34 +1,37 @@
 <template>
-  <slot v-if="when" name="wrapper">
-    <template v-for="(_, slot) in $slots" :key="slot">
-      <slot :name="slot" />
-    </template>
-  </slot>
-  <slot v-else />
-  <!-- <WrapElement /> -->
+  <template v-if="wrapIf">
+    <WrapElement />
+  </template>
+  <template v-else>
+    <slot />
+  </template>
 </template>
 
 <script lang="ts" setup>
-// import { h } from 'vue'
-// import { useVuiSlotChildren } from '#vui/composables'
+import type { VNode } from 'vue'
 
-const { when } = defineProps<{ when?: boolean }>()
+export interface BaseWrapProps {
+  wrapIf?: boolean
+}
 
-// defineSlots<{
-//   default: any
-//   wrapper: any
-// }>()
+const slots = defineSlots<{
+  default(): any[]
+  wrapper(): any[]
+}>()
 
-// const defaultSlotItems = useVuiSlotChildren('default')
-// const defaultWrapperItems = useVuiSlotChildren('wrapper')
+defineProps<BaseWrapProps>()
+console.log(slots.wrapper?.())
 
-// function wrapper(items: any[]): any[] {
-//   return items.map(vnode => h(vnode, {}, () => !Array.isArray(vnode.children) ? defaultSlotItems.map(vnode => h(vnode)) : wrapper(vnode.children)))
-// }
-
-// console.log(wrapper(defaultWrapperItems))
-
-// const WrapElement = () => when ? wrapper(defaultWrapperItems) : defaultSlotItems.map(vnode => h(vnode))
+const WrapElement = () => {
+  const renderNode = (items: VNode[] = slots.wrapper?.()): any => items.map((vnode) => {
+    if (vnode.key === '_default') {
+      return slots.default?.()
+    }
+    if (vnode.children && typeof (vnode.children as any)?.default === 'function') {
+      return h(vnode, null, () => renderNode((vnode.children as any)?.default()))
+    }
+    return h(vnode)
+  })
+  return renderNode()
+}
 </script>
-
-<style lang="scss"></style>
