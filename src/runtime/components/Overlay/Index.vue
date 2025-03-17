@@ -1,14 +1,16 @@
 <template>
   <Teleport :to="target">
-    <div
-      v-if="modelValue"
-      class="v-overlay"
-      :data-ui="useDataUi({ 'hide-backdrop': hideBackdrop })"
-      v-bind="$attrs"
-      @click="onClose"
-    >
-      <slot />
-    </div>
+    <Transition enter-active-class="animate-fade-in" leave-active-class="animate-fade-out">
+      <div
+        v-if="modelValue"
+        class="v-overlay"
+        :data-ui="useDataUi({ 'hide-backdrop': hideBackdrop })"
+        v-bind="$attrs"
+        @click.self="onClose"
+      >
+        <slot />
+      </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -31,7 +33,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<OverlayProps>(), {
+withDefaults(defineProps<OverlayProps>(), {
   target: 'body',
   zIndex: 50,
   duration: 300,
@@ -42,14 +44,12 @@ const props = withDefaults(defineProps<OverlayProps>(), {
 })
 
 function onClose() {
-  console.log('overlay close')
-
   // if (!props.hideBackdrop) {
   modelValue.value = false
   // }
 }
 
-const modelValue = defineModel<boolean>({ default: true, type: Boolean })
+const modelValue = defineModel({ default: false, type: Boolean })
 </script>
 
 <style>

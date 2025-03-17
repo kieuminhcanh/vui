@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseInputEventProps, BaseInputItemProps, BaseSelectProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -29,9 +29,6 @@ export interface VuiComponents extends BaseComponent {
   BaseIcon: BaseIconProps
   Base: BaseProps
   BaseInput: BaseInputProps
-  BaseInputEvent: BaseInputEventProps
-  BaseInputItem: BaseInputItemProps
-  BaseSelect: BaseSelectProps
   BaseSelectEvent: BaseSelectEventProps
   BaseSlot: BaseSlotProps
   BaseWrap: BaseWrapProps
@@ -304,73 +301,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert"
   ],
-  "BaseInputEvent": [
-    "clearable",
-    "opened",
-    "loading",
-    "size"
-  ],
-  "BaseInputItem": [
-    "name",
-    "label",
-    "placeholder",
-    "required",
-    "readOnly",
-    "autoFocus",
-    "clearable",
-    "loading",
-    "type",
-    "buttonProps",
-    "startButton",
-    "endButton",
-    "clearable",
-    "opened",
-    "loading",
-    "size",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert"
-  ],
-  "BaseSelect": [
-    "items",
-    "multiple",
-    "chip",
-    "itemValue",
-    "itemText",
-    "returnObject",
-    "name",
-    "label",
-    "placeholder",
-    "required",
-    "readOnly",
-    "autoFocus",
-    "clearable",
-    "loading",
-    "contenteditable",
-    "type",
-    "startOuterButton",
-    "startOuterIcon",
-    "startOuterAvatar",
-    "endOuterButton",
-    "endOuterIcon",
-    "endOuterAvatar",
-    "icon",
-    "avatar",
-    "endIcon",
-    "endAvatar",
-    "startButton",
-    "endButton",
-    "buttonProps",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert"
-  ],
   "BaseSelectEvent": [],
   "BaseSlot": [],
   "BaseWrap": [],
@@ -516,10 +446,22 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "position",
     "order",
     "drawer",
-    "disabled"
+    "disabled",
+    "width",
+    "height",
+    "shadow",
+    "rounded"
   ],
   "Drawer": [
-    "position"
+    "activator",
+    "position",
+    "animate",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert"
   ],
   "FormGroup": [
     "label",
@@ -634,9 +576,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Main": [],
   "Modal": [
-    "modalValue",
-    "activator",
-    "position"
+    "position",
+    "animate"
   ],
   "Navbar": [
     "position",
@@ -674,42 +615,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "chip",
     "itemValue",
     "itemText",
-    "returnObject",
-    "items",
-    "multiple",
-    "chip",
-    "itemValue",
-    "itemText",
-    "returnObject",
-    "name",
-    "label",
-    "placeholder",
-    "required",
-    "readOnly",
-    "autoFocus",
-    "clearable",
-    "loading",
-    "contenteditable",
-    "type",
-    "startOuterButton",
-    "startOuterIcon",
-    "startOuterAvatar",
-    "endOuterButton",
-    "endOuterIcon",
-    "endOuterAvatar",
-    "icon",
-    "avatar",
-    "endIcon",
-    "endAvatar",
-    "startButton",
-    "endButton",
-    "buttonProps",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert"
+    "returnObject"
   ],
   "Sheet": [
     "divider",

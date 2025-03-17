@@ -1,20 +1,18 @@
 <template>
-  <div
-    class="v-dock"
-    v-bind="$attrs"
-    :drawer="drawer"
-    :style="style"
-    :class="$attrs.class"
-  >
+  <div class="v-dock" v-bind="$attrs" :drawer="drawer" :style="style" :data-ui="useDataUi({ shadow, rounded })">
     <slot />
   </div>
 </template>
 
-<script lang="ts" setup>
+<script
+  lang="ts"
+  setup
+>
 import { useId, onMounted, ref, onUnmounted, watch, inject, computed } from 'vue'
 import type { Ref, CSSProperties } from 'vue'
 
-import type { AppLayoutItem } from '#vui/composables'
+import { useDataUi, type AppLayoutItem } from '#vui/composables'
+import type { BaseRounded, BaseShadow } from '#vui/types'
 
 export type DockPosition = 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end' | 'center'
 
@@ -23,6 +21,10 @@ export interface DockProps {
   order?: number
   drawer?: boolean
   disabled?: boolean
+  width?: string | number
+  height?: string | number
+  shadow?: BaseShadow
+  rounded?: BaseRounded
 }
 
 const props = withDefaults(defineProps<DockProps>(), {
@@ -30,9 +32,11 @@ const props = withDefaults(defineProps<DockProps>(), {
   order: 0,
   drawer: false,
   disabled: false,
+  width: 360,
+  height: 300,
+  shadow: 'md',
+  rounded: 'md',
 })
-
-console.log(props)
 
 const id = useId()
 defineOptions({
@@ -57,7 +61,7 @@ const style = computed<CSSProperties>(() => {
   if (!props.drawer) {
     return { gridArea: `${props.position}-${id}` }
   }
-  const drawerStyle: CSSProperties = { position: 'absolute' }
+  const drawerStyle: CSSProperties = {}
   switch (props.position) {
     case 'left':
       return {
@@ -65,6 +69,7 @@ const style = computed<CSSProperties>(() => {
         left: 0,
         top: 0,
         bottom: 0,
+        width: props.width.toString().endsWith('%') ? props.width : `${props.width}px`,
       }
     case 'right':
       return {
@@ -72,6 +77,7 @@ const style = computed<CSSProperties>(() => {
         right: 0,
         top: 0,
         bottom: 0,
+        width: props.width.toString().endsWith('%') ? props.width : `${props.width}px`,
       }
     case 'top':
       return {
@@ -79,6 +85,7 @@ const style = computed<CSSProperties>(() => {
         top: 0,
         left: 0,
         right: 0,
+        height: props.height.toString().endsWith('%') ? props.height : `${props.height}px`,
       }
     case 'bottom':
       return {
@@ -86,14 +93,16 @@ const style = computed<CSSProperties>(() => {
         bottom: 0,
         left: 0,
         right: 0,
+        height: props.height.toString().endsWith('%') ? props.height : `${props.height}px`,
       }
     case 'center':
       return {
         ...drawerStyle,
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-
+        display: 'flex',
+        placeContent: 'center',
+        alignSelf: 'center',
+        width: props.width.toString().endsWith('%') ? props.width : `${props.width}px`,
+        height: props.height.toString().endsWith('%') ? props.height : `${props.height}px`,
       }
     default:
       return drawerStyle
@@ -139,22 +148,4 @@ onMounted(() => {
 
     }
   }
-
-  .content-enter-active {
-    animation: wait-and-slide-up 700ms;
-  }
-
-@keyframes wait-and-slide-up {
-  0% {
-    transform: translateY(100%);
-  }
-
-  50% {
-    transform: translateY(100%);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
 </style>

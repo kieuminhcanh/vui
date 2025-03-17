@@ -54,7 +54,7 @@
 import { reactive, computed } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
 
-import type { BaseSelectProps } from '#vui/types'
+import type { BaseInputProps } from '#vui/types'
 import { useVuiDefaults } from '#vui/composables'
 
 export interface SelectItem {
@@ -62,7 +62,7 @@ export interface SelectItem {
   label: string
 }
 
-export interface SelectProps extends BaseSelectProps {
+export interface SelectProps extends Omit<BaseInputProps, 'type'> {
   items?: Array<any>
   multiple?: boolean
   chip?: boolean

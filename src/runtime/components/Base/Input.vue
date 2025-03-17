@@ -92,7 +92,7 @@ const el = useTemplateRef('el')
       }
 
       .v-input-popup {
-        @apply absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-10 overflow-y-auto overflow-x-hidden drop-shadow-xl bg-background-default;
+        @apply absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-10 overflow-y-auto overflow-x-hidden drop-shadow-xl;
       }
     }
   }
