@@ -1,7 +1,7 @@
 <template>
   <slot name="activator" v-bind="{ open: onOpen, close: onClose, toggle: onToggle }" />
   <Teleport :to="target" :disabled="!target">
-    <div v-if="modelValue" v-on-click-outside="onClose" class="v-popover" :data-ui="useDataUi({ position })" :style="{ zIndex }">
+    <div v-if="modelValue" v-on-click-outside="[onClose, { ignore: [target] }]" class="v-popover" :data-ui="useDataUi({ position })" :style="{ zIndex }">
       <slot />
     </div>
   </Teleport>
@@ -30,36 +30,34 @@ let target: string | HTMLElement | null | undefined
 let removeKeydownListener: Fn | undefined
 
 function onOpen(e?: Event) {
-  console.log('open')
   const element = e?.target as HTMLElement
   element.classList.add('relative')
   target = element
   modelValue.value = true
   removeKeydownListener = useEventListener(document, 'keydown', (e) => {
-    console.log(e.key)
     if (e.key === 'Escape') {
       onClose()
     }
   })
 }
 
-function onClose(e?: Event) {
-  console.log('close')
-  e?.stopPropagation()
+function onClose() {
   modelValue.value = false
   removeKeydownListener?.()
 }
 
 function onToggle(e: Event) {
-  console.log('toggle')
-
-  if (modelValue.value) onClose(e)
+  if (modelValue.value) onClose()
   else onOpen(e)
 }
 
 onMounted(() => {
   const activatorElement = activator === 'parent' ? parent.value : document.querySelector(activator as string)
-  useEventListener(activatorElement, 'click', onOpen)
+  useEventListener(activatorElement, 'click', (e) => {
+    if (e.target === activatorElement) {
+      onToggle(e)
+    }
+  })
   activatorElement?.classList.add('cursor-pointer', 'select-none!')
 })
 </script>

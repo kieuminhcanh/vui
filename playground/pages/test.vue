@@ -10,8 +10,8 @@
         </VPopover>
       </VButton>
       <VPopover position="left">
-        <template #activator="{ open }">
-          <VButton @click="open">
+        <template #activator="{ toggle }">
+          <VButton @click.self="toggle">
             Click to show popover
           </VButton>
         </template>
