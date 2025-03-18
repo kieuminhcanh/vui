@@ -1,12 +1,12 @@
 <template>
-  <div class="v-button-group" v-bind="useVuiBind(props, { pick: ['direction', 'divider'] })">
+  <div class="v-button-group" :data-ui="useDataUi({ direction, divider })">
     <buttons />
   </div>
 </template>
 
 <script lang="ts" setup>
 import { h } from 'vue'
-import { useVuiSlotChildren, useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useVuiSlotChildren, useVuiDefaults, useDataUi } from '#vui/composables'
 import type { BaseDivider, ButtonProps } from '#vui/types'
 
 export interface ButtonGroupProps extends ButtonProps {

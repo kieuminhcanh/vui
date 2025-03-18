@@ -12,7 +12,7 @@
 
 <script lang="ts" setup>
 import { provide, ref } from 'vue'
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import { useVuiDefaults } from '#vui/composables'
 import type { AccordionsItemProps, BaseDivider, BaseProps } from '#vui/types'
 
 export interface AccordionsProps extends BaseProps {

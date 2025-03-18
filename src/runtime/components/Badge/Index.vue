@@ -2,7 +2,7 @@
   <span
     v-if="modelValue"
     class="v-badge"
-    v-bind="useVuiBind(props)"
+    :data-ui="useDataUi(props)"
   >
     <slot>{{ text }}</slot>
     <slot
@@ -10,7 +10,7 @@
       name="end"
     >
       <VButton
-        v-bind="useVuiBindObject(closeButtonProps, { defaultProps: { icon: iconClose } })"
+        v-bind="useDataFilter({ icon: iconClose, ...closeButtonProps })"
         @click="onClose"
       />
     </slot>
@@ -18,7 +18,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiDefaults, useVuiBindObject } from '#vui/composables'
+import { useVuiDefaults, useDataFilter, useDataUi } from '#vui/composables'
 import type { BaseProps, ButtonProps } from '#vui/types'
 
 export interface BadgeProps extends BaseProps {

@@ -1,5 +1,5 @@
 <template>
-  <VDock v-bind="{ position, order }">
+  <VDock v-bind="{ position, order, areaName }">
     <nav
       class="v-navbar"
       v-bind="useVuiBind(props)"
@@ -26,7 +26,7 @@ export interface NavbarProps extends BaseProps, Omit<DockProps, 'position'> {
 }
 
 const propsWithDefaults = withDefaults(defineProps<NavbarProps>(), useVuiDefaults('Navbar'))
-const { position = 'top', ...props } = propsWithDefaults
+const { position = 'top', areaName, ...props } = propsWithDefaults
 defineOptions({
   inheritAttrs: false,
 })

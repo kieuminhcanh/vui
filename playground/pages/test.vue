@@ -1,29 +1,34 @@
 <template>
-  <div class="h-screen w-screen flex justify-center items-center">
-    <div class="h-100 w-100 space-y-10">
-      <VModal>
-        <template #activator="{ open }">
-          <VButton @click="open">
-            Open Modal
-          </VButton>
-        </template>
-
-        This is a modal
-      </VModal>
-      <VDrawer position="left" animate="animate-slide-in-left">
-        <template #activator="{ open }">
-          <VButton @click="open">
-            Open Drawer
-          </VButton>
-        </template>
-        This is sidebar
-      </VDrawer>
-    </div>
-  </div>
+  <VApp>
+    <VSidebar
+      variant="tonal"
+      color="primary"
+      position="left"
+    >
+      <VNavbar>Sidebar 1</VNavbar>
+    </VSidebar>
+    <VSidebar
+      v-model="state.showModal"
+      v-model:drawer="state.drawer"
+      variant="tonal"
+      color="success"
+      position="left"
+    >
+      <VNavbar>Sidebar 2</VNavbar>
+    </VSidebar>
+    <VMain>
+      <VButton :text="`${state.showModal}`" @click="state.showModal=!state.showModal" />
+    </VMain>
+  </VApp>
 </template>
 
 <script lang="ts" setup>
 definePageMeta({
   layout: 'blank',
+})
+
+const state = reactive({
+  showModal: true,
+  drawer: undefined,
 })
 </script>

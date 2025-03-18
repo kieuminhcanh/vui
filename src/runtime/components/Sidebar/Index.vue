@@ -5,31 +5,32 @@
         <slot />
       </VDrawer>
     </template>
-    <VDock v-bind="{ position, order }">
-      <VTransitionCollapse direction="horizontal">
-        <aside
-          v-if="modelValue"
-          class="v-sidebar"
-          v-bind="useVuiBind(props)"
-        >
-          <slot />
-        </aside>
-      </VTransitionCollapse>
+    <VDock v-model="modelValue" v-bind="{ position, order, areaName }">
+      <aside
+        class="v-sidebar"
+        :data-ui="useDataUi(props)"
+        v-bind="$attrs"
+      >
+        <slot />
+      </aside>
     </VDock>
   </VBaseWrap>
 </template>
 
 <script lang="ts" setup>
 import type { BaseProps, DockProps } from '#vui/types'
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import { useVuiDefaults, useDataUi } from '#vui/composables'
 
 export interface SidebarProps extends BaseProps, Omit<DockProps, 'position'> {
   position?: 'left' | 'right'
-  duration?: number | string
-  order?: number
 }
 
-const props = withDefaults(defineProps<SidebarProps>(), useVuiDefaults('Sidebar'))
+defineOptions({
+  inheritAttrs: false,
+})
+defineEmits(['update:order'])
+const propsWithDefaults = withDefaults(defineProps<SidebarProps>(), useVuiDefaults('Sidebar'))
+const { areaName, ...props } = propsWithDefaults
 const modelValue = defineModel({ default: true, type: Boolean })
 const drawer = defineModel('drawer', { type: Boolean })
 </script>

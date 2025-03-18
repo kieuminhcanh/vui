@@ -50,12 +50,14 @@ const drawerAnimate = computed<BaseAnimate>(() => {
 const style = computed<CSSProperties>(() => {
   switch (position) {
     case 'left':
+    case 'start':
       return {
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'stretch',
       }
     case 'right':
+    case 'end':
       return {
         display: 'flex',
         flexDirection: 'row-reverse',

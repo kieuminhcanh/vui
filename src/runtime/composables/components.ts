@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppIndecopyProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -16,7 +16,6 @@ export interface VuiComponents extends BaseComponent {
   Alert: AlertProps
   AppFooter: AppFooterProps
   AppHeader: AppHeaderProps
-  AppIndecopy: AppIndecopyProps
   App: AppProps
   AppMain: AppMainProps
   AvatarGroup: AvatarGroupProps
@@ -43,6 +42,7 @@ export interface VuiComponents extends BaseComponent {
   Col: ColProps
   Container: ContainerProps
   Dock: DockProps
+  DockIndexcopy: DockIndexcopyProps
   Drawer: DrawerProps
   FormGroup: FormGroupProps
   Form: FormProps
@@ -51,6 +51,7 @@ export interface VuiComponents extends BaseComponent {
   Image: ImageProps
   Input: InputProps
   Layout: LayoutProps
+  LayoutIndexcopy: LayoutIndexcopyProps
   Link: LinkProps
   List: ListProps
   ListItem: ListItemProps
@@ -160,7 +161,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "AppFooter": [],
   "AppHeader": [],
-  "AppIndecopy": [],
   "App": [
     "height"
   ],
@@ -446,9 +446,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Dock": [
     "position",
-    "order",
-    "drawer"
+    "order"
   ],
+  "DockIndexcopy": [],
   "Drawer": [
     "activator",
     "position",
@@ -519,6 +519,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert"
   ],
   "Layout": [],
+  "LayoutIndexcopy": [],
   "Link": [
     "disabled",
     "active",
@@ -632,9 +633,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Sidebar": [
     "position",
-    "duration",
-    "order",
-    "drawer",
     "variant",
     "rounded",
     "size",

@@ -5,6 +5,7 @@
     }"
     enter-active-class="overflow-hidden transition-all ease-linear"
     leave-active-class="overflow-hidden transition-all ease-linear"
+    mode="out-in"
     @before-enter="onBeforeEnter"
     @enter="onEnter"
     @before-leave="onBeforeLeave"
@@ -54,6 +55,7 @@ function onBeforeLeave(element: any) {
   }
   else {
     element.style.width = `${element.scrollWidth}px`
+    console.log(`${element.scrollWidth}px`)
   }
 }
 
@@ -64,7 +66,7 @@ function onLeave(element: any) {
     element.style.paddingBottom = 0
   }
   else {
-    element.style.width = 0
+    element.style.width = '0px'
     element.style.paddingLeft = 0
     element.style.paddingRight = 0
   }

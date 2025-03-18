@@ -20,11 +20,11 @@
     </VSidebar>
     <VSidebar
       v-model="state.showModal"
+      v-model:drawer="state.drawer"
       variant="tonal"
       color="success"
       position="left"
       :order="state.left2"
-      :drawer="state.drawer"
     >
       <VNavbar>Sidebar 2</VNavbar>
     </VSidebar>

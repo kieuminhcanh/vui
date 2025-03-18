@@ -1,14 +1,13 @@
 <template>
-  <div class="v-dock" v-bind="$attrs" :drawer="drawer" :style="{ gridArea: `${position}-${id}` }">
-    <slot />
-  </div>
+  <VTransitionCollapse :direction="direction">
+    <div v-if="modelValue" class="v-dock" v-bind="$attrs" :style="{ gridArea: areaName }">
+      <slot />
+    </div>
+  </VTransitionCollapse>
 </template>
 
 <script lang="ts" setup>
-import { useId, onMounted, ref, onUnmounted, watch, inject } from 'vue'
-import type { Ref } from 'vue'
-
-import type { AppLayoutItem } from '#vui/composables'
+import { computed } from 'vue'
 
 export type DockPosition = 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end' | 'center'
 
@@ -20,99 +19,22 @@ export interface DockItem {
 export interface DockProps {
   position?: LiteralUnion<DockPosition>
   order?: number
-  drawer?: boolean
+  areaName?: string
+  duration?: number | string
 }
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 const props = withDefaults(defineProps<DockProps>(), {
   position: 'top',
   order: 0,
 })
 
-const id = useId()
-defineOptions({
-  inheritAttrs: false,
-})
+const modelValue = defineModel({ default: true, type: Boolean })
 
-interface AppLayout {
-  items: Ref<AppLayoutItem[]>
-  addLayoutItem: (item: AppLayoutItem) => void
-  updateLayoutItem: (id: string, item: Partial<AppLayoutItem>) => void
-  removeLayoutItem: (id: string) => void
-  clearLayoutItems: () => void
-}
-
-// const style = computed<CSSProperties>(() => {
-//   if (!props.drawer) {
-//     return { gridArea: `${props.position}-${id}` }
-//   }
-//   const drawerStyle: CSSProperties = {}
-//   switch (props.position) {
-//     case 'left':
-//       return {
-//         ...drawerStyle,
-//         left: 0,
-//         top: 0,
-//         bottom: 0,
-//       }
-//     case 'right':
-//       return {
-//         ...drawerStyle,
-//         right: 0,
-//         top: 0,
-//         bottom: 0,
-//       }
-//     case 'top':
-//       return {
-//         ...drawerStyle,
-//         top: 0,
-//         left: 0,
-//         right: 0,
-//       }
-//     case 'bottom':
-//       return {
-//         ...drawerStyle,
-//         bottom: 0,
-//         left: 0,
-//         right: 0,
-//       }
-//     case 'center':
-//       return {
-//         ...drawerStyle,
-//         display: 'flex',
-//         placeContent: 'center',
-//         alignSelf: 'center',
-//       }
-//     default:
-//       return drawerStyle
-//   }
-// })
-
-const mounted = ref(false)
-
-const { addLayoutItem, updateLayoutItem, removeLayoutItem } = inject<AppLayout>('app:AppLayout', {} as AppLayout)
-
-if (addLayoutItem) {
-  addLayoutItem({
-    position: props.position,
-    order: props.order,
-    id: props.position + '-' + id,
-  })
-}
-
-onUnmounted(() => {
-  if (removeLayoutItem) {
-    removeLayoutItem(props.position + '-' + id)
-  }
-})
-
-watch(() => props.order, () => {
-  updateLayoutItem(props.position + '-' + id, {
-    order: props.order,
-  })
-})
-onMounted(() => {
-  mounted.value = true
-})
+const direction = computed(() => ['top', 'bottom'].includes(props.position) ? 'vertical' : 'horizontal')
 </script>
 
 <style>
