@@ -1,19 +1,17 @@
 <template>
-  <Suspense>
-    <div
-      v-bind="useVuiBind(props, { defaultProps: $attrs })"
-      class="v-layout"
-      :style="[gridStyle, gridTemplateColumns, gridTemplateRows]"
-    >
-      <slot />
-    </div>
-  </Suspense>
+  <div
+    v-bind="useVuiBind(props, { defaultProps: $attrs })"
+    class="v-layout"
+    :style="[gridStyle, gridTemplateColumns, gridTemplateRows]"
+  >
+    <slot />
+  </div>
 </template>
 
 <script lang="ts" setup>
 import { computed, provide, ref } from 'vue'
 
-import { useVuiBind, useVuiDefaults, VUI_APP_LAYOUT } from '#vui/composables'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
 

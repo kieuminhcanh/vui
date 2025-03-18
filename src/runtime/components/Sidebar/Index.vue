@@ -1,38 +1,37 @@
 <template>
-  <VDock
-    :position="position"
-    :order="order"
-    :drawer="drawer"
-  >
-    <VTransitionCollapse direction="horizontal">
-      <aside
-        v-if="modelValue"
-        class="v-sidebar"
-        v-bind="useVuiBind(props)"
-      >
+  <VBaseWrap :wrap-if="drawer">
+    <template #wrapper>
+      <VDrawer v-model="modelValue" position="left">
         <slot />
-      </aside>
-    </VTransitionCollapse>
-  </VDock>
+      </VDrawer>
+    </template>
+    <VDock v-bind="{ position, order }">
+      <VTransitionCollapse direction="horizontal">
+        <aside
+          v-if="modelValue"
+          class="v-sidebar"
+          v-bind="useVuiBind(props)"
+        >
+          <slot />
+        </aside>
+      </VTransitionCollapse>
+    </VDock>
+  </VBaseWrap>
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
-import { useVuiBind } from '#vui/composables'
+import type { BaseProps, DockProps } from '#vui/types'
+import { useVuiBind, useVuiDefaults } from '#vui/composables'
 
-export interface SidebarProps extends BaseProps {
+export interface SidebarProps extends BaseProps, Omit<DockProps, 'position'> {
   position?: 'left' | 'right'
   duration?: number | string
   order?: number
-  drawer?: boolean
 }
 
-const props = withDefaults(defineProps<SidebarProps>(), {
-  position: 'left',
-  order: 0,
-  drawer: false,
-})
+const props = withDefaults(defineProps<SidebarProps>(), useVuiDefaults('Sidebar'))
 const modelValue = defineModel({ default: true, type: Boolean })
+const drawer = defineModel('drawer', { type: Boolean })
 </script>
 
 <style>

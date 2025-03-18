@@ -136,9 +136,6 @@ export const defaults: Partial<VuiComponents> = {
     },
   },
   Navbar: {
-    shadow: 'md',
-    size: 'sm',
-    variant: 'solid',
     position: 'top',
   },
   Row: {

@@ -447,12 +447,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "Dock": [
     "position",
     "order",
-    "drawer",
-    "disabled",
-    "width",
-    "height",
-    "shadow",
-    "rounded"
+    "drawer"
   ],
   "Drawer": [
     "activator",

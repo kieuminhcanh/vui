@@ -1,7 +1,7 @@
 <template>
   <slot name="activator" v-bind="{ open, close, toggle }" />
   <VOverlay v-model="modelValue" :style="style" v-bind="{ duration, hideBackdrop, zIndex, target }">
-    <Transition appear :enter-active-class="animate" :style="{ 'animation-duration': `${duration}ms` }">
+    <Transition appear :enter-active-class="drawerAnimate" :style="{ 'animation-duration': `${duration}ms` }">
       <VBase class="v-drawer" v-bind="useDataFilter({ rounded, shadow, size, ...$attrs })">
         <slot v-bind="{ open, close, toggle }" />
       </VBase>
@@ -23,7 +23,7 @@ export interface DrawerProps extends BaseProps, Pick<OverlayProps, 'duration' | 
   animate?: BaseAnimate
 }
 
-const { activator, position = 'center', animate = 'animate-fade-in', duration = 150 } = defineProps<DrawerProps>()
+const { activator, position = 'center', animate, duration = 150 } = defineProps<DrawerProps>()
 const modelValue = defineModel({ type: Boolean })
 const parent = useParentElement()
 defineOptions({
@@ -31,6 +31,21 @@ defineOptions({
 })
 
 const target = computed(() => activator === 'parent' ? undefined : activator)
+const drawerAnimate = computed<BaseAnimate>(() => {
+  if (animate) return animate
+  switch (position) {
+    case 'left':
+      return 'animate-slide-in-left'
+    case 'right':
+      return 'animate-slide-in-right'
+    case 'top':
+      return 'animate-slide-in-top'
+    case 'bottom':
+      return 'animate-slide-in-bottom'
+    default:
+      return 'animate-fade-in'
+  }
+})
 
 const style = computed<CSSProperties>(() => {
   switch (position) {

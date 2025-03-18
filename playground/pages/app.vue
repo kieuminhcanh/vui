@@ -1,189 +1,172 @@
 <!-- eslint-disable @typescript-eslint/ban-ts-comment -->
 <template>
-  <VApp height="screen">
-    <VDock
-      position="top"
-      :order="2"
-    >
-      <VNavbar>Navbar</VNavbar>
-    </VDock>
-    <VDock
-      position="top"
-      :order="0"
-    >
-      <VNavbar>Navbar</VNavbar>
-    </VDock>
-    <VDock
-      position="top"
-      :order="1"
-    >
-      <VNavbar>Navbar</VNavbar>
-    </VDock>
-    <VDock
+  <VApp>
+    <VNavbar :order="2">
+      Navbar 2
+    </VNavbar>
+    <VNavbar :order="0">
+      Navbar 0
+    </VNavbar>
+    <VNavbar :order="1">
+      Navbar 1
+    </VNavbar>
+    <VSidebar
+      variant="tonal"
+      color="primary"
       position="left"
       :order="state.left1"
     >
-      <VSidebar
-        variant="tonal"
-        color="primary"
-      >
-        <VNavbar>Sidebar</VNavbar>
-      </VSidebar>
-    </VDock>
-    <VDock
+      <VNavbar>Sidebar 1</VNavbar>
+    </VSidebar>
+    <VSidebar
+      v-model="state.showModal"
+      variant="tonal"
+      color="success"
       position="left"
       :order="state.left2"
+      :drawer="state.drawer"
     >
-      <VSidebar
-        variant="tonal"
-        color="success"
-      >
-        <VNavbar>Sidebar</VNavbar>
-      </VSidebar>
-    </VDock>
-    <VDock
+      <VNavbar>Sidebar 2</VNavbar>
+    </VSidebar>
+    <VSidebar
+      variant="tonal"
+      color="info"
       position="left"
       :order="state.left3"
     >
-      <VSidebar
-        variant="tonal"
-        color="info"
-      >
-        <VNavbar>Sidebar</VNavbar>
-      </VSidebar>
-    </VDock>
-    <VDock
+      <VNavbar>Sidebar 3</VNavbar>
+    </VSidebar>
+    <VSidebar
+      variant="tonal"
+      color="secondary"
       position="right"
       :order="state.right1"
     >
-      <VSidebar
-        variant="tonal"
-        color="secondary"
-      >
-        <VNavbar>Sidebar</VNavbar>
-      </VSidebar>
-    </VDock>
-    <VDock
+      <VNavbar>Sidebar</VNavbar>
+    </VSidebar>
+    <VSidebar
+      variant="tonal"
+      color="warning"
       position="right"
       :order="state.right2"
     >
-      <VSidebar
-        variant="tonal"
-        color="warning"
-      >
-        <VNavbar>Sidebar</VNavbar>
-      </VSidebar>
-    </VDock>
-    <VDock
+      <VNavbar>Sidebar</VNavbar>
+    </VSidebar>
+    <VSidebar
+      variant="tonal"
+      color="error"
       position="right"
       :order="state.right3"
     >
-      <VSidebar
-        variant="tonal"
-        color="error"
-      >
-        <VNavbar>Sidebar</VNavbar>
-      </VSidebar>
-    </VDock>
-    <VDock
+      <VNavbar>Sidebar</VNavbar>
+    </VSidebar>
+    <VNavbar
       position="bottom"
       :order="state.bottom1"
     >
-      <VNavbar>This is bottom bar {{ state.bottom1 }}</VNavbar>
-    </VDock>
-    <VDock
+      This is bottom bar {{ state.bottom1 }}
+    </VNavbar>
+    <VNavbar
       position="bottom"
       :order="state.bottom2"
     >
-      <VNavbar>This is bottom bar {{ state.bottom2 }}</VNavbar>
-    </VDock>
-    <VDock
+      This is bottom bar {{ state.bottom2 }}
+    </VNavbar>
+    <VNavbar
       position="bottom"
       :order="state.bottom3"
     >
-      <VNavbar>This is bottom bar {{ state.bottom3 }}</VNavbar>
-    </VDock>
-    <VDock
+      This is bottom bar {{ state.bottom3 }}
+    </VNavbar>
+    <VNavbar
       position="bottom"
       :order="state.bottom4"
     >
-      <VNavbar>This is bottom bar {{ state.bottom4 }}</VNavbar>
-    </VDock>
-    <VContainer>
-      <VButton @click="state.left1--">
-        Left1--
-      </VButton>
-      <VButton @click="state.left1++">
-        Left1++
-      </VButton>
-      <VButton @click="state.left2--">
-        Left2--
-      </VButton>
-      <VButton @click="state.left2++">
-        Left2++
-      </VButton>
-      <VButton @click="state.left3--">
-        Left3--
-      </VButton>
-      <VButton @click="state.left3++">
-        Left3++
-      </VButton>
-    </VContainer>
-    <VContainer>
-      <VButton @click="state.right1--">
-        Right1--
-      </VButton>
-      <VButton @click="state.right1++">
-        Right1++
-      </VButton>
-      <VButton @click="state.right2--">
-        Right2--
-      </VButton>
-      <VButton @click="state.right2++">
-        Right2++
-      </VButton>
-      <VButton @click="state.right3--">
-        Right3--
-      </VButton>
-      <VButton @click="state.right3++">
-        Right3++
-      </VButton>
-    </VContainer>
-    <VContainer>
-      <VButton @click="state.bottom1--">
-        Bottom1--
-      </VButton>
-      <VButton @click="state.bottom1++">
-        Bottom1++
-      </VButton>
-      <VButton @click="state.bottom2--">
-        Bottom2--
-      </VButton>
-      <VButton @click="state.bottom2++">
-        Bottom2++
-      </VButton>
-      <VButton @click="state.bottom3--">
-        Bottom3--
-      </VButton>
-      <VButton @click="state.bottom3++">
-        Bottom3++
-      </VButton>
-      <VButton @click="state.bottom4--">
-        Bottom4--
-      </VButton>
-      <VButton @click="state.bottom4++">
-        Bottom4++
-      </VButton>
-    </VContainer>
-    <VContainer>
-      <VSheet
-        size="lg"
-        variant="tonal"
-        color="primary"
-      >
-        Hello
-      </VSheet>
-    </VContainer>
+      This is bottom bar {{ state.bottom4 }}
+    </VNavbar>
+    <VMain>
+      <VContainer>
+        <VButton variant="outlined" color="primary" @click="state.drawer = !state.drawer">
+          Drawer
+        </VButton>
+        <VButton variant="outlined" color="primary" @click="state.showModal = !state.showModal">
+          Toggle Model
+        </VButton>
+        <VButton @click="state.left1--">
+          Left1--
+        </VButton>
+        <VButton @click="state.left1++">
+          Left1++
+        </VButton>
+        <VButton @click="state.left2--">
+          Left2--
+        </VButton>
+        <VButton @click="state.left2++">
+          Left2++
+        </VButton>
+        <VButton @click="state.left3--">
+          Left3--
+        </VButton>
+        <VButton @click="state.left3++">
+          Left3++
+        </VButton>
+      </VContainer>
+      <VContainer>
+        <VButton @click="state.right1--">
+          Right1--
+        </VButton>
+        <VButton @click="state.right1++">
+          Right1++
+        </VButton>
+        <VButton @click="state.right2--">
+          Right2--
+        </VButton>
+        <VButton @click="state.right2++">
+          Right2++
+        </VButton>
+        <VButton @click="state.right3--">
+          Right3--
+        </VButton>
+        <VButton @click="state.right3++">
+          Right3++
+        </VButton>
+      </VContainer>
+      <VContainer>
+        <VButton @click="state.bottom1--">
+          Bottom1--
+        </VButton>
+        <VButton @click="state.bottom1++">
+          Bottom1++
+        </VButton>
+        <VButton @click="state.bottom2--">
+          Bottom2--
+        </VButton>
+        <VButton @click="state.bottom2++">
+          Bottom2++
+        </VButton>
+        <VButton @click="state.bottom3--">
+          Bottom3--
+        </VButton>
+        <VButton @click="state.bottom3++">
+          Bottom3++
+        </VButton>
+        <VButton @click="state.bottom4--">
+          Bottom4--
+        </VButton>
+        <VButton @click="state.bottom4++">
+          Bottom4++
+        </VButton>
+      </VContainer>
+      <VContainer>
+        <VSheet
+          size="lg"
+          variant="tonal"
+          color="primary"
+        >
+          Hello
+        </VSheet>
+      </VContainer>
+    </VMain>
   </VApp>
 </template>
 
@@ -204,6 +187,8 @@ const state = reactive({
   bottom2: 0,
   bottom3: 0,
   bottom4: 0,
+  drawer: false,
+  showModal: true,
 })
 </script>
 
