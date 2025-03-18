@@ -1,9 +1,9 @@
 <template>
-  <slot name="activator" v-bind="{ open, close, toggle }" />
+  <slot name="activator" v-bind="{ open: onOpen, close: onClose, toggle: onToggle }" />
   <VOverlay v-model="modelValue" :style="style" v-bind="{ duration, hideBackdrop, zIndex, target }">
     <Transition appear :enter-active-class="drawerAnimate" :style="{ 'animation-duration': `${duration}ms` }">
       <VBase class="v-drawer" v-bind="useDataFilter({ rounded, shadow, size, ...$attrs })">
-        <slot v-bind="{ open, close, toggle }" />
+        <slot v-bind="{ open: onOpen, close: onClose, toggle: onToggle }" />
       </VBase>
     </Transition>
   </VOverlay>
@@ -11,7 +11,7 @@
 
 <script lang="ts" setup>
 import { computed, onMounted } from 'vue'
-import { useParentElement } from '@vueuse/core'
+import { useEventListener, useParentElement, type Fn } from '@vueuse/core'
 import type { CSSProperties } from 'vue'
 import VOverlay from '#vui/components/Overlay/Index.vue'
 import type { BaseAnimate, BaseProps, OverlayProps } from '#vui/types'
@@ -85,32 +85,34 @@ const style = computed<CSSProperties>(() => {
   }
 })
 
-onMounted(() => {
-  document.addEventListener('keydown', (e) => {
+let removeKeydownListener: Fn | undefined
+
+function onOpen() {
+  modelValue.value = true
+  removeKeydownListener = useEventListener(document, 'keydown', (e) => {
+    console.log(e.key)
     if (e.key === 'Escape') {
-      close()
+      onClose()
     }
   })
+}
 
+function onClose() {
+  modelValue.value = false
+  removeKeydownListener?.()
+}
+
+function onToggle() {
+  if (modelValue.value) onClose()
+  else onOpen()
+}
+
+onMounted(() => {
   if (activator === 'parent') {
-    parent.value?.addEventListener('click', open)
+    parent.value?.addEventListener('click', onToggle)
     parent.value?.style.setProperty('cursor', 'pointer')
   }
 })
-
-function open() {
-  console.log('Open modal')
-  modelValue.value = true
-}
-
-function close() {
-  console.log('Close modal')
-  modelValue.value = false
-}
-
-function toggle() {
-  modelValue.value = !modelValue.value
-}
 </script>
 
 <style>

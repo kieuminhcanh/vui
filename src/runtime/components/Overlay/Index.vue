@@ -1,6 +1,10 @@
 <template>
   <Teleport :to="target">
-    <Transition enter-active-class="animate-fade-in" leave-active-class="animate-fade-out" :style="{ 'animation-duration': `${duration}ms` }">
+    <Transition
+      enter-active-class="animate-fade-in"
+      leave-active-class="animate-fade-out"
+      :style="{ 'animation-duration': `${duration}ms` }"
+    >
       <div
         v-if="modelValue"
         class="v-overlay"
@@ -14,7 +18,9 @@
   </Teleport>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts"
+        setup
+>
 import type { RendererElement } from 'vue'
 import { useDataUi, useVuiDefaults } from '#vui/composables'
 import type { BaseAnimate } from '#vui/types'

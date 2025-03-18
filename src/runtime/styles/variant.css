@@ -63,7 +63,6 @@
     &:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
-      &:focus:not([active="false"]),
       &[data-ui~="active:true"] {
         @apply bg-current/10;
       }
@@ -101,7 +100,6 @@
     &:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
-      &:focus:not([active="false"]),
       &[data-ui~="active:true"] {
         @apply ring-current;
       }
@@ -140,7 +138,6 @@
     &:not([data-ui~="color:none"]) {
       /* Áp dụng cho tất cả màu trừ none */
       &[data-ui~="hover:true"]:hover,
-      &:focus:not([active="false"]),
       &[data-ui~="active:true"] {
         @apply opacity-80;
       }

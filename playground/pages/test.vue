@@ -1,34 +1,38 @@
 <template>
-  <VApp>
-    <VSidebar
-      variant="tonal"
-      color="primary"
-      position="left"
-    >
-      <VNavbar>Sidebar 1</VNavbar>
-    </VSidebar>
-    <VSidebar
-      v-model="state.showModal"
-      v-model:drawer="state.drawer"
-      variant="tonal"
-      color="success"
-      position="left"
-    >
-      <VNavbar>Sidebar 2</VNavbar>
-    </VSidebar>
-    <VMain>
-      <VButton :text="`${state.showModal}`" @click="state.showModal=!state.showModal" />
-    </VMain>
-  </VApp>
+  <div class="container w-screen h-screen flex justify-center items-center">
+    <div class="w-1/2 h-1/2 flex  gap-4">
+      <VButton>
+        Click to show popover
+        <VPopover activator="parent">
+          <div class="p-4">
+            This is a popover.
+          </div>
+        </VPopover>
+      </VButton>
+      <VPopover position="left">
+        <template #activator="{ open }">
+          <VButton @click="open">
+            Click to show popover
+          </VButton>
+        </template>
+        <div class="p-4">
+          This is a popover.
+        </div>
+      </VPopover>
+      <VButton id="popover">
+        Click to show popover by id
+      </VButton>
+      <VPopover activator="#popover">
+        <div class="p-4">
+          This is a popover id.
+        </div>
+      </VPopover>
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
 definePageMeta({
   layout: 'blank',
-})
-
-const state = reactive({
-  showModal: true,
-  drawer: undefined,
 })
 </script>
