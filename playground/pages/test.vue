@@ -3,15 +3,15 @@
     <div class="w-1/2 h-1/2 flex  gap-4">
       <VButton>
         Click to show popover
-        <VPopover activator="parent">
+        <VPopover activator="parent" open-on-hover>
           <div class="p-4">
             This is a popover.
           </div>
         </VPopover>
       </VButton>
-      <VPopover position="left">
-        <template #activator="{ toggle }">
-          <VButton @click.self="toggle">
+      <VPopover position="left" open-on-hover>
+        <template #activator="{ id }">
+          <VButton :id="id">
             Click to show popover
           </VButton>
         </template>
@@ -22,7 +22,7 @@
       <VButton id="popover">
         Click to show popover by id
       </VButton>
-      <VPopover activator="#popover">
+      <VPopover activator="#popover" open-on-hover>
         <div class="p-4">
           This is a popover id.
         </div>

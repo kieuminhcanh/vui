@@ -1,38 +1,47 @@
 <template>
-  <slot name="activator" v-bind="{ open: onOpen, close: onClose, toggle: onToggle }" />
+  <slot v-bind="{ id }" name="activator" />
   <Teleport :to="target" :disabled="!target">
-    <div v-if="modelValue" v-on-click-outside="[onClose, { ignore: [target] }]" class="v-popover" :data-ui="useDataUi({ position })" :style="{ zIndex }">
+    <div
+      v-if="modelValue"
+      v-on-click-outside="[onClose, { ignore: [target] }]"
+      class="v-popover"
+      :data-ui="useDataUi({ position })"
+      :style="{ zIndex }"
+      v-bind="$attrs"
+    >
       <slot />
     </div>
   </Teleport>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import { useParentElement, useEventListener, type Fn } from '@vueuse/core'
-import { onMounted } from 'vue'
+import { onMounted, watch, useId, useSlots } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
+import { useElementHover } from '@vueuse/core'
 import { useDataUi } from '#vui/composables'
 
 export interface PopoverProps {
   activator?: string
   zIndex?: number
   position?: 'top' | 'bottom' | 'left' | 'right' | 'start' | 'end' | 'center'
+  openOnHover?: boolean
+  delayOpen?: number
+  delayClose?: number
 }
 
-const { activator, position = 'bottom', zIndex = 50 } = defineProps<PopoverProps>()
+const { activator, openOnHover, position = 'bottom', delayOpen = 150, delayClose = 150, zIndex = 50 } = defineProps<PopoverProps>()
 
 const modelValue = defineModel({ default: false, type: Boolean })
+const id = useId()
+const slots = useSlots()
+
 const parent = useParentElement()
 let target: string | HTMLElement | null | undefined
 let removeKeydownListener: Fn | undefined
+defineOptions({ inheritAttrs: false })
 
-function onOpen(e?: Event) {
-  const element = e?.target as HTMLElement
-  element.classList.add('relative')
-  target = element
+function onOpen() {
   modelValue.value = true
   removeKeydownListener = useEventListener(document, 'keydown', (e) => {
     if (e.key === 'Escape') {
@@ -46,19 +55,31 @@ function onClose() {
   removeKeydownListener?.()
 }
 
-function onToggle(e: Event) {
-  if (modelValue.value) onClose()
-  else onOpen(e)
+function setOpen(status: boolean) {
+  if (status) onOpen()
+  else onClose()
 }
 
 onMounted(() => {
-  const activatorElement = activator === 'parent' ? parent.value : document.querySelector(activator as string)
+  const activatorElement = activator === 'parent' ? parent.value : document.querySelector(slots.activator ? `#${id}` : activator as string)
+  if (!activatorElement) {
+    console.error('No activator element found')
+    return
+  }
+
+  if (openOnHover) {
+    const isHovering = useElementHover(activatorElement, { delayEnter: delayOpen, delayLeave: delayClose })
+    watch(isHovering, setOpen)
+  }
+
   useEventListener(activatorElement, 'click', (e) => {
     if (e.target === activatorElement) {
-      onToggle(e)
+      setOpen(!modelValue.value)
     }
   })
-  activatorElement?.classList.add('cursor-pointer', 'select-none!')
+
+  target = activatorElement as HTMLElement
+  activatorElement.classList.add('cursor-pointer', 'select-none!', 'relative')
 })
 </script>
 
