@@ -24,7 +24,7 @@ import { useDataUi } from '#vui/composables'
 export interface PopoverProps {
   activator?: string
   zIndex?: number
-  position?: 'top' | 'bottom' | 'left' | 'right' | 'start' | 'end' | 'center'
+  position?: 'top' | 'bottom' | 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'left-top' | 'left-bottom' | 'right-top' | 'right-bottom'
   openOnHover?: boolean
   delayOpen?: number
   delayClose?: number
@@ -94,16 +94,48 @@ onMounted(() => {
         @apply -top-1 left-1/2 -translate-y-full -translate-x-1/2;
       }
 
+      &[data-ui~="position:top-left"] {
+        @apply -top-1 left-0 -translate-y-full;
+      }
+
+      &[data-ui~="position:top-right"] {
+        @apply -top-1 right-0 -translate-y-full ;
+      }
+
       &[data-ui~="position:bottom"] {
         @apply -bottom-1 left-1/2 translate-y-full -translate-x-1/2;
+      }
+
+      &[data-ui~="position:bottom-left"] {
+        @apply -bottom-1 left-0 translate-y-full;
+      }
+
+      &[data-ui~="position:bottom-right"] {
+        @apply -bottom-1 right-0 translate-y-full;
       }
 
       &[data-ui~="position:left"] {
         @apply -left-1 -translate-x-full top-1/2 -translate-y-1/2;
       }
 
+      &[data-ui~="position:left-top"] {
+        @apply -left-1 top-0 -translate-x-full;
+      }
+
+      &[data-ui~="position:left-bottom"] {
+        @apply -left-1 bottom-0 -translate-x-full;
+      }
+
       &[data-ui~="position:right"] {
         @apply -right-1 translate-x-full top-1/2 -translate-y-1/2;
+      }
+
+      &[data-ui~="position:right-top"] {
+        @apply -right-1 top-0 translate-x-full;
+      }
+
+      &[data-ui~="position:right-bottom"] {
+        @apply -right-1 bottom-0 translate-x-full;
       }
     }
   }

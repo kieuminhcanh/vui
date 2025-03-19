@@ -606,7 +606,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "activator",
     "zIndex",
     "position",
-    "openOnHover"
+    "openOnHover",
+    "delayOpen",
+    "delayClose"
   ],
   "Progress": [
     "value",
