@@ -1,12 +1,13 @@
 <template>
   <div class="v-button-group" :data-ui="useDataUi({ direction, divider })">
-    <buttons />
+    <template v-for="vslot in $slots.default?.()" :key="vslot.uid">
+      <component :is="vslot" v-bind="props" />
+    </template>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { h } from 'vue'
-import { useVuiSlotChildren, useVuiDefaults, useDataUi } from '#vui/composables'
+import { useVuiDefaults, useDataUi } from '#vui/composables'
 import type { BaseDivider, ButtonProps } from '#vui/types'
 
 export interface ButtonGroupProps extends ButtonProps {
@@ -15,13 +16,6 @@ export interface ButtonGroupProps extends ButtonProps {
 }
 
 const props = withDefaults(defineProps<ButtonGroupProps>(), useVuiDefaults('ButtonGroup'))
-
-const children = useVuiSlotChildren()
-
-const buttons = () => children.map(item => h(item, {
-  ...props,
-  class: 'button',
-}))
 </script>
 
 <style>
@@ -38,11 +32,11 @@ const buttons = () => children.map(item => h(item, {
           @apply rounded-none;
 
           &:first-child {
-            @apply rounded-t-lg;
+            @apply rounded-t-lg border-b-0;
           }
 
           &:last-child {
-            @apply rounded-b-lg;
+            @apply rounded-b-lg border-t-0;
           }
         }
       }
@@ -51,11 +45,11 @@ const buttons = () => children.map(item => h(item, {
         @apply rounded-none;
 
         &:first-child {
-          @apply rounded-l-lg;
+          @apply rounded-l-lg border-r-0;
         }
 
         &:last-child {
-          @apply rounded-r-lg;
+          @apply rounded-r-lg border-l-0;
         }
       }
     }

@@ -1,6 +1,6 @@
 <template>
   <VBase class="v-accordion-item group" v-bind="useDataFilter({}, { propsIf: [[variant ==='outlined', { variant, color }]] })">
-    <VBaseButton
+    <VBaseItem
       class="v-accordion-item-header v-base-size"
       v-bind="useDataFilter({
         ...headerProps,
@@ -19,7 +19,7 @@
       <slot name="header">
         <VBaseContent class="grow text-start" v-bind="{ title, subtitle }" />
       </slot>
-    </VBaseButton>
+    </VBaseItem>
 
     <VTransitionCollapse>
       <div v-if="expanded" class="v-accordion-item-content">

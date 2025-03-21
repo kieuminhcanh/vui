@@ -1,7 +1,7 @@
 <template>
   <VBase
     :tag="tagName"
-    class="v-base-button"
+    class="v-base-item"
     v-bind="useDataFilter({
       variant,
       rounded,
@@ -20,9 +20,9 @@
     @click="events.onClick"
   >
     <slot name="start" v-bind="{ loading }">
-      <VBaseAvatar
+      <VAvatar
         v-if="avatar || icon || loading"
-        v-bind="{
+        :defaults="{
           ...avatarProps, src: avatar, icon, loading, iconLoading,
         }"
       />
@@ -31,7 +31,7 @@
       <VBaseContent v-if="title || subtitle || text" v-bind="{ title, subtitle, text, ...contentProps }" />
     </slot>
     <slot name="end" v-bind="{ loading }">
-      <VBaseAvatar
+      <VAvatar
         v-if="endIcon || endAvatar"
         v-bind="{
           ...avatarProps, icon: endIcon, src: endAvatar, ...endButton,
@@ -52,7 +52,7 @@ import Link from '../Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
 
-export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps {
+export interface BaseItemProps extends BaseProps, LinkProps, BaseContentProps {
   effect?: BaseEffect
   active?: boolean
   iconLoading?: BaseIcon
@@ -62,16 +62,16 @@ export interface BaseButtonProps extends BaseProps, LinkProps, BaseContentProps 
   userSelect?: CSSProperties['userSelect']
   icon?: BaseIcon
   avatar?: string
-  button?: BaseButtonProps
+  button?: BaseItemProps
   endIcon?: BaseIcon
   endAvatar?: string
-  endButton?: BaseButtonProps
+  endButton?: BaseItemProps
   avatarProps?: AvatarProps
   contentProps?: BaseContentProps
   tag?: keyof HTMLElementTagNameMap
 }
 
-const { tag = 'div', ...props } = defineProps<BaseButtonProps>()
+const { tag = 'div', ...props } = defineProps<BaseItemProps>()
 
 const attrs = useAttrs()
 
@@ -100,7 +100,7 @@ const events = {
   @reference "../../styles/index.css";
 
   @layer base {
-    .v-base-button {
+    .v-base-item {
       @apply inline-flex items-center gap-1;
 
       .v-avatar:has(svg) {

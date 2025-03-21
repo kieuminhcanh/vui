@@ -70,31 +70,31 @@
   }
 
   [data-ui~="variant:outlined"] {
-    @apply ring ring-inset;
+    @apply border;
 
     &[data-ui~="color:none"] {
       @apply bg-transparent text-default-surface/50;
     }
     &[data-ui~="color:default"] {
-      @apply ring-default-surface/30 text-default-surface/70;
+      @apply border-default-surface/30 text-default-surface/70;
     }
     &[data-ui~="color:primary"] {
-      @apply ring-primary/30 text-primary;
+      @apply border-primary/30 text-primary;
     }
     &[data-ui~="color:secondary"] {
-      @apply ring-secondary/30 text-secondary;
+      @apply border-secondary/30 text-secondary;
     }
     &[data-ui~="color:success"] {
-      @apply ring-success/30 text-success;
+      @apply border-success/30 text-success;
     }
     &[data-ui~="color:warning"] {
-      @apply ring-warning/30 text-warning;
+      @apply border-warning/30 text-warning;
     }
     &[data-ui~="color:error"] {
-      @apply ring-error/30 text-error;
+      @apply border-error/30 text-error;
     }
     &[data-ui~="color:info"] {
-      @apply ring-info/30 text-info;
+      @apply border-info/30 text-info;
     }
 
     &:not([data-ui~="color:none"]) {

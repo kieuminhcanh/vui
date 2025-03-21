@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseAvatarProps, BaseButtonProps, BaseContentProps, BaseIconProps, BaseProps, BaseInputProps, BaseSelectEventProps, BaseSlotProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, PopoverProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseProps, BaseInputProps, BaseItemProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, PopoverProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TabsProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -22,14 +22,10 @@ export interface VuiComponents extends BaseComponent {
   Avatar: AvatarProps
   Backdrop: BackdropProps
   Badge: BadgeProps
-  BaseAvatar: BaseAvatarProps
-  BaseButton: BaseButtonProps
   BaseContent: BaseContentProps
-  BaseIcon: BaseIconProps
   Base: BaseProps
   BaseInput: BaseInputProps
-  BaseSelectEvent: BaseSelectEventProps
-  BaseSlot: BaseSlotProps
+  BaseItem: BaseItemProps
   BaseWrap: BaseWrapProps
   Breadcrumbs: BreadcrumbsProps
   BreadcrumbsItem: BreadcrumbsItemProps
@@ -66,6 +62,7 @@ export interface VuiComponents extends BaseComponent {
   Sheet: SheetProps
   Sidebar: SidebarProps
   Table: TableProps
+  Tabs: TabsProps
   Textarea: TextareaProps
   Tooltip: TooltipProps
   TransitionCollapse: TransitionCollapseProps
@@ -183,6 +180,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "loading",
     "iconLoading",
     "iconProps",
+    "defaults",
     "variant",
     "rounded",
     "size",
@@ -203,65 +201,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert"
   ],
-  "BaseAvatar": [
-    "src",
-    "icon",
-    "alt",
-    "text",
-    "loading",
-    "iconLoading",
-    "iconProps",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert"
-  ],
-  "BaseButton": [
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "loading",
-    "onClick",
-    "event",
-    "event",
-    "userSelect",
-    "icon",
-    "avatar",
-    "button",
-    "endIcon",
-    "endAvatar",
-    "endButton",
-    "avatarProps",
-    "contentProps",
-    "tag",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert",
-    "disabled",
-    "active",
-    "exact",
-    "title",
-    "subtitle",
-    "text",
-    "textAlign"
-  ],
   "BaseContent": [
     "title",
     "subtitle",
     "text",
     "textAlign"
-  ],
-  "BaseIcon": [
-    "icon",
-    "loading",
-    "iconLoading",
-    "size"
   ],
   "Base": [
     "variant",
@@ -302,8 +246,39 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert"
   ],
-  "BaseSelectEvent": [],
-  "BaseSlot": [],
+  "BaseItem": [
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "loading",
+    "onClick",
+    "event",
+    "event",
+    "userSelect",
+    "icon",
+    "avatar",
+    "button",
+    "endIcon",
+    "endAvatar",
+    "endButton",
+    "avatarProps",
+    "contentProps",
+    "tag",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert",
+    "disabled",
+    "active",
+    "exact",
+    "title",
+    "subtitle",
+    "text",
+    "textAlign"
+  ],
   "BaseWrap": [
     "wrapIf"
   ],
@@ -541,6 +516,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "expandIcon",
     "collapseIcon",
     "items",
+    "defaults",
     "effect",
     "active",
     "iconLoading",
@@ -650,6 +626,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "inert"
   ],
   "Table": [],
+  "Tabs": [],
   "Textarea": [
     "autoGrow",
     "rows",

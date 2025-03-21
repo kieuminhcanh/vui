@@ -3,28 +3,28 @@
     v-if="show"
     class="v-alert"
   >
-    <VBaseButton v-bind="useDataFilter(props, { omit: ['modelValue'] })" tag="div" class="v-base-size">
+    <VBaseItem v-bind="useDataFilter(props, { omit: ['modelValue'] })" tag="div" class="v-base-size">
       <template v-for="(_, slot) in $slots" :key="slot">
         <slot :name="slot" />
       </template>
 
       <template #end>
         <slot name="end" />
-        <VBaseButton
+        <VBaseItem
           v-if="closeable"
           v-bind="{ icon: iconClose, ...closeProps }"
           @click="onClose"
         />
       </template>
-    </VBaseButton>
+    </VBaseItem>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { useDataFilter, useVuiDefaults } from '#vui/composables'
-import type { BaseIcon, BaseBoolean, ButtonProps, AvatarProps, BaseButtonProps } from '#vui/types'
+import type { BaseIcon, BaseBoolean, ButtonProps, AvatarProps, BaseItemProps } from '#vui/types'
 
-export interface AlertProps extends BaseButtonProps {
+export interface AlertProps extends BaseItemProps {
   iconClose?: BaseIcon
   closeable?: BaseBoolean
   avatarProps?: AvatarProps

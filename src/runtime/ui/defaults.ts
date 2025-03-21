@@ -128,6 +128,8 @@ export const defaults: Partial<VuiComponents> = {
     color: 'none',
   },
   ListItem: {
+    variant: 'solid',
+    color: 'error',
     avatarProps: {
       size: 'md',
     },

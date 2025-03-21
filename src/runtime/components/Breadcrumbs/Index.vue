@@ -12,7 +12,7 @@
           />
         </slot>
         <slot name="icon">
-          <VBaseButton
+          <VBaseItem
             v-if="index < items.length - 1"
             v-bind="{ ...iconProps, icon }"
           />

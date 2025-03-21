@@ -16,6 +16,12 @@ declare module 'nuxt/schema' {
   }
 }
 
+declare module 'vue' {
+  interface ComponentOptionsBase {
+    name?: string
+  }
+}
+
 // #region Export all base types
 export * from './base'
 // #endregion
@@ -35,11 +41,8 @@ export * from '../components/Backdrop/Index.vue'
 export * from '../components/Badge/Index.vue'
 export * from '../components/Base/Index.vue'
 export * from '../components/Base/Content.vue'
-export * from '../components/Base/Icon.vue'
-export * from '../components/Base/Button.vue'
-export * from '../components/Base/Avatar.vue'
+export * from '../components/Base/Item.vue'
 export * from '../components/Base/Input.vue'
-export * from '../components/Base/Slot.vue'
 export * from '../components/Base/Wrap.vue'
 export * from '../components/Breadcrumbs/Index.vue'
 export * from '../components/Breadcrumbs/Item.vue'

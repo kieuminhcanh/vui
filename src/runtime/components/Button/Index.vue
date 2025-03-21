@@ -1,5 +1,5 @@
 <template>
-  <VBaseButton
+  <VBaseItem
     class="v-button-size"
     v-bind="useDataFilter($props, {
       propsIf: [[!iconOnly, { size }, { avatarProps: { ...props.avatarProps, size }, size: undefined }]],
@@ -8,18 +8,15 @@
     <template v-for="(_, slot) in $slots" :key="slot">
       <slot :name="slot" />
     </template>
-  </VBaseButton>
+  </VBaseItem>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import { useSlots, computed } from 'vue'
-import type { BaseButtonProps } from '#vui/types'
+import type { BaseItemProps } from '#vui/types'
 import { useDataFilter, useVuiDefaults } from '#vui/composables'
 
-export interface ButtonProps extends BaseButtonProps {
+export interface ButtonProps extends BaseItemProps {
 
 }
 

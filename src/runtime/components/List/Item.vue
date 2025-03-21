@@ -1,9 +1,9 @@
 <template>
   <div class="v-list-item">
-    <VBaseButton
+    <VBaseItem
       v-bind="useDataFilter(props, {
         propsIf: [
-          [items.length > 0, { endButton: { icon: !state.open ? '$dropdown' : '$collapse' }, onClick: () => state.open = !state.open }],
+          [items?.length, { endButton: { icon: !state.open ? '$dropdown' : '$collapse' }, onClick: () => state.open = !state.open }],
         ],
         ...$attrs,
       })"
@@ -17,7 +17,7 @@
       <template #end>
         <slot name="end" />
       </template>
-    </VBaseButton>
+    </VBaseItem>
     <VTransitionCollapse>
       <VList
         v-if="state.open"
@@ -32,7 +32,7 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
-import type { BaseButtonProps, BaseIcon } from '#vui/types'
+import type { BaseItemProps, BaseIcon } from '#vui/types'
 import { useDataFilter, useVuiDefaults } from '#vui/composables'
 
 export type ListItem = {
@@ -46,14 +46,16 @@ export type ListItem = {
   items?: Array<ListItem>
 } | string
 
-export interface ListItemProps extends BaseButtonProps {
+export interface ListItemProps extends BaseItemProps {
   expandIcon?: string
   collapseIcon?: string
   items?: Array<ListItem>
+  defaults?: ListItemProps
 }
 
-const defaultProps = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
-const { items = [], size, ...props } = defaultProps
+defineOptions({ name: 'ListItem' })
+
+const props = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
 
 const state = reactive({
   open: false,

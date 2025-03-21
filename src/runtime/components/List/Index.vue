@@ -1,23 +1,21 @@
 <template>
-  <VBase class="v-list v-base-size" v-bind="props">
-    <slot>
-      <VListItem
-        v-for="(item, index) in items"
-        :key="index"
-        v-bind="useDataFilter({}, {
-          propsIf: [
-            [typeof item === 'string', { text: item }],
-            [typeof item === 'object', item],
-          ],
-        })"
-      />
-    </slot>
+  <VBase class="v-list v-base-size" v-bind="{ ...props, divider }">
+    <template v-if="!$slots.default">
+      <template v-for="item in items">
+        <slot name="item" v-bind="(typeof item === 'object' ? item : { text: item }) ">
+          <VListItem :defaults="useDataFilter({ ...itemProps, ...(typeof item === 'object' ? item : { text: item }) })" />
+        </slot>
+      </template>
+    </template>
+    <template v-for="(vnode, index) in $slots.default?.()" v-else :key="index">
+      <component :is="vnode" v-bind="useCompareVNodeName(vnode, 'ListItem') ? itemProps : undefined" />
+    </template>
   </VBase>
 </template>
 
 <script lang="ts" setup>
 import type { BaseDivider, BaseProps, ListItem, ListItemProps } from '#vui/types'
-import { useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useCompareVNodeName, useVuiDefaults } from '#vui/composables'
 
 export interface ListProps extends BaseProps {
   itemProps?: ListItemProps
@@ -25,8 +23,8 @@ export interface ListProps extends BaseProps {
   items?: Array<ListItem>
 }
 
-const propsWithDefaults = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
-const { items = [], ...props } = propsWithDefaults
+defineOptions({ name: 'List' })
+const props = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
 </script>
 
 <style>
