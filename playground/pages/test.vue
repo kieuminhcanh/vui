@@ -1,9 +1,15 @@
 <template>
-  <div class="container w-screen h-screen flex justify-center items-center">
-    <div class="w-1/2 h-1/2 flex  gap-4">
-      <VIcon :icon="icon" />
-      <VButton variant="solid" color="primary" @click="onChange">
-        Button
+  <div class="container ">
+    <div class=" h-500 bg-amber-100 space-x-5 p-5">
+      <VMenu :items="['Item 1', 'Item 2', 'Item 3']">
+        <template #activator="{ id }">
+          <VButton :id="id" text="Click Me" variant="outlined" color="primary" />
+        </template>
+      </VMenu>
+
+      <VButton variant="outlined" color="primary">
+        Xin chào các bạn
+        <VMenu activator="parent" :items="['Item 1', 'Item 2', 'Item 3']" />
       </VButton>
     </div>
   </div>
@@ -13,23 +19,4 @@
 definePageMeta({
   layout: 'blank',
 })
-
-const items = ref(['Item 1', 'Item 2', 'Item 3', 'Item 4'])
-
-const state = reactive({
-  variant: 'solid', color: 'primary',
-})
-
-const itemProps = reactive({
-  variant: 'outlined',
-})
-const icon = ref('$calendar')
-
-function onChange() {
-  items.value.push('Item ' + (items.value.length + 1))
-  state.color = 'success'
-  itemProps.color = 'primary'
-  console.log('Button clicked', state)
-  icon.value = '$close'
-}
 </script>

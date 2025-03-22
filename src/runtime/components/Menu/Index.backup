@@ -1,0 +1,29 @@
+<template>
+  <VPopover v-model="modelValue" v-bind="useDataFilter(props, { omit: ['modelValue'] })">
+    <slot>
+      <VList :items="items" />
+    </slot>
+  </VPopover>
+</template>
+
+<script lang="ts" setup>
+import { useDataFilter } from '#vui/composables'
+import type { PopoverProps } from '#vui/types'
+
+interface MenuItem {
+  text: string
+  value: any
+}
+
+export interface MenuProps extends PopoverProps {
+  items?: Array<MenuItem | string>
+}
+
+const props = withDefaults(defineProps<MenuProps>(), {
+
+})
+
+const modelValue = defineModel({ type: Boolean })
+</script>
+
+<style></style>

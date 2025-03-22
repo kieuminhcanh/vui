@@ -23,7 +23,7 @@ export const useVuiConfig = () => {
 }
 
 export function useVuiIcon(name: string) {
-  if (!name.startsWith('$')) return name
+  if (!name?.startsWith('$')) return name
 
   const icon = useAppConfig().vui.icons.items[name]
   const provider = useAppConfig().vui.icons.provider

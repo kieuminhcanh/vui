@@ -50,7 +50,5 @@
   },
   "vue.complete.casing.props": "kebab",
   "vue.complete.casing.tags": "pascal",
-  "vue.format.wrapAttributes": "auto",
-  "vue.inlayHints.vBindShorthand": true,
-  "vue.server.hybridMode": "typeScriptPluginOnly",
+  "vue.inlayHints.vBindShorthand": true,  
 }

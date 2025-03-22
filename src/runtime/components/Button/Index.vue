@@ -16,14 +16,14 @@ import { useSlots, computed } from 'vue'
 import type { BaseItemProps } from '#vui/types'
 import { useDataFilter, useVuiDefaults } from '#vui/composables'
 
-export interface ButtonProps extends BaseItemProps {
+export interface ButtonProps extends Omit<BaseItemProps, 'title' | 'subtitle'> {
 
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
 const slots = useSlots()
 
-const iconOnly = computed(() => !props.title && !props.subtitle && !props.text && !slots.default?.())
+const iconOnly = computed(() => !props.text && !slots.default?.())
 </script>
 
 <style>

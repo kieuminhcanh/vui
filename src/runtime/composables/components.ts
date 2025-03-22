@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseProps, BaseInputProps, BaseItemProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, ModalProps, NavbarProps, OverlayProps, PopoverProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TabsProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseProps, BaseInputProps, BaseItemProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, MenuProps, ModalProps, NavbarProps, OverlayProps, PopoverProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TabsProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -52,6 +52,7 @@ export interface VuiComponents extends BaseComponent {
   List: ListProps
   ListItem: ListItemProps
   Main: MainProps
+  Menu: MenuProps
   Modal: ModalProps
   Navbar: NavbarProps
   Overlay: OverlayProps
@@ -87,38 +88,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "opened",
     "expandIcon",
     "collapseIcon",
-    "headerProps",
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "loading",
-    "onClick",
-    "event",
-    "event",
-    "userSelect",
-    "icon",
-    "avatar",
-    "button",
-    "endIcon",
-    "endAvatar",
-    "endButton",
-    "avatarProps",
-    "contentProps",
-    "tag",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert",
-    "disabled",
-    "active",
-    "exact",
-    "title",
-    "subtitle",
-    "text",
-    "textAlign"
+    "headerProps"
   ],
   "Alert": [
     "iconClose",
@@ -301,72 +271,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "ButtonGroup": [
     "direction",
-    "divider",
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "loading",
-    "onClick",
-    "event",
-    "event",
-    "userSelect",
-    "icon",
-    "avatar",
-    "button",
-    "endIcon",
-    "endAvatar",
-    "endButton",
-    "avatarProps",
-    "contentProps",
-    "tag",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert",
-    "disabled",
-    "active",
-    "exact",
-    "title",
-    "subtitle",
-    "text",
-    "textAlign"
+    "divider"
   ],
-  "Button": [
-    "effect",
-    "active",
-    "iconLoading",
-    "activeColor",
-    "loading",
-    "onClick",
-    "event",
-    "event",
-    "userSelect",
-    "icon",
-    "avatar",
-    "button",
-    "endIcon",
-    "endAvatar",
-    "endButton",
-    "avatarProps",
-    "contentProps",
-    "tag",
-    "variant",
-    "rounded",
-    "size",
-    "color",
-    "shadow",
-    "inert",
-    "disabled",
-    "active",
-    "exact",
-    "title",
-    "subtitle",
-    "text",
-    "textAlign"
-  ],
+  "Button": [],
   "Card": [
     "selectorActiveColor",
     "divider",
@@ -550,6 +457,15 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "textAlign"
   ],
   "Main": [],
+  "Menu": [
+    "items",
+    "activator",
+    "zIndex",
+    "position",
+    "openOnHover",
+    "delayOpen",
+    "delayClose"
+  ],
   "Modal": [
     "activator",
     "position",

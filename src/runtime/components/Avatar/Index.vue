@@ -56,4 +56,24 @@ const tag = computed(() => {
 })
 </script>
 
-<style></style>
+<style>
+  @reference "../../styles/index.css";
+
+  @layer base {
+    .v-avatar {
+      @apply inline-flex items-center justify-center overflow-hidden;
+
+      img {
+        @apply object-center object-cover w-full h-full aspect-square;
+      }
+
+      &:not([data-ui*='size:']) {
+
+        &:has(img) {
+          @apply h-1/2;
+        }
+      }
+
+    }
+  }
+</style>
