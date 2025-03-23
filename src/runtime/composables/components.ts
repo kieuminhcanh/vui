@@ -3,7 +3,7 @@
 
 import { useVuiConfig } from "#vui/composables"
 
-import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseProps, BaseInputProps, BaseItemProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, MenuProps, ModalProps, NavbarProps, OverlayProps, PopoverProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TabsProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
+import type { InferDefaults, AccordionsProps, AccordionsItemProps, AlertProps, AppFooterProps, AppHeaderProps, AppProps, AppMainProps, AvatarGroupProps, AvatarProps, BackdropProps, BadgeProps, BaseContentProps, BaseProps, BaseInputProps, BaseItemProps, BasePropsProps, BaseWrapProps, BreadcrumbsProps, BreadcrumbsItemProps, ButtonGroupProps, ButtonProps, CardProps, CarouselProps, CarouselItemProps, ChipProps, ColProps, ContainerProps, DockProps, DockIndexcopyProps, DrawerProps, FormGroupProps, FormProps, HoverProps, IconProps, ImageProps, InputProps, LayoutProps, LayoutIndexcopyProps, LinkProps, ListProps, ListItemProps, MainProps, MenuProps, ModalProps, NavbarProps, OverlayProps, PopoverProps, ProgressProps, RowProps, SelectProps, SheetProps, SidebarProps, TableProps, TabsProps, TextareaProps, TooltipProps, TransitionCollapseProps, TransitionFadeProps, TransitionSlideProps } from '#vui/types'
 
 export type VuiComponentName = keyof VuiComponents
 
@@ -26,6 +26,7 @@ export interface VuiComponents extends BaseComponent {
   Base: BaseProps
   BaseInput: BaseInputProps
   BaseItem: BaseItemProps
+  BaseProps: BasePropsProps
   BaseWrap: BaseWrapProps
   Breadcrumbs: BreadcrumbsProps
   BreadcrumbsItem: BreadcrumbsItemProps
@@ -82,27 +83,21 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "modelValue",
+    "modelModifiers"
   ],
   "AccordionsItem": [
     "opened",
     "expandIcon",
     "collapseIcon",
-    "headerProps"
-  ],
-  "Alert": [
-    "iconClose",
-    "closeable",
-    "avatarProps",
-    "closeProps",
+    "headerProps",
     "effect",
     "active",
     "iconLoading",
     "activeColor",
     "loading",
     "onClick",
-    "event",
-    "event",
     "userSelect",
     "icon",
     "avatar",
@@ -120,18 +115,80 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "active",
     "exact",
-    "title",
-    "subtitle",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace",
     "text",
     "textAlign"
   ],
+  "Alert": [
+    "iconClose",
+    "closeable",
+    "avatarProps",
+    "closeProps",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "loading",
+    "onClick",
+    "userSelect",
+    "icon",
+    "avatar",
+    "button",
+    "endIcon",
+    "endAvatar",
+    "endButton",
+    "contentProps",
+    "tag",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert",
+    "disabled",
+    "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace",
+    "title",
+    "subtitle",
+    "text",
+    "textAlign",
+    "modelValue",
+    "modelModifiers"
+  ],
   "AppFooter": [],
   "AppHeader": [],
-  "App": [
-    "height"
-  ],
+  "App": [],
   "AppMain": [],
   "AvatarGroup": [
     "max",
@@ -169,7 +226,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "modelValue",
+    "modelModifiers"
   ],
   "BaseContent": [
     "title",
@@ -183,7 +242,8 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "tag"
   ],
   "BaseInput": [
     "name",
@@ -223,8 +283,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "activeColor",
     "loading",
     "onClick",
-    "event",
-    "event",
     "userSelect",
     "icon",
     "avatar",
@@ -242,12 +300,30 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "active",
     "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace",
     "title",
     "subtitle",
     "text",
     "textAlign"
+  ],
+  "BaseProps": [
+    "props"
   ],
   "BaseWrap": [
     "wrapIf"
@@ -267,13 +343,114 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   "BreadcrumbsItem": [
     "disabled",
     "active",
-    "exact"
+    "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace"
   ],
   "ButtonGroup": [
     "direction",
-    "divider"
+    "divider",
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "loading",
+    "onClick",
+    "userSelect",
+    "icon",
+    "avatar",
+    "button",
+    "endIcon",
+    "endAvatar",
+    "endButton",
+    "avatarProps",
+    "contentProps",
+    "tag",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert",
+    "disabled",
+    "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace",
+    "text",
+    "textAlign"
   ],
-  "Button": [],
+  "Button": [
+    "effect",
+    "active",
+    "iconLoading",
+    "activeColor",
+    "loading",
+    "onClick",
+    "userSelect",
+    "icon",
+    "avatar",
+    "button",
+    "endIcon",
+    "endAvatar",
+    "endButton",
+    "avatarProps",
+    "contentProps",
+    "tag",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert",
+    "disabled",
+    "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace",
+    "text",
+    "textAlign"
+  ],
   "Card": [
     "selectorActiveColor",
     "divider",
@@ -297,7 +474,11 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Carousel": [
     "items",
-    "src"
+    "duration",
+    "hideDots",
+    "hideArrows",
+    "modelValue",
+    "modelModifiers"
   ],
   "CarouselItem": [
     "src",
@@ -314,7 +495,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "modelValue",
+    "modelModifiers"
   ],
   "Col": [
     "span",
@@ -329,9 +512,18 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Dock": [
     "position",
-    "order"
+    "order",
+    "areaName",
+    "duration",
+    "modelValue",
+    "modelModifiers"
   ],
-  "DockIndexcopy": [],
+  "DockIndexcopy": [
+    "position",
+    "order",
+    "modelValue",
+    "modelModifiers"
+  ],
   "Drawer": [
     "activator",
     "position",
@@ -341,7 +533,12 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "duration",
+    "hideBackdrop",
+    "zIndex",
+    "modelValue",
+    "modelModifiers"
   ],
   "FormGroup": [
     "label",
@@ -353,8 +550,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
   ],
   "Form": [
     "direction",
-    "onSubmit",
-    "event"
+    "onSubmit"
   ],
   "Hover": [
     "options"
@@ -363,7 +559,22 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "icon",
     "loading",
     "iconLoading",
-    "size"
+    "size",
+    "defaults",
+    "ssr",
+    "onLoad",
+    "customise",
+    "id",
+    "style",
+    "mode",
+    "color",
+    "flip",
+    "rotate",
+    "hFlip",
+    "vFlip",
+    "width",
+    "height",
+    "inline"
   ],
   "Image": [
     "src",
@@ -399,19 +610,40 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "modelValue",
+    "modelModifiers"
   ],
   "Layout": [],
-  "LayoutIndexcopy": [],
+  "LayoutIndexcopy": [
+    "height"
+  ],
   "Link": [
     "disabled",
     "active",
-    "exact"
+    "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace"
   ],
   "List": [
     "itemProps",
     "divider",
     "items",
+    "defaults",
     "variant",
     "rounded",
     "size",
@@ -430,8 +662,6 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "activeColor",
     "loading",
     "onClick",
-    "event",
-    "event",
     "userSelect",
     "icon",
     "avatar",
@@ -449,15 +679,43 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "shadow",
     "inert",
     "disabled",
-    "active",
     "exact",
+    "to",
+    "href",
+    "external",
+    "target",
+    "rel",
+    "noRel",
+    "prefetchedClass",
+    "prefetch",
+    "prefetchOn",
+    "noPrefetch",
+    "custom",
+    "activeClass",
+    "exactActiveClass",
+    "ariaCurrentValue",
+    "viewTransition",
+    "replace",
     "title",
     "subtitle",
     "text",
     "textAlign"
   ],
-  "Main": [],
-  "Menu": [],
+  "Main": [
+    "width",
+    "height"
+  ],
+  "Menu": [
+    "activator",
+    "zIndex",
+    "position",
+    "openOnHover",
+    "delayOpen",
+    "delayClose",
+    "items",
+    "target",
+    "targetModifiers"
+  ],
   "Modal": [
     "activator",
     "position",
@@ -467,7 +725,12 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "duration",
+    "hideBackdrop",
+    "zIndex",
+    "modelValue",
+    "modelModifiers"
   ],
   "Navbar": [
     "position",
@@ -476,7 +739,10 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "order",
+    "areaName",
+    "duration"
   ],
   "Overlay": [
     "target",
@@ -484,7 +750,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "duration",
     "hideBackdrop",
     "enterAnimate",
-    "leaveAnimate"
+    "leaveAnimate",
+    "modelValue",
+    "modelModifiers"
   ],
   "Popover": [
     "activator",
@@ -492,7 +760,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "position",
     "openOnHover",
     "delayOpen",
-    "delayClose"
+    "delayClose",
+    "modelValue",
+    "modelModifiers"
   ],
   "Progress": [
     "value",
@@ -513,7 +783,37 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "chip",
     "itemValue",
     "itemText",
-    "returnObject"
+    "returnObject",
+    "name",
+    "label",
+    "placeholder",
+    "required",
+    "readOnly",
+    "autoFocus",
+    "clearable",
+    "loading",
+    "contenteditable",
+    "startOuterButton",
+    "startOuterIcon",
+    "startOuterAvatar",
+    "endOuterButton",
+    "endOuterIcon",
+    "endOuterAvatar",
+    "icon",
+    "avatar",
+    "endIcon",
+    "endAvatar",
+    "startButton",
+    "endButton",
+    "buttonProps",
+    "variant",
+    "rounded",
+    "size",
+    "color",
+    "shadow",
+    "inert",
+    "modelValue",
+    "modelModifiers"
   ],
   "Sheet": [
     "divider",
@@ -531,7 +831,14 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "order",
+    "areaName",
+    "duration",
+    "modelValue",
+    "modelModifiers",
+    "drawer",
+    "drawerModifiers"
   ],
   "Table": [],
   "Tabs": [],
@@ -568,7 +875,9 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "size",
     "color",
     "shadow",
-    "inert"
+    "inert",
+    "modelValue",
+    "modelModifiers"
   ],
   "Tooltip": [
     "text",

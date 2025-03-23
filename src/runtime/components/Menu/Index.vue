@@ -121,7 +121,7 @@ onMounted(() => {
 
   @layer base {
     .v-menu {
-      @apply fixed bg-default rounded-lg w-full shadow-md opacity-100!;
+      @apply fixed bg-default rounded-lg shadow-md opacity-100!;
     }
   }
 </style>

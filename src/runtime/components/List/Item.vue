@@ -8,13 +8,13 @@
         ...$attrs,
       })"
     >
-      <template #start>
+      <template v-if="$slots.start" #start>
         <slot name="start" />
       </template>
       <div v-if="$slots.default" class="grow">
         <slot />
       </div>
-      <template #end>
+      <template v-if="$slots.end" #end>
         <slot name="end" />
       </template>
     </VBaseItem>
@@ -31,7 +31,7 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 import type { BaseItemProps, BaseIcon } from '#vui/types'
 import { useDataFilter, useVuiDefaults } from '#vui/composables'
 
@@ -55,7 +55,11 @@ export interface ListItemProps extends BaseItemProps {
 
 defineOptions({ name: 'ListItem' })
 
-const props = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+const defaultsProps = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+const props = defaultsProps.defaults || defaultsProps
+watch(() => props, (value) => {
+  console.log('Props changed:', value)
+})
 
 const state = reactive({
   open: false,

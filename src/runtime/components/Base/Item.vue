@@ -33,7 +33,7 @@
     <slot name="end" v-bind="{ loading }">
       <VAvatar
         v-if="endIcon || endAvatar"
-        v-bind="{
+        :defaults="{
           ...avatarProps, icon: endIcon, src: endAvatar, ...endButton,
         }
         "

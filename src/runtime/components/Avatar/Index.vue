@@ -1,34 +1,20 @@
 <template>
   <div
     class="v-avatar v-icon-size"
-    :data-ui="useDataUi({
-      size,
-      rounded,
-      variant,
-      color,
-      ...defaults,
-    })"
+    :data-ui="useDataUi(props, { pick: ['size', 'rounded', 'variant', 'color'] })"
   >
     <VTransitionFade>
-      <component
-        :is="tag"
-        v-bind="useDataFilter(props, {
-          propsIf: [
-            [tag === 'img', { src, alt }, { icon, size }],
-          ],
-        })"
-      >
-        <slot>{{ text }}</slot>
-      </component>
+      <VIcon v-if="props.loading" :defaults="{ loading: props.loading, iconLoading: props.iconLoading }" />
+      <img v-else-if="props.src" :src="props.src" :alt="props.alt">
+      <VIcon v-else-if="props.icon" :defaults="{ icon: props.icon, size: props.size }" />
+      <span v-else>{{ props.text }}</span>
     </VTransitionFade>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import Icon from '../Icon/Index.vue'
 import type { BaseIcon, IconProps, BaseProps } from '#vui/types'
-import { useDataFilter, useDataUi, useVuiDefaults } from '#vui/composables'
+import { useDataUi, useVuiDefaults } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps {
   src?: string
@@ -41,19 +27,8 @@ export interface AvatarProps extends BaseProps {
   defaults?: AvatarProps
 }
 
-const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
-const tag = computed(() => {
-  if (props.loading) {
-    return Icon
-  }
-  if (props.src) {
-    return 'img'
-  }
-  if (props.icon) {
-    return Icon
-  }
-  return 'span'
-})
+const defaultsProps = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
+const props = defaultsProps.defaults || defaultsProps
 </script>
 
 <style>

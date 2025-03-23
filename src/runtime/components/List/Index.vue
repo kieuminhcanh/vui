@@ -1,14 +1,18 @@
 <template>
-  <VBase class="v-list v-base-size" v-bind="{ ...props, divider }">
+  <VBase class="v-list v-base-size" v-bind="useDataFilter(props, { omit: ['items', 'itemProps'] })">
     <template v-if="!$slots.default">
       <template v-for="item in items">
         <slot name="item" v-bind="(typeof item === 'object' ? item : { text: item }) ">
-          <VListItem :defaults="useDataFilter({ ...itemProps, ...(typeof item === 'object' ? item : { text: item }) })" />
+          <VListItem
+            :defaults="useDataFilter(itemProps, { propsIf: [
+              [typeof item === 'object', item, { text: item }],
+            ] })"
+          />
         </slot>
       </template>
     </template>
     <template v-for="(vnode, index) in $slots.default?.()" v-else :key="index">
-      <component :is="vnode" v-bind="useCompareVNodeName(vnode, 'ListItem') ? itemProps : undefined" />
+      <component :is="vnode" v-bind="useCompareVNodeName(vnode, 'ListItem') ? { ...vnode.props, ...itemProps } : undefined" />
     </template>
   </VBase>
 </template>
@@ -21,6 +25,7 @@ export interface ListProps extends BaseProps {
   itemProps?: ListItemProps
   divider?: BaseDivider
   items?: Array<ListItem>
+  defaults?: ListProps
 }
 
 defineOptions({ name: 'List' })

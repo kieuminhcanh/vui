@@ -1,7 +1,7 @@
 <template>
   <VBaseItem
     class="v-button-size"
-    v-bind="useDataFilter($props, {
+    v-bind="useDataFilter(props, {
       propsIf: [[!iconOnly, { size }, { avatarProps: { ...props.avatarProps, size }, size: undefined }]],
     })"
   >
@@ -21,6 +21,8 @@ export interface ButtonProps extends Omit<BaseItemProps, 'title' | 'subtitle'> {
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
+console.log(props)
+
 const slots = useSlots()
 
 const iconOnly = computed(() => !props.text && !slots.default?.())

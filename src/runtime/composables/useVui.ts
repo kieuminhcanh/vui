@@ -22,8 +22,8 @@ export const useVuiConfig = () => {
   // return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiOptions
 }
 
-export function useVuiIcon(name: string) {
-  if (!name?.startsWith('$')) return name
+export function useVuiIcon(name?: string) {
+  if (!name) return ''
 
   const icon = useAppConfig().vui.icons.items[name]
   const provider = useAppConfig().vui.icons.provider
@@ -93,15 +93,17 @@ export function useVuiBind<T extends Record<string, any>>(propsInput?: T, option
 }
 
 function useNullishFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
-  const { propsIf = [], omit = [], ...rest } = options
+  const { propsIf = [], omit = [], pick, ...rest } = options
 
-  const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource.defaults || propsSource)
-  return Object.entries({ ...props, ...rest }).filter(([, value]) => value).filter(([key]) => !omit.includes(key))
+  const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource)
+
+  return Object.entries({ ...props, ...rest }).filter(([, value]) => value).filter(([key]) => !omit.includes(key)).filter(([key]) => !pick || pick.includes(key))
 }
 
 interface DataUiOptions<T> {
   propsIf?: [boolean | any, Partial<T | Record<string, any>>?, Partial<T | Record<string, any>>?][]
   omit?: Array<LiteralUnion<keyof T>>
+  pick?: Array<LiteralUnion<keyof T>>
 }
 export function useDataUi<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
   return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ') || undefined

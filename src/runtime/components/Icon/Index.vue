@@ -1,12 +1,10 @@
 <template>
   <IconifyIcon
-    :data-ui="useDataUi<IconProps>({
-      size,
-    })"
-    :icon="useVuiIcon(!loading ? icon : iconLoading)"
+    :data-ui="useDataUi<IconProps>(props, { pick: ['size'] })"
+    :icon="useVuiIcon(!props.loading ? props.icon : props.iconLoading)"
     class="v-icon v-icon-size"
-    :class="{ 'animate-spin': loading }"
-    v-bind="useDataFilter(props, { omit: ['icon', 'iconLoading', 'loading', 'sizesize'] })"
+    :class="{ 'animate-spin': props.loading }"
+    v-bind="useDataFilter(props, { omit: ['icon', 'iconLoading', 'loading', 'size'] })"
   />
 </template>
 
@@ -20,9 +18,12 @@ export interface IconProps extends Omit<IconifyIconProps, 'icon'> {
   loading?: boolean
   iconLoading?: BaseIcon
   size?: BaseSize
+  defaults?: IconProps
 }
 
-const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
+const defaultProps = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
+const props = defaultProps.defaults || defaultProps
+console.log(props)
 </script>
 
 <style>
