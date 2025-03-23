@@ -75,9 +75,9 @@ onMounted(() => {
   useEventListener(activatorElement, 'click', (e) => {
     console.log('click')
 
-    // if (e.target === activatorElement) {
-    setOpen(!modelValue.value)
-    // }
+    if (e.target === activatorElement) {
+      setOpen(!modelValue.value)
+    }
   })
 
   target = activatorElement as HTMLElement
@@ -91,6 +91,10 @@ onMounted(() => {
   @layer base {
     .v-popover {
       @apply absolute bg-default rounded-lg w-full shadow-md opacity-100!;
+
+      &[data-ui~="fixed:true"] {
+        @apply fixed;
+      }
 
       &[data-ui~="position:top"] {
         @apply -top-1 left-1/2 -translate-y-full -translate-x-1/2;

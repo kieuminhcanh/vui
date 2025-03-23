@@ -11,6 +11,8 @@
         Xin chào các bạn
         <VMenu activator="parent" :items="['Item 1', 'Item 2', 'Item 3']" />
       </VButton>
+
+      <VMenu activator="body" :items="['Item 1', 'Item 2', 'Item 3']" />
     </div>
   </div>
 </template>

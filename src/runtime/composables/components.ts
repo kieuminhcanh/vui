@@ -457,15 +457,7 @@ export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> =
     "textAlign"
   ],
   "Main": [],
-  "Menu": [
-    "items",
-    "activator",
-    "zIndex",
-    "position",
-    "openOnHover",
-    "delayOpen",
-    "delayClose"
-  ],
+  "Menu": [],
   "Modal": [
     "activator",
     "position",
