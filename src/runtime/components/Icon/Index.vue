@@ -14,16 +14,13 @@ import { useVuiIcon, useDataUi, useDataFilter, useVuiDefaults } from '#vui/compo
 import type { BaseIcon, BaseSize } from '#vui/types'
 
 export interface IconProps extends Omit<IconifyIconProps, 'icon'> {
-  icon?: BaseIcon
+  icon?: false | BaseIcon
   loading?: boolean
-  iconLoading?: BaseIcon
-  size?: BaseSize
-  defaults?: IconProps
+  iconLoading?: false | BaseIcon
+  size?: false | BaseSize
 }
 
-const defaultProps = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
-const props = defaultProps.defaults || defaultProps
-console.log(props)
+const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
 </script>
 
 <style>

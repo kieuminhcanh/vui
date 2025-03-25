@@ -1,13 +1,10 @@
 <template>
-  <div
-    class="v-avatar v-icon-size"
-    :data-ui="useDataUi(props, { pick: ['size', 'rounded', 'variant', 'color'] })"
-  >
+  <div class="v-avatar v-icon-size" :data-ui="useDataUi(props, { pick: ['size', 'rounded', 'variant', 'color'] })">
     <VTransitionFade>
-      <VIcon v-if="props.loading" :defaults="{ loading: props.loading, iconLoading: props.iconLoading }" />
-      <img v-else-if="props.src" :src="props.src" :alt="props.alt">
-      <VIcon v-else-if="props.icon" :defaults="{ icon: props.icon, size: props.size }" />
-      <span v-else>{{ props.text }}</span>
+      <VIcon v-if="loading" v-bind="{ loading, iconLoading }" />
+      <img v-else-if="src" v-bind="{ src, alt }">
+      <VIcon v-else-if="icon" v-bind="{ icon, size }" />
+      <span v-else>{{ text }}</span>
     </VTransitionFade>
   </div>
 </template>
@@ -18,17 +15,18 @@ import { useDataUi, useVuiDefaults } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps {
   src?: string
-  icon?: BaseIcon
+  icon?: false | BaseIcon
   alt?: string
-  text?: string
+  text?: false | string
   loading?: boolean
-  iconLoading?: BaseIcon
-  iconProps?: IconProps
-  defaults?: AvatarProps
+  iconLoading?: false | BaseIcon
+  iconProps?: false | IconProps
 }
 
-const defaultsProps = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
-const props = defaultsProps.defaults || defaultsProps
+const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
+watchEffect(() => {
+  console.log('Checkbox', props)
+})
 </script>
 
 <style>

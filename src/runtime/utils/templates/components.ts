@@ -5,6 +5,9 @@ import { useVuiConfig } from "#vui/composables"
 
 import type { InferDefaults, /** TYPE-IMPORTS */ } from '#vui/types'
 
+import props from "#vui/ui/props.json";
+
+
 export type VuiComponentName = keyof VuiComponents
 
 interface BaseComponent{
@@ -12,7 +15,7 @@ interface BaseComponent{
 }
 export interface VuiComponents extends BaseComponent { /** COMPONENTS-PROPS */ }
 
-export const COMPONENTS_KEYS: Record<LiteralUnion<VuiComponentName>, string[]> = { /** COMPONENTS-KEYS */ }
+export const COMPONENTS_KEYS: Record<LiteralUnion<keyof VuiComponents>, string[]> = props
 
 export const useVuiDefaults = <T extends keyof VuiComponents>(name: T): InferDefaults<VuiComponents[T]> => {
   const { options } = useVuiConfig()

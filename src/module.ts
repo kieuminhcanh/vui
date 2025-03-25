@@ -4,7 +4,6 @@ import { iconAliases } from './runtime/utils/icons'
 import { defaults } from './runtime/ui/defaults'
 import type { VuiOptions } from './runtime/types/vui'
 import { exportBaseKeys } from './runtime/utils/templates'
-
 export default defineNuxtModule<VuiOptions>({
   meta: {
     name: 'vui',
@@ -33,25 +32,25 @@ export default defineNuxtModule<VuiOptions>({
       resolve(root, 'utils'),
     ])
 
-    // addTemplate({
-    //   filename: 'vui.components.ts',
-    //   getContents: async ({ app }) => {
-    //     const templateContent = readFileSync(resolve(root, 'utils', 'templates', 'components.ts'), 'utf-8')
-    //     const components = app.components.filter(component => component.filePath.startsWith(root))
+    addTemplate({
+      filename: 'vui.components.ts',
+      getContents: async ({ app }) => {
+        const templateContent = readFileSync(resolve(root, 'utils', 'templates', 'components.ts'), 'utf-8')
+        const components = app.components.filter(component => component.filePath.startsWith(root))
 
-    //     const keys = await exportBaseKeys(...components.map(component => component.filePath))
+        const keys = await exportBaseKeys(...components.map(component => component.filePath))
 
-    //     const componentNames = components.map(component => component.pascalName.substring(1))
-    //     const componentProps = componentNames.reduce((items, name) => ({ ...items, [name]: `${name}Props` }), {})
-    //     const componentsKeys = componentNames.reduce((items, name) => ({ ...items, [name]: keys[`${name}Props`] || [] }), {})
-    //     const content = templateContent.replace('/** TYPE-IMPORTS */', componentNames.map(name => `${name}Props`).join(', '))
-    //       .replace('{ /** COMPONENTS-PROPS */ }', JSON.stringify(componentProps, null, 2).replaceAll('"', '').replaceAll(',', ''))
-    //       .replace('{ /** COMPONENTS-KEYS */ }', JSON.stringify(componentsKeys, null, 2))
+        const componentNames = components.map(component => component.pascalName.substring(1))
+        const componentProps = componentNames.reduce((items, name) => ({ ...items, [name]: `${name}Props` }), {})
+        const componentsKeys = componentNames.reduce((items, name) => ({ ...items, [name]: keys[`${name}Props`] || [] }), {})
+        const content = templateContent.replace('/** TYPE-IMPORTS */', componentNames.map(name => `${name}Props`).join(', '))
+          .replace('{ /** COMPONENTS-PROPS */ }', JSON.stringify(componentProps, null, 2).replaceAll('"', '').replaceAll(',', ''))
+          .replace('{ /** COMPONENTS-KEYS */ }', JSON.stringify(componentsKeys, null, 2))
 
-    //     writeFileSync(resolve(root, 'composables', 'components.ts'), content)
-    //     return content
-    //   },
-    // })
+        writeFileSync(resolve(root, 'composables', 'components.ts'), content)
+        return content
+      },
+    })
     addPlugin(resolve(root, 'plugin'))
-  },
+  }  
 })

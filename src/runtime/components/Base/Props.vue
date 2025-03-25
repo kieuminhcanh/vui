@@ -9,7 +9,9 @@ export default defineComponent<{ props: Record<string | 'defaults', any> }>({
     },
   },
   setup({ props }, { slots }) {
-    return () => slots.default?.({ props })
+    console.log('Props', props)
+
+    return () => slots.default?.(props.defaults || props)
   },
 })
 </script>

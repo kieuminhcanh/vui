@@ -9,7 +9,8 @@ export default defineNuxtPlugin({
       const index = path.lastIndexOf('/components/')
       const fileName = path.slice(index + 12, -4).replace(/\/[I|i]ndex\b/, '-')
       const name = useChangeCase(fileName, 'pascalCase').value
-      const props = Object.keys(component.props || {})
+      const props = Object.entries(component?.props || {}).reduce((items, [name, prop]: any) => ({ ...items, [name]: prop.default }), {} as Record<string, any>)
+
       return { ...items, [name]: props }
     }, {} as Record<string, any>)
     console.log(components)

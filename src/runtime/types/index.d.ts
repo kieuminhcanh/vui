@@ -20,6 +20,9 @@ declare module 'vue' {
   interface ComponentOptionsBase {
     name?: string
   }
+  interface CSSProperties {
+    [key: `--${string}`]: string
+  }
 }
 
 // #region Export all base types
@@ -51,6 +54,7 @@ export * from '../components/Button/Group.vue'
 export * from '../components/Card/Index.vue'
 export * from '../components/Carousel/Index.vue'
 export * from '../components/Chip/Index.vue'
+export * from '../components/Checkbox/Index.vue'
 export * from '../components/Col/Index.vue'
 export * from '../components/Container/Index.vue'
 export * from '../components/Dock/Index.vue'

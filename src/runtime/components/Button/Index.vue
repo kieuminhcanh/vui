@@ -2,7 +2,7 @@
   <VBaseItem
     class="v-button-size"
     v-bind="useDataFilter(props, {
-      propsIf: [[!iconOnly, { size }, { avatarProps: { ...props.avatarProps, size }, size: undefined }]],
+      propsIf: [[!iconOnly, { size: props.size }, { avatarProps: { ...props.avatarProps, size: props.size }, size: undefined }]],
     })"
   >
     <template v-for="(_, slot) in $slots" :key="slot">
@@ -17,11 +17,11 @@ import type { BaseItemProps } from '#vui/types'
 import { useDataFilter, useVuiDefaults } from '#vui/composables'
 
 export interface ButtonProps extends Omit<BaseItemProps, 'title' | 'subtitle'> {
-
+  defaults?: ButtonProps
 }
 
-const props = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
-console.log(props)
+const defaultProps = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
+const props = defaultProps.defaults || defaultProps
 
 const slots = useSlots()
 

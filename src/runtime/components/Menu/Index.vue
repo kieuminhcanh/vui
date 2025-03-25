@@ -30,11 +30,12 @@ export interface PopoverProps {
   delayOpen?: number
   delayClose?: number
   items: Array<ListItem | string>
+  width?: number | string
+  height?: number | string
 }
 
-const { activator, position = 'bottom', zIndex = 50 } = defineProps<PopoverProps>()
+const { activator, position = 'bottom', zIndex = 50, width } = defineProps<PopoverProps>()
 
-// const modelValue = defineModel({ default: false, type: Boolean })
 const { open, activeId } = useContextMenuState()
 const target = defineModel<HTMLElement | SVGElement | null>('target')
 const style = reactive<CSSProperties>({ zIndex: zIndex })
@@ -50,10 +51,6 @@ let removeDocumentListener: Fn | undefined
 defineOptions({ inheritAttrs: false })
 
 function onOpen(e?: MouseEvent, id?: string) {
-  // if (open.value && activeId.value !== id) {
-  //   onClose()
-  // }
-
   open.value = true
   activeId.value = id
   const targetBounding = useElementBounding(target)
@@ -61,13 +58,15 @@ function onOpen(e?: MouseEvent, id?: string) {
   if (activator === 'body') {
     style.top = `${e?.clientY}px`
     style.left = `${e?.clientX}px`
+    style.width = width ? `${width}px` : undefined
   }
   else if (targetBounding) {
     style.top = `${targetBounding.y.value + targetBounding.height.value}px`
-    style.left = `${targetBounding.x.value}.valuepx`
+    style.left = `${targetBounding.x.value}px`
+    style.width = `${width || targetBounding.width.value}px`
   }
 
-  removeDocumentListener = useEventListener(document, ['keydown', 'click'], (e) => {
+  removeDocumentListener = useEventListener(document, ['keydown', 'click', 'scroll'], (e) => {
     if (e.type === 'keydown' && (e as KeyboardEvent).key === 'Escape') {
       onClose()
       removeDocumentListener?.()
@@ -91,13 +90,6 @@ function onClose() {
     activeId.value = undefined
   }
 }
-
-// function setOpen(e: MouseEvent, status: boolean) {
-//   console.log('setOpen', id, status)
-
-//   if (status) onOpen(e, id)
-//   else onClose()
-// }
 
 onMounted(() => {
   target.value = activator === 'parent' ? parent.value : document.querySelector(slots.activator ? `#${id}` : activator!) as HTMLElement

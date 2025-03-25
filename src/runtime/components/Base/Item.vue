@@ -22,9 +22,9 @@
     <slot name="start" v-bind="{ loading }">
       <VAvatar
         v-if="avatar || icon || loading"
-        :defaults="{
+        v-bind="useDefaults('Avatar', {
           ...avatarProps, src: avatar, icon, loading, iconLoading,
-        }"
+        })"
       />
     </slot>
     <slot v-bind="{ loading }">
@@ -46,11 +46,11 @@
   lang="ts"
   setup
 >
-import { useModel, computed, useAttrs } from 'vue'
+import { useModel, computed, useAttrs, watchEffect } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from '../Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
-import { useDataFilter } from '#vui/composables'
+import { useDataFilter, useDefaults } from '#vui/composables'
 
 export interface BaseItemProps extends BaseProps, LinkProps, BaseContentProps {
   effect?: BaseEffect
@@ -71,7 +71,7 @@ export interface BaseItemProps extends BaseProps, LinkProps, BaseContentProps {
   tag?: keyof HTMLElementTagNameMap
 }
 
-const { tag = 'div', ...props } = defineProps<BaseItemProps>()
+const { tag = 'div', title, subtitle, text, avatar, icon, iconLoading, ...props } = defineProps<BaseItemProps>()
 
 const attrs = useAttrs()
 

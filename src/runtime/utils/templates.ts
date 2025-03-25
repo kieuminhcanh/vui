@@ -1,4 +1,4 @@
-import { promises, readFileSync } from 'fs'
+import { readFileSync } from 'fs'
 import { resolve } from 'path'
 
 export const useTemplateFile = (path: string) => {
@@ -33,7 +33,7 @@ export const exportBaseKeys = async (...paths: string[]) => {
 
   // console.log(scanInterface('ListItemProps'))
 
-  return Object.entries(components).map(([name, item]) => {
+  return Object.entries(components).map(([name]) => {
     return { [name]: scanInterface(name) }
   }).reduce((items, item) => {
     return { ...items, ...item }

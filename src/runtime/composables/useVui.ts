@@ -1,10 +1,9 @@
 import type { InjectionKey, VNode } from 'vue'
 import { computed, getCurrentInstance, inject, toRefs, useSlots } from 'vue'
-import { defu } from 'defu'
 import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
 import type { VuiOptions, VuiState, BaseKeys } from '#vui/types'
 import { useAppConfig } from '#app'
-import { useEmitAsProps, type VuiComponents } from '#vui/composables'
+import { COMPONENTS_KEYS, useEmitAsProps, type VuiComponents } from '#vui/composables'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
@@ -22,7 +21,7 @@ export const useVuiConfig = () => {
   // return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiOptions
 }
 
-export function useVuiIcon(name?: string) {
+export function useVuiIcon(name?: false | string) {
   if (!name) return ''
 
   const icon = useAppConfig().vui.icons.items[name]
@@ -95,7 +94,7 @@ export function useVuiBind<T extends Record<string, any>>(propsInput?: T, option
 function useNullishFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
   const { propsIf = [], omit = [], pick, ...rest } = options
 
-  const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource)
+  const props = propsIf.reduce((items, [status, trueProps, falseProps]) => status ? { ...items, ...trueProps } : { ...items, ...falseProps }, propsSource.defaults || propsSource)
 
   return Object.entries({ ...props, ...rest }).filter(([, value]) => value).filter(([key]) => !omit.includes(key)).filter(([key]) => !pick || pick.includes(key))
 }
@@ -109,7 +108,7 @@ export function useDataUi<T extends Record<string, any>>(propsSource: T, options
   return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ') || undefined
 }
 
-export function useDataFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
+export function useDataFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}): any {
   return useNullishFilter(propsSource, options).reduce((items, [key, value]) => ({ ...items, ...{ [key]: value } }), {} as Partial<T>)
 }
 
@@ -121,35 +120,29 @@ export function useToRefsProps<T>(props: T) {
   return toRefs(computed(() => props))
 }
 
-export function useDefaults<T extends Record<string, any>, U extends keyof VuiComponents>(props: T, name?: U): T {
-  if (props.ignoreDefault) return props
-
-  const instance = getCurrentInstance()
-
-  if (!instance) {
-    console.error('[VUI] Error in useDefaults: No instance found')
-    return props
-  }
-
-  const componentName = instance.type?.name as keyof VuiComponents || name
-
-  if (!componentName) {
-    console.error('[VUI] Error in useDefaults: No component name found')
-    return props
-  }
-  const { options } = useVuiConfig()
-
-  const defaults = options[componentName]
-  if (!defaults) {
-    console.error(`[VUI] Error in useDefaults: No defaults found for component ${componentName}`)
-    return props
-  }
-
-  return useDataFilter(defu(props, defaults))
+export const useDataWithoutDefaults = (name: keyof VuiComponents, inputProps: any) => {
+  return COMPONENTS_KEYS[name].reduce((items, key) => ({ ...items, [key]: inputProps[key] || false }), {})
 }
-
 export function useCompareVNodeName(vnode: VNode, name: string) {
   console.log(vnode)
 
   return typeof vnode.type === 'object' && 'name' in vnode.type ? vnode.type.name === name : false
+}
+
+export const useDefaults = <T extends keyof VuiComponents>(name: T, props?: Partial<VuiComponents[T]>): any => {
+  const { options } = useVuiConfig()
+
+  const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {}, props || {})
+
+  return Object.entries(componentDefaults).reduce((acc, [key, value]) => {
+    if (COMPONENTS_KEYS[name].includes(key)) {
+      if (!props) {
+        return { ...acc, [key]: value }
+      }
+      else {
+        return { ...acc, [key]: props[key] || (typeof value === 'string' ? '' : value === true ? false : undefined) }
+      }
+    }
+    return acc
+  }, {} as any)
 }
