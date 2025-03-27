@@ -1,5 +1,3 @@
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -15,19 +13,6 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: '2024-12-07',
-  vite: {
-    css: {
-      preprocessorOptions: {
-        scss: {
-          quietDeps: true,
-          api: 'modern',
-        },
-      },
-    },
-    plugins: [
-      tailwindcss(),
-    ],
-  },
   eslint: {
     config: {
       stylistic: true,

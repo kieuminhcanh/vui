@@ -1,5 +1,3 @@
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
   modules: [
     '@vueuse/nuxt',
@@ -16,9 +14,6 @@ export default defineNuxtConfig({
         },
       },
     },
-    plugins: [
-      tailwindcss(),
-    ],
   },
   eslint: {
     config: {

@@ -12,7 +12,7 @@ export interface VuiState {
 }
 
 export interface VuiOptions {
-  options: VuiComponentList
+  options: Partial<VuiComponentList>
   icons: VuiIconsOptions
 }
 

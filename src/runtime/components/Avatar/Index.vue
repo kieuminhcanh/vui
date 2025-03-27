@@ -24,9 +24,6 @@ export interface AvatarProps extends BaseProps {
 }
 
 const props = withDefaults(defineProps<AvatarProps>(), useDefaults('Avatar'))
-watchEffect(() => {
-  console.log('Checkbox', props)
-})
 </script>
 
 <style>

@@ -1,6 +1,6 @@
 import type { AccordionsProps, HoverProps, TooltipProps, BreadcrumbsItemProps, BasePropsProps, CarouselProps, CarouselItemProps, BaseProps, DockProps, ModalProps, CheckboxProps, CardProps, FormProps, FormGroupProps, LinkProps, RowProps, TransitionSlideProps, ImageProps, NavbarProps, DockcopyProps, DrawerProps, ContainerProps, BaseWrapProps, ProgressProps, ButtonGroupProps, BaseInputProps, ChipProps, TextareaProps, MainProps, SheetProps, OverlayProps, ButtonProps, TransitionFadeProps, LayoutcopyProps, IconProps, BaseItemProps, BaseContentProps, SidebarProps, AvatarGroupProps, MenuProps, ColProps, TransitionCollapseProps, ListItemProps, InputProps, AccordionsItemProps, BadgeProps, AlertProps, AvatarProps, ListProps, SelectProps, BreadcrumbsProps, PopoverProps } from '#vui/types'
 
-export interface VuiComponentList extends Record<string, any> {
+export interface VuiComponentList {
   Accordions: AccordionsProps
   Hover: HoverProps
   Tooltip: TooltipProps
@@ -53,6 +53,7 @@ export interface VuiComponentList extends Record<string, any> {
   Select: SelectProps
   Breadcrumbs: BreadcrumbsProps
   Popover: PopoverProps
+  [key: string]: any
 }
 
 export type ComponentName = keyof VuiComponentList

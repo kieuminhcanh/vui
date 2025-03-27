@@ -9,8 +9,6 @@ export const defaults: Partial<VuiComponentList> = {
   Base: {
     size: 'md',
   },
-  App: {
-  },
   Avatar: {
     rounded: 'full',
   },
