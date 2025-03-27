@@ -2,7 +2,8 @@
   "extends": "./.nuxt/tsconfig.json",
   "compilerOptions": {
     "types": [
-      "vite/client",      
+      "vite/client",
+      "./src/runtime/types/index.d.ts"
     ],        
   },
   "exclude": [

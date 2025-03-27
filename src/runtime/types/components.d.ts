@@ -1,4 +1,4 @@
-import type { AccordionsProps, HoverProps, TooltipProps, BreadcrumbsItemProps, BasePropsProps, CarouselProps, CarouselItemProps, BaseProps, DockProps, ModalProps, CheckboxProps, CardProps, FormProps, FormGroupProps, LinkProps, RowProps, TransitionSlideProps, ImageProps, NavbarProps, DockcopyProps, DrawerProps, ContainerProps, BaseWrapProps, ProgressProps, ButtonGroupProps, BaseInputProps, ChipProps, TextareaProps, MainProps, SheetProps, OverlayProps, ButtonProps, TransitionFadeProps, LayoutcopyProps, IconProps, BaseItemProps, BaseContentProps, SidebarProps, AvatarGroupProps, MenuProps, ColProps, TransitionCollapseProps, ListItemProps, InputProps, AccordionsItemProps, BadgeProps, AlertProps, AvatarProps, ListProps, SelectProps, BreadcrumbsProps, PopoverProps } from '#vui/types'
+import type { AccordionsProps, HoverProps, TooltipProps, BreadcrumbsItemProps, BasePropsProps, CarouselProps, CarouselItemProps, BaseProps, DockProps, ModalProps, CheckboxProps, CardProps, FormProps, FormGroupProps, LinkProps, RowProps, TransitionSlideProps, ImageProps, NavbarProps, DockcopyProps, DrawerProps, ContainerProps, BaseWrapProps, ProgressProps, ButtonGroupProps, BaseInputProps, ChipProps, TextareaProps, MainProps, SheetProps, OverlayProps, ButtonProps, TransitionFadeProps, LayoutcopyProps, IconProps, BaseItemProps, BaseContentProps, SidebarProps, AvatarGroupProps, MenuProps, ColProps, TransitionCollapseProps, ListItemProps, InputProps, AccordionsItemProps, BadgeProps, AlertProps, AvatarProps, ListProps, SelectProps, BreadcrumbsProps, PopoverProps, ButtonIconProps } from '#vui/types'
 
 export interface VuiComponentList {
   Accordions: AccordionsProps
@@ -33,6 +33,7 @@ export interface VuiComponentList {
   Sheet: SheetProps
   Overlay: OverlayProps
   Button: ButtonProps
+  ButtonIcon: ButtonIconProps
   TransitionFade: TransitionFadeProps
   Layoutcopy: LayoutcopyProps
   Icon: IconProps

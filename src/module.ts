@@ -1,9 +1,9 @@
 import { addComponentsDir, addImportsDir, addPlugin, createResolver, defineNuxtModule, addVitePlugin, installModule } from '@nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
-import { iconAliases } from './runtime/utils/icons'
 import { defaults } from './runtime/ui/defaults'
-import type { VuiOptions } from './runtime/types/vui'
+import type { VuiOptions } from './runtime/ui'
 import vuiVite from './vui-vite'
+import { icons } from './runtime/ui/icons'
 
 export default defineNuxtModule<VuiOptions>({
   meta: {
@@ -12,10 +12,7 @@ export default defineNuxtModule<VuiOptions>({
   },
   defaults: {
     options: defaults,
-    icons: {
-      provider: 'mdi',
-      items: iconAliases,
-    },
+    icons: icons,
   },
   async setup(_options, _nuxt) {
     const { resolve } = createResolver(import.meta.url)

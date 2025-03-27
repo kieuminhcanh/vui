@@ -1,10 +1,10 @@
 import type { InjectionKey, VNode } from 'vue'
 import { computed, getCurrentInstance, inject, toRefs, useSlots } from 'vue'
 import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
-import type { VuiOptions, VuiState, BaseKeys, ComponentName, VuiComponentList } from '#vui/types'
+import type { VuiOptions, VuiState, BaseKeys, ComponentName, VuiComponentList, InferDefaults } from '#vui/types'
 import { useAppConfig } from '#app'
 import { useEmitAsProps } from '#vui/composables'
-import componentPropKeys from '#vui/ui/props.json'
+import componentPropKeys from '#vui/ui/props'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
@@ -109,8 +109,8 @@ export function useDataUi<T extends Record<string, any>>(propsSource: T, options
   return useNullishFilter(propsSource, options).map(([key, value]) => `${key}:${value}`).join(' ') || undefined
 }
 
-export function useDataFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}): any {
-  return useNullishFilter(propsSource, options).reduce((items, [key, value]) => ({ ...items, ...{ [key]: value } }), {} as Partial<T>)
+export function useDataFilter<T extends Record<string, any>>(propsSource: T, options: DataUiOptions<T> = {}) {
+  return useNullishFilter(propsSource, options).reduce((items, [key, value]) => ({ ...items, ...{ [key]: value } }), {})
 }
 
 export function useVuiBindObject<T>(propsSource?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
@@ -122,7 +122,6 @@ export function useToRefsProps<T>(props: T) {
 }
 
 export const useDataWithoutDefaults = (name: ComponentName, inputProps: any) => {
-  // @ts-expect-error Check type of componentPropKeys
   return componentPropKeys[name].reduce((items, key) => ({ ...items, [key]: inputProps[key] || false }), {})
 }
 export function useCompareVNodeName(vnode: VNode, name: string) {
@@ -131,21 +130,21 @@ export function useCompareVNodeName(vnode: VNode, name: string) {
   return typeof vnode.type === 'object' && 'name' in vnode.type ? vnode.type.name === name : false
 }
 
-export const useDefaults = <T extends ComponentName>(name: T, props?: Partial<VuiComponentList[T]>): VuiComponentList[T] => {
+export const useDefaults = <T extends ComponentName>(name: T): InferDefaults<VuiComponentList[T]> => {
   const { options } = useVuiConfig()
 
-  const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {}, props || {})
+  if (!options[name]) return {}
 
-  return Object.entries(componentDefaults).reduce((acc, [key, value]) => {
-    // @ts-expect-error Check type of componentPropKeys
-    if (componentPropKeys[name]?.includes(key)) {
-      if (!props) {
-        return { ...acc, [key]: value }
-      }
-      else {
-        return { ...acc, [key]: props[key] || (typeof value === 'string' ? '' : value === true ? false : undefined) }
-      }
-    }
-    return acc
-  }, {} as VuiComponentList[T])
+  const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {})
+
+  return Object.entries(componentDefaults).reduce((acc, [key, value]) => componentPropKeys[name]?.includes(key) ? { ...acc, [key]: value } : acc, {})
+}
+export const useWithoutDefaults = <T extends ComponentName>(name: T, props: VuiComponentList[T] = {}, options: DataUiOptions<T> = {}): VuiComponentList[T] => {
+  const { options: config } = useVuiConfig()
+
+  if (!config[name]) return {} as VuiComponentList[T]
+
+  const componentDefaults = Object.assign({}, config.Base as any || {}, config[name] || {}, props || {})
+
+  return useNullishFilter(componentDefaults, options).reduce((acc, [key, value]) => componentPropKeys[name]?.includes(key) ? { ...acc, [key]: props[key] as any || (typeof value === 'string' ? '' : value === true ? false : undefined) as any } : acc, {})
 }

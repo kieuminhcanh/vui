@@ -1,11 +1,10 @@
 export * from './global'
-
 export * from './vite-env'
-
 export * from './vui'
 
-export * from './base'
+export * from '../ui/index'
 
+export * from './base'
 export * from './components'
 
 // #region Export all components

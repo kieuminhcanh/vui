@@ -1,7 +1,7 @@
 <template>
   <div class="v-avatar v-icon-size" :data-ui="useDataUi(props, { pick: ['size', 'rounded', 'variant', 'color'] })">
     <VTransitionFade>
-      <VIcon v-if="loading" v-bind="{ loading, iconLoading }" />
+      <VIcon v-if="loading" v-bind="{ loading, iconLoading, size }" />
       <img v-else-if="src" v-bind="{ src, alt }">
       <VIcon v-else-if="icon" v-bind="{ icon, size }" />
       <span v-else>{{ text }}</span>

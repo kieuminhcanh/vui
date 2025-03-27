@@ -22,7 +22,7 @@
     <slot name="start" v-bind="{ loading }">
       <VAvatar
         v-if="avatar || icon || loading"
-        v-bind="useDefaults('Avatar', {
+        v-bind="useWithoutDefaults('Avatar', {
           ...avatarProps, src: avatar, icon, loading, iconLoading,
         })"
       />
@@ -42,15 +42,12 @@
   </VBase>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from '../Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
-import { useDataFilter, useDefaults } from '#vui/composables'
+import { useDataFilter, useWithoutDefaults } from '#vui/composables'
 
 export interface BaseItemProps extends BaseProps, LinkProps, BaseContentProps {
   effect?: BaseEffect

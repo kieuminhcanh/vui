@@ -21,7 +21,7 @@
     <slot>
       <VAvatar
         v-if="avatar || icon || loading"
-        v-bind="useDefaults('Avatar', {
+        v-bind="useWithoutDefaults('Avatar', {
           src: avatar, icon, loading, iconLoading, size,
         })"
       />
@@ -33,7 +33,7 @@
 import { computed, useModel } from 'vue'
 import Link from '../Link/Index.vue'
 import type { BaseColor, BaseIcon, BaseProps, LinkProps } from '#vui/types'
-import { useDataFilter, useDefaults } from '#vui/composables'
+import { useDataFilter, useDefaults, useWithoutDefaults } from '#vui/composables'
 
 export interface ButtonIconProps extends BaseProps, LinkProps {
   icon?: BaseIcon

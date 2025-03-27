@@ -1,7 +1,7 @@
 <template>
   <IconifyIcon
     :data-ui="useDataUi<IconProps>(props, { pick: ['size'] })"
-    :icon="useVuiIcon(!props.loading ? props.icon : props.iconLoading)"
+    :icon="useVuiIcon(!props.loading ? props.icon : props.iconLoading || '$loading')"
     class="v-icon v-icon-size"
     :class="{ 'animate-spin': props.loading }"
     v-bind="useDataFilter(props, { omit: ['icon', 'iconLoading', 'loading', 'size'] })"

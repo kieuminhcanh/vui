@@ -1,0 +1,51 @@
+export type IconName = keyof typeof icons.items
+
+export interface VuiIconsOptions {
+  provider: 'mdi' | 'fa' | (string & {})
+  items: Record<IconName, string>
+}
+export const icons = {
+  provider: 'mdi',
+  items: {
+    $calendar: 'calendar',
+    $cancel: 'close-circle',
+    $checkboxIndeterminate: 'minus-box',
+    $checkboxOff: 'checkbox-blank-outline',
+    $checkboxOn: 'checkbox-marked',
+    $clear: 'close-circle',
+    $close: 'close',
+    $collapse: 'chevron-up',
+    $complete: 'check',
+    $delete: 'close-circle',
+    $delimiter: 'circle',
+    $dropdown: 'menu-down',
+    $edit: 'pencil',
+    $error: 'close-circle',
+    $expand: 'chevron-down',
+    $eyeDropper: 'eyedropper',
+    $file: 'paperclip',
+    $first: 'page-first',
+    $info: 'information',
+    $last: 'page-last',
+    $loading: 'loading',
+    $menu: 'menu',
+    $minus: 'minus',
+    $next: 'chevron-right',
+    $plus: 'plus',
+    $prev: 'chevron-left',
+    $radioOff: 'radiobox-blank',
+    $radioOn: 'radiobox-marked',
+    $ratingEmpty: 'star-outline',
+    $ratingFull: 'star',
+    $ratingHalf: 'star-half-full',
+    $sortAsc: 'arrow-up',
+    $sortDesc: 'arrow-down',
+    $subgroup: 'menu-down',
+    $success: 'check-circle',
+    $treeviewCollapse: 'menu-down',
+    $treeviewExpand: 'menu-right',
+    $unfold: 'unfold-more-horizontal',
+    $upload: 'cloud-upload',
+    $warning: 'alert-circle',
+  },
+}

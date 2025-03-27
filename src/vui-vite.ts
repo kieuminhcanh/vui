@@ -23,7 +23,9 @@ export default function vui(): Plugin[] {
         content += `export type ComponentName = keyof VuiComponentList\n`
         content += `export const componentPropKeys = ${JSON.stringify(components)}`
         writeFileSync(resolve(root, 'types', 'components.d.ts'), content)
-        writeFileSync(resolve(root, 'ui', 'props.json'), JSON.stringify(components, null, 2))
+        writeFileSync(resolve(root, 'ui', 'props.ts'), `export default ${JSON.stringify(components, null, 2)}`)
+        console.log('[VUI] Generating src/runtime/types/components.d.ts')
+        console.log('[VUI] Generating src/runtime/ui/props.ts')
         return resolvedVirtualModuleId
       }
     },
@@ -41,10 +43,10 @@ export default function vui(): Plugin[] {
         components[name] = props
       }
     },
-    // load(id) {
-    //   if (id === resolvedVirtualModuleId) {
-    //     return `export const componentPropKeys = ${JSON.stringify(components)}`
-    //   }
-    // },
+    load(id) {
+      if (id === resolvedVirtualModuleId) {
+        return `export const resolvedVirtualModuleId = ${resolvedVirtualModuleId}`
+      }
+    },
   }]
 }
