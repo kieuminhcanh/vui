@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useDefaults, useVuiBind } from '#vui/composables'
 
 export interface ColProps {
   span?: number
@@ -16,7 +16,7 @@ export interface ColProps {
   order?: number
 }
 
-const props = withDefaults(defineProps<ColProps>(), useVuiDefaults('Col'))
+const props = withDefaults(defineProps<ColProps>(), useDefaults('Col'))
 </script>
 
 <style>

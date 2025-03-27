@@ -1,33 +1,12 @@
-import type { VuiOptions } from './vui'
+export * from './global'
+
+export * from './vite-env'
 
 export * from './vui'
 
-declare global {
-  type LiteralUnion<T extends string | number | symbol> = T | (string & {})
-}
-
-declare module 'nuxt/schema' {
-  interface AppConfigInput {
-    vui: VuiOptions
-  }
-
-  interface AppConfig {
-    vui: VuiOptions
-  }
-}
-
-declare module 'vue' {
-  interface ComponentOptionsBase {
-    name?: string
-  }
-  interface CSSProperties {
-    [key: `--${string}`]: string
-  }
-}
-
-// #region Export all base types
 export * from './base'
-// #endregion
+
+export * from './components'
 
 // #region Export all components
 

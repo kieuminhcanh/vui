@@ -3,6 +3,8 @@
 </template>
 
 <script lang="ts" setup>
+import { msg } from 'virtual:vui'
+
 export interface TestProps {
   text?: string
   size?: number
@@ -13,6 +15,8 @@ withDefaults(defineProps<TestProps>(), {
   size: 16,
   color: 'red',
 })
+
+console.log(msg)
 </script>
 
 <style lang="scss">

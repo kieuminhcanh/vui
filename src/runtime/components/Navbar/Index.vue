@@ -19,13 +19,13 @@
 
 <script lang="ts" setup>
 import type { BaseProps, DockProps } from '#vui/types'
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useDefaults, useVuiBind } from '#vui/composables'
 
 export interface NavbarProps extends BaseProps, Omit<DockProps, 'position'> {
   position?: 'top' | 'bottom'
 }
 
-const propsWithDefaults = withDefaults(defineProps<NavbarProps>(), useVuiDefaults('Navbar'))
+const propsWithDefaults = withDefaults(defineProps<NavbarProps>(), useDefaults('Navbar'))
 const { position = 'top', areaName, ...props } = propsWithDefaults
 defineOptions({
   inheritAttrs: false,

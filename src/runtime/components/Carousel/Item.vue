@@ -3,14 +3,14 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiBindObject, useVuiDefaults } from '#vui/composables'
+import { useVuiBindObject, useDefaults } from '#vui/composables'
 
 export interface CarouselItemProps {
   src?: string
   alt?: string
 }
 
-const props = withDefaults(defineProps<CarouselItemProps>(), useVuiDefaults('CarouselItem'))
+const props = withDefaults(defineProps<CarouselItemProps>(), useDefaults('CarouselItem'))
 </script>
 
 <style lang="scss"></style>

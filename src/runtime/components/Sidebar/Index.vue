@@ -19,7 +19,7 @@
 
 <script lang="ts" setup>
 import type { BaseProps, DockProps } from '#vui/types'
-import { useVuiDefaults, useDataUi } from '#vui/composables'
+import { useDefaults, useDataUi } from '#vui/composables'
 
 export interface SidebarProps extends BaseProps, Omit<DockProps, 'position'> {
   position?: 'left' | 'right'
@@ -29,7 +29,7 @@ defineOptions({
   inheritAttrs: false,
 })
 defineEmits(['update:order'])
-const propsWithDefaults = withDefaults(defineProps<SidebarProps>(), useVuiDefaults('Sidebar'))
+const propsWithDefaults = withDefaults(defineProps<SidebarProps>(), useDefaults('Sidebar'))
 const { areaName, ...props } = propsWithDefaults
 const modelValue = defineModel({ default: true, type: Boolean })
 const drawer = defineModel('drawer', { type: Boolean })

@@ -33,7 +33,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiDefaults } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 import type { BaseBoolean } from '#vui/types'
 
 export interface FormGroupProps {
@@ -45,7 +45,7 @@ export interface FormGroupProps {
   required?: BaseBoolean
 }
 
-withDefaults(defineProps<FormGroupProps>(), useVuiDefaults('FormGroup'))
+withDefaults(defineProps<FormGroupProps>(), useDefaults('FormGroup'))
 </script>
 
 <style>

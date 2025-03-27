@@ -6,7 +6,7 @@
 
 <script lang="ts" setup>
 import type { BaseBoolean } from '#vui/types'
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useDefaults, useVuiBind } from '#vui/composables'
 
 export type RowDirection = 'row' | 'row-reverse' | 'column' | 'column-reverse'
 export type RowWrap = 'nowrap' | 'wrap' | 'wrap-reverse'
@@ -23,7 +23,7 @@ export interface RowProps {
   layout?: RowLayout
 }
 
-const props = withDefaults(defineProps<RowProps>(), useVuiDefaults('Row'))
+const props = withDefaults(defineProps<RowProps>(), useDefaults('Row'))
 </script>
 
 <style>

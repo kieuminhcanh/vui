@@ -1,9 +1,10 @@
 import type { InjectionKey, VNode } from 'vue'
 import { computed, getCurrentInstance, inject, toRefs, useSlots } from 'vue'
 import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
-import type { VuiOptions, VuiState, BaseKeys } from '#vui/types'
+import type { VuiOptions, VuiState, BaseKeys, ComponentName, VuiComponentList } from '#vui/types'
 import { useAppConfig } from '#app'
-import { COMPONENTS_KEYS, useEmitAsProps, type VuiComponents } from '#vui/composables'
+import { useEmitAsProps } from '#vui/composables'
+import componentPropKeys from '#vui/ui/props.json'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
@@ -21,7 +22,7 @@ export const useVuiConfig = () => {
   // return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiOptions
 }
 
-export function useVuiIcon(name?: false | string) {
+export function useVuiIcon(name?: string) {
   if (!name) return ''
 
   const icon = useAppConfig().vui.icons.items[name]
@@ -120,8 +121,9 @@ export function useToRefsProps<T>(props: T) {
   return toRefs(computed(() => props))
 }
 
-export const useDataWithoutDefaults = (name: keyof VuiComponents, inputProps: any) => {
-  return COMPONENTS_KEYS[name].reduce((items, key) => ({ ...items, [key]: inputProps[key] || false }), {})
+export const useDataWithoutDefaults = (name: ComponentName, inputProps: any) => {
+  // @ts-expect-error Check type of componentPropKeys
+  return componentPropKeys[name].reduce((items, key) => ({ ...items, [key]: inputProps[key] || false }), {})
 }
 export function useCompareVNodeName(vnode: VNode, name: string) {
   console.log(vnode)
@@ -129,13 +131,14 @@ export function useCompareVNodeName(vnode: VNode, name: string) {
   return typeof vnode.type === 'object' && 'name' in vnode.type ? vnode.type.name === name : false
 }
 
-export const useDefaults = <T extends keyof VuiComponents>(name: T, props?: Partial<VuiComponents[T]>): any => {
+export const useDefaults = <T extends ComponentName>(name: T, props?: Partial<VuiComponentList[T]>): any => {
   const { options } = useVuiConfig()
 
   const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {}, props || {})
 
   return Object.entries(componentDefaults).reduce((acc, [key, value]) => {
-    if (COMPONENTS_KEYS[name].includes(key)) {
+    // @ts-expect-error Check type of componentPropKeys
+    if (componentPropKeys[name]?.includes(key)) {
       if (!props) {
         return { ...acc, [key]: value }
       }

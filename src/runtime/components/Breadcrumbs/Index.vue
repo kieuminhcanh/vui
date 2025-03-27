@@ -24,7 +24,7 @@
 
 <script lang="ts" setup>
 import type { BaseProps, BaseIcon, BreadcrumbsItemProps, IconProps } from '#vui/types'
-import { useVuiDefaults } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 
 export interface BreadcrumbsProps extends BaseProps {
   icon?: BaseIcon
@@ -33,7 +33,7 @@ export interface BreadcrumbsProps extends BaseProps {
   iconProps?: IconProps
 }
 
-withDefaults(defineProps<BreadcrumbsProps>(), useVuiDefaults('Breadcrumbs'))
+withDefaults(defineProps<BreadcrumbsProps>(), useDefaults('Breadcrumbs'))
 </script>
 
 <style>

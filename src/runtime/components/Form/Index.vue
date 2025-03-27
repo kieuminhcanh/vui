@@ -11,14 +11,14 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import { useVuiBind, useDefaults } from '#vui/composables'
 
 export interface FormProps {
   direction?: 'horizontal' | 'vertical'
   onSubmit?: (event: Event) => Promise<unknown>
 }
 
-const props = withDefaults(defineProps<FormProps>(), useVuiDefaults('Form'))
+const props = withDefaults(defineProps<FormProps>(), useDefaults('Form'))
 
 const state = reactive({
   loading: false,

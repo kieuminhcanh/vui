@@ -18,7 +18,7 @@
   setup
 >
 import type { BaseInputProps } from '#vui/types'
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useDefaults, useVuiBind } from '#vui/composables'
 
 export interface TextareaProps extends BaseInputProps {
   autoGrow?: boolean
@@ -27,7 +27,7 @@ export interface TextareaProps extends BaseInputProps {
   minHeight?: number
 }
 
-const props = withDefaults(defineProps<TextareaProps>(), useVuiDefaults('Textarea'))
+const props = withDefaults(defineProps<TextareaProps>(), useDefaults('Textarea'))
 
 const modelValue = defineModel<string>()
 

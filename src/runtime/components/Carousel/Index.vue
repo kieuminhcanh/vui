@@ -45,7 +45,7 @@
 <script lang="ts" setup>
 import { useIntervalFn } from '@vueuse/core'
 import { useId, computed } from 'vue'
-import { useVuiDefaults, useVuiSlotChildren } from '#vui/composables'
+import { useDefaults, useVuiSlotChildren } from '#vui/composables'
 
 export interface CarouselProps {
   items?: Array<{ src: string }>
@@ -53,7 +53,7 @@ export interface CarouselProps {
   hideDots?: boolean
   hideArrows?: boolean
 }
-const props = withDefaults(defineProps<CarouselProps>(), useVuiDefaults('Carousel'))
+const props = withDefaults(defineProps<CarouselProps>(), useDefaults('Carousel'))
 
 const modelValue = defineModel({ default: 0, type: Number })
 

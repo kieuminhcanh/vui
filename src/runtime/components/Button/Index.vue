@@ -14,14 +14,12 @@
 <script lang="ts" setup>
 import { useSlots, computed } from 'vue'
 import type { BaseItemProps } from '#vui/types'
-import { useDataFilter, useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useDefaults } from '#vui/composables'
 
 export interface ButtonProps extends Omit<BaseItemProps, 'title' | 'subtitle'> {
-  defaults?: ButtonProps
 }
 
-const defaultProps = withDefaults(defineProps<ButtonProps>(), useVuiDefaults('Button'))
-const props = defaultProps.defaults || defaultProps
+const props = withDefaults(defineProps<ButtonProps>(), useDefaults('Button'))
 
 const slots = useSlots()
 

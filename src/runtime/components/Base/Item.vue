@@ -46,7 +46,7 @@
   lang="ts"
   setup
 >
-import { useModel, computed, useAttrs, watchEffect } from 'vue'
+import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from '../Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'

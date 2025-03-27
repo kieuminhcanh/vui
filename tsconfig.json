@@ -2,13 +2,8 @@
   "extends": "./.nuxt/tsconfig.json",
   "compilerOptions": {
     "types": [
-      "vite/client"
-    ],    
-    "plugins": [
-      {
-        "transform": "./src/scrips/vui.ts"
-      }
-    ]
+      "vite/client",      
+    ],        
   },
   "exclude": [
     "playground",

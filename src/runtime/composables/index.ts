@@ -3,7 +3,6 @@ export * from './useVuiLayout'
 export * from './useVuiPropsHelper'
 export * from './useDisplay'
 export * from './component'
-export * from './components'
 export * from './useContextMenuState'
 
 export * from './useEmitAsProps'

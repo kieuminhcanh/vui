@@ -9,7 +9,7 @@
 
 <script lang="ts" setup>
 import type { BaseColor, BaseHeight, BaseVariant, BaseWidth } from '#vui/types'
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import { useVuiBind, useDefaults } from '#vui/composables'
 
 export interface ContainerProps {
   width?: BaseWidth
@@ -18,7 +18,7 @@ export interface ContainerProps {
   color?: BaseColor
 }
 
-const props = withDefaults(defineProps<ContainerProps>(), useVuiDefaults('Container'))
+const props = withDefaults(defineProps<ContainerProps>(), useDefaults('Container'))
 </script>
 
 <style>

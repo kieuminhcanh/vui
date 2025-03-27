@@ -1,4 +1,4 @@
-import type { VuiDefaultsOptions } from '#vui/types'
+import type { VuiComponentList } from '#vui/types'
 import type { VuiIcons, VuiIconsAliases } from '#vui/composables/useVui'
 
 export * from './vue'
@@ -12,7 +12,7 @@ export interface VuiState {
 }
 
 export interface VuiOptions {
-  options: VuiDefaultsOptions
+  options: VuiComponentList
   icons: VuiIconsOptions
 }
 

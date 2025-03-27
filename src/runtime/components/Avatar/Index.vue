@@ -11,7 +11,7 @@
 
 <script lang="ts" setup>
 import type { BaseIcon, IconProps, BaseProps } from '#vui/types'
-import { useDataUi, useVuiDefaults } from '#vui/composables'
+import { useDataUi, useDefaults } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps {
   src?: string
@@ -23,7 +23,7 @@ export interface AvatarProps extends BaseProps {
   iconProps?: false | IconProps
 }
 
-const props = withDefaults(defineProps<AvatarProps>(), useVuiDefaults('Avatar'))
+const props = withDefaults(defineProps<AvatarProps>(), useDefaults('Avatar'))
 watchEffect(() => {
   console.log('Checkbox', props)
 })

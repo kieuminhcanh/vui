@@ -1,9 +1,11 @@
 import { writeFileSync, readFileSync } from 'fs'
-import { addComponentsDir, addImportsDir, addPlugin, addTemplate, createResolver, defineNuxtModule } from '@nuxt/kit'
+import { addComponentsDir, addImportsDir, addPlugin, addTemplate, createResolver, defineNuxtModule, addVitePlugin } from '@nuxt/kit'
 import { iconAliases } from './runtime/utils/icons'
 import { defaults } from './runtime/ui/defaults'
 import type { VuiOptions } from './runtime/types/vui'
 import { exportBaseKeys } from './runtime/utils/templates'
+import vuiVite from './vui-vite'
+
 export default defineNuxtModule<VuiOptions>({
   meta: {
     name: 'vui',
@@ -32,6 +34,8 @@ export default defineNuxtModule<VuiOptions>({
       resolve(root, 'utils'),
     ])
 
+    addVitePlugin(vuiVite())
+
     addTemplate({
       filename: 'vui.components.ts',
       getContents: async ({ app }) => {
@@ -47,10 +51,10 @@ export default defineNuxtModule<VuiOptions>({
           .replace('{ /** COMPONENTS-PROPS */ }', JSON.stringify(componentProps, null, 2).replaceAll('"', '').replaceAll(',', ''))
           .replace('{ /** COMPONENTS-KEYS */ }', JSON.stringify(componentsKeys, null, 2))
 
-        writeFileSync(resolve(root, 'composables', 'components.ts'), content)
+        writeFileSync(resolve(root, 'composables', 'components.ts'), content, {})
         return content
       },
     })
     addPlugin(resolve(root, 'plugin'))
-  }  
+  },
 })

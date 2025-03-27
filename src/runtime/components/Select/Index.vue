@@ -55,7 +55,7 @@ import { reactive, computed } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
 
 import type { BaseInputProps } from '#vui/types'
-import { useVuiDefaults } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 
 export interface SelectItem {
   value: string | number
@@ -73,7 +73,7 @@ export interface SelectProps extends Omit<BaseInputProps, 'type'> {
 
 const emit = defineEmits(['open', 'close'])
 
-const propsWithDefaults = withDefaults(defineProps<SelectProps>(), useVuiDefaults('Select'))
+const propsWithDefaults = withDefaults(defineProps<SelectProps>(), useDefaults('Select'))
 const { contenteditable = true, items, multiple, clearable, itemValue, itemText, returnObject, ...props } = propsWithDefaults
 
 const state = reactive({

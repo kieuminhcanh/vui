@@ -11,33 +11,11 @@ definePageMeta({
   layout: 'blank',
 })
 
-const items = ref([
-  {
-    text: 'Item 1',
-    icon: '$calendar',
-  },
-  {
-    text: 'Item 2',
-    icon: '$checkboxOn',
-  },
-  {
-    text: 'Item 3',
-    icon: '$eyeDropper',
-  },
-])
+// console.log(componentPropKeys)
 
-const { src } = useVuiTest()
-function onChange() {
-  items.value = [
-    {
-      text: 'Item 1',
-      icon: '$eyeDropper',
-    },
-  ]
-}
+// const components = Object.keys(componentPropKeys).reduce((items, name) => ({...items, [name]: `${name}Props`}),{} )
+// console.log(`export interface VuiComponentList ${JSON.stringify(components, null, 2).replaceAll('"', '')}`);
 
-function useTest() {
-  const vm = getCurrentInstance()
-  console.log(vm)
-}
+// const componentTypes = Object.keys(componentPropKeys).map(name => `${name}Props`)
+// console.log(`import type { ${componentTypes.join(', ')} } from '#vui/types'`);
 </script>

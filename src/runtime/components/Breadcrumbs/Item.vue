@@ -4,11 +4,11 @@
 
 <script lang="ts" setup>
 import type { LinkProps } from '#vui/types'
-import { useVuiDefaults } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 
 export interface BreadcrumbsItemProps extends LinkProps {}
 
-const props = withDefaults(defineProps<BreadcrumbsItemProps>(), useVuiDefaults('BreadcrumbsItem'))
+const props = withDefaults(defineProps<BreadcrumbsItemProps>(), useDefaults('BreadcrumbsItem'))
 </script>
 
 <style lang="scss"></style>

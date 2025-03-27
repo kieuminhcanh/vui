@@ -22,7 +22,7 @@
         setup
 >
 import type { RendererElement } from 'vue'
-import { useDataUi, useVuiDefaults } from '#vui/composables'
+import { useDataUi, useDefaults } from '#vui/composables'
 import type { BaseAnimate } from '#vui/types'
 
 export type Animate = 'fade' | 'slide'
@@ -40,7 +40,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<OverlayProps>(), useVuiDefaults('Overlay'))
+const props = withDefaults(defineProps<OverlayProps>(), useDefaults('Overlay'))
 
 function onClose() {
   if (props.hideBackdrop) return

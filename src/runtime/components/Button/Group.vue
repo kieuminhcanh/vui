@@ -7,7 +7,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiDefaults, useDataUi } from '#vui/composables'
+import { useDefaults, useDataUi } from '#vui/composables'
 import type { BaseDivider, ButtonProps } from '#vui/types'
 
 export interface ButtonGroupProps extends ButtonProps {
@@ -15,7 +15,7 @@ export interface ButtonGroupProps extends ButtonProps {
   divider?: BaseDivider
 }
 
-const props = withDefaults(defineProps<ButtonGroupProps>(), useVuiDefaults('ButtonGroup'))
+const props = withDefaults(defineProps<ButtonGroupProps>(), useDefaults('ButtonGroup'))
 </script>
 
 <style>

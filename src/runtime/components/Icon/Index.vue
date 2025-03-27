@@ -10,7 +10,7 @@
 
 <script lang="ts" setup>
 import { Icon as IconifyIcon, type IconProps as IconifyIconProps } from '@iconify/vue'
-import { useVuiIcon, useDataUi, useDataFilter, useVuiDefaults } from '#vui/composables'
+import { useVuiIcon, useDataUi, useDataFilter, useDefaults } from '#vui/composables'
 import type { BaseIcon, BaseSize } from '#vui/types'
 
 export interface IconProps extends Omit<IconifyIconProps, 'icon'> {
@@ -20,7 +20,7 @@ export interface IconProps extends Omit<IconifyIconProps, 'icon'> {
   size?: false | BaseSize
 }
 
-const props = withDefaults(defineProps<IconProps>(), useVuiDefaults('Icon'))
+const props = withDefaults(defineProps<IconProps>(), useDefaults('Icon'))
 </script>
 
 <style>

@@ -19,7 +19,7 @@
 
 <script lang="ts" setup>
 import type { BaseDivider, BaseProps, ListItem, ListItemProps } from '#vui/types'
-import { useDataFilter, useCompareVNodeName, useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useCompareVNodeName, useDefaults } from '#vui/composables'
 
 export interface ListProps extends BaseProps {
   itemProps?: ListItemProps
@@ -29,7 +29,7 @@ export interface ListProps extends BaseProps {
 }
 
 defineOptions({ name: 'List' })
-const props = withDefaults(defineProps<ListProps>(), useVuiDefaults('List'))
+const props = withDefaults(defineProps<ListProps>(), useDefaults('List'))
 </script>
 
 <style>

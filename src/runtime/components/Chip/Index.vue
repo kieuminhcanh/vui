@@ -28,7 +28,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useVuiBind, useVuiDefaults } from '#vui/composables'
+import { useVuiBind, useDefaults } from '#vui/composables'
 import type { AvatarProps, BaseBoolean, BaseProps, ButtonProps } from '#vui/types'
 
 export interface ChipProps extends BaseProps {
@@ -40,7 +40,7 @@ export interface ChipProps extends BaseProps {
 }
 
 const emit = defineEmits(['close'])
-const props = withDefaults(defineProps<ChipProps>(), useVuiDefaults('Chip'))
+const props = withDefaults(defineProps<ChipProps>(), useDefaults('Chip'))
 
 const modelValue = defineModel<boolean>({ default: true })
 

@@ -11,7 +11,7 @@
 <script lang="ts" setup>
 import { computed, provide, ref } from 'vue'
 
-import { useVuiBind, useVuiDefaults, useVuiSlotChildren } from '#vui/composables'
+import { useVuiBind, useDefaults, useVuiSlotChildren } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
 
@@ -21,7 +21,7 @@ export interface AppProps {
   height?: BaseHeight
 }
 
-const props = withDefaults(defineProps<AppProps>(), useVuiDefaults('App'))
+const props = withDefaults(defineProps<AppProps>(), useDefaults('App'))
 const children = useVuiSlotChildren()
 console.log(children)
 

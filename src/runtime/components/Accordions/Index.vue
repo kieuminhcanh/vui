@@ -12,7 +12,7 @@
 
 <script lang="ts" setup>
 import { provide, ref } from 'vue'
-import { useVuiDefaults } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 import type { AccordionsItemProps, BaseDivider, BaseProps } from '#vui/types'
 
 export interface AccordionsProps extends BaseProps {
@@ -22,7 +22,7 @@ export interface AccordionsProps extends BaseProps {
   itemProps?: AccordionsItemProps
 }
 
-const props = withDefaults(defineProps<AccordionsProps>(), useVuiDefaults('Accordions'))
+const props = withDefaults(defineProps<AccordionsProps>(), useDefaults('Accordions'))
 const modelValue = defineModel({ default: [], type: Array<boolean> })
 
 const items = ref<boolean[]>([])

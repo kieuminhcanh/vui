@@ -47,7 +47,7 @@
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
 import type { ButtonProps, BaseIcon } from '#vui/types'
-import { useDataFilter, useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useDefaults } from '#vui/composables'
 
 export interface AccordionsItemProps extends ButtonProps {
   opened?: boolean
@@ -56,7 +56,7 @@ export interface AccordionsItemProps extends ButtonProps {
   headerProps?: ButtonProps
 }
 
-const propsWithDefaults = withDefaults(defineProps<AccordionsItemProps>(), useVuiDefaults('AccordionsItem'))
+const propsWithDefaults = withDefaults(defineProps<AccordionsItemProps>(), useDefaults('AccordionsItem'))
 const { ...props } = propsWithDefaults
 
 const items = inject('items') as Ref<boolean[]>

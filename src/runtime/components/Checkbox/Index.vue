@@ -1,16 +1,14 @@
 <template>
-  <VBaseInput>
-    <VBaseItem
-      class="v-checkbox v-input-size"
-      :icon="modelValue ? '$checkboxOn' : '$checkboxOff'"
-      v-bind="props"
-      @click="modelValue = !modelValue"
-    />
-  </VBaseInput>
+  <VBaseItem
+    class="v-checkbox v-input-size"
+    :icon="modelValue ? '$checkboxOn' : '$checkboxOff'"
+    v-bind="props"
+    @click="modelValue = !modelValue"
+  />
 </template>
 
 <script lang="ts" setup>
-import { useVuiDefaults } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 import type { BaseContentProps } from '#vui/types'
 
 export interface CheckboxProps extends BaseContentProps {
@@ -19,7 +17,7 @@ export interface CheckboxProps extends BaseContentProps {
   defaults?: CheckboxProps
 }
 
-const props = withDefaults(defineProps<CheckboxProps>(), useVuiDefaults('Checkbox'))
+const props = withDefaults(defineProps<CheckboxProps>(), useDefaults('Checkbox'))
 const modelValue = defineModel<boolean>({ default: false })
 </script>
 
@@ -28,10 +26,7 @@ const modelValue = defineModel<boolean>({ default: false })
 
   @layer base {
     .v-checkbox {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      @apply flex items-center cursor-pointer gap-2;
     }
   }
 </style>

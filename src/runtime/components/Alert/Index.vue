@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useDataFilter, useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useDefaults } from '#vui/composables'
 import type { BaseIcon, BaseBoolean, ButtonProps, AvatarProps, BaseItemProps } from '#vui/types'
 
 export interface AlertProps extends BaseItemProps {
@@ -31,7 +31,7 @@ export interface AlertProps extends BaseItemProps {
   closeProps?: ButtonProps
 }
 
-const propsWithDefaults = withDefaults(defineProps<AlertProps>(), useVuiDefaults('Alert'))
+const propsWithDefaults = withDefaults(defineProps<AlertProps>(), useDefaults('Alert'))
 const { iconClose, closeable, avatarProps, closeProps, ...props } = propsWithDefaults
 
 const show = defineModel({ type: Boolean, default: true })

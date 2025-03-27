@@ -33,7 +33,7 @@
 <script lang="ts" setup>
 import { reactive, watch } from 'vue'
 import type { BaseItemProps, BaseIcon } from '#vui/types'
-import { useDataFilter, useVuiDefaults } from '#vui/composables'
+import { useDataFilter, useDefaults } from '#vui/composables'
 
 export type ListItem = {
   title?: string
@@ -55,7 +55,7 @@ export interface ListItemProps extends BaseItemProps {
 
 defineOptions({ name: 'ListItem' })
 
-const defaultsProps = withDefaults(defineProps<ListItemProps>(), useVuiDefaults('ListItem'))
+const defaultsProps = withDefaults(defineProps<ListItemProps>(), useDefaults('ListItem'))
 const props = defaultsProps.defaults || defaultsProps
 watch(() => props, (value) => {
   console.log('Props changed:', value)

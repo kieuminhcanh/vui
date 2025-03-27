@@ -27,7 +27,7 @@
 
 <script lang="ts" setup>
 import type { BaseBoolean, BaseColor } from '#vui/types'
-import { useVuiDefaults, useVuiBind } from '#vui/composables'
+import { useDefaults, useVuiBind } from '#vui/composables'
 
 export interface ProgressProps {
   value?: number
@@ -35,7 +35,7 @@ export interface ProgressProps {
   indeterminate?: BaseBoolean
 }
 
-const props = withDefaults(defineProps<ProgressProps>(), useVuiDefaults('Progress'))
+const props = withDefaults(defineProps<ProgressProps>(), useDefaults('Progress'))
 </script>
 
 <style lang="scss"></style>
