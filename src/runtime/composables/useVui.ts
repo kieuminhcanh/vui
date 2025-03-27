@@ -131,7 +131,7 @@ export function useCompareVNodeName(vnode: VNode, name: string) {
   return typeof vnode.type === 'object' && 'name' in vnode.type ? vnode.type.name === name : false
 }
 
-export const useDefaults = <T extends ComponentName>(name: T, props?: Partial<VuiComponentList[T]>): any => {
+export const useDefaults = <T extends ComponentName>(name: T, props?: Partial<VuiComponentList[T]>): VuiComponentList[T] => {
   const { options } = useVuiConfig()
 
   const componentDefaults = Object.assign({}, options.Base as any || {}, options[name] || {}, props || {})
@@ -147,5 +147,5 @@ export const useDefaults = <T extends ComponentName>(name: T, props?: Partial<Vu
       }
     }
     return acc
-  }, {} as any)
+  }, {} as VuiComponentList[T])
 }

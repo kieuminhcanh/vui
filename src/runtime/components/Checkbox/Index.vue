@@ -1,24 +1,29 @@
 <template>
   <VBaseItem
     class="v-checkbox v-input-size"
-    :icon="modelValue ? '$checkboxOn' : '$checkboxOff'"
+    :icon="indeterminate ? indeterminateIcon || '$checkboxIndeterminate' : modelValue ? '$checkboxOn' : '$checkboxOff'"
     v-bind="props"
-    @click="modelValue = !modelValue"
+    @click="onClick"
   />
 </template>
 
 <script lang="ts" setup>
 import { useDefaults } from '#vui/composables'
-import type { BaseContentProps } from '#vui/types'
+import type { BaseContentProps, BaseIcon } from '#vui/types'
 
 export interface CheckboxProps extends BaseContentProps {
-  label?: string
-  indeterminate?: boolean
-  defaults?: CheckboxProps
+  text?: string
+  indeterminateIcon?: BaseIcon
 }
 
 const props = withDefaults(defineProps<CheckboxProps>(), useDefaults('Checkbox'))
 const modelValue = defineModel<boolean>({ default: false })
+const indeterminate = defineModel<boolean>('indeterminate', { default: false })
+
+function onClick() {
+  modelValue.value = !modelValue.value
+  indeterminate.value = false
+}
 </script>
 
 <style>
