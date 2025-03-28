@@ -1,0 +1,21 @@
+export const Link = [
+  "disabled",
+  "active",
+  "exact",
+  "to",
+  "href",
+  "external",
+  "target",
+  "rel",
+  "noRel",
+  "prefetchedClass",
+  "prefetch",
+  "prefetchOn",
+  "noPrefetch",
+  "custom",
+  "activeClass",
+  "exactActiveClass",
+  "ariaCurrentValue",
+  "viewTransition",
+  "replace"
+]

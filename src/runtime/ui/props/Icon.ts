@@ -1,0 +1,20 @@
+export const Icon = [
+  "icon",
+  "loading",
+  "iconLoading",
+  "size",
+  "ssr",
+  "onLoad",
+  "customise",
+  "id",
+  "style",
+  "mode",
+  "color",
+  "flip",
+  "rotate",
+  "hFlip",
+  "vFlip",
+  "width",
+  "height",
+  "inline"
+]

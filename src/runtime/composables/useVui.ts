@@ -4,7 +4,7 @@ import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
 import type { VuiOptions, VuiState, BaseKeys, ComponentName, VuiComponentList, InferDefaults } from '#vui/types'
 import { useAppConfig } from '#app'
 import { useEmitAsProps } from '#vui/composables'
-import componentPropKeys from '#vui/ui/props'
+import { componentPropKeys } from '#vui/ui'
 
 export const VUI_APP: InjectionKey<VuiState> = Symbol('vui:app')
 export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
