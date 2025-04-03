@@ -1,7 +1,15 @@
 export const Checkbox = [
-  "text",
-  "indeterminateIcon",
-  "title",
-  "subtitle",
-  "textAlign"
+  'text',
+  'indeterminateIcon',
+  'loading',
+  'variant',
+  'rounded',
+  'size',
+  'color',
+  'shadow',
+  'inert',
+  'disabled',
+  'title',
+  'subtitle',
+  'textAlign',
 ]

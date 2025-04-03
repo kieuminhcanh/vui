@@ -1,6 +1,5 @@
 import { defineNuxtPlugin } from '#app'
-import { useVuiLayoutProvider, VUI_APP_LAYOUT } from '#vui/composables'
 
-export default defineNuxtPlugin((nuxt) => {
+export default defineNuxtPlugin(() => {
   // nuxt.vueApp.provide(VUI_APP_LAYOUT, useVuiLayoutProvider())
 })

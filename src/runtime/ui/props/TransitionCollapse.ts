@@ -1,4 +1,4 @@
 export const TransitionCollapse = [
-  "duration",
-  "direction"
+  'duration',
+  'direction',
 ]

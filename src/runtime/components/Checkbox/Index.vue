@@ -9,11 +9,12 @@
 
 <script lang="ts" setup>
 import { useDefaults } from '#vui/composables'
-import type { BaseContentProps, BaseIcon } from '#vui/types'
+import type { BaseContentProps, BaseIcon, BaseProps } from '#vui/types'
 
-export interface CheckboxProps extends BaseContentProps {
+export interface CheckboxProps extends BaseProps, BaseContentProps {
   text?: string
   indeterminateIcon?: BaseIcon
+  loading?: boolean
 }
 
 const props = withDefaults(defineProps<CheckboxProps>(), useDefaults('Checkbox'))

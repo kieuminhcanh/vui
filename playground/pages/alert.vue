@@ -15,7 +15,7 @@
 </template>
 
 <script lang="ts" setup>
-const { colors, sizes, src, variants } = useVuiTest()
+const { colors, variants } = useVuiTest()
 </script>
 
 <style lang="scss">

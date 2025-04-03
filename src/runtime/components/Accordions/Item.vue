@@ -6,7 +6,6 @@
         ...headerProps,
         endIcon: !expanded ? expandIcon : collapseIcon,
         size,
-
         active: expanded,
         ...$attrs,
       }, {
@@ -40,24 +39,20 @@
   </VBase>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
-import type { ButtonProps, BaseIcon } from '#vui/types'
+import type { ButtonProps, BaseIcon, BaseItemProps } from '#vui/types'
 import { useDataFilter, useDefaults } from '#vui/composables'
 
-export interface AccordionsItemProps extends ButtonProps {
+export interface AccordionsItemProps extends BaseItemProps {
   opened?: boolean
   expandIcon?: BaseIcon
   collapseIcon?: BaseIcon
   headerProps?: ButtonProps
 }
 
-const propsWithDefaults = withDefaults(defineProps<AccordionsItemProps>(), useDefaults('AccordionsItem'))
-const { ...props } = propsWithDefaults
+const props = withDefaults(defineProps<AccordionsItemProps>(), useDefaults('AccordionsItem'))
 
 const items = inject('items') as Ref<boolean[]>
 const add = inject('add') as (value: boolean) => number
@@ -78,16 +73,6 @@ const expanded = computed(() => Boolean(items.value[index]))
         &:first-child{
           @apply border-b-0;
         }
-
-        /* .v-accordion-item-header {
-          @apply rounded-none group-first:rounded-t-(--accordion-rounded)! group-last:rounded-b-(--accordion-rounded)!;
-        }
-
-        &[expanded='true'] {
-          & .v-accordion-item-header {
-            @apply rounded-b-none!;
-          }
-        } */
       }
     }
   }

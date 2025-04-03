@@ -18,9 +18,7 @@
   </Teleport>
 </template>
 
-<script lang="ts"
-        setup
->
+<script lang="ts" setup>
 import type { RendererElement } from 'vue'
 import { useDataUi, useDefaults } from '#vui/composables'
 import type { BaseAnimate } from '#vui/types'

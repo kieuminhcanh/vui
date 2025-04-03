@@ -33,10 +33,7 @@
   </VBase>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import { useTemplateRef } from 'vue'
 import type { BaseBoolean, BaseIcon, BaseProps, ButtonProps } from '#vui/types'
 

@@ -36,6 +36,5 @@ const modelValue = defineModel<string>()
 
   @layer base {
 
-   
   }
 </style>

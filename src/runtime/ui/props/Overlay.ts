@@ -1,8 +1,8 @@
 export const Overlay = [
-  "target",
-  "zIndex",
-  "duration",
-  "hideBackdrop",
-  "enterAnimate",
-  "leaveAnimate"
+  'target',
+  'zIndex',
+  'duration',
+  'hideBackdrop',
+  'enterAnimate',
+  'leaveAnimate',
 ]

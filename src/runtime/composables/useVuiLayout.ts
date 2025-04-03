@@ -1,4 +1,4 @@
-import { inject, ref, type InjectionKey, type Ref } from 'vue'
+import { inject, type InjectionKey, type Ref } from 'vue'
 
 export interface AppLayoutItem {
   position: string

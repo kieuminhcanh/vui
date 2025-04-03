@@ -7,14 +7,12 @@
   </component>
 </template>
 
-<script
-  setup
-  lang="ts"
->
+<script setup lang="ts">
 import { computed } from 'vue'
 import type { RouterLinkProps, RouteLocationRaw } from 'vue-router'
 import { RouterLink } from 'vue-router'
 import { useDataFilter } from '#vui/composables'
+import type { BaseBoolean } from '#vui/types'
 
 interface NuxtLinkProps extends Omit<RouterLinkProps, 'to'> {
   /**
@@ -63,7 +61,7 @@ interface NuxtLinkProps extends Omit<RouterLinkProps, 'to'> {
 }
 
 export interface LinkProps extends NuxtLinkProps {
-  disabled?: boolean
+  disabled?: BaseBoolean
   active?: boolean
   exact?: boolean
 }

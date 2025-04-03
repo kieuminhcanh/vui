@@ -1,6 +1,6 @@
 export const Dock = [
-  "position",
-  "order",
-  "areaName",
-  "duration"
+  'position',
+  'order',
+  'areaName',
+  'duration',
 ]

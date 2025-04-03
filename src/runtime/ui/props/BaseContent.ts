@@ -1,6 +1,6 @@
 export const BaseContent = [
-  "title",
-  "subtitle",
-  "text",
-  "textAlign"
+  'title',
+  'subtitle',
+  'text',
+  'textAlign',
 ]

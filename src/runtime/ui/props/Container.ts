@@ -1,6 +1,6 @@
 export const Container = [
-  "width",
-  "height",
-  "variant",
-  "color"
+  'width',
+  'height',
+  'variant',
+  'color',
 ]

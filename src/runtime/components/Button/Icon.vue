@@ -12,6 +12,7 @@
         [tagName === 'button', { type: 'button' }],
       ],
     })"
+    :inert="loading"
     :class="{
       'cursor-pointer': hasEvents,
       'select-text': !hasEvents,

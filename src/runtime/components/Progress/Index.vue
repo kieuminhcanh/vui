@@ -35,7 +35,7 @@ export interface ProgressProps {
   indeterminate?: BaseBoolean
 }
 
-const props = withDefaults(defineProps<ProgressProps>(), useDefaults('Progress'))
+withDefaults(defineProps<ProgressProps>(), useDefaults('Progress'))
 </script>
 
 <style lang="scss"></style>

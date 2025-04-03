@@ -1,4 +1,4 @@
 export const Main = [
-  "width",
-  "height"
+  'width',
+  'height',
 ]

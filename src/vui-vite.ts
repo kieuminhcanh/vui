@@ -31,12 +31,16 @@ export default function vui(): Plugin[] {
         const componentName = id.substring(index + 11, id.length - 4)
         const name = componentName.replace(/\/[I|i]ndex/, '').replace(/\//g, '')
         // components[name] = props
-
-        writeFileSync(resolve(root, name + '.ts'), `export const ${name} = ${JSON.stringify(props, null, 2)}`)
-        const propsPath = resolve(root, 'index.ts')
-        const propsIndex = existsSync(propsPath) ? readFileSync(propsPath, { encoding: 'utf-8' }) : ''
-        if (!propsIndex.match(new RegExp(`'./${name}'`))) {
-          writeFileSync(propsPath, `export * from './${name}'\n${propsIndex}`, 'utf-8')
+        try {
+          writeFileSync(resolve(root, name + '.ts'), `export const ${name} = ${JSON.stringify(props, null, 2)}`)
+          const propsPath = resolve(root, 'index.ts')
+          const propsIndex = existsSync(propsPath) ? readFileSync(propsPath, { encoding: 'utf-8' }) : ''
+          if (!propsIndex.match(new RegExp(`'./${name}'`))) {
+            writeFileSync(propsPath, `export * from './${name}'\n${propsIndex}`, 'utf-8')
+          }
+        }
+        catch {
+          // Handle any errors that may occur during file writing
         }
       }
     },

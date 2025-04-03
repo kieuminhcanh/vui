@@ -3,22 +3,22 @@
     <template #start-outer>
       <slot name="start-outer" />
     </template>
-    <textarea @input="onInput" v-model="modelValue" :style="{ 
-      maxHeight: maxHeight ? maxHeight + 'px' : undefined, 
-      minHeight: minHeight ? minHeight + 'px' : undefined}">
-      </textarea>
+    <textarea
+      v-model="modelValue"
+      :style="{
+        maxHeight: maxHeight ? maxHeight + 'px' : undefined,
+        minHeight: minHeight ? minHeight + 'px' : undefined }"
+      @input="onInput"
+    />
     <template #end-outer>
       <slot name="end-outer" />
     </template>
   </VBaseInput>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import type { BaseInputProps } from '#vui/types'
-import { useDefaults, useVuiBind } from '#vui/composables'
+import { useDefaults } from '#vui/composables'
 
 export interface TextareaProps extends BaseInputProps {
   autoGrow?: boolean

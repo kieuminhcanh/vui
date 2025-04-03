@@ -47,10 +47,7 @@
   </VBaseInput>
 </template>
 
-<script
-  setup
-  lang="ts"
->
+<script setup lang="ts">
 import { reactive, computed } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
 

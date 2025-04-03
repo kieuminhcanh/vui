@@ -3,15 +3,14 @@
     :is="tag"
     class="v-base"
     :data-ui="useDataUi(props)"
+    :inert
+    :disabled
   >
     <slot />
   </component>
 </template>
 
-<script
-  lang="ts"
-  setup
->
+<script lang="ts" setup>
 import type { Component } from 'vue'
 import type { BaseColor, BaseVariant, BaseRounded, BaseSize, BaseShadow, BaseBoolean } from '#vui/types'
 import { useDataUi } from '#vui/composables'
@@ -23,9 +22,10 @@ export interface BaseProps {
   color?: BaseColor
   shadow?: BaseShadow
   inert?: BaseBoolean
+  disabled?: BaseBoolean
 }
 
-const { tag = 'div', ...props } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
+const { tag = 'div', inert, ...props } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
 </script>
 
 <style>
