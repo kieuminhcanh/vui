@@ -4,7 +4,6 @@
     class="v-base"
     :data-ui="useDataUi(props)"
     :inert
-    :disabled
   >
     <slot />
   </component>

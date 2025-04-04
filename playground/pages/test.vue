@@ -1,8 +1,7 @@
 <template>
   <div class="container ">
     <div class=" h-500 bg-amber-100 space-x-5 p-5">
-      <VCheckbox text="Click me" indeterminate loading disabled />
-      <VButtonIcon icon="$upload" size="md" @click="onClick" />
+      <VRadioGroup v-model="radio" :items="['one', 'two', 'three']" />
     </div>
   </div>
 </template>
@@ -12,11 +11,5 @@ definePageMeta({
   layout: 'blank',
 })
 
-function onClick() {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(true)
-    }, 2000)
-  })
-}
+const radio = defineModel<string>({ default: 'one' })
 </script>

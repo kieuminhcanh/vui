@@ -47,7 +47,6 @@
   },
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
-    "source.removeUnused.ts": "always",
     "source.removeUnusedImports": "always"
     
   },
