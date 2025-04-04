@@ -1,3 +1,4 @@
+export * from './Switch'
 export * from './Radio'
 export * from './Chip'
 export * from './ListItem'
