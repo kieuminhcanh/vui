@@ -1,8 +1,9 @@
 <template>
   <VBaseItem
     class="v-radio v-input-size"
-    :icon="modelValue ? '$checkboxOn' : '$checkboxOff'"
+    :icon="modelValue === value ? '$radioOn' : '$radioOff'"
     v-bind="useDataFilter(props)"
+    @click="modelValue = value"
   >
     <slot />
   </VBaseItem>
@@ -17,7 +18,6 @@ export interface RadioItem {
 }
 
 export interface RadioProps {
-  modelValue?: string | number
   value?: string | number
   name?: string
   disabled?: boolean
@@ -29,7 +29,7 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<RadioProps>(), useDefaults('Radio'))
-console.log(props, useDataFilter(props))
+const modelValue = defineModel<string | number>()
 </script>
 
 <style lang="scss">

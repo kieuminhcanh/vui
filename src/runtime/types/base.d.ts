@@ -1,3 +1,4 @@
+import type { IconName } from '../ui/icons'
 import type { BaseProps } from '#vui/types'
 
 export type BaseVariant = LiteralUnion<'text' | 'outlined' | 'solid' | 'tonal'>
@@ -20,3 +21,5 @@ export { VuiIcons as BaseIcon } from '#vui/utils/icons'
 
 export type BaseKey = keyof BaseProps
 export type BaseKeys = LiteralUnion<BaseKey>[]
+
+export type BaseIcon = IconName

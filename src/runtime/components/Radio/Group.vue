@@ -1,15 +1,11 @@
 <template>
   <VBase class="grid">
     <template v-if="!$slots.default">
-      <VRadio
-        v-for="item in radioItems"
-        :key="item.value"
-        v-bind="useDataFilter(item)"
-      />
+      <VRadio v-for="item in radioItems" :key="item.value" v-bind="useDataFilter(item)" v-model="modelValue" />
     </template>
     <template v-else>
-      <template v-for="vnode in $slots.default" :key="vnode.key">
-        <component :is="vnode" />
+      <template v-for="vnode in $slots.default()" :key="vnode.key">
+        <component :is="vnode" v-model="modelValue" />
       </template>
     </template>
   </VBase>
@@ -21,13 +17,13 @@ import type { RadioItem } from '#vui/types'
 import { useDataFilter, useDefaults } from '#vui/composables'
 
 export interface RadioGroupProps {
-  modelValue: string | number
   disabled?: boolean
   name?: string
   items?: RadioItem[] | string[]
 }
 
 const props = withDefaults(defineProps<RadioGroupProps>(), useDefaults('RadioGroup'))
+const modelValue = defineModel<string | number>()
 
 const radioItems = computed<RadioItem[]>(() => {
   if (Array.isArray(props.items)) {
