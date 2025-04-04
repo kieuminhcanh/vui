@@ -6,5 +6,6 @@
 export const Switch = [
   "name",
   "disabled",
-  "text"
+  "text",
+  "loading"
 ]

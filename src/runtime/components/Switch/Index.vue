@@ -1,8 +1,10 @@
 <template>
-  <VBaseItem class="v-switch v-input-size" v-bind="useDataFilter(props)" @click="modelValue = !modelValue">
+  <VBaseItem class="v-switch v-input-size" v-bind="useDataFilter(props)" :disabled="loading" @click="modelValue = !modelValue">
     <template #start>
       <input v-model="modelValue" type="checkbox">
-      <div class="v-switch-status" />
+      <div class="v-switch-status">
+        <VIcon class="v-switch-num" :loading />
+      </div>
     </template>
   </VBaseItem>
 </template>
@@ -14,6 +16,7 @@ export interface SwitchProps {
   name?: string
   disabled?: boolean
   text?: string
+  loading?: boolean
 }
 
 defineOptions({
@@ -29,15 +32,15 @@ const modelValue = defineModel<boolean>()
 
   @layer base {
     .v-switch {
-      &>input{
+      &>input {
         @apply hidden;
       }
 
       .v-switch-status {
-        @apply relative w-11 h-6 p-0.5 bg-gray-200 rounded-full dark:bg-gray-700 transition-colors duration-300 ease-in-out;
+        @apply w-11 h-6 p-0.5 grid grid-cols-2 bg-gray-500 rounded-full transition-colors duration-300 ease-in-out;
 
-        &::after {
-          @apply content-[''] absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full  transition duration-300 ease-in-out;
+        .v-switch-num {
+          @apply transition-all w-full h-full content-[''] bg-white rounded-full;
         }
       }
 
@@ -45,8 +48,8 @@ const modelValue = defineModel<boolean>()
         .v-switch-status {
           @apply bg-blue-500;
 
-          &::after {
-            @apply translate-x-5;
+          .v-switch-num {
+            @apply translate-x-full;
           }
 
         }

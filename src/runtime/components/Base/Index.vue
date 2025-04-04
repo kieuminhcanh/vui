@@ -4,6 +4,7 @@
     class="v-base"
     :data-ui="useDataUi(props)"
     :inert
+    :disabled
   >
     <slot />
   </component>
@@ -24,7 +25,7 @@ export interface BaseProps {
   disabled?: BaseBoolean
 }
 
-const { tag = 'div', inert, ...props } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
+const { tag = 'div', inert, disabled, ...props } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
 </script>
 
 <style>
