@@ -1,3 +1,4 @@
+export * from './Slider'
 export * from './Switch'
 export * from './Radio'
 export * from './Chip'

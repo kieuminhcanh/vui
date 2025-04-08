@@ -31,6 +31,22 @@ export default function vui(): Plugin[] {
           }
         }
       },
+      // configureServer(server) {
+      //   server.watcher.on('add', async (file) => {
+      //     const path = normalizePath(file)
+      //     console.log(`[VUI] File changed: ${path}`)
+
+      //     if (path.match(/src\/runtime\/components\/.*.vue/)) {
+      //       console.log(`[VUI] These are changes in components. Restarting...`)
+      //       try {
+      //         await server.restart()
+      //       }
+      //       catch (e) {
+      //         console.error(`[VUI] Error restarting server: ${e}`)
+      //       }
+      //     }
+      //   })
+      // },
     },
     {
       name: '@vui/helpers',

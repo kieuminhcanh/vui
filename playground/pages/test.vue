@@ -1,8 +1,8 @@
 <template>
   <div class="container ">
     <div class="h-500 bg-amber-100 space-x-5 p-5">
-      <VSwitch v-model="value" text="Toggle button" />
-      <VSwitch v-model="value" text="Toggle button" :loading="value" />
+      <VSlider v-model="value" :min="0" :max="200" :step="5" />
+      <p>Slider Value: {{ value }}</p>
     </div>
   </div>
 </template>
@@ -12,5 +12,5 @@ definePageMeta({
   layout: 'blank',
 })
 
-const value = ref(false)
+const value = ref(20)
 </script>

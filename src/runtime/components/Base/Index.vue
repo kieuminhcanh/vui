@@ -3,8 +3,10 @@
     :is="tag"
     class="v-base"
     :data-ui="useDataUi(props)"
-    :inert
-    :disabled
+    v-bind="useDataFilter({
+      inert,
+      disabled,
+    })"
   >
     <slot />
   </component>

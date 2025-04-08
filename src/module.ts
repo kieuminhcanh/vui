@@ -14,14 +14,14 @@ export default defineNuxtModule<VuiOptions>({
     options: defaults,
     icons: icons,
   },
-  async setup(_options, _nuxt) {
+  async setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
     const root = resolve('./runtime')
 
-    _nuxt.options.alias['#vui'] = root
-    _nuxt.options.css.push(resolve(root, 'styles', 'index.css'))
+    nuxt.options.alias['#vui'] = root
+    nuxt.options.css.push(resolve(root, 'styles', 'index.css'))
 
-    _nuxt.options.appConfig.vui = _options as any
+    nuxt.options.appConfig.vui = options as any
 
     addComponentsDir({ path: resolve(root, 'components'), prefix: 'v', watch: true })
     addImportsDir([
