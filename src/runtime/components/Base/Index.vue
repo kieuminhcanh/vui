@@ -15,7 +15,7 @@
 <script lang="ts" setup>
 import type { Component } from 'vue'
 import type { BaseColor, BaseVariant, BaseRounded, BaseSize, BaseShadow, BaseBoolean } from '#vui/types'
-import { useDataUi } from '#vui/composables'
+import { useDataUi, useDataFilter } from '#vui/composables'
 
 export interface BaseProps {
   variant?: BaseVariant

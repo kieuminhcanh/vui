@@ -1,8 +1,16 @@
 <template>
   <div class="container ">
-    <div class="h-500 bg-amber-100 space-x-5 p-5">
-      <VSlider v-model="value" :min="0" :max="200" :step="5" />
-      <p>Slider Value: {{ value }}</p>
+    <div class="h-60 flex items-end justify-center">
+      <div class="flex flex-col w-300 space-y-5">
+        <VRange v-model="state.range" />
+        {{ state.range }}
+      </div>
+    </div>
+    <div class="h-60 flex items-end justify-center">
+      <div class="flex flex-col w-300 space-y-5">
+        <VRanges v-model="state.ranges" />
+        {{ state.ranges }}
+      </div>
     </div>
   </div>
 </template>
@@ -12,5 +20,8 @@ definePageMeta({
   layout: 'blank',
 })
 
-const value = ref(20)
+const state = reactive({
+  range: 10,
+  ranges: [10, 70, 80],
+})
 </script>
