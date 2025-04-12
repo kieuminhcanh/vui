@@ -115,9 +115,16 @@ const percentage = computed(() => {
       .v-range-thumb-label {
         @apply absolute -translate-y-full -translate-x-1/2;
         @apply font-semibold py-0.5 px-2 text-white;
-        @apply rounded shadow-md text-center;
+        @apply shadow-md text-center rounded-md;
 
         background-color: v-bind("'var(--color-' + props.color + ')'");
+
+        &::before {
+          @apply absolute w-1 h-1 left-1/2 -translate-1/2 bottom-0.5 translate-y-full rotate-45;
+          border-width: 0 3px 3px 0;
+          border-color: v-bind("'var(--color-' + props.color + ')'");
+          content: '';
+        }
       }
 
       input[type=range] {
