@@ -1,7 +1,9 @@
 <template>
   <VBaseInput class="v-range">
-    <VRangeTrack>
-      <VRangeInput v-model="modelValue" v-bind="{ min, max, step }" />
+    <VRangeTrack
+      v-bind="useDataFilter({ size, color })"
+    >
+      <VRangeInput v-bind="useDataFilter({ color, min, max, step })" v-model="modelValue" />
     </VRangeTrack>
   </VBaseInput>
 </template>
