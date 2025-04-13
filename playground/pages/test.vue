@@ -25,6 +25,6 @@ definePageMeta({
 
 const state = reactive({
   range: 10,
-  ranges: [10, 70, 80],
+  ranges: [10, 70,80],
 })
 </script>

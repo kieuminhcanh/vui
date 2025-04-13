@@ -4,12 +4,20 @@
       <template v-for="(_, index) in modelValue" :key="index">
         <VRangeInput v-model="modelValue[index]" v-bind="useDataFilter({ color, min, max, step })" />
       </template>
+      <div
+        class="v-range-track-selection h-full"
+        :style="{
+          background: `linear-gradient(to right,transparent 0 ${Math.min(...modelValue)}%,var(--color-${color}) ${Math.min(...modelValue)}% ${Math.max(...modelValue)}%,transparent ${Math.max(...modelValue)}%)`,
+        // background: `linear-gradient(to right, var(--color-${color}) ${modelValue[0]}%, var(--color-${color}) ${modelValue[1]}%, var(--color-${color}-transparent) ${modelValue[1]}%`,
+        }"
+      />
     </VRangeTrack>
   </VBaseInput>
 </template>
 
 <script lang="ts" setup generic="T">
 import type { BaseInputProps } from '#vui/types'
+import { useDataFilter } from '#vui/composables'
 
 interface RangeProps extends BaseInputProps {
   min?: number
