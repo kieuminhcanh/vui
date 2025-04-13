@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @source "../components/";
+@source "../../../playground/pages/";
 /* @plugin "@midudev/tailwind-animations"; */
 /* @plugin "@tailwindcss/forms" {
   strategy: class
