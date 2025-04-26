@@ -1,10 +1,10 @@
 <template>
-  <VBaseInput v-bind="props" :clearable="clearable && !!modelValue" @clear="modelValue = undefined">
+  <VBaseFormInput v-bind="props" :clearable="clearable && !!modelValue" @clear="modelValue = undefined">
     <input
       v-model="modelValue"
       v-bind="useVuiBindObject(props, { pick: ['autoFocus', 'disabled', 'label', 'name', 'placeholder', 'readOnly', 'type'] })"
     >
-  </VBaseInput>
+  </VBaseFormInput>
 </template>
 
 <script lang="ts" setup>

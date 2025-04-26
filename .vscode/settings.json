@@ -48,9 +48,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
     "source.removeUnusedImports": "always"
-    
   },
   "vue.complete.casing.props": "kebab",
-  "vue.complete.casing.tags": "pascal",
-  "vue.inlayHints.vBindShorthand": true,
+  "vue.complete.casing.tags": "pascal",  
 }

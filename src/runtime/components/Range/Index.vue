@@ -1,11 +1,11 @@
 <template>
-  <VBaseInput class="v-range">
+  <VBaseFormInput class="v-range">
     <VRangeTrack
       v-bind="useDataFilter({ size, color })"
     >
       <VRangeInput v-bind="useDataFilter({ color, min, max, step })" v-model="modelValue" />
     </VRangeTrack>
-  </VBaseInput>
+  </VBaseFormInput>
 </template>
 
 <script lang="ts" setup generic="T">

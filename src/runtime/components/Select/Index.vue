@@ -1,5 +1,5 @@
 <template>
-  <VBaseInput
+  <VBaseFormInput
 
     :contenteditable="contenteditable"
     v-bind="{ ...props, clearable: isClearable, endIcon: !state.opened ? '$expand' : '$collapse' }"
@@ -44,7 +44,7 @@
         </template>
       </VList>
     </template>
-  </VBaseInput>
+  </VBaseFormInput>
 </template>
 
 <script setup lang="ts">

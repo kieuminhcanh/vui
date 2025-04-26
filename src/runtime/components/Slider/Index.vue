@@ -1,5 +1,5 @@
 <template>
-  <VBaseInput class="v-range">
+  <VBaseFormInput class="v-range">
     <input
       v-model.number="modelValue"
       type="range"
@@ -16,7 +16,7 @@
       </span>
 
     </output>
-  </VBaseInput>
+  </VBaseFormInput>
 </template>
 
 <script lang="ts" setup>

@@ -7,12 +7,12 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/types.d.ts",
-      "import": "./dist/module.mjs",
-      "require": "./dist/module.cjs"
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
     }
   },
-  "main": "./dist/module.cjs",  
+  "module": "./dist/module.mjs",
+  "types": "./dist/types.d.mts",
   "files": [
     "dist"
   ],
@@ -23,6 +23,7 @@
     "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
     "docs": "vitepress dev docs",
     "release": "npm run lint && npm run test && npm run prepack && changelogen --release && npm publish && git push --follow-tags",
+    "types:prepare": "node ./build.config.ts", 
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest watch",
@@ -58,7 +59,8 @@
     "tsx": "^4.19.3",
     "typescript": "5.8.3",
     "vitepress": "1.6.3",
-    "vitest": "3.1.1"
+    "vitest": "3.1.1",
+    "vue-tsc": "^2.2.8"
   },
   "packageManager": "yarn@4.6.0"
 }

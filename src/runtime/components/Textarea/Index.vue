@@ -1,5 +1,5 @@
 <template>
-  <VBaseInput v-bind="props" :clearable="clearable && !!modelValue" @clear="modelValue = undefined">
+  <VBaseFormInput v-bind="props" :clearable="clearable && !!modelValue" @clear="modelValue = undefined">
     <template #start-outer>
       <slot name="start-outer" />
     </template>
@@ -13,7 +13,7 @@
     <template #end-outer>
       <slot name="end-outer" />
     </template>
-  </VBaseInput>
+  </VBaseFormInput>
 </template>
 
 <script lang="ts" setup>
