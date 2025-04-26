@@ -2,7 +2,6 @@ import { addComponentsDir, addImportsDir, addPlugin, createResolver, defineNuxtM
 import tailwindcss from '@tailwindcss/vite'
 import { defaults } from './runtime/ui/defaults'
 import type { VuiOptions } from './runtime/ui'
-import vuiVite from './vui-vite'
 import { icons } from './runtime/ui/icons'
 
 export default defineNuxtModule<VuiOptions>({
@@ -33,7 +32,7 @@ export default defineNuxtModule<VuiOptions>({
     await installModule('@vueuse/nuxt')
 
     addVitePlugin(tailwindcss())
-    addVitePlugin(vuiVite())
+    // addVitePlugin(vuiVite())
 
     addPlugin(resolve(root, 'plugin'))
   },

@@ -65,7 +65,7 @@ export const defaults: Partial<VuiComponentList> = {
   },
   Button: {
     variant: 'solid',
-    color: 'default',
+    color: 'primary',
     userSelect: 'none',
     avatarProps: {
       rounded: 'full',
