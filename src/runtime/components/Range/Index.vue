@@ -10,8 +10,9 @@
 
 <script lang="ts" setup generic="T">
 import type { BaseInputProps } from '#vui/types'
+import { useDataFilter } from '#vui/composables'
 
-interface RangeProps extends BaseInputProps {
+export interface RangeProps extends BaseInputProps {
   min?: number
   max?: number
   step?: number

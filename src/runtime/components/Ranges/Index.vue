@@ -19,13 +19,13 @@
 import type { BaseInputProps } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
 
-interface RangeProps extends BaseInputProps {
+export interface RangesProps extends BaseInputProps {
   min?: number
   max?: number
   step?: number
 }
 
-withDefaults(defineProps<RangeProps>(), {
+withDefaults(defineProps<RangesProps>(), {
   min: 0,
   max: 100,
   step: 1,
