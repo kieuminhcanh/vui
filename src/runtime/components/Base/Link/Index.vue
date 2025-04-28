@@ -1,8 +1,5 @@
 <template>
-  <component
-    :is="isExternal ? 'a' : RouterLink"
-    v-bind="useDataFilter(props)"
-  >
+  <component :is="isExternal ? 'a' : RouterLink" v-bind="useDataFilter(props)">
     <slot />
   </component>
 </template>
@@ -66,11 +63,9 @@ export interface LinkProps extends NuxtLinkProps {
   exact?: boolean
 }
 
-const props = withDefaults(defineProps<LinkProps>(), {
-  to: '',
-})
+const props = defineProps<LinkProps>()
 
-const isExternal = computed(() => props.href || (typeof props.to === 'string' && props.to.startsWith('http')))
+const isExternal = computed(() => Boolean(props.href || (typeof props.to === 'string' && props.to.startsWith('http'))))
 </script>
 
 <style>

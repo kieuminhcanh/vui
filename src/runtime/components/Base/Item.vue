@@ -8,9 +8,10 @@
       size,
       disabled,
       color: active ? activeColor || color : color,
+      to,
+      href,
     }, {
       propsIf: [
-        [isLink, { to, href }],
         [tagName === 'button', { type: 'button' }],
       ],
     })"
@@ -45,7 +46,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useModel, computed, useAttrs } from 'vue'
+import { useModel, computed, useAttrs, watch } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from './Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
@@ -78,7 +79,7 @@ const loading = useModel(props, 'loading') // defineModel<boolean>('loading')
 
 const hasEvents = computed(() => Object.entries({ ...props, ...attrs }).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value))
 
-const isLink = computed(() => props.to || props.href)
+const isLink = computed(() => Boolean(props.to || props.href))
 
 const tagName = computed(() => !hasEvents.value ? tag : (isLink.value ? Link : 'button'))
 

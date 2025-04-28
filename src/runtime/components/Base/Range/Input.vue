@@ -27,16 +27,12 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<RangeThumbProps>(), {
-  min: 0,
-  max: 100,
-  step: 1,
-})
+const { min = 0, max = 100, step = 1, color } = defineProps<RangeThumbProps>()
 const modelValue = defineModel<number>()
 
 const percentage = computed(() => {
-  if (props.max === props.min || !modelValue.value) return 0
-  return Number(((modelValue.value - props.min) * 100) / (props.max - props.min))
+  if (max === min || !modelValue.value) return 0
+  return Number(((modelValue.value - min) * 100) / (max - min))
 })
 </script>
 
@@ -117,12 +113,12 @@ const percentage = computed(() => {
         @apply font-semibold py-0.5 px-2 text-white;
         @apply shadow-md text-center rounded-md;
 
-        background-color: v-bind("'var(--color-' + props.color + ')'");
+        background-color: v-bind("'var(--color-' + color + ')'");
 
         &::before {
           @apply absolute w-1 h-1 left-1/2 -translate-1/2 bottom-0.5 translate-y-full rotate-45;
           border-width: 0 3px 3px 0;
-          border-color: v-bind("'var(--color-' + props.color + ')'");
+          border-color: v-bind("'var(--color-' + color + ')'");
           content: '';
         }
       }
@@ -133,7 +129,7 @@ const percentage = computed(() => {
         &::-webkit-slider-thumb {
           @apply appearance-none rounded-full shadow-lg cursor-grab;
           pointer-events: all;
-          background-color: v-bind("'var(--color-' + props.color + ')'");
+          background-color: v-bind("'var(--color-' + color + ')'");
 
         }
 

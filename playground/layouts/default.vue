@@ -16,7 +16,7 @@
 
 <script lang="ts" setup>
 const router = useRouter()
-const pages = router.getRoutes().toSorted((a, b) => a.path.localeCompare(b.path))
+const pages = router.getRoutes().filter(a => a.path).toSorted((a, b) => a.path.localeCompare(b.path))
 </script>
 
 <style>

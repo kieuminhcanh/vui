@@ -31,8 +31,7 @@ export interface AlertProps extends BaseItemProps {
   closeProps?: ButtonProps
 }
 
-const propsWithDefaults = defineProps<AlertProps>()
-const { iconClose, closeable, avatarProps, closeProps, ...props } = propsWithDefaults
+const { iconClose, closeable, avatarProps, closeProps, ...props } = defineProps<AlertProps>()
 
 const show = defineModel({ type: Boolean, default: true })
 const emit = defineEmits(['close'])

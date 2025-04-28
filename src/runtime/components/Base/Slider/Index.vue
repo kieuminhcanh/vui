@@ -29,17 +29,13 @@ interface SliderProps extends BaseInputProps {
   step?: number
 }
 
-const props = withDefaults(defineProps<SliderProps>(), {
-  min: 0,
-  max: 100,
-  step: 1,
-})
+const { min = 0, max = 100, step = 1 } = defineProps<SliderProps>()
 
 const modelValue = defineModel<number>({ default: 0 })
 
 const percentage = computed(() => {
-  if (props.max === props.min) return 0
-  return Number(((modelValue.value - props.min) * 100) / (props.max - props.min))
+  if (max === min) return 0
+  return Number(((modelValue.value - min) * 100) / (max - min))
 })
 
 const bubbleStyle = computed(() => {

@@ -25,8 +25,7 @@ export interface NavbarProps extends BaseProps, Omit<DockProps, 'position'> {
   position?: 'top' | 'bottom'
 }
 
-const propsWithDefaults = defineProps<NavbarProps>()
-const { position = 'top', areaName, ...props } = propsWithDefaults
+const { position = 'top', areaName, ...props } = defineProps<NavbarProps>()
 defineOptions({
   inheritAttrs: false,
 })

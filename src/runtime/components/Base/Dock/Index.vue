@@ -27,14 +27,11 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<DockProps>(), {
-  position: 'top',
-  order: 0,
-})
+const { position = 'top' } = defineProps<DockProps>()
 
 const modelValue = defineModel({ default: true, type: Boolean })
 
-const direction = computed(() => ['top', 'bottom'].includes(props.position) ? 'vertical' : 'horizontal')
+const direction = computed(() => ['top', 'bottom'].includes(position) ? 'vertical' : 'horizontal')
 </script>
 
 <style>

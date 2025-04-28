@@ -29,8 +29,7 @@ defineOptions({
   inheritAttrs: false,
 })
 defineEmits(['update:order'])
-const propsWithDefaults = defineProps<SidebarProps>()
-const { areaName, ...props } = propsWithDefaults
+const { areaName, ...props } = defineProps<SidebarProps>()
 const modelValue = defineModel({ default: true, type: Boolean })
 const drawer = defineModel('drawer', { type: Boolean })
 </script>

@@ -1,8 +1,6 @@
 <template>
   <VBaseFormInput class="v-range">
-    <VRangeTrack
-      v-bind="useDataFilter({ size, color })"
-    >
+    <VRangeTrack v-bind="useDataFilter({ size, color })">
       <VRangeInput v-bind="useDataFilter({ color, min, max, step })" v-model="modelValue" />
     </VRangeTrack>
   </VBaseFormInput>
@@ -18,11 +16,7 @@ export interface RangeProps extends BaseInputProps {
   step?: number
 }
 
-withDefaults(defineProps<RangeProps>(), {
-  min: 0,
-  max: 100,
-  step: 1,
-})
+const { min = 0, max = 100, step = 1 } = defineProps<RangeProps>()
 
 const modelValue = defineModel<number>()
 </script>

@@ -1,6 +1,5 @@
 <template>
   <VBaseFormInput
-
     :contenteditable="contenteditable"
     v-bind="{ ...props, clearable: isClearable, endIcon: !state.opened ? '$expand' : '$collapse' }"
     class="cursor-pointer *:cursor-pointer"
@@ -28,10 +27,7 @@
     </div>
     <input v-model="selected" hidden type="text" class="hidden">
     <template #popup="{ el }">
-      <VList
-        v-if="state.opened"
-        v-on-click-outside="[() => onBlur(), { ignore: [el] }]"
-      >
+      <VList v-if="state.opened" v-on-click-outside="[() => onBlur(), { ignore: [el] }]">
         <template v-for="(item, index) in items" :key="index">
           <VListItem
             v-bind="{ size, color: 'default', ...(isObjectItems ? item : undefined) }"
@@ -69,8 +65,7 @@ export interface SelectProps extends Omit<BaseInputProps, 'type'> {
 
 const emit = defineEmits(['open', 'close'])
 
-const propsWithDefaults = defineProps<SelectProps>()
-const { contenteditable = true, items, multiple, clearable, itemValue, itemText, returnObject, ...props } = propsWithDefaults
+const { contenteditable = true, items = [], multiple, clearable, itemValue, itemText, returnObject, ...props } = defineProps<SelectProps>()
 
 const state = reactive({
   opened: false,

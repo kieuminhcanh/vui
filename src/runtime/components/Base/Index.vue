@@ -6,6 +6,7 @@
     v-bind="useDataFilter({
       inert,
       disabled,
+      ...$attrs,
     })"
   >
     <slot />

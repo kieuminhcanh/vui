@@ -26,6 +26,4 @@ const slots = useSlots()
 const iconOnly = computed(() => !props.text && !slots.default?.())
 </script>
 
-<style>
-
-</style>
+<style></style>

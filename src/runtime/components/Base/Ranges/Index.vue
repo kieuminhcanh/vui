@@ -25,11 +25,7 @@ export interface RangesProps extends BaseInputProps {
   step?: number
 }
 
-withDefaults(defineProps<RangesProps>(), {
-  min: 0,
-  max: 100,
-  step: 1,
-})
+const { min = 0, max = 100, step = 1 } = defineProps<RangesProps>()
 
 const modelValue = defineModel<number[]>({ default: () => [] })
 </script>
