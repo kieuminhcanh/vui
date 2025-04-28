@@ -1,23 +1,26 @@
 import { addComponentsDir, addImportsDir, addPlugin, createResolver, defineNuxtModule, addVitePlugin, installModule } from '@nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
-import { defaults } from './runtime/ui/defaults'
-import type { VuiOptions } from './runtime/ui'
-import { icons } from './runtime/ui/icons'
+import { createComponentsTypes, createDefaultsComponentsTypes as createDefaultsComponents, createVirtualComponentsTypes, vui } from './vui'
+import { options, type VuiOptions } from './vui/options'
 
 export default defineNuxtModule<VuiOptions>({
   meta: {
     name: 'vui',
     configKey: 'vui',
   },
-  defaults: {
-    options: defaults,
-    icons: icons,
-  },
+  // @ts-expect-error Expected type 'VuiOptions' but got 'VuiOptions & { defaults: VuiOptions; }'
+  defaults: options,
   async setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
     const root = resolve('./runtime')
 
     nuxt.options.alias['#vui'] = root
+    nuxt.options.alias['#vui/components'] = root + '/components/Base'
+    nuxt.options.alias['#vui/composables'] = root + '/composables'
+    nuxt.options.alias['#vui/directives'] = root + '/directives'
+    nuxt.options.alias['#vui/utils'] = root + '/utils'
+    nuxt.options.alias['#vui/types'] = root + '/types'
+
     nuxt.options.css.push(resolve(root, 'styles', 'index.css'))
 
     nuxt.options.appConfig.vui = options as any
@@ -31,8 +34,8 @@ export default defineNuxtModule<VuiOptions>({
 
     await installModule('@vueuse/nuxt')
 
+    addVitePlugin(vui(options))
     addVitePlugin(tailwindcss())
-    // addVitePlugin(vuiVite())
 
     addPlugin(resolve(root, 'plugin'))
   },
@@ -46,6 +49,16 @@ export default defineNuxtModule<VuiOptions>({
           },
         },
       }
+    },
+    'components:extend': (components) => {
+      const { resolve } = createResolver(import.meta.url)
+      const root = resolve('./runtime')
+
+      const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
+
+      createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
+      createComponentsTypes(vuiComponents, root)
+      createVirtualComponentsTypes(vuiComponents, root)
     },
   },
 })

@@ -18,7 +18,7 @@
         <slot name="popup" v-bind="{ el }" />
       </div>
       <slot name="end">
-        <VAvatar v-if="loading" loading />
+        <VBaseAvatar v-if="loading" loading />
         <VButton v-if="clearable" :defaults="{ icon: '$delete' }" @click.stop="$emit('clear')" />
         <VButton v-if="endIcon || endAvatar" :defaults="{ icon: endIcon, avatar: endAvatar, ...endButton }" />
       </slot>

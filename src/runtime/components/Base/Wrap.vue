@@ -8,6 +8,8 @@
 </template>
 
 <script lang="ts" setup>
+import { h } from 'vue'
+
 export interface BaseWrapProps {
   wrapIf?: boolean
 }

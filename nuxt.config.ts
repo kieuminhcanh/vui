@@ -1,6 +1,6 @@
-
 export default defineNuxtConfig({
   modules: [
+    '@vue-macros/nuxt',
     '@vueuse/nuxt',
     '@nuxt/eslint',
   ],
@@ -14,6 +14,9 @@ export default defineNuxtConfig({
           api: 'modern',
         },
       },
+    },
+    resolve: {
+      extensions: ['.vue'],
     },
   },
   eslint: {

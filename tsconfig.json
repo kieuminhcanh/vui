@@ -3,7 +3,9 @@
   "compilerOptions": {
     "types": [
       "vite/client",
-      "./src/runtime/types/index.d.ts"
+      "./src/runtime/types/index.d.ts",
+      "vue-macros/macros-global",
+      "vue-macros/volar"
     ],        
   },
   "exclude": [

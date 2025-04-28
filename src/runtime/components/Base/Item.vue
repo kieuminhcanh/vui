@@ -22,9 +22,9 @@
     @click="events.onClick"
   >
     <slot name="start" v-bind="{ loading }">
-      <VAvatar
+      <VBaseAvatar
         v-if="avatar || icon || loading"
-        v-bind="useWithoutDefaults('Avatar', {
+        v-bind="useDataFilter({
           ...avatarProps, src: avatar, icon, loading, iconLoading,
         })"
       />
@@ -33,7 +33,7 @@
       <VBaseContent v-if="title || subtitle || text" v-bind="{ title, subtitle, text, ...contentProps }" />
     </slot>
     <slot name="end" v-bind="{ loading }">
-      <VAvatar
+      <VBaseAvatar
         v-if="endIcon || endAvatar"
         :defaults="{
           ...avatarProps, icon: endIcon, src: endAvatar, ...endButton,
@@ -47,9 +47,9 @@
 <script lang="ts" setup>
 import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
-import Link from '../Link/Index.vue'
+import Link from './Link/Index.vue'
 import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
-import { useDataFilter, useWithoutDefaults } from '#vui/composables'
+import { useDataFilter } from '#vui/composables'
 
 export interface BaseItemProps extends BaseProps, BaseContentProps, LinkProps {
   effect?: BaseEffect
