@@ -1,10 +1,10 @@
 <template>
-  <VDrawer v-model="modelValue" v-bind="useDataFilter(props)">
+  <VBaseDrawer v-model="modelValue" v-bind="useDataFilter(props)">
     <template #activator="activatorProps">
       <slot name="activator" v-bind="activatorProps" />
     </template>
     <slot />
-  </VDrawer>
+  </VBaseDrawer>
 </template>
 
 <script lang="ts" setup>

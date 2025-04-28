@@ -9,7 +9,7 @@
     v-bind="$attrs"
   >
     <slot>
-      <VList :items="items" />
+      <VBaseList :items="items" />
     </slot>
   </div>
 </template>
@@ -82,7 +82,6 @@ function onOpen(e?: MouseEvent, id?: string) {
 }
 
 function onClose() {
-  console.log('onClose', id)
   if (activeId.value === id) {
     open.value = false
     state.isOutside = false
@@ -99,8 +98,6 @@ onMounted(() => {
   }
 
   useEventListener(target.value, 'contextmenu', (e: MouseEvent) => {
-    console.log('contextmenu', id)
-
     e.preventDefault()
     onOpen(e, id)
     // setOpen(e, open.value)

@@ -11,7 +11,7 @@
 <script lang="ts" setup>
 import { computed, provide, ref } from 'vue'
 
-import { useVuiBind, useVuiSlotChildren } from '#vui/composables'
+import { useVuiBind } from '#vui/composables'
 
 import type { BaseHeight } from '#vui/types'
 
@@ -22,8 +22,6 @@ export interface AppProps {
 }
 
 const props = defineProps<AppProps>()
-const children = useVuiSlotChildren()
-console.log(children)
 
 const items = ref<AppLayoutItem[]>([])
 

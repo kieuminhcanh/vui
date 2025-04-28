@@ -1,15 +1,15 @@
 <template>
   <VBase class="v-base-input-item v-text-size v-gap-size" v-bind="{ size }">
     <slot name="start-outer">
-      <VButton
+      <VBaseButton
         v-if="startOuterButton || startOuterIcon || startOuterAvatar"
-        :defaults="{ ...startOuterButton, icon: startOuterIcon, avatar: startOuterAvatar }"
+        v-bind="{ ...startOuterButton, icon: startOuterIcon, avatar: startOuterAvatar }"
       />
     </slot>
 
     <VBase v-bind="{ variant, color, size, ...$attrs }" ref="el" class="v-base-input v-input-size">
       <slot name="start">
-        <VButton v-if="icon || avatar" :defaults="{ icon, avatar, ...startButton }" />
+        <VBaseButton v-if="icon || avatar" v-bind="{ icon, avatar, ...startButton }" />
       </slot>
       <div class="v-input focus:outline-0" :contenteditable="contenteditable">
         <slot v-bind="{ el }" />
@@ -19,15 +19,15 @@
       </div>
       <slot name="end">
         <VBaseAvatar v-if="loading" loading />
-        <VButton v-if="clearable" :defaults="{ icon: '$delete' }" @click.stop="$emit('clear')" />
-        <VButton v-if="endIcon || endAvatar" :defaults="{ icon: endIcon, avatar: endAvatar, ...endButton }" />
+        <VBaseButton v-if="clearable" v-bind="{ icon: '$delete' }" @click.stop="$emit('clear')" />
+        <VBaseButton v-if="endIcon || endAvatar" v-bind="{ icon: endIcon, avatar: endAvatar, ...endButton }" />
       </slot>
     </VBase>
 
     <slot name="end-outer">
-      <VButton
+      <VBaseButton
         v-if="endOuterButton || endOuterIcon || endOuterAvatar"
-        :defaults="{ ...endOuterButton, icon: endOuterIcon, avatar: endOuterAvatar }"
+        v-bind="{ ...endOuterButton, icon: endOuterIcon, avatar: endOuterAvatar }"
       />
     </slot>
   </VBase>

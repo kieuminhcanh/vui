@@ -55,7 +55,6 @@ function onBeforeLeave(element: any) {
   }
   else {
     element.style.width = `${element.scrollWidth}px`
-    console.log(`${element.scrollWidth}px`)
   }
 }
 

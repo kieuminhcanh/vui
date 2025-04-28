@@ -17,7 +17,7 @@
       v-if="endIcon"
       v-bind="{ ...endIcon, size }"
     />
-    <VButton
+    <VBaseButton
       v-if="closable"
       icon="$close"
       aspect="square"

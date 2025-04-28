@@ -1,7 +1,7 @@
 <template>
-  <VLayout class="v-app">
+  <VBaseLayout class="v-app">
     <slot />
-  </VLayout>
+  </VBaseLayout>
 </template>
 
 <script lang="ts" setup>

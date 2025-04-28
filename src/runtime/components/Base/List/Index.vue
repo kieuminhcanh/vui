@@ -3,7 +3,7 @@
     <template v-if="!$slots.default">
       <template v-for="item in items">
         <slot name="item" v-bind="(typeof item === 'object' ? item : { text: item })">
-          <VListItem
+          <VBaseListItem
             v-bind="useDataFilter(itemProps, {
               propsIf: [
                 [typeof item === 'object', { ...item as any }, { text: item }],

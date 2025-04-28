@@ -122,7 +122,5 @@ export const useDataWithoutDefaults = (name: ComponentName, inputProps: any) => 
   return componentPropKeys[name].reduce((items, key) => ({ ...items, [key]: inputProps[key] || false }), {})
 }
 export function useCompareVNodeName(vnode: VNode, name: string) {
-  console.log(vnode)
-
   return typeof vnode.type === 'object' && 'name' in vnode.type ? vnode.type.name === name : false
 }

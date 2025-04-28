@@ -9,7 +9,7 @@
       v-if="closeable"
       name="end"
     >
-      <VButton
+      <VBaseButton
         v-bind="useDataFilter({ icon: iconClose, ...closeButtonProps })"
         @click="onClose"
       />

@@ -20,7 +20,7 @@
       </slot>
     </VBaseItem>
 
-    <VTransitionCollapse>
+    <VBaseTransitionCollapse>
       <div v-if="expanded" class="v-accordion-item-content">
         <VBase
           class="v-base-size"
@@ -35,7 +35,7 @@
           </slot>
         </VBase>
       </div>
-    </VTransitionCollapse>
+    </VBaseTransitionCollapse>
   </VBase>
 </template>
 

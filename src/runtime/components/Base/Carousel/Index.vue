@@ -7,19 +7,19 @@
   >
     <div class="v-carousel-items">
       <template v-for="(item, index) in carouselItems" :key="`${id}-${index}`">
-        <VCarouselItem
+        <VBaseCarouselItem
           v-bind="item"
           :class="{ hidden: modelValue !== index }"
         />
       </template>
     </div>
-    <VButton
+    <VBaseButton
       v-if="!hideArrows"
       class="v-carousel-control prev text-white"
       icon="$prev"
       @click="!modelValue ? modelValue = carouselItems.length - 1 : modelValue--"
     />
-    <VButton
+    <VBaseButton
       v-if="!hideArrows"
       class="v-carousel-control next text-white"
       icon="$next"
@@ -28,7 +28,7 @@
 
     <ol v-if="!hideDots" class="carousel-dots space-x-2">
       <template v-for="(_, index) in carouselItems" :key="index">
-        <VButton
+        <VBaseButton
           size="xs"
           aspect="square"
           variant="outlined"

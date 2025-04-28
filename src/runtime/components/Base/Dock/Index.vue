@@ -1,9 +1,9 @@
 <template>
-  <VTransitionCollapse :direction="direction">
+  <VBaseTransitionCollapse :direction="direction">
     <div v-if="modelValue" class="v-dock" v-bind="$attrs" :style="{ gridArea: areaName }">
       <slot />
     </div>
-  </VTransitionCollapse>
+  </VBaseTransitionCollapse>
 </template>
 
 <script lang="ts" setup>

@@ -7,7 +7,7 @@
     <slot>
       <template v-for="(item, index) in items" :key="index">
         <slot name="item">
-          <VBreadcrumbsItem
+          <VBaseBreadcrumbsItem
             v-bind="{ ...itemProps, ...item, disabled: index === items.length - 1 }"
           />
         </slot>
@@ -32,7 +32,7 @@ export interface BreadcrumbsProps extends BaseProps {
   iconProps?: IconProps
 }
 
-defineProps<BreadcrumbsProps>()
+const { items = [] } = defineProps<BreadcrumbsProps>()
 </script>
 
 <style>

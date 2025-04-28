@@ -1,5 +1,5 @@
 <template>
-  <VLink v-bind="props" />
+  <VBaseLink v-bind="props" />
 </template>
 
 <script lang="ts" setup>

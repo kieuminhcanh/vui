@@ -1,8 +1,8 @@
 <template>
   <VBaseFormInput class="v-ranges">
-    <VRangeTrack v-bind="useDataFilter({ size, color })">
+    <VBaseRangeTrack v-bind="useDataFilter({ size, color })">
       <template v-for="(_, index) in modelValue" :key="index">
-        <VRangeInput v-model="modelValue[index]" v-bind="useDataFilter({ color, min, max, step })" />
+        <VBaseRangeInput v-model="modelValue[index]" v-bind="useDataFilter({ color, min, max, step })" />
       </template>
       <div
         class="v-range-track-selection h-full"
@@ -11,7 +11,7 @@
         // background: `linear-gradient(to right, var(--color-${color}) ${modelValue[0]}%, var(--color-${color}) ${modelValue[1]}%, var(--color-${color}-transparent) ${modelValue[1]}%`,
         }"
       />
-    </VRangeTrack>
+    </VBaseRangeTrack>
   </VBaseFormInput>
 </template>
 

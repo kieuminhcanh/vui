@@ -1,12 +1,12 @@
 <template>
   <slot name="activator" v-bind="{ open: onOpen, close: onClose, toggle: onToggle }" />
-  <VOverlay v-model="modelValue" :style="style" v-bind="{ duration, hideBackdrop, zIndex, target }">
+  <VBaseOverlay v-model="modelValue" :style="style" v-bind="{ duration, hideBackdrop, zIndex, target }">
     <Transition appear :enter-active-class="drawerAnimate" :style="{ 'animation-duration': `${duration}ms` }">
       <VBase class="v-drawer" v-bind="useDataFilter({ rounded, shadow, size, ...$attrs })">
         <slot v-bind="{ open: onOpen, close: onClose, toggle: onToggle }" />
       </VBase>
     </Transition>
-  </VOverlay>
+  </VBaseOverlay>
 </template>
 
 <script lang="ts" setup>
@@ -89,7 +89,6 @@ let removeKeydownListener: Fn | undefined
 function onOpen() {
   modelValue.value = true
   removeKeydownListener = useEventListener(document, 'keydown', (e) => {
-    console.log(e.key)
     if (e.key === 'Escape') {
       onClose()
     }

@@ -21,15 +21,15 @@
       </template>
       <template v-else>
         <template v-for="item in selected" :key="item">
-          <VChip :text="items[item].text || items[item]" closable size="xs" @close.stop="onSelect(item)" />
+          <VBaseChip :text="items[item].text || items[item]" closable size="xs" @close.stop="onSelect(item)" />
         </template>
       </template>
     </div>
     <input v-model="selected" hidden type="text" class="hidden">
     <template #popup="{ el }">
-      <VList v-if="state.opened" v-on-click-outside="[() => onBlur(), { ignore: [el] }]">
+      <VBaseList v-if="state.opened" v-on-click-outside="[() => onBlur(), { ignore: [el] }]">
         <template v-for="(item, index) in items" :key="index">
-          <VListItem
+          <VBaseListItem
             v-bind="{ size, color: 'default', ...(isObjectItems ? item : undefined) }"
             :active="index === state.index || (Array.isArray(selected) ? selected.includes(index) : selected === index)"
             :subtitle="item.email"
@@ -38,7 +38,7 @@
             @click.stop="onSelect(index)"
           />
         </template>
-      </VList>
+      </VBaseList>
     </template>
   </VBaseFormInput>
 </template>

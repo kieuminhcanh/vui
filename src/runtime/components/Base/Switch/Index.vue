@@ -3,7 +3,7 @@
     <template #start>
       <input v-model="modelValue" type="checkbox">
       <div class="v-switch-status">
-        <VIcon class="v-switch-num" :loading />
+        <VBaseIcon class="v-switch-num" :loading />
       </div>
     </template>
   </VBaseItem>

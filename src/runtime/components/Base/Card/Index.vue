@@ -22,7 +22,7 @@
       class="v-card-media"
     >
       <slot name="media">
-        <VImage
+        <VBaseImage
           :src="src"
           :alt="alt"
           v-bind="useVuiBind(mediaProps)"

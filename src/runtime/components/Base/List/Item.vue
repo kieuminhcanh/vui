@@ -18,20 +18,20 @@
         <slot name="end" />
       </template>
     </VBaseItem>
-    <VTransitionCollapse>
-      <VList
+    <VBaseTransitionCollapse>
+      <VBaseList
         v-if="state.open"
         class="v-list-sub-items"
         v-bind="{ items }"
       >
         <slot name="items" />
-      </VList>
-    </VTransitionCollapse>
+      </VBaseList>
+    </VBaseTransitionCollapse>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { reactive, watch } from 'vue'
+import { reactive } from 'vue'
 import type { BaseItemProps, BaseIcon } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
 
@@ -55,10 +55,6 @@ export interface ListItemProps extends BaseItemProps {
 defineOptions({ name: 'ListItem' })
 
 const props = defineProps<ListItemProps>()
-
-watch(() => props, (value) => {
-  console.log('Props changed:', value)
-})
 
 const state = reactive({
   open: false,

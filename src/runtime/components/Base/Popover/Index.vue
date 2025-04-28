@@ -73,8 +73,6 @@ onMounted(() => {
   }
 
   useEventListener(activatorElement, 'click', (e) => {
-    console.log('click')
-
     if (e.target === activatorElement) {
       setOpen(!modelValue.value)
     }

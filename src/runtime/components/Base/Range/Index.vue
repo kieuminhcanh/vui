@@ -1,8 +1,8 @@
 <template>
   <VBaseFormInput class="v-range">
-    <VRangeTrack v-bind="useDataFilter({ size, color })">
-      <VRangeInput v-bind="useDataFilter({ color, min, max, step })" v-model="modelValue" />
-    </VRangeTrack>
+    <VBaseRangeTrack v-bind="useDataFilter({ size, color })">
+      <VBaseRangeInput v-bind="useDataFilter({ color, min, max, step })" v-model="modelValue" />
+    </VBaseRangeTrack>
   </VBaseFormInput>
 </template>
 

@@ -1,11 +1,11 @@
 <template>
   <VBaseWrap :wrap-if="drawer">
     <template #wrapper>
-      <VDrawer v-model="modelValue" position="left">
+      <VBaseDrawer v-model="modelValue" position="left">
         <slot />
-      </VDrawer>
+      </VBaseDrawer>
     </template>
-    <VDock v-model="modelValue" v-bind="{ position, order, areaName }">
+    <VBaseDock v-model="modelValue" v-bind="{ position, order, areaName }">
       <aside
         class="v-sidebar"
         :data-ui="useDataUi(props)"
@@ -13,7 +13,7 @@
       >
         <slot />
       </aside>
-    </VDock>
+    </VBaseDock>
   </VBaseWrap>
 </template>
 

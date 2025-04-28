@@ -44,7 +44,6 @@ function loadVirtualComponent(componentName?: string, options: VuiOptions = {}) 
     throw new Error('Component name not found')
   }
   const defaults = getDefaultProps(options.defaults, componentName as ComponentName)
-  console.log(defaults)
 
   return `
 import { defineAsyncComponent, defineComponent, h } from 'vue'

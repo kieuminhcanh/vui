@@ -1,5 +1,5 @@
 <template>
-  <VDock v-bind="{ position, order, areaName }">
+  <VBaseDock v-bind="{ position, order, areaName }">
     <nav
       class="v-navbar"
       v-bind="useVuiBind(props)"
@@ -14,7 +14,7 @@
         <slot name="end" />
       </div>
     </nav>
-  </VDock>
+  </VBaseDock>
 </template>
 
 <script lang="ts" setup>
