@@ -1,4 +1,4 @@
-import type { VuiOptions } from './vui'
+import type { VuiOptions } from '#vui/types'
 
 declare global {
   type LiteralUnion<T extends string | number | symbol> = T | (string & {})

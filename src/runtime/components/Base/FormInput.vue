@@ -35,7 +35,7 @@
 
 <script lang="ts" setup>
 import { useTemplateRef } from 'vue'
-import type { BaseBoolean, BaseIcon, BaseProps, ButtonProps } from '#vui/types'
+import type { BaseBoolean, BaseProps, ButtonProps, BaseIcon } from '#vui/types'
 
 export interface BaseInputProps extends BaseProps {
   name?: string

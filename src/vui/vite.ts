@@ -1,8 +1,7 @@
 import type { Plugin } from 'vite'
 import { defu } from 'defu'
 import { capitalCase } from 'change-case'
-import type { ComponentName, VuiComponents } from '../runtime/types'
-import type { VuiOptions } from './options'
+import type { VuiOptions, ComponentName, VuiComponents } from '#vui/types'
 
 export function vui(options: VuiOptions): Plugin[] {
   // const { resolve } = createResolver(import.meta.url)

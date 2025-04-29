@@ -36,21 +36,18 @@
     <slot name="end" v-bind="{ loading }">
       <VBaseAvatar
         v-if="endIcon || endAvatar"
-        :defaults="{
-          ...avatarProps, icon: endIcon, src: endAvatar, ...endButton,
-        }
-        "
+        v-bind="useDataFilter({ ...avatarProps, icon: endIcon, src: endAvatar, ...endButton })"
       />
     </slot>
   </VBase>
 </template>
 
 <script lang="ts" setup>
-import { useModel, computed, useAttrs, watch } from 'vue'
+import { useModel, computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from './Link/Index.vue'
-import type { BaseIcon, BaseProps, BaseEffect, LinkProps, BaseColor, BaseContentProps, AvatarProps } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
+import type { BaseProps, BaseContentProps, LinkProps, BaseEffect, BaseIcon, BaseColor, AvatarProps } from '#vui/types'
 
 export interface BaseItemProps extends BaseProps, BaseContentProps, LinkProps {
   effect?: BaseEffect

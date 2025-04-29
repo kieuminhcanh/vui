@@ -1,4 +1,4 @@
-import type { VuiComponents } from '../runtime/types'
+import type { VuiComponents } from './types'
 
 export const options = {
   defaults: {
@@ -191,7 +191,14 @@ export const options = {
     },
   },
 }
+
+export type VuiIcons = typeof options.icons
+export type VuiIconItems = VuiIcons['items']
+
 export type VuiOptions = {
   defaults?: Partial<VuiComponents>
-  icons?: typeof options.icons
+  icons?: Partial<{
+    provider?: string
+    items: Partial<VuiIconItems>
+  }>
 }

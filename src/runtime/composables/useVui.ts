@@ -1,39 +1,14 @@
-import type { InjectionKey, VNode } from 'vue'
+import type { VNode } from 'vue'
 import { computed, getCurrentInstance, toRefs, useSlots } from 'vue'
-import { defaults, type VuiDefaultsOptions } from '../ui/defaults'
-import type { VuiOptions, BaseKeys, ComponentName } from '#vui/types'
-import { useAppConfig } from '#app'
 import { useEmitAsProps } from '#vui/composables'
-import { componentPropKeys } from '#vui/ui'
+import type { BaseProps } from '#vui/types'
 
-export const VUI_CONFIG: InjectionKey<VuiOptions> = Symbol('vui:config')
-export const VUI_UI_KEYS: BaseKeys = ['padless', 'rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position', 'direction', 'active']
+export const VUI_UI_KEYS: LiteralUnion<keyof BaseProps>[] = ['padless', 'rounded', 'shadow', 'size', 'variant', 'color', 'width', 'height', 'hover', 'aspect', 'divider', 'colorContent', 'layout', 'position', 'direction', 'active']
 export const VUI_UI_IGNORE_KEYS = ['iconLoading']
-
-export const useVuiConfig = () => {
-  // Use in dev mode
-  const options: VuiDefaultsOptions = defaults
-  return { options }
-
-  // Use in production mode
-  // return (typeof useAppConfig === 'function' ? useAppConfig().vui : inject(VUI_CONFIG)) as VuiOptions
-}
-
-export function useVuiIcon(name?: string) {
-  if (!name) return ''
-
-  const icon = useAppConfig().vui.icons.items[name]
-  const provider = useAppConfig().vui.icons.provider
-  return `${provider}-${icon}`
-}
 
 export function useVuiSlotChildren(name = 'default') {
   const slots = useSlots()
   return slots[name] ? slots[name]() : []
-}
-
-export function useVuiSlotsChildren(...slotNames: Array<LiteralUnion<'default'>>) {
-  return slotNames.map((name: string) => useVuiSlotChildren(name))
 }
 
 interface VuiBindOptions<T> {
@@ -118,9 +93,6 @@ export function useToRefsProps<T>(props: T) {
   return toRefs(computed(() => props))
 }
 
-export const useDataWithoutDefaults = (name: ComponentName, inputProps: any) => {
-  return componentPropKeys[name].reduce((items, key) => ({ ...items, [key]: inputProps[key] || false }), {})
-}
 export function useCompareVNodeName(vnode: VNode, name: string) {
   return typeof vnode.type === 'object' && 'name' in vnode.type ? vnode.type.name === name : false
 }

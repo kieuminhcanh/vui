@@ -1,7 +1,6 @@
 <template>
   <div
     class="v-accordion"
-
     :style="{
       '--accordion-rounded': `var(--radius-${rounded})`,
     }"

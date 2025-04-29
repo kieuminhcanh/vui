@@ -1,7 +1,8 @@
 import { addComponentsDir, addImportsDir, addPlugin, createResolver, defineNuxtModule, addVitePlugin, installModule } from '@nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
+import { defu } from 'defu'
 import { createComponentsTypes, createDefaultsComponentsTypes as createDefaultsComponents, createVirtualComponentsTypes, vui } from './vui'
-import { options, type VuiOptions } from './vui/options'
+import { options, type VuiOptions } from './runtime/options'
 
 export default defineNuxtModule<VuiOptions>({
   meta: {
@@ -23,7 +24,8 @@ export default defineNuxtModule<VuiOptions>({
 
     nuxt.options.css.push(resolve(root, 'styles', 'index.css'))
 
-    nuxt.options.appConfig.vui = options as any
+    nuxt.options.runtimeConfig.public.vui = defu(nuxt.options.runtimeConfig.public.vui || {}, options)
+    addPlugin(resolve(root, 'plugin'))
 
     addComponentsDir({ path: resolve(root, 'components'), prefix: 'v', watch: true })
     addImportsDir([
@@ -36,8 +38,6 @@ export default defineNuxtModule<VuiOptions>({
 
     addVitePlugin(vui(options))
     addVitePlugin(tailwindcss())
-
-    addPlugin(resolve(root, 'plugin'))
   },
   hooks: {
     'vite:extendConfig': (config) => {

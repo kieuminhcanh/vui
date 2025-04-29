@@ -42,7 +42,7 @@
 <script lang="ts" setup>
 import type { Ref } from 'vue'
 import { computed, inject } from 'vue'
-import type { ButtonProps, BaseIcon, BaseItemProps } from '#vui/types'
+import type { BaseIcon, ButtonProps, BaseItemProps } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
 
 export interface AccordionsItemProps extends BaseItemProps {

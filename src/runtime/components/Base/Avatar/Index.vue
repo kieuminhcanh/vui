@@ -15,11 +15,11 @@ import { useDataUi } from '#vui/composables'
 
 export interface AvatarProps extends BaseProps {
   src?: string
-  icon?: false | BaseIcon
+  icon?: BaseIcon
   alt?: string
   text?: false | string
   loading?: boolean
-  iconLoading?: false | BaseIcon
+  iconLoading?: BaseIcon
   iconProps?: false | IconProps
 }
 

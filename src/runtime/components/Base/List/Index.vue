@@ -30,7 +30,6 @@ export interface ListProps extends BaseProps {
   itemProps?: ListItemProps
   divider?: BaseDivider
   items?: Array<ListItem>
-  defaults?: ListProps
 }
 
 defineOptions({ name: 'List' })
