@@ -9,7 +9,6 @@ export default defineNuxtModule<VuiOptions>({
     name: 'vui',
     configKey: 'vui',
   },
-  // @ts-expect-error Expected type 'VuiOptions' but got 'VuiOptions & { defaults: VuiOptions; }'
   defaults: options,
   async setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)

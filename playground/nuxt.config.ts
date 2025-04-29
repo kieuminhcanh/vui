@@ -4,7 +4,7 @@ export default defineNuxtConfig({
     '../src/module',
   ],
   ssr: false,
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   app: {
     head: {
       link: [

@@ -1,9 +1,11 @@
 import type { VuiComponents } from './types'
+import { icons } from './icons'
 
-export const options = {
+export const options: VuiOptions = {
   defaults: {
     Base: {
       size: 'md',
+      rounded: 'sm',
     },
     Avatar: {
       rounded: 'full',
@@ -22,14 +24,6 @@ export const options = {
       closeProps: {
         variant: 'text',
         size: 'xs',
-      },
-    },
-    BaseInput: {
-      buttonProps: {
-        size: 'none',
-      },
-      startButton: {
-        size: 'none',
       },
     },
     Overlay: {
@@ -145,60 +139,13 @@ export const options = {
       itemText: 'text',
     },
   },
-  icons: {
-    provider: 'mdi',
-    items: {
-      $calendar: 'calendar',
-      $cancel: 'close-circle',
-      $checkboxIndeterminate: 'minus-box',
-      $checkboxOff: 'checkbox-blank-outline',
-      $checkboxOn: 'checkbox-marked',
-      $clear: 'close-circle',
-      $close: 'close',
-      $collapse: 'chevron-up',
-      $complete: 'check',
-      $delete: 'close-circle',
-      $delimiter: 'circle',
-      $dropdown: 'menu-down',
-      $edit: 'pencil',
-      $error: 'close-circle',
-      $expand: 'chevron-down',
-      $eyeDropper: 'eyedropper',
-      $file: 'paperclip',
-      $first: 'page-first',
-      $info: 'information',
-      $last: 'page-last',
-      $loading: 'loading',
-      $menu: 'menu',
-      $minus: 'minus',
-      $next: 'chevron-right',
-      $plus: 'plus',
-      $prev: 'chevron-left',
-      $radioOff: 'radiobox-blank',
-      $radioOn: 'radiobox-marked',
-      $ratingEmpty: 'star-outline',
-      $ratingFull: 'star',
-      $ratingHalf: 'star-half-full',
-      $sortAsc: 'arrow-up',
-      $sortDesc: 'arrow-down',
-      $subgroup: 'menu-down',
-      $success: 'check-circle',
-      $treeviewCollapse: 'menu-down',
-      $treeviewExpand: 'menu-right',
-      $unfold: 'unfold-more-horizontal',
-      $upload: 'cloud-upload',
-      $warning: 'alert-circle',
-    },
-  },
+  icons,
 }
 
-export type VuiIcons = typeof options.icons
-export type VuiIconItems = VuiIcons['items']
+export type VuiIcons = typeof icons
+export type VuiIconItems = typeof icons.items
 
 export type VuiOptions = {
   defaults?: Partial<VuiComponents>
-  icons?: Partial<{
-    provider?: string
-    items: Partial<VuiIconItems>
-  }>
+  icons?: Partial<VuiIcons>
 }

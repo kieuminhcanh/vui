@@ -6,6 +6,7 @@
         <VBaseIcon icon="$clear" />
         <VIcon icon="$clear" />
         <VAvatar icon="$clear" />
+        <VButton icon="$clear" text="Clear" />
       </div>
     </div>
   </div>
