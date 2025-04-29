@@ -6,6 +6,7 @@ export const options: VuiOptions = {
     Base: {
       size: 'md',
       rounded: 'sm',
+      shadow: 'lg',
     },
     Avatar: {
       rounded: 'full',

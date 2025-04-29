@@ -6,6 +6,8 @@
       variant,
       rounded,
       size,
+      shadow,
+      inert,
       disabled,
       color: active ? activeColor || color : color,
       to,

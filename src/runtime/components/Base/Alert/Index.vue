@@ -1,20 +1,13 @@
 <template>
-  <div
-    v-if="show"
-    class="v-alert"
-  >
-    <VBaseItem v-bind="useDataFilter(props, { omit: ['modelValue'] })" tag="div" class="v-base-size">
+  <div v-if="show" class="v-alert">
+    <VBaseItem v-bind="useDataFilter(props, { omit: ['modelValue'] })" class="v-base-size">
       <template v-for="(_, slot) in $slots" :key="slot">
         <slot :name="slot" />
       </template>
 
       <template #end>
         <slot name="end" />
-        <VBaseItem
-          v-if="closeable"
-          v-bind="{ icon: iconClose, ...closeProps }"
-          @click="onClose"
-        />
+        <VBaseButtonIcon v-if="closeable" v-bind="{ icon: iconClose, ...closeProps }" />
       </template>
     </VBaseItem>
   </div>

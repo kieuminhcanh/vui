@@ -15,6 +15,14 @@
     @apply p-0!;
   }
 
+  [data-ui~="width:full"] {
+    @apply w-full;
+  }
+
+  [data-ui~="height:full"] {
+    @apply h-full;
+  }
+
   /* Use for all base components */
   .v-base-size {
 
@@ -191,4 +199,6 @@
       }
     }
   }
+
+
 }

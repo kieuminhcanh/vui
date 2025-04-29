@@ -1,7 +1,6 @@
 <template>
   <VBase
     :tag="tagName"
-    class="v-base-item"
     v-bind="useDataFilter({
       variant,
       rounded,
@@ -65,4 +64,4 @@ const events = {
 }
 </script>
 
-<style lang="scss"></style>
+<style></style>

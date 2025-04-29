@@ -1,9 +1,8 @@
 import type { Plugin } from 'vite'
-import { defu } from 'defu'
 import { capitalCase } from 'change-case'
-import type { VuiOptions, ComponentName, VuiComponents } from '#vui/types'
+import type { VuiOptions } from '#vui/types'
 
-export function vui(options: VuiOptions): Plugin[] {
+export function vui(_options: VuiOptions): Plugin[] {
   // const { resolve } = createResolver(import.meta.url)
   // const root = resolve('../runtime')
 
@@ -22,37 +21,29 @@ export function vui(options: VuiOptions): Plugin[] {
       load(id) {
         if (id.startsWith(`\0virtual:vui-components-`)) {
           const componentName = id.split('-').pop()
-          return loadVirtualComponent(componentName, options)
+          return loadVirtualComponent(componentName)
         }
       },
     },
-
   ]
 }
 
-function getDefaultProps(defaults?: Partial<VuiComponents>, componentName?: ComponentName): VuiComponents[ComponentName] {
-  if (!defaults || !componentName) {
-    return {}
-  }
-
-  return defu(defaults[componentName] || {}, defaults.Base || {})
-}
-
-function loadVirtualComponent(componentName?: string, options: VuiOptions = {}) {
+function loadVirtualComponent(componentName?: string) {
   if (!componentName) {
     throw new Error('Component name not found')
   }
-  const defaults = getDefaultProps(options.defaults, componentName as ComponentName)
 
   return `
-import { defineAsyncComponent, defineComponent, h } from 'vue'
-import { defu } from 'defu'
+import { defineAsyncComponent, defineComponent, h, mergeProps, inject } from 'vue'
+import { mergeLeftProps } from '#vui/utils'
 
 export const V${componentName} = defineAsyncComponent(() => import('#vui/components/Base/${capitalCase(componentName, { delimiter: '/' })}')
   .then(m => defineComponent({
     props: m.default.props,
     setup(props, { attrs, slots }) {
-      return () => h(m.default, defu(attrs, props, ${JSON.stringify(defaults)}), slots)
+      const options = inject('vui:options', {})
+      const defaults = mergeProps(options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {})
+      return () => h(m.default, mergeLeftProps(mergeProps(attrs, props), defaults), slots)
     },
   })),
 )`
