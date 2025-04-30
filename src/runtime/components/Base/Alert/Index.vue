@@ -7,7 +7,7 @@
 
       <template #end>
         <slot name="end" />
-        <VBaseButtonIcon v-if="closeable" v-bind="{ icon: iconClose, ...closeProps }" />
+        <VBaseButton v-if="closeable" v-bind="{ icon: iconClose, ...closeProps }" @click="onClose" />
       </template>
     </VBaseItem>
   </div>
@@ -30,6 +30,8 @@ const show = defineModel({ type: Boolean, default: true })
 const emit = defineEmits(['close'])
 
 function onClose() {
+  console.log('close')
+
   show.value = false
   emit('close')
 }
