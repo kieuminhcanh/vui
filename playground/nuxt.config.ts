@@ -4,7 +4,7 @@ export default defineNuxtConfig({
     '../src/module',
   ],
   ssr: false,
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   app: {
     head: {
       link: [
@@ -12,6 +12,7 @@ export default defineNuxtConfig({
       ],
     },
   },
+  css: ['~/assets/css/main.css'],
   compatibilityDate: '2024-12-07',
   eslint: {
     config: {

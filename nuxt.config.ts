@@ -1,4 +1,3 @@
-
 export default defineNuxtConfig({
   modules: [
     '@vueuse/nuxt',
@@ -14,6 +13,9 @@ export default defineNuxtConfig({
           api: 'modern',
         },
       },
+    },
+    resolve: {
+      extensions: ['.vue'],
     },
   },
   eslint: {

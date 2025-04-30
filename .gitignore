@@ -57,6 +57,3 @@ Temporary Items
 
 docs/.vitepress/dist
 docs/.vitepress/cache
-
-src/runtime/components/Base/*
-!src/runtime/components/Base/**/*.vue

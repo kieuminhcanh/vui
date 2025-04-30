@@ -1,11 +1,11 @@
 <template>
   <component
     :is="tag"
-    class="v-base"
     :data-ui="useDataUi(props)"
     v-bind="useDataFilter({
       inert,
       disabled,
+      ...$attrs,
     })"
   >
     <slot />
