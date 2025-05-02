@@ -16,13 +16,15 @@ export interface AvatarProps extends BaseProps {
   src?: string
   icon?: BaseIcon
   alt?: string
-  text?: false | string
+  text?: string
   loading?: boolean
   iconLoading?: BaseIcon
-  iconProps?: false | IconProps
+  iconProps?: IconProps
 }
 
-const props = defineProps<AvatarProps>()
+const props = withDefaults(defineProps<AvatarProps>(), {
+  rounded: 'full',
+})
 </script>
 
 <style>

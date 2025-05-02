@@ -43,7 +43,9 @@ export interface IconProps extends BaseProps, LinkProps {
   onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
 }
 
-const props = defineProps<IconProps>()
+const props = withDefaults(defineProps<IconProps>(), {
+  rounded: 'full',
+})
 const loading = useModel(props, 'loading')
 
 const hasEvents = computed(() => Object.entries(props).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value))

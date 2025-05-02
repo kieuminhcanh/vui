@@ -46,6 +46,10 @@ function getIcon(name?: BaseIcon) {
   @layer base {
     .v-icon {
       @apply inline text-inherit;
+
+      path{
+        transform: translateY(1px);
+      }
     }
   }
 </style>

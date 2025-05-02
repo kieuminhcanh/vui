@@ -27,9 +27,9 @@
     <slot name="start" v-bind="{ loading }">
       <VBaseAvatar
         v-if="avatar || icon || loading"
-        v-bind="useDataFilter({
-          ...avatarProps, src: avatar, icon, loading, iconLoading,
-        })"
+        v-bind="{
+          src: avatar, icon, loading, iconLoading, ...avatarProps,
+        }"
       />
     </slot>
     <slot v-bind="{ loading }">
@@ -71,6 +71,7 @@ export interface BaseItemProps extends BaseProps, BaseContentProps, LinkProps {
 }
 
 const { tag = 'div', title, subtitle, text, avatar, icon, iconLoading, ...props } = defineProps<BaseItemProps>()
+console.log(props)
 
 const attrs = useAttrs()
 

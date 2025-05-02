@@ -1,13 +1,31 @@
 <template>
   <div class="h-screen w-screen">
     <VContainer width="full" variant="text" color="error" class="flex space-x-4">
-      <VButton text="Xin chào" color="primary" variant="solid" to="http://google.com" />
+      <VButton
+        text="Xin chào"
+        color="primary"
+        variant="solid"
+        to="http://google.com"
+        :avatar-props="{
+          icon: '$checkboxOn',
+        }"
+      />
       <VButton icon="$calendar" size="xs" to="http://google.com" />
       <VButton icon="$calendar" size="sm" to="http://google.com" />
       <VButton icon="$calendar" size="md" to="http://google.com" />
       <VButton icon="$calendar" size="lg" to="http://google.com" />
       <VButton icon="$calendar" size="xl" to="http://google.com" />
+      <VButton
+        icon="$calendar"
+        size="xl"
+        to="http://google.com"
+      />
       <VButton icon="$calendar" color="warning" size="2xl" to="http://google.com" />
+      <VIcon
+        icon="$calendar"
+        size="2xl"
+        to="http://google.com"
+      />
     </VContainer>
     <VContainer width="full" height="50" variant="tonal" color="error">
       <VButton text="Xin chào" />

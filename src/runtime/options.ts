@@ -62,9 +62,6 @@ export const options: VuiOptions = {
       variant: 'solid',
       color: 'primary',
       userSelect: 'none',
-      avatarProps: {
-        rounded: 'full',
-      },
     },
     Accordions: {
       divider: 'y',

@@ -151,7 +151,8 @@ export function usePropsToTailwindCss(props: BaseProps = {}) {
         return [...acc, `size-${value}`]
       case 'shadow':
         return [...acc, `drop-shadow-${value}`]
-
+      case 'rounded':
+        return [...acc, `rounded-${value}`]
       default:
         return acc
     }
@@ -180,6 +181,16 @@ export function useCombileCss(classes: string, candidates: string[] = []) {
           --text-md: var(--text-base); /* Tailwindcss default doesn'not have text-md */
 
           --spacing: 0.25rem;
+
+          --radius-xs: 0.125rem;
+          --radius-sm: 0.25rem;
+          --radius-md: 0.375rem;
+          --radius-lg: 0.5rem;
+          --radius-xl: 0.75rem;
+          --radius-2xl: 1rem;
+          --radius-3xl: 1.5rem;
+          --radius-4xl: 2rem;
+
         }
         @tailwind utilities;
 
