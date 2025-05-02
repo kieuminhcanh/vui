@@ -8,6 +8,10 @@ export const options: VuiOptions = {
       rounded: 'sm',
       shadow: 'lg',
     },
+    Container: {
+      variant: 'tonal',
+      color: 'primary',
+    },
     Avatar: {
       rounded: 'full',
     },

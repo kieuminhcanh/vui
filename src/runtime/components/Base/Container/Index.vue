@@ -1,15 +1,18 @@
 <template>
-  <div
+  <VBase
     class="v-container"
-    v-bind="useVuiBind(props)"
+    v-bind="props"
+    :class="{
+      [`w-${width}`]: width,
+      [`h-${height}`]: height,
+    }"
   >
     <slot />
-  </div>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
 import type { BaseColor, BaseHeight, BaseVariant, BaseWidth } from '#vui/types'
-import { useVuiBind } from '#vui/composables'
 
 export interface ContainerProps {
   width?: BaseWidth
@@ -18,7 +21,7 @@ export interface ContainerProps {
   color?: BaseColor
 }
 
-const props = defineProps<ContainerProps>()
+const { width, height, ...props } = defineProps<ContainerProps>()
 </script>
 
 <style>

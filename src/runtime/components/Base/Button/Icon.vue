@@ -1,16 +1,11 @@
 <template>
   <VBase
     :tag="tagName"
-    v-bind="useDataFilter({
-      variant,
-      rounded,
-      color: active ? activeColor || color : color,
-    }, {
-      propsIf: [
-        [isLink, { to, href }],
-        [tagName === 'button', { type: 'button' }],
-      ],
-    })"
+    class="v-button-icon"
+    v-bind="{
+      ...props,
+      type: tagName === 'button' ? 'button' : undefined,
+    }"
     :inert="loading"
     :class="{
       'cursor-pointer': hasEvents,
@@ -21,9 +16,13 @@
     <slot>
       <VBaseAvatar
         v-if="avatar || icon || loading"
-        v-bind="useDataFilter({
-          src: avatar, icon, loading, iconLoading, size,
-        })"
+        v-bind="{
+          src: avatar,
+          icon,
+          loading,
+          iconLoading,
+          size,
+        }"
       />
     </slot>
   </VBase>
@@ -33,7 +32,6 @@
 import { computed, useModel } from 'vue'
 import Link from '../Link/Index.vue'
 import type { BaseColor, BaseIcon, BaseProps, LinkProps } from '#vui/types'
-import { useDataFilter } from '#vui/composables'
 
 export interface IconProps extends BaseProps, LinkProps {
   icon?: BaseIcon

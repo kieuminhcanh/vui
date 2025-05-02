@@ -1,14 +1,23 @@
 <template>
   <div class="h-screen w-screen">
-    <div class="container mx-auto">
-      <div class="flex items-center space-x-4">
-        <VBaseIcon icon="$checkboxOff" />
-        <VBaseIcon icon="$clear" />
-        <VIcon icon="$clear" />
-        <VAvatar icon="$clear" />
-        <VButton icon="$clear" text="Clear" />
-      </div>
-    </div>
+    <VContainer width="full" variant="text" color="error" class="flex space-x-4">
+      <VButton text="Xin chào" color="primary" variant="solid" to="http://google.com" />
+      <VButton icon="$calendar" size="xs" to="http://google.com" />
+      <VButton icon="$calendar" size="sm" to="http://google.com" />
+      <VButton icon="$calendar" size="md" to="http://google.com" />
+      <VButton icon="$calendar" size="lg" to="http://google.com" />
+      <VButton icon="$calendar" size="xl" to="http://google.com" />
+      <VButton icon="$calendar" color="warning" size="2xl" to="http://google.com" />
+    </VContainer>
+    <VContainer width="full" height="50" variant="tonal" color="error">
+      <VButton text="Xin chào" />
+    </VContainer>
+    <VContainer width="full" height="50" variant="outlined" color="error">
+      <VButton text="Xin chào" />
+    </VContainer>
+    <VContainer width="full" height="50" variant="solid" color="error">
+      <VButton text="Xin chào" />
+    </VContainer>
   </div>
 </template>
 
@@ -17,89 +26,26 @@ definePageMeta({
   layout: 'blank',
 })
 
-const keys = [
-  'effect',
-  'active',
-  'iconLoading',
-  'activeColor',
-  'loading',
-  'onClick',
-  'userSelect',
-  'icon',
-  'avatar',
-  'button',
-  'endIcon',
-  'endAvatar',
-  'endButton',
-  'avatarProps',
-  'contentProps',
-  'tag',
-  'variant',
-  'rounded',
-  'size',
-  'color',
-  'shadow',
-  'inert',
-  'disabled',
-  'text',
-  'textAlign',
-  'exact',
-  'to',
-  'href',
-  'external',
-  'target',
-  'rel',
-  'noRel',
-  'prefetchedClass',
-  'prefetch',
-  'prefetchOn',
-  'noPrefetch',
-  'custom',
-  'activeClass',
-  'exactActiveClass',
-  'ariaCurrentValue',
-  'viewTransition',
-  'replace',
-]
+// useCombileCss(
+//   [
+//     'place-self-auto',
+//     'place-self-start',
+//     'place-self-end',
+//     'place-self-end-safe',
+//     'place-self-center',
+//     'place-self-center-safe',
+//     'place-self-stretch',
+//     'min-w-full',
+//     'min-w-auto',
+//     'min-w-min',
+//     'min-w-max',
+//     'min-w-fit',
+//     'min-w-4',
+//     'min-w-xl',
+//     'min-w-[4px]',
 
-const defaults = {
-  size: 'md',
-  rounded: 'sm',
-  shadow: 'lg',
-  variant: 'solid',
-  color: 'primary',
-  userSelect: 'none',
-  avatarProps: {
-    rounded: 'full',
-  },
-}
-
-const props = {
-  icon: '$clear',
-  text: 'Clear',
-  active: false,
-  loading: false,
-  inert: false,
-  disabled: false,
-  exact: false,
-  external: false,
-  noRel: false,
-  prefetch: false,
-  noPrefetch: false,
-  custom: false,
-  viewTransition: false,
-  replace: false,
-  userSelect: 'none',
-  avatarProps: {
-    rounded: 'full',
-  },
-  variant: 'solid',
-  rounded: 'sm',
-  size: 'md',
-  color: 'primary',
-  shadow: 'lg',
-}
-
-const result = mergePropsByKeys(keys, props, defaults)
-console.log(result)
+//   ],
+// ).then((css) => {
+//   console.log(css)
+// })
 </script>

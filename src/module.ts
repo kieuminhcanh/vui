@@ -35,8 +35,8 @@ export default defineNuxtModule<VuiOptions>({
 
     await installModule('@vueuse/nuxt')
 
-    addVitePlugin(vui(options))
     addVitePlugin(tailwindcss())
+    addVitePlugin(vui(options))
   },
   hooks: {
     'vite:extendConfig': (config) => {

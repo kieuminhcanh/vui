@@ -1,7 +1,5 @@
 # Components
 
-
-
 ## Components
 [x] VApp: Định hình bố cục chính
 [x] VLayout: Phân bố các bố cục

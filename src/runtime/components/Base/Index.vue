@@ -1,12 +1,16 @@
 <template>
   <component
     :is="tag"
-    :data-ui="useDataUi(props)"
     v-bind="useDataFilter({
       inert,
       disabled,
-      ...$attrs,
     })"
+    :class="{
+      [`variant-${variant}-${color}`]: variant && color,
+      [`size-${size}`]: size,
+      [`rounded-${rounded}`]: rounded,
+      [`shadow-${shadow}`]: shadow,
+    }"
   >
     <slot />
   </component>
@@ -15,7 +19,7 @@
 <script lang="ts" setup>
 import type { Component } from 'vue'
 import type { BaseColor, BaseVariant, BaseRounded, BaseSize, BaseShadow, BaseBoolean } from '#vui/types'
-import { useDataUi, useDataFilter } from '#vui/composables'
+import { useDataFilter } from '#vui/composables'
 
 export interface BaseProps {
   variant?: BaseVariant
@@ -27,7 +31,7 @@ export interface BaseProps {
   disabled?: BaseBoolean
 }
 
-const { tag = 'div', inert, disabled, ...props } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
+const { tag = 'div', inert, disabled } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
 </script>
 
 <style>
