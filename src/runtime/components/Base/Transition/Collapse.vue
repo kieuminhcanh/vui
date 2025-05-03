@@ -1,10 +1,7 @@
 <template>
   <Transition
-    :style="{
-      '--tw-duration': `${duration}ms`,
-    }"
-    enter-active-class="overflow-hidden transition-all ease-linear"
-    leave-active-class="overflow-hidden transition-all ease-linear"
+    :enter-active-class="activeClass"
+    :leave-active-class="activeClass"
     mode="out-in"
     @before-enter="onBeforeEnter"
     @enter="onEnter"
@@ -22,7 +19,9 @@ export interface TransitionCollapseProps {
   direction?: 'vertical' | 'horizontal'
 }
 
-const { duration = 150, direction = 'vertical' } = defineProps<TransitionCollapseProps>()
+const { direction = 'vertical', duration = 150 } = defineProps<TransitionCollapseProps>()
+
+const activeClass = `overflow-hidden transition-all ease-linear ${duration ? `duration-${duration}` : ''}`
 
 function onBeforeEnter(element: any) {
   if (direction === 'vertical') {

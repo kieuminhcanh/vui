@@ -1,6 +1,6 @@
 <template>
   <div class="h-screen w-screen">
-    <VContainer width="full" variant="text" color="error" class="flex space-x-4">
+    <VContainer width="full" variant="text" color="stone-900" class="flex space-x-4">
       <VButton
         text="Xin chào"
         color="primary"

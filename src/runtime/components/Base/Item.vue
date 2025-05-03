@@ -2,7 +2,7 @@
   <VBase
     :tag="tagName"
     class="v-base-item"
-    v-bind="useDataFilter({
+    v-bind="useGenerateTailwindcss({
       variant,
       rounded,
       size,
@@ -12,10 +12,6 @@
       color: active ? activeColor || color : color,
       to,
       href,
-    }, {
-      propsIf: [
-        [tagName === 'button', { type: 'button' }],
-      ],
     })"
     :inert="loading"
     :class="{
@@ -45,10 +41,10 @@
 </template>
 
 <script lang="ts" setup>
-import { useModel, computed, useAttrs } from 'vue'
+import { computed, useAttrs } from 'vue'
 import type { CSSProperties } from 'vue'
 import Link from './Link/Index.vue'
-import { useDataFilter } from '#vui/composables'
+import { useDataFilter, useGenerateTailwindcss } from '#vui/composables'
 import type { BaseProps, BaseContentProps, LinkProps, BaseEffect, BaseIcon, BaseColor, AvatarProps } from '#vui/types'
 
 export interface BaseItemProps extends BaseProps, BaseContentProps, LinkProps {
@@ -56,7 +52,6 @@ export interface BaseItemProps extends BaseProps, BaseContentProps, LinkProps {
   active?: boolean
   iconLoading?: BaseIcon
   activeColor?: BaseColor
-  loading?: boolean
   onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
   userSelect?: CSSProperties['userSelect']
   icon?: BaseIcon
@@ -71,11 +66,10 @@ export interface BaseItemProps extends BaseProps, BaseContentProps, LinkProps {
 }
 
 const { tag = 'div', title, subtitle, text, avatar, icon, iconLoading, ...props } = defineProps<BaseItemProps>()
-console.log(props)
 
 const attrs = useAttrs()
 
-const loading = useModel(props, 'loading') // defineModel<boolean>('loading')
+const loading = defineModel<boolean>('loading')
 
 const hasEvents = computed(() => Object.entries({ ...props, ...attrs }).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value))
 
@@ -101,7 +95,7 @@ const events = {
 
   @layer base {
     .v-base-item {
-      @apply inline-flex items-center gap-1;
+      @apply inline-flex items-center;
 
       .v-avatar:has(svg) {
         @apply -mb-0.5;

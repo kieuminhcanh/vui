@@ -25,6 +25,7 @@ declare module 'virtual:vui-components-*' {
   export const VCol: typeof import('D:/projects/vui/src/runtime/components/Base/Col/Index.vue')['default']
   export const VContainer: typeof import('D:/projects/vui/src/runtime/components/Base/Container/Index.vue')['default']
   export const VContent: typeof import('D:/projects/vui/src/runtime/components/Base/Content.vue')['default']
+  export const VDivider: typeof import('D:/projects/vui/src/runtime/components/Base/Divider/Index.vue')['default']
   export const VDock: typeof import('D:/projects/vui/src/runtime/components/Base/Dock/Index.vue')['default']
   export const VDrawer: typeof import('D:/projects/vui/src/runtime/components/Base/Drawer/Index.vue')['default']
   export const VFormGroup: typeof import('D:/projects/vui/src/runtime/components/Base/Form/Group.vue')['default']

@@ -3,8 +3,8 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '../src/module',
   ],
-  ssr: false,
-  devtools: { enabled: false },
+  // ssr: true,
+  devtools: { enabled: true },
   app: {
     head: {
       link: [

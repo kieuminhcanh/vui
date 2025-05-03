@@ -1,0 +1,19 @@
+@theme {
+  --color-default: var(--color-white);
+  --color-default-surface: var(--color-black);
+  --color-default-background: var(--color-white);
+  --color-primary: var(--color-blue-500);
+  --color-primary-surface: var(--color-white);
+  --color-secondary: var(--color-gray-500);
+  --color-secondary-surface: var(--color-white);
+  --color-success: var(--color-green-500);
+  --color-success-surface: var(--color-white);
+  --color-warning: var(--color-yellow-500);
+  --color-warning-surface: var(--color-white);
+  --color-error: var(--color-red-500);
+  --color-error-surface: var(--color-white);
+  --color-info: var(--color-blue-500);
+  --color-info-surface: var(--color-white);
+  
+  --text-md: var(--text-base); /* Tailwindcss default doesn'not have text-md */
+}

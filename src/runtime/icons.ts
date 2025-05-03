@@ -32,6 +32,7 @@ export const icons = {
     $ratingEmpty: 'star-outline',
     $ratingFull: 'star',
     $ratingHalf: 'star-half-full',
+    $search: 'magnify',
     $sortAsc: 'arrow-up',
     $sortDesc: 'arrow-down',
     $subgroup: 'menu-down',

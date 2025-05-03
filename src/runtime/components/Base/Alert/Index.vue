@@ -30,8 +30,6 @@ const show = defineModel({ type: Boolean, default: true })
 const emit = defineEmits(['close'])
 
 function onClose() {
-  console.log('close')
-
   show.value = false
   emit('close')
 }

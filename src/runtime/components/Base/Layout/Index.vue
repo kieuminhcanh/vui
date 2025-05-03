@@ -116,7 +116,7 @@ export default defineComponent({
       clearLayoutItems()
     }
 
-    return () => h('div', { class: 'v-layout', style: state }, slots.default?.()?.shift()?.children?.map((vnode: VNode, index: number, array: VNode[]) => {
+    return () => h('div', { class: 'grid', style: state }, slots.default?.()?.shift()?.children?.map((vnode: VNode, index: number, array: VNode[]) => {
       if (index === 0) {
         reset()
       }
@@ -136,14 +136,3 @@ export default defineComponent({
   },
 })
 </script>
-
-<style>
-  @reference "../../../styles/index.css";
-
-  @layer base {
-    .v-layout {
-      @apply grid;
-    }
-
-  }
-</style>

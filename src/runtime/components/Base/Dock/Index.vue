@@ -1,5 +1,7 @@
 <template>
-  <VBaseTransitionCollapse :direction="direction">
+  <VBaseTransitionCollapse
+    v-bind="{ direction, duration }"
+  >
     <div v-if="modelValue" class="v-dock" v-bind="$attrs" :style="{ gridArea: areaName }">
       <slot />
     </div>
@@ -27,7 +29,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const { position = 'top' } = defineProps<DockProps>()
+const { position = 'top', duration = 150 } = defineProps<DockProps>()
 
 const modelValue = defineModel({ default: true, type: Boolean })
 
