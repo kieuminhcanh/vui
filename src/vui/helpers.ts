@@ -80,7 +80,8 @@ export const V${componentName} = defineAsyncComponent(() => import('#vui/compone
     props: m.default.props,
     setup(props, { attrs, slots }) {
       const options = inject('vui:options', {})
-      const defaults = mergeProps(options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {})
+      const defaults = mergeProps(options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {})      
+      
       return () => h(m.default, mergeLeftProps(mergeProps(attrs, props), defaults), slots)
     },
   })),

@@ -38,7 +38,6 @@ declare module 'virtual:vui-components-*' {
   export const VInput: typeof import('D:/projects/vui/src/runtime/components/Base/Input/Index.vue')['default']
   export const VItem: typeof import('D:/projects/vui/src/runtime/components/Base/Item.vue')['default']
   export const VLayout: typeof import('D:/projects/vui/src/runtime/components/Base/Layout/Index.vue')['default']
-  export const VLayoutIndexcopy: typeof import('D:/projects/vui/src/runtime/components/Base/Layout/Indexcopy.vue')['default']
   export const VLink: typeof import('D:/projects/vui/src/runtime/components/Base/Link/Index.vue')['default']
   export const VList: typeof import('D:/projects/vui/src/runtime/components/Base/List/Index.vue')['default']
   export const VListItem: typeof import('D:/projects/vui/src/runtime/components/Base/List/Item.vue')['default']
