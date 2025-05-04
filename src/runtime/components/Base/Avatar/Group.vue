@@ -22,7 +22,6 @@ const items = slots.default?.({}).reduce((items: any[], item: any, index: number
   if (index > max) return items
 
   const _props = index === max ? { text: `+${slots.default({}).length - max}` } : item.props
-  // console.log(_props)
 
   return [...items, { ...item, props: { ..._props, ...props, shadow } }]
 }, []) || []

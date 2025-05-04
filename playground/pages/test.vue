@@ -43,27 +43,4 @@
 definePageMeta({
   layout: 'blank',
 })
-
-// useCombileCss(
-//   [
-//     'place-self-auto',
-//     'place-self-start',
-//     'place-self-end',
-//     'place-self-end-safe',
-//     'place-self-center',
-//     'place-self-center-safe',
-//     'place-self-stretch',
-//     'min-w-full',
-//     'min-w-auto',
-//     'min-w-min',
-//     'min-w-max',
-//     'min-w-fit',
-//     'min-w-4',
-//     'min-w-xl',
-//     'min-w-[4px]',
-
-//   ],
-// ).then((css) => {
-//   console.log(css)
-// })
 </script>

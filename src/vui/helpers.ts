@@ -1,7 +1,6 @@
 import { writeFileSync } from 'fs'
 import { resolve } from 'path'
 import type { Component } from 'nuxt/schema'
-import { capitalCase } from 'change-case'
 
 // {
 //   mode: 'all',
@@ -60,57 +59,4 @@ export const createVirtualComponentsTypes = (components: Component[], root: stri
 
   writeFileSync(path, data, { encoding: 'utf-8' })
   console.log('Generated:', path)
-}
-
-export function initializeVirtualComponent(componentName?: string) {
-  if (!componentName) {
-    throw new Error('Component name not found')
-  }
-  const filename = componentName?.match(/[A-Z]/g)?.length === 1 ? `${componentName}/Index` : capitalCase(componentName || '', { delimiter: '/' })
-
-  /**
-   * Options 1: Use defineAsyncComponent to load the component on demand
-   */
-  return `
-import { defineAsyncComponent, defineComponent, h, mergeProps, inject } from 'vue'
-import { mergeLeftProps } from '#vui/utils'
-
-export const V${componentName} = defineAsyncComponent(() => import('#vui/components/Base/${filename}.vue')
-  .then(m => defineComponent({
-    props: m.default.props,
-    setup(props, { attrs, slots }) {
-      const options = inject('vui:options', {})
-      const defaults = mergeProps(options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {})      
-      
-      return () => h(m.default, mergeLeftProps(mergeProps(attrs, props), defaults), slots)
-    },
-  })),
-)`
-
-  /**
-   * Options 2: Import the component directly and use it as a wrapper
-   */
-
-  // Use
-  // const virtualComponent = initializeVirtualComponent(componentName)
-  // const { descriptor } = parse(virtualComponent)
-  // const compile = compileScript(descriptor, { id })
-  // return compile.content
-
-  //   return `
-  // <script>
-  //   import { defineComponent, h, mergeProps, inject } from 'vue'
-  //   import { mergeLeftProps } from '#vui/utils'
-  //   import VBase${componentName} from'#vui/components/Base/${filename}.vue'
-
-  //   export const V${componentName} = defineComponent({
-  //       props: VBase${componentName}.props,
-  //       setup(props, { attrs, slots }) {
-  //         const options = inject('vui:options', {})
-  //         const defaults = mergeProps(attrs||{},options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {})
-  //         return () => h(VBase${componentName}, mergeLeftProps(props, defaults), slots)
-  //       },
-  //   })
-  // </script>
-  // `
 }

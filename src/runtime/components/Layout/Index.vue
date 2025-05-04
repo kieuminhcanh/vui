@@ -20,10 +20,12 @@ interface LayoutItem {
 }
 
 export default defineComponent({
+  name: 'Layout',
+  emits: ['update:style'],
   slots: Object as SlotsType<{
     default: any
   }>,
-  setup(props, { slots }) {
+  setup(props, { slots, emit }) {
     const items = ref<AppLayoutItem[]>([])
     const state = reactive({
       'grid-template-columns': '',
@@ -115,6 +117,8 @@ export default defineComponent({
       state['grid-template-rows'] = ''
       clearLayoutItems()
     }
+
+    emit('update:style', state)
 
     return () => h('div', { class: 'grid', style: state }, slots.default?.()?.shift()?.children?.map((vnode: VNode, index: number, array: VNode[]) => {
       if (index === 0) {

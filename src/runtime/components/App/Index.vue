@@ -1,7 +1,7 @@
 <template>
-  <VBaseLayout class="v-app">
+  <VLayout class="v-app">
     <slot />
-  </VBaseLayout>
+  </VLayout>
 </template>
 
 <script lang="ts" setup>
@@ -9,11 +9,11 @@
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../styles/index.css";
 
   @layer base {
     .v-app {
-      @apply grid h-screen;
+      @apply h-screen;
     }
 
   }

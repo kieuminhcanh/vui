@@ -37,6 +37,21 @@ export default defineNuxtModule<VuiOptions>({
 
     addVitePlugin(tailwindcss())
     addVitePlugin(vui(options))
+
+    let isGenerated = false
+    nuxt.hook('components:extend', (components) => {
+      if (isGenerated) return
+
+      const { resolve } = createResolver(import.meta.url)
+      const root = resolve('./runtime')
+
+      const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
+
+      createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
+      createComponentsTypes(vuiComponents, root)
+      createVirtualComponentsTypes(vuiComponents, root)
+      isGenerated = true
+    })
   },
   hooks: {
     'vite:extendConfig': (config) => {
@@ -49,15 +64,15 @@ export default defineNuxtModule<VuiOptions>({
         },
       }
     },
-    'components:extend': (components) => {
-      const { resolve } = createResolver(import.meta.url)
-      const root = resolve('./runtime')
+    // 'components:extend': (components) => {
+    //   const { resolve } = createResolver(import.meta.url)
+    //   const root = resolve('./runtime')
 
-      const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
+    //   const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
 
-      createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
-      createComponentsTypes(vuiComponents, root)
-      createVirtualComponentsTypes(vuiComponents, root)
-    },
+    //   createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
+    //   createComponentsTypes(vuiComponents, root)
+    //   createVirtualComponentsTypes(vuiComponents, root)
+    // },
   },
 })

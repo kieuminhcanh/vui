@@ -1,5 +1,7 @@
 <template>
-  <slot />
+  <VApp>
+    <slot />
+  </VApp>
 </template>
 
 <script lang="ts" setup>
