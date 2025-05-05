@@ -1,13 +1,13 @@
 <template>
-  <header class="v-app-header">
+  <VDock tag="footer" class="v-footer" position="bottom">
     <slot />
-  </header>
+  </VDock>
 </template>
 
 <script lang="ts" setup>
 
 </script>
 
-<style lang="scss">
+<style>
 
 </style>

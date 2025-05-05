@@ -1,7 +1,5 @@
 <template>
-  <VApp>
-    <slot />
-  </VApp>
+  <NuxtPage />
 </template>
 
 <script lang="ts" setup>

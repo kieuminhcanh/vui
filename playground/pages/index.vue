@@ -23,6 +23,12 @@
     <VBaseButton text="Sign in" />
     <VBaseButton variant="solid" color="primary" text="Get full access" size="xs" rounded="full" />
   </VNavbar>
+  <VMain>
+    <VContainer>
+      <VButton>Xin chào các bạn</VButton>
+      <VButton>Xin chào các bạn</VButton>
+    </VContainer>
+  </VMain>
 </template>
 
 <script lang="ts" setup>

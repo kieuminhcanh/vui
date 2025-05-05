@@ -10,6 +10,8 @@
       [`size-${size}`]: size,
       [`rounded-${rounded}`]: rounded,
       [`shadow-${shadow}`]: shadow,
+      [`w-${width}`]: width,
+      [`h-${height}`]: height,
     }"
   >
     <slot />
@@ -17,8 +19,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Component } from 'vue'
-import type { BaseColor, BaseVariant, BaseRounded, BaseSize, BaseShadow, BaseBoolean } from '#vui/types'
+import type { BaseColor, BaseVariant, BaseRounded, BaseSize, BaseShadow, BaseBoolean, BaseWidth, BaseTag } from '#vui/types'
 import { useDataFilter } from '#vui/composables'
 
 export interface BaseProps {
@@ -29,9 +30,11 @@ export interface BaseProps {
   shadow?: BaseShadow
   inert?: BaseBoolean
   disabled?: BaseBoolean
+  width?: BaseWidth
+  height?: BaseWidth
 }
 
-const { tag = 'div', inert, disabled } = defineProps<BaseProps & { tag?: keyof HTMLElementTagNameMap | Component }>()
+const { tag = 'div', inert, disabled } = defineProps<BaseProps & { tag?: BaseTag }>()
 </script>
 
 <style>

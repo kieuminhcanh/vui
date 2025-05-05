@@ -1,3 +1,4 @@
+import type { Component } from 'vue'
 import type { VuiIconItems } from '#vui/types'
 
 export type BaseVariant = LiteralUnion<'text' | 'outlined' | 'solid' | 'tonal'>
@@ -13,3 +14,4 @@ export type BaseAnimate = LiteralUnion<'animate-blink' | 'animate-blurred-fade-i
 export type BaseEffect = LiteralUnion<'ripple' | 'click' | 'none'>
 export type BaseAspect = LiteralUnion<'auto' | 'square' | 'video'>
 export type BaseIcon = LiteralUnion<keyof VuiIconItems>
+export type BaseTag = keyof HTMLElementTagNameMap | Component | string

@@ -1,6 +1,6 @@
 <template>
-  <VDock v-bind="{ position, order, areaName, duration }">
-    <VBase tag="nav" class="v-navbar" v-bind="{ ...props, ...$attrs }">
+  <VDock v-bind="{ position, area, duration, isLayoutItem }">
+    <VBase :tag="tag" class="v-navbar" v-bind="{ ...props, ...$attrs }">
       <div v-if="$slots.start">
         <slot name="start" />
       </div>
@@ -15,16 +15,15 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
+import type { BaseProps, DockProps } from '#vui/types'
 
-export interface NavbarProps extends BaseProps {
+export interface NavbarProps extends BaseProps, DockProps {
   position?: 'top' | 'bottom'
-  order?: number
-  areaName?: string
-  duration?: number | string
 }
 
-const { position = 'top', duration, areaName, ...props } = defineProps<NavbarProps>()
+const { position = 'top', tag = 'nav', duration, area, isLayoutItem, ...props } = defineProps<NavbarProps>()
+console.log(isLayoutItem)
+
 defineOptions({
   inheritAttrs: false,
 })

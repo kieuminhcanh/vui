@@ -1,35 +1,41 @@
 <template>
-  <VBaseTransitionCollapse
-    v-bind="{ direction, duration }"
-  >
-    <div v-if="modelValue" class="v-dock" v-bind="$attrs" :style="{ gridArea: areaName }">
+  <VBaseTransitionCollapse v-bind="{ direction, duration }">
+    <VBase
+      v-if="modelValue"
+      class="v-dock"
+      v-bind="mergeProps($attrs, {
+        tag,
+      })"
+      :style="isLayoutItem ? { gridArea: area || `layout-${position}` }: undefined"
+    >
       <slot />
-    </div>
+    </VBase>
   </VBaseTransitionCollapse>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { mergeProps, computed } from 'vue'
+import type { BaseTag } from '#vui/types'
 
 export type DockPosition = 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end' | 'center'
 
 export interface DockItem {
   position: 'top' | 'bottom' | 'left' | 'right'
-  order: number
-  id: string
 }
 export interface DockProps {
   position?: LiteralUnion<DockPosition>
-  order?: number
-  areaName?: string
+  area?: string
   duration?: number | string
+  tag?: BaseTag
+  isLayoutItem?: boolean
 }
 
 defineOptions({
   inheritAttrs: false,
 })
 
-const { position = 'top', duration = 150 } = defineProps<DockProps>()
+const { position = 'top', duration = 150, isLayoutItem } = defineProps<DockProps>()
+console.log(isLayoutItem)
 
 const modelValue = defineModel({ default: true, type: Boolean })
 

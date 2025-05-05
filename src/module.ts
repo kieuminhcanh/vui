@@ -45,9 +45,9 @@ export default defineNuxtModule<VuiOptions>({
       const { resolve } = createResolver(import.meta.url)
       const root = resolve('./runtime')
 
-      const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
+      const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/'))
 
-      createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
+      // createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
       createComponentsTypes(vuiComponents, root)
       createVirtualComponentsTypes(vuiComponents, root)
       isGenerated = true
@@ -64,15 +64,15 @@ export default defineNuxtModule<VuiOptions>({
         },
       }
     },
-    // 'components:extend': (components) => {
-    //   const { resolve } = createResolver(import.meta.url)
-    //   const root = resolve('./runtime')
+    'components:extend': (components) => {
+      // const { resolve } = createResolver(import.meta.url)
+      // const root = resolve('./runtime')
 
-    //   const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
+      const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
 
-    //   createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
-    //   createComponentsTypes(vuiComponents, root)
-    //   createVirtualComponentsTypes(vuiComponents, root)
-    // },
+      createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
+      // createComponentsTypes(vuiComponents, root)
+      // createVirtualComponentsTypes(vuiComponents, root)
+    },
   },
 })

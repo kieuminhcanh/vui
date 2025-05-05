@@ -22,7 +22,9 @@ export const createComponentsTypes = (components: Component[], root: string) => 
 
   let path = resolve(root, 'types', 'components.d.ts')
   let data = prefixText
-  data += components.map(component => `export * from '${component.shortPath.replace('/src/runtime', '')}'`).join('\n')
+  console.log(components[0].shortPath)
+
+  data += components.map(component => `export * from '${component.shortPath.replace(/.*src\/runtime/, '..')}'`).join('\n')
 
   writeFileSync(path, data, { encoding: 'utf-8' })
   console.log('Generated:', path)

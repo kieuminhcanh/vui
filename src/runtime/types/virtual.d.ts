@@ -1,12 +1,10 @@
 /// <reference types="vite/client" />
 
 declare module 'virtual:vui-components-*' {
+  export const VApp: typeof import('D:/projects/vui/src/runtime/components/App/Index.vue')['default']
   export const VAccordions: typeof import('D:/projects/vui/src/runtime/components/Base/Accordions/Index.vue')['default']
   export const VAccordionsItem: typeof import('D:/projects/vui/src/runtime/components/Base/Accordions/Item.vue')['default']
   export const VAlert: typeof import('D:/projects/vui/src/runtime/components/Base/Alert/Index.vue')['default']
-  export const VAppFooter: typeof import('D:/projects/vui/src/runtime/components/Base/App/Footer.vue')['default']
-  export const VAppHeader: typeof import('D:/projects/vui/src/runtime/components/Base/App/Header.vue')['default']
-  export const VAppMain: typeof import('D:/projects/vui/src/runtime/components/Base/App/Main.vue')['default']
   export const VAvatarGroup: typeof import('D:/projects/vui/src/runtime/components/Base/Avatar/Group.vue')['default']
   export const VAvatar: typeof import('D:/projects/vui/src/runtime/components/Base/Avatar/Index.vue')['default']
   export const VBackdrop: typeof import('D:/projects/vui/src/runtime/components/Base/Backdrop/Index.vue')['default']
@@ -26,6 +24,7 @@ declare module 'virtual:vui-components-*' {
   export const VContent: typeof import('D:/projects/vui/src/runtime/components/Base/Content.vue')['default']
   export const VDivider: typeof import('D:/projects/vui/src/runtime/components/Base/Divider/Index.vue')['default']
   export const VDrawer: typeof import('D:/projects/vui/src/runtime/components/Base/Drawer/Index.vue')['default']
+  export const VFooter: typeof import('D:/projects/vui/src/runtime/components/Base/Footer/Index.vue')['default']
   export const VFormGroup: typeof import('D:/projects/vui/src/runtime/components/Base/Form/Group.vue')['default']
   export const VForm: typeof import('D:/projects/vui/src/runtime/components/Base/Form/Index.vue')['default']
   export const VFormInput: typeof import('D:/projects/vui/src/runtime/components/Base/FormInput.vue')['default']
@@ -66,4 +65,6 @@ declare module 'virtual:vui-components-*' {
   export const VTransitionFade: typeof import('D:/projects/vui/src/runtime/components/Base/Transition/Fade.vue')['default']
   export const VTransitionSlide: typeof import('D:/projects/vui/src/runtime/components/Base/Transition/Slide.vue')['default']
   export const VWrap: typeof import('D:/projects/vui/src/runtime/components/Base/Wrap.vue')['default']
+  export const VDock: typeof import('D:/projects/vui/src/runtime/components/Dock/Index.vue')['default']
+  export const VLayout: typeof import('D:/projects/vui/src/runtime/components/Layout/Index.vue')['default']
 }

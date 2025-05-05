@@ -1,19 +1,15 @@
 <template>
-  <main
+  <VBase
+    tag="main"
     class="v-main"
-    v-bind="useVuiBind(props)"
+    v-bind="props"
   >
-    <slot name="left-sidebar" />
     <slot />
-    <slot name="right-sidebar" />
-  </main>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps } from '#vui/types'
-import { useVuiBind } from '#vui/composables'
-
-export interface MainProps extends Partial<Pick<BaseProps, 'width' | 'height'>> {}
+export interface MainProps {}
 
 const props = defineProps<MainProps>()
 </script>
