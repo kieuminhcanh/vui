@@ -35,7 +35,6 @@ defineOptions({
 })
 
 const { position = 'top', duration = 150, isLayoutItem } = defineProps<DockProps>()
-console.log(isLayoutItem)
 
 const modelValue = defineModel({ default: true, type: Boolean })
 

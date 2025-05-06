@@ -1,5 +1,13 @@
 <template>
-  <VBase class="v-layout" v-bind="{ height, layout }">
+  <VBase
+    class="v-layout"
+    v-bind="{ height, layout }"
+    :style="{
+      gridTemplateAreas: areas?.map(area => `'${area}'`)?.join(' '),
+      gridTemplateColumns: columns?.join(' '),
+      gridTemplateRows: rows?.join(' '),
+    }"
+  >
     <template v-for="vnode in $slots.default?.().at(0)?.children" :key="vnode.key">
       <component v-bind="(vnode as VNode).props" :is="vnode" is-layout-item />
     </template>
@@ -12,7 +20,9 @@ import type { BaseHeight } from '#vui/types'
 
 export interface LayoutProps {
   layout?: 'basic' | 'custom'
-  areas?: string[][]
+  areas?: string[]
+  columns?: string[]
+  rows?: string[]
   height?: BaseHeight
 }
 

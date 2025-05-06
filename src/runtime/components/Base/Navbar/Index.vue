@@ -22,7 +22,6 @@ export interface NavbarProps extends BaseProps, DockProps {
 }
 
 const { position = 'top', tag = 'nav', duration, area, isLayoutItem, ...props } = defineProps<NavbarProps>()
-console.log(isLayoutItem)
 
 defineOptions({
   inheritAttrs: false,

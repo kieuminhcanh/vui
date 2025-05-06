@@ -7,7 +7,7 @@
 <script lang="ts" setup>
 import type { LayoutProps } from '#vui/types'
 
-export interface AppProps extends Pick<LayoutProps, 'layout'> {
+export interface AppProps extends LayoutProps {
 
 }
 
