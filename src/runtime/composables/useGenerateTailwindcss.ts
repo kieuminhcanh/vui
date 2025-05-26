@@ -1,6 +1,6 @@
 import { compile } from 'tailwindcss'
 import defaultTheme from '#vui/styles/default.css?raw'
-import customTheme from '#vui/styles/theme.css?raw'
+// import customTheme from '#vui/styles/theme.css?raw'
 
 export function useGenerateTailwindcss<T>(props: T) {
   if (!import.meta.env.SSR) {
@@ -112,7 +112,7 @@ export function usePropsToTailwindCss(props: any = {}) {
 }
 
 export function useCombileCss(classes: string, candidates: string[] = []) {
-  const css = defaultTheme + customTheme + '\n@tailwind utilities;\n' + classes
+  const css = defaultTheme + '\n@tailwind utilities;\n' + classes
 
   return compile(css).then(({ build }) => build(candidates))
 }

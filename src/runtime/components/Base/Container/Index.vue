@@ -25,16 +25,11 @@ const { width, height, ...props } = defineProps<ContainerProps>()
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-container {
       @apply p-4;
-
-      &[data-ui~='ui-width'] {
-        @apply min-w-full;
-      }
-
     }
   }
 </style>

@@ -28,7 +28,7 @@ const modelValue = defineModel<boolean>()
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-switch {

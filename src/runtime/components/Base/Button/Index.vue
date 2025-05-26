@@ -29,7 +29,7 @@ const iconOnly = computed(() => !props.text && !slots.default?.())
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-button {

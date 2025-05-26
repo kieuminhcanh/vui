@@ -17,16 +17,9 @@
         </span>
       </slot>
     </div>
-    <div
-      v-if="$slots.media || src"
-      class="v-card-media"
-    >
+    <div v-if="$slots.media || src" class="v-card-media">
       <slot name="media">
-        <VBaseImage
-          :src="src"
-          :alt="alt"
-          v-bind="useVuiBind(mediaProps)"
-        />
+        <VBaseImage :src="src" :alt="alt" v-bind="useVuiBind(mediaProps)" />
       </slot>
     </div>
     <div
@@ -63,5 +56,29 @@ const props = defineProps<CardProps>()
 </script>
 
 <style>
+  @reference "../../../styles/theme.css";
 
+  @layer base {
+    .v-card {
+      @apply grid;
+      grid-template: "card-header" auto
+        "card-media" auto
+        "card-body" 1fr
+        "card-footer" auto;
+
+      .v-card-header {
+        gird-area: card-header;
+      }
+      .v-card-media {
+        grid-area: card-media;
+      }
+      .v-card-body {
+        grid-area: card-body;
+      }
+      .v-card-footer {
+        grid-area: card-footer;
+      }
+    }
+
+  }
 </style>

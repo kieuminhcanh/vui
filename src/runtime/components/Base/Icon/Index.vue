@@ -41,7 +41,7 @@ function getIcon(name?: BaseIcon) {
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-icon {

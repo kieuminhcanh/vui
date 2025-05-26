@@ -27,7 +27,7 @@ function onClick() {
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-checkbox {

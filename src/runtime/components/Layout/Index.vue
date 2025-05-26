@@ -30,7 +30,7 @@ const { layout = 'basic' } = defineProps<LayoutProps>()
 </script>
 
 <style>
-  @reference "../../styles/index.css";
+  @reference "../../styles/theme.css";
 
   @layer base {
     .v-layout {

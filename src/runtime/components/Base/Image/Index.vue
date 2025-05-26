@@ -41,7 +41,7 @@ function onChange(el: any) {
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-image {

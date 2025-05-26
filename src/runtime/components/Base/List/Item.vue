@@ -62,7 +62,7 @@ const state = reactive({
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer components {
     .v-list-item {

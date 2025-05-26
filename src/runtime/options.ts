@@ -131,7 +131,8 @@ export const options: VuiOptions = {
       position: 'top',
     },
     Row: {
-      layout: 'flex',
+      layout: 'grid',
+      direction: 'row',
     },
     Sidebar: {
       position: 'left',

@@ -1,15 +1,13 @@
 <template>
-  <div
-    class="col"
-    v-bind="useVuiBind(props)"
+  <VBase
+    class="v-col"
+    v-bind="props"
   >
     <slot />
-  </div>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import { useVuiBind } from '#vui/composables'
-
 export interface ColProps {
   span?: number
   offset?: number
@@ -20,7 +18,7 @@ const props = defineProps<ColProps>()
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-col {

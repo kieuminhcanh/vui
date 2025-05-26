@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<AvatarProps>(), {
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-avatar, v-button-icon {

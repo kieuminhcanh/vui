@@ -1,4 +1,9 @@
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "./theme.css";
+
+@import 'tailwindcss/preflight' layer(base);
+@import 'tailwindcss/utilities' layer(utilities);
+
 
 @source "../components/";
 @source "../../../playground/pages/";
@@ -7,7 +12,6 @@
   strategy: class
 } */
 
-@import "./theme.css";
 
 @import "./animate.css";
 @import "./base.css";

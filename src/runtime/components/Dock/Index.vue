@@ -42,7 +42,7 @@ const direction = computed(() => ['top', 'bottom'].includes(position) ? 'vertica
 </script>
 
 <style>
-  @reference "../../styles/index.css";
+  @reference "../../styles/theme.css";
 
   @layer base {
     .v-dock {

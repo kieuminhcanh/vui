@@ -22,7 +22,7 @@ const modelValue = defineModel<number>()
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-range {

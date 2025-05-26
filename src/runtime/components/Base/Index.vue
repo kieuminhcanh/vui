@@ -38,5 +38,5 @@ const { tag = 'div', inert, disabled } = defineProps<BaseProps & { tag?: BaseTag
 </script>
 
 <style>
-  @reference "../../styles/index.css";
+  @reference "../../styles/theme.css";
 </style>

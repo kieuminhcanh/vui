@@ -51,7 +51,7 @@ function onClose(e: Event) {
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-chip {

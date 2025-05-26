@@ -69,7 +69,7 @@ const isExternal = computed(() => Boolean(props.href || (typeof props.to === 'st
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     a {

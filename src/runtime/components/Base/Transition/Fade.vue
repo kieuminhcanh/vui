@@ -59,7 +59,7 @@ function onBeforeLeave(element: any) {
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .transition-fade {

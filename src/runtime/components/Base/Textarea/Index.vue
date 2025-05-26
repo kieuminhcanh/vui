@@ -39,7 +39,7 @@ function onInput(event: Event) {
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-textarea {}

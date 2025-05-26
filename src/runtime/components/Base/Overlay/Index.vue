@@ -50,7 +50,7 @@ const modelValue = defineModel({ default: false, type: Boolean })
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-overlay {

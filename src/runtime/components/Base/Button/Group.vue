@@ -19,7 +19,7 @@ const props = defineProps<ButtonGroupProps>()
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-button-group {

@@ -20,7 +20,7 @@ const modelValue = defineModel<string>()
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
 

@@ -46,7 +46,7 @@ const bubbleStyle = computed(() => {
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-range{

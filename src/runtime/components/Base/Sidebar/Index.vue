@@ -31,7 +31,7 @@ const drawer = defineModel('drawer', { type: Boolean })
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-sidebar {

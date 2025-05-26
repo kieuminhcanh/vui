@@ -63,7 +63,7 @@ const expanded = computed(() => Boolean(items.value[index]))
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-accordion {

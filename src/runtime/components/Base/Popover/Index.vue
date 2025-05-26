@@ -84,7 +84,7 @@ onMounted(() => {
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-popover {

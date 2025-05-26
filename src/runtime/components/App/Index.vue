@@ -15,7 +15,7 @@ const props = defineProps<AppProps>()
 </script>
 
 <style>
-  @reference "../../styles/index.css";
+  @reference "../../styles/theme.css";
 
   @layer base {
     .v-app {

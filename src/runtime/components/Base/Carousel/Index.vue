@@ -73,7 +73,7 @@ const { pause, resume } = useIntervalFn(() => {
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   .v-carousel {
     @apply grid place-items-center place-content-center overflow-hidden;

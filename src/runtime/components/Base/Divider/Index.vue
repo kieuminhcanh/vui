@@ -17,7 +17,7 @@ const { vertical } = defineProps<DividerProps>()
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .divider {

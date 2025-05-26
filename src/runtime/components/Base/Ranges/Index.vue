@@ -31,7 +31,7 @@ const modelValue = defineModel<number[]>({ default: () => [] })
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-ranges {

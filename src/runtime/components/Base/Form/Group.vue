@@ -48,7 +48,7 @@ defineProps<FormGroupProps>()
 </script>
 
 <style>
-  @reference '../../../styles/index.css';
+  @reference '../../../styles/theme.css';
 
   @layer base {
     .v-form {

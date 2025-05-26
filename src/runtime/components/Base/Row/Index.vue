@@ -1,12 +1,11 @@
 <template>
-  <div class="row" v-bind="useVuiBind(props)">
+  <VBase class="v-row" v-bind="props">
     <slot />
-  </div>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
 import type { BaseBoolean } from '#vui/types'
-import { useVuiBind } from '#vui/composables'
 
 export type RowDirection = 'row' | 'row-reverse' | 'column' | 'column-reverse'
 export type RowWrap = 'nowrap' | 'wrap' | 'wrap-reverse'
@@ -27,97 +26,101 @@ const props = defineProps<RowProps>()
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
     .v-row {
       @apply gap-4;
 
-      &[data-layout='flex'] {
-        @apply flex flex-row items-start;
+      &[layout='flex'] {
+        @apply flex;
+
+        &[direction='row'] {
+          @apply *:flex-1;
+        }
+
+        &[direction='row-reverse'] {
+          @apply flex-row-reverse;
+        }
+
+        &[direction='column'] {
+          @apply flex-col;
+        }
+
+        &[direction='column-reverse'] {
+          @apply flex-col-reverse;
+        }
       }
 
-      &[data-layout='grid'] {
+      &[layout='grid'] {
         @apply grid;
       }
 
-      &[data-dense='true'] {
+      &[dense='true'] {
         @apply gap-0;
       }
 
-      &[data-direction='row-reverse'] {
-        @apply flex-row-reverse;
-      }
-
-      &[data-direction='column'] {
-        @apply flex-col;
-      }
-
-      &[data-direction='column-reverse'] {
-        @apply flex-col-reverse;
-      }
-
-      &[data-wrap='nowrap'] {
+      &[wrap='nowrap'] {
         @apply flex-nowrap;
       }
 
-      &[data-wrap='wrap-reverse'] {
+      &[wrap='wrap-reverse'] {
         @apply flex-wrap-reverse;
       }
 
-      &[data-align='start'] {
+      &[align='start'] {
         @apply items-start;
       }
 
-      &[data-align='end'] {
+      &[align='end'] {
         @apply items-end;
       }
 
-      &[data-align='center'] {
+      &[align='center'] {
         @apply items-center;
       }
 
-      &[data-align='baseline'] {
+      &[align='baseline'] {
         @apply items-baseline;
       }
 
-      &[data-align='stretch'] {
+      &[align='stretch'] {
         @apply items-stretch;
       }
 
-      &[data-justify='start'] {
+      &[justify='start'] {
         @apply justify-start;
       }
 
-      &[data-justify='end'] {
+      &[justify='end'] {
         @apply justify-end;
       }
 
-      &[data-justify='center'] {
+      &[justify='center'] {
         @apply justify-center;
       }
 
-      &[data-justify='between'] {
+      &[justify='between'] {
         @apply justify-between;
       }
 
-      &[data-justify='around'] {
+      &[justify='around'] {
         @apply justify-around;
       }
 
-      &[data-justify='evenly'] {
+      &[justify='evenly'] {
         @apply justify-evenly;
       }
 
-      &[data-justify='stretch'] {
+      &[justify='stretch'] {
         @apply justify-stretch;
       }
 
-      &[data-justify='baseline'] {
+      &[justify='baseline'] {
         @apply justify-baseline;
       }
 
-      &[data-justify='normal'] {
+      &[justify='normal'] {
         @apply justify-normal;
       }
     }

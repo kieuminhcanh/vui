@@ -28,7 +28,7 @@ const items = slots.default?.({}).reduce((items: any[], item: any, index: number
 </script>
 
 <style>
-  @reference "../../../styles/index.css";
+  @reference "../../../styles/theme.css";
 
   @layer base {
 

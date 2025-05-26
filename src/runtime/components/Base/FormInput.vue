@@ -73,7 +73,7 @@ const el = useTemplateRef('el')
 </script>
 
 <style>
-  @reference '../../styles/index.css';
+  @reference '../../styles/theme.css';
 
   @layer base {
     .v-base-input-item {

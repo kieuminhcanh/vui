@@ -1,8 +1,13 @@
 <template>
-  <VApp layout="custom" :areas="['layout-top layout-top layout-top', 'layout-left main layout-right']" :columns="['auto', '1fr', 'auto']" :rows="['auto', '1fr']">
-    <VSidebar title="This is sidebar" />
-    <VNavbar>
+  <VApp layout="custom" :areas="['top top top', 'left main right']" :columns="['auto', '1fr', 'auto']" :rows="['auto', '1fr']">
+    <VSidebar area="left">
+      This is the left sidebar
+    </VSidebar>
+    <VNavbar area="top">
       <VButton>Home</VButton>
+      <VButton>Products</VButton>
+      <VButton>About us</VButton>
+      <VButton>Contacts</VButton>
     </VNavbar>
     <VMain>
       <VContainer>
