@@ -2,9 +2,10 @@
   <div class="v-image">
     <img
       :ref="onChange"
-      :src="src"
-      :alt="alt"
       :class="{ 'opacity-0 transition-opacity duration-300': !state.complete }"
+      class="object-cover"
+      v-bind="mergeProps(props, $attrs)"
+
       @load="state.complete = true"
       @error="state.error = true"
     >
@@ -17,7 +18,7 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from 'vue'
+import { reactive, mergeProps } from 'vue'
 import type { AvatarProps } from '#vui/types'
 import { useVuiBindObject } from '#vui/composables'
 
@@ -25,9 +26,14 @@ export interface ImageProps {
   src?: string
   alt?: string
   iconLoadingProps?: AvatarProps
+  size?: AvatarProps['size']
 }
 
-defineProps<ImageProps>()
+defineOptions({
+  inheritAttrs: false,
+})
+
+const { iconLoadingProps, ...props } = defineProps<ImageProps>()
 
 const state = reactive({
   complete: false,

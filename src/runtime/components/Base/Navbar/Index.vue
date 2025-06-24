@@ -15,17 +15,24 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps, DockProps } from '#vui/types'
+import { provide } from 'vue'
+import type { BaseProps, ButtonProps, DockProps } from '#vui/types'
+import { ButtonPropsKey } from '#vui/utils/injection-keys'
 
 export interface NavbarProps extends BaseProps, DockProps {
   position?: 'top' | 'bottom'
+  buttonProps?: ButtonProps
 }
 
-const { position = 'top', tag = 'nav', duration, area, isLayoutItem, ...props } = defineProps<NavbarProps>()
+const { position = 'top', tag = 'nav', duration, area, isLayoutItem, buttonProps, ...props } = defineProps<NavbarProps>()
 
 defineOptions({
   inheritAttrs: false,
 })
+
+if (buttonProps) {
+  provide(ButtonPropsKey, buttonProps)
+}
 </script>
 
 <style>

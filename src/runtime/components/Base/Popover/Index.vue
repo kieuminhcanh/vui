@@ -1,25 +1,18 @@
 <template>
   <slot v-bind="{ id }" name="activator" />
   <Teleport :to="target" :disabled="!target">
-    <div
-      v-if="modelValue"
-      v-on-click-outside="[onClose, { ignore: [target] }]"
-      class="v-popover"
-      :data-ui="useDataUi({ position })"
-      :style="{ zIndex }"
-      v-bind="$attrs"
-    >
+    <div v-if="modelValue" v-on-click-outside="[onClose, { ignore: [target] }]" class="v-popover"
+      :data-ui="useDataUi({ position })" :style="{ zIndex }" v-bind="$attrs">
       <slot />
     </div>
   </Teleport>
 </template>
 
 <script lang="ts" setup>
-import { useParentElement, useEventListener, type Fn } from '@vueuse/core'
-import { onMounted, watch, useId, useSlots } from 'vue'
-import { vOnClickOutside } from '@vueuse/components'
-import { useElementHover } from '@vueuse/core'
 import { useDataUi } from '#vui/composables'
+import { vOnClickOutside } from '@vueuse/components'
+import { useElementHover, useEventListener, useParentElement, type Fn } from '@vueuse/core'
+import { onMounted, useId, useSlots, watch } from 'vue'
 
 export interface PopoverProps {
   activator?: string
@@ -88,7 +81,7 @@ onMounted(() => {
 
   @layer base {
     .v-popover {
-      @apply absolute bg-default rounded-lg w-full shadow-md opacity-100!;
+      @apply absolute bg-default rounded-lg w-full shadow-md opacity-100 !;
 
       &[data-ui~="fixed:true"] {
         @apply fixed;
@@ -103,7 +96,7 @@ onMounted(() => {
       }
 
       &[data-ui~="position:top-right"] {
-        @apply -top-1 right-0 -translate-y-full ;
+        @apply -top-1 right-0 -translate-y-full;
       }
 
       &[data-ui~="position:bottom"] {

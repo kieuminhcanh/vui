@@ -1,5 +1,6 @@
 {
   "eslint.useFlatConfig": true,
+  "eslint.format.enable": true,
   "tailwindCSS.experimental.classRegex": [    
     [
       "/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}",
@@ -33,14 +34,26 @@
     "appear-to-class",
   ],
   "eslint.enable": true,
-  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "[tailwindcss]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "always",
     "source.removeUnusedImports": "always"
   },
   "vue.complete.casing.props": "kebab",
-  "vue.complete.casing.tags": "pascal",  
+  "vue.complete.casing.tags": "pascal",
+  "[vue]": {
+    "editor.defaultFormatter": "Vue.volar"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "oxc.lint.run": "onSave"
+    
 }

@@ -1,12 +1,18 @@
 <template>
-  <div
+  <VBase
     class="v-card"
-    v-bind="useVuiBind(props, { defaultProps: { colorContent: false, shadow }, omit: ['size'], ifProps: [[selectorActiveColor === 'all', { color, variant }]] })"
+    v-bind="{
+      ...props,
+      ...(selectorActiveColor === 'all' ? { color, variant } : {}),
+    }"
   >
-    <div
+    <VBase
       v-if="$slots.header || title || subtitle"
       class="v-card-header"
-      v-bind="useVuiBind(headerProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'header', { color, variant }]] })"
+      v-bind="{
+        ...headerProps,
+        ...(selectorActiveColor === 'header' ? { color, variant } : {}),
+      }"
     >
       <slot name="header">
         <h2 class="v-title">
@@ -16,40 +22,39 @@
           {{ subtitle }}
         </span>
       </slot>
-    </div>
-    <div v-if="$slots.media || src" class="v-card-media">
+    </VBase>
+    <VBase v-if="$slots.media || src" class="v-card-media">
       <slot name="media">
-        <VBaseImage :src="src" :alt="alt" v-bind="useVuiBind(mediaProps)" />
+        <VBaseImage :src="src" :alt="alt" v-bind="mediaProps" />
       </slot>
-    </div>
-    <div
-      v-if="$slots.default || text"
-      class="v-card-body"
-      v-bind="useVuiBind(bodyProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'body', { color, variant }]] })"
-    >
+    </VBase>
+    <VBase v-if="$slots.default || text" class="v-card-body" v-bind="bodyProps">
       <slot>{{ text }}</slot>
-    </div>
-    <div
+    </VBase>
+    <VBase
       v-if="$slots.footer"
       class="v-card-footer"
-      v-bind="useVuiBind(footerProps, { defaultProps: { size }, ifProps: [[selectorActiveColor === 'footer', { color, variant }]] })"
+      v-bind="{
+        ...footerProps,
+        ...(selectorActiveColor === 'footer' ? { color, variant } : {}),
+      }"
     >
       <slot name="footer" />
-    </div>
-  </div>
+    </VBase>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import { useVuiBind } from '#vui/composables'
 import type { BaseContentProps, BaseDivider, BaseProps, ImageProps } from '#vui/types'
 
 export interface CardProps extends BaseProps, BaseContentProps, ImageProps {
+  direction?: 'horizontal' | 'vertical'
   selectorActiveColor?: 'all' | 'header' | 'body' | 'footer'
   divider?: BaseDivider
-  mediaProps?: ImageProps
-  headerProps?: BaseProps
-  bodyProps?: BaseProps
-  footerProps?: BaseProps
+  mediaProps?: ImageProps & { class: string }
+  headerProps?: BaseProps & { class: string }
+  bodyProps?: BaseProps & { class: string }
+  footerProps?: BaseProps & { class: string }
 }
 
 const props = defineProps<CardProps>()
@@ -61,20 +66,33 @@ const props = defineProps<CardProps>()
   @layer base {
     .v-card {
       @apply grid;
-      grid-template: "card-header" auto
+
+      &[direction='vertical'] {
+       grid-template: "card-header" auto
         "card-media" auto
         "card-body" 1fr
         "card-footer" auto;
 
+      }
+
+      &[direction='horizontal'] {
+        grid-template: "card-media card-header" auto
+        "card-media card-body" 1fr
+        "card-media card-footer" auto;
+      }
+
       .v-card-header {
         gird-area: card-header;
       }
+
       .v-card-media {
         grid-area: card-media;
       }
+
       .v-card-body {
         grid-area: card-body;
       }
+
       .v-card-footer {
         grid-area: card-footer;
       }

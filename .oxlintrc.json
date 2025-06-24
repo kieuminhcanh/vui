@@ -1,0 +1,59 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "import"
+  ],
+  "categories": {
+    "correctness": "off"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "commonjs": true,
+    "es2024": true,
+    "node": true,
+    "shared-node-browser": true
+  },
+  "ignorePatterns": [
+    "**/node_modules",
+    "**/*.log*",
+    "**/.temp",
+    "**/.tmp",
+    "**/.cache",
+    "**/.yarn/cache",
+    "**/.yarn/*state*",
+    "**/dist",
+    "**/.nuxt",
+    "**/.output",
+    "**/.data",
+    "**/.vercel_build_output",
+    "**/.build-*",
+    "**/.netlify",
+    "**/.env",
+    "**/reports",
+    "**/coverage",
+    "**/*.lcov",
+    "**/.nyc_output",
+    ".vscode/*",
+    "!.vscode/settings.json",
+    "!.vscode/tasks.json",
+    "!.vscode/launch.json",
+    "!.vscode/extensions.json",
+    "!.vscode/*.code-snippets",
+    "**/*.iml",
+    "**/.idea",
+    "**/.DS_Store",
+    "**/.AppleDouble",
+    "**/.LSOverride",
+    "**/.AppleDB",
+    "**/.AppleDesktop",
+    "**/Network Trash Folder",
+    "**/Temporary Items",
+    "**/.apdisk",
+    "docs/.vitepress/dist",
+    "docs/.vitepress/cache",
+    "**/docs",
+    "**/.vercel",
+    "**/public"
+  ]  
+}

@@ -1,6 +1,5 @@
 export default defineNuxtConfig({
-  modules: [
-    '@nuxt/eslint',
+  modules: [    
     '../src/module',
   ],
   // ssr: false,
@@ -12,10 +11,5 @@ export default defineNuxtConfig({
       ],
     },
   },
-  compatibilityDate: '2024-12-07',
-  eslint: {
-    config: {
-      stylistic: true,
-    },
-  },
+  compatibilityDate: '2024-12-07',  
 })

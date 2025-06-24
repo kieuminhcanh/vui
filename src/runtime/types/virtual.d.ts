@@ -58,6 +58,8 @@ declare module 'virtual:vui-components-*' {
   export const VSwitch: typeof import('D:/projects/vui/src/runtime/components/Base/Switch/Index.vue')['default']
   export const VTable: typeof import('D:/projects/vui/src/runtime/components/Base/Table/Index.vue')['default']
   export const VTabs: typeof import('D:/projects/vui/src/runtime/components/Base/Tabs/Index.vue')['default']
+  export const VTabsItem: typeof import('D:/projects/vui/src/runtime/components/Base/Tabs/Item.vue')['default']
+  export const VTabsWindow: typeof import('D:/projects/vui/src/runtime/components/Base/Tabs/Window.vue')['default']
   export const VTest: typeof import('D:/projects/vui/src/runtime/components/Base/Test/Index.vue')['default']
   export const VTextarea: typeof import('D:/projects/vui/src/runtime/components/Base/Textarea/Index.vue')['default']
   export const VTooltip: typeof import('D:/projects/vui/src/runtime/components/Base/Tooltip/Index.vue')['default']

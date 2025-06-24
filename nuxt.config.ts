@@ -1,7 +1,6 @@
 export default defineNuxtConfig({
   modules: [
-    '@vueuse/nuxt',
-    '@nuxt/eslint',
+    '@vueuse/nuxt',    
   ],
   ssr: false,
   devtools: { enabled: false },
@@ -17,10 +16,5 @@ export default defineNuxtConfig({
     resolve: {
       extensions: ['.vue'],
     },
-  },
-  eslint: {
-    config: {
-      stylistic: true,
-    },
-  },
+  },  
 })

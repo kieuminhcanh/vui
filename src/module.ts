@@ -1,7 +1,7 @@
 import { addComponentsDir, addImportsDir, addPlugin, createResolver, defineNuxtModule, addVitePlugin, installModule } from '@nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
 import { defu } from 'defu'
-import { createComponentsTypes, createDefaultsComponentsTypes as createDefaultsComponents, createVirtualComponentsTypes, vui } from './vui'
+import { createComponentsTypes, createDefaultsComponentsTypes as createDefaultsComponents, createInjectionKeys, createVirtualComponentsTypes, vui } from './vui'
 import { options, type VuiOptions } from './runtime/options'
 
 export default defineNuxtModule<VuiOptions>({
@@ -47,9 +47,9 @@ export default defineNuxtModule<VuiOptions>({
 
       const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/'))
 
-      // createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
       createComponentsTypes(vuiComponents, root)
       createVirtualComponentsTypes(vuiComponents, root)
+      createInjectionKeys(vuiComponents, root)
       isGenerated = true
     })
   },
@@ -65,14 +65,9 @@ export default defineNuxtModule<VuiOptions>({
       }
     },
     'components:extend': (components) => {
-      // const { resolve } = createResolver(import.meta.url)
-      // const root = resolve('./runtime')
-
       const vuiComponents = components.filter(component => component.filePath.includes('/src/runtime/components/Base/'))
 
       createDefaultsComponents(vuiComponents).forEach(component => components.push(component))
-      // createComponentsTypes(vuiComponents, root)
-      // createVirtualComponentsTypes(vuiComponents, root)
     },
   },
 })

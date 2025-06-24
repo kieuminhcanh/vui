@@ -47,7 +47,7 @@ export function mergeLeftProps(_props: any, ..._restProps: any[]) {
   const restPropsFilter = _restProps.map(item => !item
     ? item
     : Object.keys(item)
-        .filter(key => keys.has(key) && isNaN(_props[key]))
+        .filter(key => (keys.has(key) || key.match(/^(on[A-Z])/)) && isNaN(_props[key]))
         .reduce((acc, key) => {
           acc[key] = item[key]
           return acc

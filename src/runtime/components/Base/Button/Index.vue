@@ -15,7 +15,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useSlots, computed } from 'vue'
+import { useSlots, computed, mergeProps } from 'vue'
 import type { BaseItemProps } from '#vui/types'
 
 export interface ButtonProps extends Omit<BaseItemProps, 'title' | 'subtitle'> {

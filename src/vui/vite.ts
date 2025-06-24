@@ -68,13 +68,17 @@ export function initializeVirtualComponent(componentName?: string) {
     import { defineComponent, h, mergeProps, inject } from 'vue'
     import { mergeLeftProps } from '#vui/utils'
     import VBase${componentName} from '#vui/components/Base/${filename}.vue'
+    import { ${componentName}PropsKey } from '#vui/utils/injection-keys'
+
 
     export const V${componentName} = defineComponent({
         name: 'V${componentName}',
         props: VBase${componentName}.props,
         setup(props, { attrs, slots }) {
-          const options = inject('vui:options', {})
-          const defaults = mergeProps(attrs||{},options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {})
+          const options = inject('vui:options', {})          
+          const inhertedProps = inject(${componentName}PropsKey, {})
+          const defaults = mergeProps(attrs||{},options?.defaults?.Base||{}, options?.defaults['${componentName}'] || {}, inhertedProps)          
+          
           return () => h(VBase${componentName}, mergeLeftProps(props, defaults), slots)
         },
     })

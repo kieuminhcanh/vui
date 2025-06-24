@@ -6,11 +6,9 @@ export const options: VuiOptions = {
     Base: {
       size: 'md',
       rounded: 'sm',
-      shadow: 'lg',
     },
     Container: {
       variant: 'tonal',
-      color: 'primary',
     },
     Avatar: {
       rounded: 'full',
@@ -89,6 +87,7 @@ export const options: VuiOptions = {
       },
     },
     Card: {
+      direction: 'vertical',
       rounded: 'sm',
       shadow: 'sm',
       selectorActiveColor: 'all',
@@ -119,7 +118,6 @@ export const options: VuiOptions = {
     },
     ListItem: {
       variant: 'solid',
-      color: 'error',
       avatarProps: {
         size: 'md',
       },
@@ -129,6 +127,11 @@ export const options: VuiOptions = {
     },
     Navbar: {
       position: 'top',
+      buttonProps: {
+        variant: 'text',
+        size: 'md',
+        color: 'primary',
+      },
     },
     Row: {
       layout: 'grid',
@@ -140,6 +143,10 @@ export const options: VuiOptions = {
     Select: {
       itemValue: 'value',
       itemText: 'text',
+    },
+    TabsItem: {
+      variant: 'tonal',
+      color: 'primary',
     },
   },
   icons,

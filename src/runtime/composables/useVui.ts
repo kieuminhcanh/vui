@@ -82,7 +82,7 @@ export function useDataUi<T extends Record<string, any>>(propsSource: T, options
 }
 
 export function useDataFilter<T extends Record<string, any>>(propsSource?: T, options: DataUiOptions<T> = {}) {
-  return useNullishFilter(propsSource, options).reduce((items, [key, value]) => ({ ...items, ...{ [key]: value } }), {})
+  return useNullishFilter(propsSource, options).reduce((items, [key, value]) => ({ ...items,  [key]: value  }), {})
 }
 
 export function useVuiBindObject<T>(propsSource?: T, options?: Omit<VuiBindOptions<T>, 'returnType'>): any {
