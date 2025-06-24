@@ -12,7 +12,7 @@ defineOptions({
 })
 
 export interface TabsWindowProps extends SheetProps {
-  value: string | number
+  value?: string | number
 }
 
 defineEmits<{

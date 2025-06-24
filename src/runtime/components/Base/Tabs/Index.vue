@@ -1,5 +1,8 @@
 <template>
   <VBase class="v-tabs">
+    <template v-for="(vnode, index) in $slots.header?.()" :key="vnode.key">
+      <component :is="vnode" v-bind="{ value: index, ...vnode.props }" v-model="modelValue"  />
+    </template>
     <template v-for="(vnode, index) in $slots.default?.()" :key="vnode.key">
       <component :is="vnode" v-bind="{ value: index, ...vnode.props }" v-model="modelValue"  />
     </template>
@@ -7,6 +10,11 @@
 </template>
 
 <script lang="ts" setup>
+
+defineSlots<{
+  default(): any
+  header(): any
+}>()
 
 
 const modelValue = defineModel<string | number>({
@@ -16,4 +24,6 @@ const modelValue = defineModel<string | number>({
 
 </script>
 
-<style lang="scss"></style>
+<style module>
+
+</style>

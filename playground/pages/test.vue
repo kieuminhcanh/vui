@@ -1,10 +1,22 @@
 <template>
   <div class="h-screen w-screen">
     <VContainer width="full" variant="text" color="stone-900" class="flex space-x-4">
+      <VTabs>
+        <template #header>
+          <VTabsItem text="Marketing" />
+          <VTabsItem text="Application UI" />
+          <VTabsItem text="Ecommerce"  />
+        </template>
+        <VTabsWindow >Content 1</VTabsWindow>
+        <VTabsWindow >Content 2</VTabsWindow>
+        <VTabsWindow >Content 3</VTabsWindow>
+      </VTabs>
       <VTabs v-model="tab">
-        <VTabsItem text="Marketing" value="marketing" />
-        <VTabsItem text="Application UI" value="application" />
-        <VTabsItem text="Ecommerce" value="ecommerce" />
+        <template #header>
+          <VTabsItem text="Marketing" value="marketing" />
+          <VTabsItem text="Application UI" value="application"/>
+          <VTabsItem text="Ecommerce"  value="ecommerce"/>
+        </template>        
       </VTabs>
       <VTabs v-model="tab">
         <VTabsWindow value="marketing">Content 1</VTabsWindow>

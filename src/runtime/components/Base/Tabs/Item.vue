@@ -12,7 +12,7 @@ defineOptions({
 })
 
 export interface TabItemProps extends ButtonProps {
-  value: string | number
+  value?: string | number
 }
 
 defineEmits<{
