@@ -23,7 +23,9 @@ The base is not solid yet; adding components now just multiplies debt. In order:
 2. **Stop duplicating the theme.** `styles/default.css` hard-copies Tailwind's theme alongside
    `styles/theme.css` — collapse to one source.
 3. **Consolidate prop-merge helpers.** ~5 near-identical filters exist; pick one, delete the rest.
-4. **Remove dead scaffolding** — `Base/Test`, `useVuiTest.ts`.
+4. ~~**Remove dead scaffolding**~~ — DONE. Deleted `Test/`, `useVuiTest.ts`, `Backdrop/` (duplicated
+   `VBaseOverlay` and its `.v-overlay` CSS collided with Overlay's), `Base/Hover/` (0 consumers;
+   hover behavior belongs to the `v-hover` directive / VueUse `useElementHover`).
 
 `useGenerateTailwindcss` is **kept on purpose** as a sandbox experiment — parked, not on any render
 path. It is not part of the cleanup deletions.
@@ -37,7 +39,7 @@ Layout: `VApp` · `VLayout` · `VDock` · `VContainer` · `VMain` · `VSidebar` 
 Content/action: `VButton` (+ `Group`, `Icon`) · `VLink` · `VAvatar` (+ `Group`) · `VImage` ·
 `VIcon` · `VCard` · `VList` · `VChip` · `VBadge` · `VAlert` · `VAccordions` · `VBreadcrumbs` ·
 `VDivider` · `VMenu` · `VTabs` · `VCarousel`
-Overlay: `VModal` · `VOverlay` · `VPopover` · `VTooltip` · `VBackdrop` · `VSheet`
+Overlay: `VModal` · `VOverlay` · `VPopover` · `VTooltip` · `VSheet`
 Form (partial/exists): `VForm` · `VInput` · `VTextarea` · `VSelect` · `VCheckbox` · `VRadio` ·
 `VSwitch` · `VSlider` · `VRange` · `VProgress` · `VTable`
 
@@ -56,7 +58,12 @@ Complete + polish the form + feedback set on the static CSS contract:
 
 ### Stage 3 — optimize & extend
 
-Performance tuning · UX polish · feature breadth.
+Performance tuning · UX polish · feature breadth. Parked refactors that belong here:
+
+- **Merge `VSlider` + `VRanges` + `Base/Range`** into one slider (prop decides single vs multi
+  thumb, Vuetify-style shared base). Today: 3 parallel range implementations.
+- **Shared positioning core for `VMenu` / `VPopover` / `VTooltip`** — each currently does its own
+  placement logic; converge on one utility.
 
 ## Out of scope (v1) — do NOT build unless asked
 

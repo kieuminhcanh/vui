@@ -43,7 +43,7 @@ any other path → one-layer `V*` (defaults-wrapped). See architecture.md.
 src/components/Base/   ← primitives: VBase, VBaseItem, VBaseButton, VBaseAvatar, VBaseIcon,
                          VBaseContent, VBaseFormInput, VBaseList(+Item), VBaseChip, VBaseDrawer,
                          VBaseSheet, VBaseOverlay, VBaseLink, VBaseImage, VBaseWrap,
-                         VBaseTransition*, VBaseRange*, VBaseHover
+                         VBaseTransition*, VBaseRange*
 src/components/*       ← Alert, Card, Modal, Tabs, Select, Navbar, ...  (V* only, has defaults)
 ```
 
@@ -60,11 +60,14 @@ Cross-cluster, single consumer (kept primitive so the consumer stays default-fre
 `VBaseTransitionFade` (Avatar) · `VBaseSheet` (Tabs) · `VBaseOverlay` (Drawer) · `VBaseImage` (Card)
 · `VBaseChip` (Select) · `VBaseLink` (Breadcrumbs). `VBaseButtonIcon` is Button's own child.
 
-## Unused primitives — review later (0 internal consumers)
+## Unused primitives — reviewed
 
-- `VBaseTransitionSlide` — no consumer yet; kept as a transition building-block.
-- `VBaseHover` — no consumer; it's really a directive-style wrapper, not a normal component. Decide
-  later whether to drop it or fold it into the `v-hover` directive.
+- `VBaseTransitionSlide` — no consumer yet; kept as a transition building-block (Modal/Drawer polish
+  will want it).
+- `VBaseHover` — **deleted**. 0 consumers and wrong model (behavior-only wrapper → belongs to the
+  `v-hover` directive / VueUse `useElementHover`).
+- `Backdrop` (leaf) — **deleted**. Strict subset of `VBaseOverlay`, and both declared `.v-overlay`
+  with different styles → import-order-dependent CSS collision.
 
 ## Related tech-debt (not fixed here)
 

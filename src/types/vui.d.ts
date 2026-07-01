@@ -9,7 +9,6 @@ import type {
   AlertProps,
   AvatarGroupProps,
   AvatarProps,
-  BackdropProps,
   BadgeProps,
   BreadcrumbsProps,
   BreadcrumbsItemProps,
@@ -30,7 +29,6 @@ import type {
   FormGroupProps,
   FormProps,
   FormInputProps,
-  HoverProps,
   IconProps,
   ImageProps,
   BaseProps,
@@ -62,7 +60,6 @@ import type {
   TabsProps,
   TabsItemProps,
   TabsWindowProps,
-  TestProps,
   TextareaProps,
   TooltipProps,
   TransitionCollapseProps,
@@ -80,7 +77,6 @@ export type VuiComponents = {
   Alert: AlertProps;
   AvatarGroup: AvatarGroupProps;
   Avatar: AvatarProps;
-  Backdrop: BackdropProps;
   Badge: BadgeProps;
   Breadcrumbs: BreadcrumbsProps;
   BreadcrumbsItem: BreadcrumbsItemProps;
@@ -101,7 +97,6 @@ export type VuiComponents = {
   FormGroup: FormGroupProps;
   Form: FormProps;
   FormInput: FormInputProps;
-  Hover: HoverProps;
   Icon: IconProps;
   Image: ImageProps;
   Base: BaseProps;
@@ -133,7 +128,6 @@ export type VuiComponents = {
   Tabs: TabsProps;
   TabsItem: TabsItemProps;
   TabsWindow: TabsWindowProps;
-  Test: TestProps;
   Textarea: TextareaProps;
   Tooltip: TooltipProps;
   TransitionCollapse: TransitionCollapseProps;
