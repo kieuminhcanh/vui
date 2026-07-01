@@ -18,7 +18,7 @@ props compile to **static** CSS ahead of time — cutting Vuetify's runtime cost
 
 The base is not solid yet; adding components now just multiplies debt. In order:
 
-1. ~~**One color mechanism.**~~ — DONE. `VBase` emits `data-ui` tokens + `--vui-c`/`--vui-on-c` CSS
+1. ~~**One color mechanism.**~~ — DONE. `VBase` emits `data-ui` tokens + `--vui-color`/`--vui-on-color` CSS
    variables; `variant.css` is 4 color-agnostic static rules. Runtime path removed from render
    (`mergeLeftProps` no longer calls `useGenerateTailwindcss`; `Base/Item.vue` passes plain props).
    `useGenerateTailwindcss` itself stays exported as the parked sandbox.

@@ -69,12 +69,12 @@ const dataUi = computed(() =>
 
 // Color prop -> CSS variables read by the static variant rules. Any theme
 // token (`primary`) or Tailwind palette name (`amber-600`) resolves through
-// `--color-*`; `--vui-on-c` is the paired surface color for `solid`.
+// `--color-*`; `--vui-on-color` is the paired surface color for `solid`.
 const style = computed(() => ({
   ...(color &&
     color !== "none" && {
-      "--vui-c": `var(--color-${color})`,
-      "--vui-on-c": `var(--color-${color}-surface, var(--color-white))`,
+      "--vui-color": `var(--color-${color})`,
+      "--vui-on-color": `var(--color-${color}-surface, var(--color-white))`,
     }),
   // Truly arbitrary numeric width/height cannot be a static token -> inline style.
   ...(typeof width === "number" && { width: `${width}px` }),

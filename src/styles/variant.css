@@ -1,18 +1,18 @@
 /*
  * Variant rules — ONE static rule per variant, color-agnostic.
  *
- * VBase sets `--vui-c` (the color) and `--vui-on-c` (the on-color / surface)
+ * VBase sets `--vui-color` (the color) and `--vui-on-color` (the on-color / surface)
  * as inline CSS variables from the `color` prop. These rules only read the
  * variables, so ANY color works (semantic `primary` or palette `amber-600`)
  * with zero runtime CSS generation.
  *
- * No `--vui-c` (color omitted or `none`) -> fallbacks: transparent bg,
+ * No `--vui-color` (color omitted or `none`) -> fallbacks: transparent bg,
  * default-surface text.
  */
 @layer base {
   [data-ui~="variant:text"] {
     background: transparent;
-    color: var(--vui-c, var(--color-default-surface));
+    color: var(--vui-color, var(--color-default-surface));
 
     &[data-ui~="hover:true"]:hover,
     &[data-ui~="active:true"] {
@@ -21,8 +21,8 @@
   }
 
   [data-ui~="variant:tonal"] {
-    background: color-mix(in oklab, var(--vui-c, transparent) 5%, transparent);
-    color: var(--vui-c, var(--color-default-surface));
+    background: color-mix(in oklab, var(--vui-color, transparent) 5%, transparent);
+    color: var(--vui-color, var(--color-default-surface));
 
     &[data-ui~="hover:true"]:hover,
     &[data-ui~="active:true"] {
@@ -32,9 +32,9 @@
 
   [data-ui~="variant:outlined"] {
     border: 1px solid
-      color-mix(in oklab, var(--vui-c, var(--color-default-surface)) 30%, transparent);
+      color-mix(in oklab, var(--vui-color, var(--color-default-surface)) 30%, transparent);
     background: transparent;
-    color: var(--vui-c, var(--color-default-surface));
+    color: var(--vui-color, var(--color-default-surface));
 
     &[data-ui~="hover:true"]:hover,
     &[data-ui~="active:true"] {
@@ -43,8 +43,8 @@
   }
 
   [data-ui~="variant:solid"] {
-    background: var(--vui-c, transparent);
-    color: var(--vui-on-c, var(--color-default-surface));
+    background: var(--vui-color, transparent);
+    color: var(--vui-on-color, var(--color-default-surface));
 
     &[data-ui~="hover:true"]:hover,
     &[data-ui~="active:true"] {
