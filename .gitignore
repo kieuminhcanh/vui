@@ -1,6 +1,9 @@
 # Dependencies
 node_modules
 
+# CodeGraph index
+.codegraph
+
 # Logs
 *.log*
 
