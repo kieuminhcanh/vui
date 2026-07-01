@@ -20,9 +20,8 @@ function toComponentName(path: string): string {
   return "V" + pascalCase(rel.replace(/\//g, " "));
 }
 
-/** Wrap a Base component with the defaults-merge layer -> the `V*` a user writes. */
-function createDefaultsWrapper(base: Component, baseName: string): Component {
-  const name = baseName.replace("Base", "");
+/** Wrap a component with the defaults-merge layer -> the `V*` a user writes. */
+function createDefaultsWrapper(base: Component, name: string): Component {
   const optionKey = name.replace(/^V/, "");
 
   return defineComponent({
@@ -53,14 +52,23 @@ export const Vui: Plugin = {
       const base = mod.default;
       if (!base) continue;
 
-      const baseName = toComponentName(path);
-      // Register the raw component (VBase*) so internal templates resolve it.
-      app.component(baseName, base);
+      const name = toComponentName(path);
 
-      // For every Base/* component, also register the user-facing defaults wrapper (V*).
-      if (baseName.startsWith("VBase") && baseName !== "VBase") {
-        app.component(baseName.replace("Base", ""), createDefaultsWrapper(base, baseName));
+      // Primitives live under components/Base/* -> registered as VBase* for internal templates.
+      // The primitive VBase itself has no user-facing wrapper.
+      if (path.includes("/Base/") || name === "VBase") {
+        app.component(name, base);
+        if (name !== "VBase") {
+          app.component(
+            name.replace("Base", ""),
+            createDefaultsWrapper(base, name.replace("Base", "")),
+          );
+        }
+        continue;
       }
+
+      // Leaf components (components/*) are one layer: the defaults-wrapped V* only.
+      app.component(name, createDefaultsWrapper(base, name));
     }
   },
 };

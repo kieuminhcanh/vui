@@ -1,6 +1,6 @@
 import type { ObjectDirective, DirectiveBinding } from "vue";
 import { useDataUi } from "#vui/composables";
-import "../components/Base/Tooltip/style.css";
+import "../components/Tooltip/style.css";
 
 export const vTooltip: ObjectDirective = {
   mounted(el: HTMLElement, { value }: DirectiveBinding) {

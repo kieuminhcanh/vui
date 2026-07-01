@@ -18,7 +18,8 @@
 0. **Reuse check first** (engineering.md Rule 0): which layer covers this — native CSS/Tailwind, a
    Vue built-in, VueUse, or Vite/Vite+? Query the Vue MCP / read `llms.txt` before deciding to custom.
 1. Read the matching spec in `.agents/specs/`.
-2. Author the `Base/*` component (props extend the shared base interfaces).
+2. Author the component (props extend the shared base interfaces). Primitive (used inside others) →
+   `src/components/Base/*`; leaf → `src/components/*`. See `.agents/specs/primitives.md`.
 3. Styling on the **static `data-ui` path** — a pre-compiled attribute selector, not runtime CSS.
    Never call `useGenerateTailwindcss` on the render path.
 4. Register defaults in `options.ts`; confirm `V<Name>` picks them up in `playground/`.

@@ -58,8 +58,10 @@ no abstraction for a single use.
 ## Stack conventions
 
 - Vue 3 SFC, `<script setup lang="ts">`, TypeScript everywhere.
-- Author **`Base/*` components only**; the `V*` defaults-wrapper is generated (see architecture.md).
-  Never hand-write a `V*` wrapper.
+- Author the component in the right folder: a **primitive** (used inside others) goes in
+  `src/components/Base/*` → registered `VBase*` + generated `V*` wrapper; a **leaf** (nothing composes
+  it) goes in `src/components/*` → one layer `V*` only. See `.agents/specs/primitives.md`. Either way
+  the `V*` defaults-wrapper is generated — never hand-write a `V*` wrapper.
 - Register component defaults in `src/options.ts` under the component's key — that's the
   Vuetify-style knob. Don't hard-code defaults inside the component when they belong in options.
 - Props: extend the shared base prop interfaces (`BaseProps`, `BaseItemProps`, …) instead of

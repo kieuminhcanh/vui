@@ -47,27 +47,39 @@ Vue 3 (`<script setup lang="ts">`) · Tailwind CSS 4 · TypeScript · Vite+ (`vp
   `vui()`) registers the `#vui/*` aliases. Users write `app.use(Vui)` + `plugins: [vue(), vui()]`.
 - **CSR first for v1.** SSR is a later phase. See `.agents/specs/scope.md` → "Target".
 
-## The two-layer component model (read this before touching any component)
+## Component model: primitives vs leaves (read this before touching any component)
 
-Every component exists in **two layers**:
+Two kinds of components, decided **by folder** (see `.agents/specs/primitives.md`):
 
 ```
-src/components/Base/Button/Index.vue   ← the real component (props + template + style)
-        ↓  scanned by import.meta.glob in src/index.ts, wrapped with defaults
-<VButton>   ← thin wrapper users actually use
+src/components/Base/Button/Index.vue   ← PRIMITIVE (used inside other components)
+        ↓  scanned by import.meta.glob in src/index.ts
+<VBaseButton>   ← registered raw (neutral, NO user defaults) — composed internally
+<VButton>       ← + generated defaults-wrapper for direct user use
+
+src/components/Alert/Index.vue         ← LEAF (nothing composes it)
+        ↓
+<VAlert>        ← ONE layer only, defaults-wrapped. No VBaseAlert.
 ```
 
-The wrapper does ONE job: **merge defaults** in order
-`attrs → options.defaults.Base → options.defaults.Button → inherited(inject)`, then render
-`VBaseButton`. Centralized defaults live in `src/options.ts` (the Vuetify-like knob).
+- **Primitive** = in `src/components/Base/*`. Registered as `VBase*` (neutral) so a component
+  composed _inside_ another (e.g. Card's close button) never inherits the user's global defaults.
+  Also gets a `V*` wrapper for direct use (except root `VBase`).
+- **Leaf** = anywhere else under `src/components/*`. **One layer, `V*` only**, defaults-merged.
+  The split buys a leaf nothing, so no `VBase*` is registered for it.
 
-**Never hand-write a `V*` wrapper.** Author the `Base/*` component; the wrapper is generated.
+The defaults-wrapper merges in order `attrs → options.defaults.Base → options.defaults.<Name> →
+inherited(inject)`. Centralized defaults live in `src/options.ts` (the Vuetify-like knob).
+
+**Never hand-write a `V*` wrapper** — it's generated. Author the `Base/*` (primitive) or the
+leaf component directly.
 
 ## Before you start
 
 1. Read `.agents/rules/engineering.md` (code conventions) and `.agents/rules/workflow.md` (process).
-2. Read `.agents/docs/architecture.md` (two-layer model) and `.agents/docs/styling.md` (the `data-ui`
-   static-CSS system — the whole performance story).
+2. Read `.agents/docs/architecture.md` (primitives vs leaves), `.agents/specs/primitives.md` (which
+   components are primitives, and why), and `.agents/docs/styling.md` (the `data-ui` static-CSS
+   system — the whole performance story).
 3. Check `.agents/specs/scope.md` — anything outside the locked scope is rejected by default.
 
 **Reuse first (Rule 0):** never build what the platform provides. Priority: native CSS/Tailwind →
