@@ -1,6 +1,14 @@
-@import "tailwindcss/theme" layer(theme);
+/*
+ * theme(static): emit ALL --color-* variables, not just the ones referenced
+ * by used utility classes. Required because VBase resolves the `color` prop
+ * to `var(--color-<name>)` at runtime (e.g. color="amber-600"), so every
+ * palette variable must exist in the shipped CSS.
+ * Docs: tailwindcss.com/docs/theme#generating-all-css-variables
+ */
+@import "tailwindcss/theme" layer(theme) theme(static);
 
-@theme {
+/* `static` -> always emit these vars; VBase reads them via var(--color-*) at runtime. */
+@theme static {
   --color-default: var(--color-white);
   --color-default-surface: var(--color-black);
   --color-default-background: var(--color-white);

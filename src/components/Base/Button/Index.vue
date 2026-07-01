@@ -25,22 +25,22 @@ const iconOnly = computed(() => !props.text && !slots.default?.());
 
 @layer base {
   .v-button {
-    &.size-xs {
+    &[data-ui~="size:xs"] {
       @apply h-6 text-xs px-2;
     }
-    &.size-sm {
+    &[data-ui~="size:sm"] {
       @apply h-8 text-sm px-3;
     }
-    &.size-md {
+    &[data-ui~="size:md"] {
       @apply h-10 px-4 text-md gap-1.5;
     }
-    &.size-lg {
+    &[data-ui~="size:lg"] {
       @apply h-12 px-5 text-lg gap-1.5;
     }
-    &.size-xl {
+    &[data-ui~="size:xl"] {
       @apply h-14 px-6 text-xl gap-2;
     }
-    &.size-2xl {
+    &[data-ui~="size:2xl"] {
       @apply h-16 px-7 text-2xl gap-2;
     }
   }

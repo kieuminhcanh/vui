@@ -1,5 +1,4 @@
 import { defu } from "defu";
-import { useGenerateTailwindcss } from "#vui/composables/useGenerateTailwindcss";
 
 interface BindDataOptions<T extends Record<string, any>> {
   pick?: (keyof T)[];
@@ -55,7 +54,5 @@ export function mergeLeftProps(_props: any, ..._restProps: any[]) {
           }, {} as any),
   );
 
-  const props = defu(_props, ...restPropsFilter);
-
-  return useGenerateTailwindcss(props);
+  return defu(_props, ...restPropsFilter);
 }

@@ -2,19 +2,17 @@
   <VBase
     :tag="tagName"
     class="v-base-item"
-    v-bind="
-      useGenerateTailwindcss({
-        variant,
-        rounded,
-        size,
-        shadow,
-        inert,
-        disabled,
-        color: active ? activeColor || color : color,
-        to,
-        href,
-      })
-    "
+    v-bind="{
+      variant,
+      rounded,
+      size,
+      shadow,
+      inert,
+      disabled,
+      color: active ? activeColor || color : color,
+      to,
+      href,
+    }"
     :inert="loading"
     :class="{
       'cursor-pointer': hasEvents,
@@ -53,7 +51,7 @@
 import { computed, useAttrs } from "vue";
 import type { CSSProperties } from "vue";
 import Link from "./Link/Index.vue";
-import { useDataFilter, useGenerateTailwindcss } from "#vui/composables";
+import { useDataFilter } from "#vui/composables";
 import type {
   BaseProps,
   BaseContentProps,

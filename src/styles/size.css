@@ -19,8 +19,24 @@
     @apply w-full;
   }
 
+  [data-ui~="width:auto"] {
+    @apply w-auto;
+  }
+
+  [data-ui~="width:screen"] {
+    @apply w-screen;
+  }
+
   [data-ui~="height:full"] {
     @apply h-full;
+  }
+
+  [data-ui~="height:auto"] {
+    @apply h-auto;
+  }
+
+  [data-ui~="height:screen"] {
+    @apply h-screen;
   }
 
   /* Use for all base components */

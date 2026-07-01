@@ -50,27 +50,27 @@ if (buttonProps) {
   .v-navbar {
     @apply flex items-center justify-between;
 
-    &.size-xs {
+    &[data-ui~="size:xs"] {
       @apply px-1 py-0.5;
     }
 
-    &.size-sm {
+    &[data-ui~="size:sm"] {
       @apply px-2 py-1;
     }
 
-    &.size-md {
+    &[data-ui~="size:md"] {
       @apply px-4 py-2;
     }
 
-    &.size-lg {
+    &[data-ui~="size:lg"] {
       @apply px-8 py-4;
     }
 
-    &.size-xl {
+    &[data-ui~="size:xl"] {
       @apply px-12 py-6;
     }
 
-    &.size-2xl {
+    &[data-ui~="size:2xl"] {
       @apply px-16 py-8;
     }
 

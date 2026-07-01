@@ -1,146 +1,54 @@
+/*
+ * Variant rules — ONE static rule per variant, color-agnostic.
+ *
+ * VBase sets `--vui-c` (the color) and `--vui-on-c` (the on-color / surface)
+ * as inline CSS variables from the `color` prop. These rules only read the
+ * variables, so ANY color works (semantic `primary` or palette `amber-600`)
+ * with zero runtime CSS generation.
+ *
+ * No `--vui-c` (color omitted or `none`) -> fallbacks: transparent bg,
+ * default-surface text.
+ */
 @layer base {
   [data-ui~="variant:text"] {
-    &[data-ui~="color:none"] {
-      @apply bg-transparent;
-    }
-    &[data-ui~="color:default"] {
-      @apply text-default-surface;
-    }
-    &[data-ui~="color:primary"] {
-      @apply text-primary;
-    }
-    &[data-ui~="color:secondary"] {
-      @apply text-secondary;
-    }
-    &[data-ui~="color:success"] {
-      @apply text-success;
-    }
-    &[data-ui~="color:warning"] {
-      @apply text-warning;
-    }
-    &[data-ui~="color:error"] {
-      @apply text-error;
-    }
-    &[data-ui~="color:info"] {
-      @apply text-info;
-    }
+    background: transparent;
+    color: var(--vui-c, var(--color-default-surface));
 
-    &:not([data-ui~="color:none"], [data-ui~="size:none"]) {
-      /* Áp dụng cho tất cả màu trừ none */
-      &[data-ui~="hover:true"]:hover,
-      &[data-ui~="active:true"] {
-        @apply bg-current/5;
-      }
+    &[data-ui~="hover:true"]:hover,
+    &[data-ui~="active:true"] {
+      background: color-mix(in oklab, currentColor 5%, transparent);
     }
   }
 
   [data-ui~="variant:tonal"] {
-    &[data-ui~="color:none"] {
-      @apply bg-transparent text-default-surface;
-    }
-    &[data-ui~="color:default"] {
-      @apply bg-default-surface/5 text-default-surface;
-    }
-    &[data-ui~="color:primary"] {
-      @apply bg-primary/5 text-primary;
-    }
-    &[data-ui~="color:secondary"] {
-      @apply bg-secondary/5 text-secondary;
-    }
-    &[data-ui~="color:success"] {
-      @apply bg-success/5 text-success;
-    }
-    &[data-ui~="color:warning"] {
-      @apply bg-warning/5 text-warning;
-    }
-    &[data-ui~="color:error"] {
-      @apply bg-error/5 text-error;
-    }
-    &[data-ui~="color:info"] {
-      @apply bg-info/5 text-info;
-    }
+    background: color-mix(in oklab, var(--vui-c, transparent) 5%, transparent);
+    color: var(--vui-c, var(--color-default-surface));
 
-    &:not([data-ui~="color:none"]) {
-      /* Áp dụng cho tất cả màu trừ none */
-      &[data-ui~="hover:true"]:hover,
-      &[data-ui~="active:true"] {
-        @apply bg-current/10;
-      }
+    &[data-ui~="hover:true"]:hover,
+    &[data-ui~="active:true"] {
+      background: color-mix(in oklab, currentColor 10%, transparent);
     }
   }
 
   [data-ui~="variant:outlined"] {
-    @apply border;
+    border: 1px solid
+      color-mix(in oklab, var(--vui-c, var(--color-default-surface)) 30%, transparent);
+    background: transparent;
+    color: var(--vui-c, var(--color-default-surface));
 
-    &[data-ui~="color:none"] {
-      @apply bg-transparent text-default-surface/50;
-    }
-    &[data-ui~="color:default"] {
-      @apply border-default-surface/30 text-default-surface/70;
-    }
-    &[data-ui~="color:primary"] {
-      @apply border-primary/30 text-primary;
-    }
-    &[data-ui~="color:secondary"] {
-      @apply border-secondary/30 text-secondary;
-    }
-    &[data-ui~="color:success"] {
-      @apply border-success/30 text-success;
-    }
-    &[data-ui~="color:warning"] {
-      @apply border-warning/30 text-warning;
-    }
-    &[data-ui~="color:error"] {
-      @apply border-error/30 text-error;
-    }
-    &[data-ui~="color:info"] {
-      @apply border-info/30 text-info;
-    }
-
-    &:not([data-ui~="color:none"]) {
-      /* Áp dụng cho tất cả màu trừ none */
-      &[data-ui~="hover:true"]:hover,
-      &[data-ui~="active:true"] {
-        @apply ring-current;
-      }
+    &[data-ui~="hover:true"]:hover,
+    &[data-ui~="active:true"] {
+      border-color: currentColor;
     }
   }
 
   [data-ui~="variant:solid"] {
-    &[data-ui~="color:none"] {
-      @apply bg-transparent text-default-surface;
-    }
-    &[data-ui~="color:default"] {
-      @apply bg-default/30 text-default-surface;
-    }
-    &[data-ui~="color:white"] {
-      @apply bg-white text-default-surface;
-    }
-    &[data-ui~="color:primary"] {
-      @apply bg-primary text-primary-surface;
-    }
-    &[data-ui~="color:secondary"] {
-      @apply bg-secondary text-secondary-surface;
-    }
-    &[data-ui~="color:success"] {
-      @apply bg-success text-success-surface;
-    }
-    &[data-ui~="color:warning"] {
-      @apply bg-warning text-warning-surface;
-    }
-    &[data-ui~="color:error"] {
-      @apply bg-error text-error-surface;
-    }
-    &[data-ui~="color:info"] {
-      @apply bg-info text-info-surface;
-    }
+    background: var(--vui-c, transparent);
+    color: var(--vui-on-c, var(--color-default-surface));
 
-    &:not([data-ui~="color:none"]) {
-      /* Áp dụng cho tất cả màu trừ none */
-      &[data-ui~="hover:true"]:hover,
-      &[data-ui~="active:true"] {
-        @apply opacity-80;
-      }
+    &[data-ui~="hover:true"]:hover,
+    &[data-ui~="active:true"] {
+      opacity: 0.8;
     }
   }
 }

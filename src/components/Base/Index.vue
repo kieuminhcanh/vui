@@ -7,14 +7,8 @@
         disabled,
       })
     "
-    :class="{
-      [`variant-${variant}-${color}`]: variant && color,
-      [`size-${size}`]: size,
-      [`rounded-${rounded}`]: rounded,
-      [`shadow-${shadow}`]: shadow,
-      [`w-${width}`]: width,
-      [`h-${height}`]: height,
-    }"
+    :data-ui="dataUi"
+    :style="style"
   >
     <slot />
   </component>
@@ -31,7 +25,8 @@ import type {
   BaseWidth,
   BaseTag,
 } from "#vui/types";
-import { useDataFilter } from "#vui/composables";
+import { computed } from "vue";
+import { useDataFilter, useDataUi } from "#vui/composables";
 
 export interface BaseProps {
   variant?: BaseVariant;
@@ -45,7 +40,46 @@ export interface BaseProps {
   height?: BaseWidth;
 }
 
-const { tag = "div", inert, disabled } = defineProps<BaseProps & { tag?: BaseTag }>();
+const {
+  tag = "div",
+  inert,
+  disabled,
+  variant,
+  color,
+  size,
+  rounded,
+  shadow,
+  width,
+  height,
+} = defineProps<BaseProps & { tag?: BaseTag }>();
+
+// Props -> static data-ui tokens matched by pre-compiled [data-ui~=] rules
+// (styles/variant.css, size.css, rounded.css, shadow.css). No runtime CSS.
+const dataUi = computed(() =>
+  useDataUi({
+    variant,
+    color,
+    size,
+    rounded,
+    shadow,
+    width: typeof width === "number" ? undefined : width,
+    height: typeof height === "number" ? undefined : height,
+  }),
+);
+
+// Color prop -> CSS variables read by the static variant rules. Any theme
+// token (`primary`) or Tailwind palette name (`amber-600`) resolves through
+// `--color-*`; `--vui-on-c` is the paired surface color for `solid`.
+const style = computed(() => ({
+  ...(color &&
+    color !== "none" && {
+      "--vui-c": `var(--color-${color})`,
+      "--vui-on-c": `var(--color-${color}-surface, var(--color-white))`,
+    }),
+  // Truly arbitrary numeric width/height cannot be a static token -> inline style.
+  ...(typeof width === "number" && { width: `${width}px` }),
+  ...(typeof height === "number" && { height: `${height}px` }),
+}));
 </script>
 
 <style>

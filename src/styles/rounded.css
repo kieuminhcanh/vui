@@ -19,6 +19,10 @@
     @apply rounded-xl!;
   }
 
+  [data-ui~="rounded:3xl"] {
+    @apply rounded-3xl!;
+  }
+
   [data-ui~="rounded:2xl"] {
     @apply rounded-2xl!;
   }

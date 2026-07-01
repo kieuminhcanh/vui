@@ -18,8 +18,10 @@ props compile to **static** CSS ahead of time — cutting Vuetify's runtime cost
 
 The base is not solid yet; adding components now just multiplies debt. In order:
 
-1. **One color mechanism.** Converge on `data-ui` + `styles/variant.css`. Retire the duplicates
-   (`usePropsToTailwindCss` runtime path, `variant-${variant}-${color}` classes in `Base/Index.vue`).
+1. ~~**One color mechanism.**~~ — DONE. `VBase` emits `data-ui` tokens + `--vui-c`/`--vui-on-c` CSS
+   variables; `variant.css` is 4 color-agnostic static rules. Runtime path removed from render
+   (`mergeLeftProps` no longer calls `useGenerateTailwindcss`; `Base/Item.vue` passes plain props).
+   `useGenerateTailwindcss` itself stays exported as the parked sandbox.
 2. **Stop duplicating the theme.** `styles/default.css` hard-copies Tailwind's theme alongside
    `styles/theme.css` — collapse to one source.
 3. **Consolidate prop-merge helpers.** ~5 near-identical filters exist; pick one, delete the rest.
