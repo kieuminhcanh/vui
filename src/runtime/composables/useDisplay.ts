@@ -1,19 +1,19 @@
-import { useCssVar, useWindowSize } from '@vueuse/core'
-import { computed } from 'vue'
+import { useCssVar, useWindowSize } from "@vueuse/core";
+import { computed } from "vue";
 
 function parseRemUnit(baseSize: string, value?: string) {
-  return parseFloat(value || '1rem') * parseFloat(baseSize)
+  return parseFloat(value || "1rem") * parseFloat(baseSize);
 }
 
 export const useDisplay = () => {
-  const { width } = useWindowSize()
-  const basePixel = getComputedStyle(document.documentElement).fontSize
+  const { width } = useWindowSize();
+  const basePixel = getComputedStyle(document.documentElement).fontSize;
 
-  const sm = parseRemUnit(basePixel, useCssVar('--breakpoint-sm').value)
-  const md = parseRemUnit(basePixel, useCssVar('--breakpoint-md').value)
-  const lg = parseRemUnit(basePixel, useCssVar('--breakpoint-lg').value)
-  const xl = parseRemUnit(basePixel, useCssVar('--breakpoint-xl').value)
-  const xxl = parseRemUnit(basePixel, useCssVar('--breakpoint-2xl').value)
+  const sm = parseRemUnit(basePixel, useCssVar("--breakpoint-sm").value);
+  const md = parseRemUnit(basePixel, useCssVar("--breakpoint-md").value);
+  const lg = parseRemUnit(basePixel, useCssVar("--breakpoint-lg").value);
+  const xl = parseRemUnit(basePixel, useCssVar("--breakpoint-xl").value);
+  const xxl = parseRemUnit(basePixel, useCssVar("--breakpoint-2xl").value);
   return computed(() => {
     return {
       breakpoints: {
@@ -34,8 +34,8 @@ export const useDisplay = () => {
       isDesktop: width.value >= lg,
       isLargeDesktop: width.value >= xl,
       isExtraLargeDesktop: width.value >= xxl,
-    }
-  })
-}
+    };
+  });
+};
 
-export default useDisplay
+export default useDisplay;

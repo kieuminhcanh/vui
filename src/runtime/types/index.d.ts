@@ -1,8 +1,7 @@
-export * from './global'
-export * from './virtual'
-export * from './vui'
+export * from "./global";
+export * from "./vui";
 
-export * from './base'
-export * from './components'
+export * from "./base";
+export * from "./components";
 
-export * from '../options'
+export * from "../options";

@@ -8,29 +8,30 @@
 </template>
 
 <script lang="ts" setup>
-import { h } from 'vue'
+import { h } from "vue";
 
 export interface BaseWrapProps {
-  wrapIf?: boolean
+  wrapIf?: boolean;
 }
 
 const slots = defineSlots<{
-  default(): any
-  wrapper(): any
-}>()
+  default(): any;
+  wrapper(): any;
+}>();
 
-defineProps<BaseWrapProps>()
+defineProps<BaseWrapProps>();
 
 const WrapElement = () => {
-  const renderNode = (items: any[] = slots.wrapper?.()): any => items.map((vnode) => {
-    if (vnode.key === '_default') {
-      return slots.default?.()
-    }
-    if (vnode.children && typeof vnode.children?.default === 'function') {
-      return h(vnode, null, () => renderNode(vnode.children?.default()))
-    }
-    return h(vnode)
-  })
-  return renderNode()
-}
+  const renderNode = (items: any[] = slots.wrapper?.()): any =>
+    items.map((vnode) => {
+      if (vnode.key === "_default") {
+        return slots.default?.();
+      }
+      if (vnode.children && typeof vnode.children?.default === "function") {
+        return h(vnode, null, () => renderNode(vnode.children?.default()));
+      }
+      return h(vnode);
+    });
+  return renderNode();
+};
 </script>

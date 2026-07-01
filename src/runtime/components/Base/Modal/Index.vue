@@ -8,16 +8,14 @@
 </template>
 
 <script lang="ts" setup>
-import { useDataFilter } from '#vui/composables'
-import type { DrawerProps } from '#vui/types'
+import { useDataFilter } from "#vui/composables";
+import type { DrawerProps } from "#vui/types";
 
-export interface ModalProps extends DrawerProps {
+export interface ModalProps extends DrawerProps {}
 
-}
+const props = defineProps<ModalProps>();
 
-const props = defineProps<ModalProps>()
+defineEmits(["update:modelValue"]);
 
-defineEmits(['update:modelValue'])
-
-const modelValue = defineModel({ type: Boolean })
+const modelValue = defineModel({ type: Boolean });
 </script>

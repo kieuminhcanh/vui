@@ -1,3 +1,4 @@
-import { vElementHover as vHover } from '@vueuse/components'
+import { vElementHover as vHover } from "@vueuse/components";
 
-export default vHover
+export { vHover };
+export default vHover;

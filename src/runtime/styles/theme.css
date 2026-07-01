@@ -1,4 +1,4 @@
-@import 'tailwindcss/theme' layer(theme);
+@import "tailwindcss/theme" layer(theme);
 
 @theme {
   --color-default: var(--color-white);
@@ -16,6 +16,6 @@
   --color-error-surface: var(--color-white);
   --color-info: var(--color-blue-500);
   --color-info-surface: var(--color-white);
-  
+
   --text-md: var(--text-base); /* Tailwindcss default doesn'not have text-md */
 }

@@ -1,5 +1,4 @@
 @layer base {
-  
   [data-ui~="rounded:none"] {
     @apply rounded-none!;
   }
@@ -22,7 +21,7 @@
 
   [data-ui~="rounded:2xl"] {
     @apply rounded-2xl!;
-  }  
+  }
 
   [data-ui~="rounded:full"] {
     @apply rounded-full!;

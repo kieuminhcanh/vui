@@ -1,11 +1,8 @@
 {
   "eslint.useFlatConfig": true,
   "eslint.format.enable": true,
-  "tailwindCSS.experimental.classRegex": [    
-    [
-      "/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}",
-      ":\\s*[\"'`]([^\"'`]*).*?[\"'`]"
-    ]
+  "tailwindCSS.experimental.classRegex": [
+    ["/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}", ":\\s*[\"'`]([^\"'`]*).*?[\"'`]"]
   ],
   "tailwindCSS.experimental.configFile": "src/runtime/styles/index.css",
   "files.associations": {
@@ -14,10 +11,7 @@
   "editor.quickSuggestions": {
     "strings": "on"
   },
-  "vue.server.includeLanguages": [
-    "vue",
-    "markdown"
-  ],
+  "vue.server.includeLanguages": ["vue", "markdown"],
   "tailwindCSS.classAttributes": [
     "class",
     "className",
@@ -31,7 +25,7 @@
     "leave-to-class",
     "appear-active-class",
     "appear-from-class",
-    "appear-to-class",
+    "appear-to-class"
   ],
   "eslint.enable": true,
   "editor.defaultFormatter": "oxc.oxc-vscode",
@@ -55,5 +49,4 @@
     "editor.defaultFormatter": "vscode.typescript-language-features"
   },
   "oxc.lint.run": "onSave"
-    
 }

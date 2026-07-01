@@ -15,58 +15,54 @@
 
 <script lang="ts" setup>
 export interface TransitionCollapseProps {
-  duration?: number | string
-  direction?: 'vertical' | 'horizontal'
+  duration?: number | string;
+  direction?: "vertical" | "horizontal";
 }
 
-const { direction = 'vertical', duration = 150 } = defineProps<TransitionCollapseProps>()
+const { direction = "vertical", duration = 150 } = defineProps<TransitionCollapseProps>();
 
-const activeClass = `overflow-hidden transition-all ease-linear ${duration ? `duration-${duration}` : ''}`
+const activeClass = `overflow-hidden transition-all ease-linear ${duration ? `duration-${duration}` : ""}`;
 
 function onBeforeEnter(element: any) {
-  if (direction === 'vertical') {
-    element.style.height = 0
-    element.style.width = '100%'
-  }
-  else {
-    element.style.width = 0
-    element.style.height = '100%'
+  if (direction === "vertical") {
+    element.style.height = 0;
+    element.style.width = "100%";
+  } else {
+    element.style.width = 0;
+    element.style.height = "100%";
   }
 }
 
 function onEnter(element: any) {
-  if (direction === 'vertical') {
-    element.style.height = `${element.scrollHeight}px`
-  }
-  else {
-    element.style.width = `${element.scrollWidth}px`
+  if (direction === "vertical") {
+    element.style.height = `${element.scrollHeight}px`;
+  } else {
+    element.style.width = `${element.scrollWidth}px`;
   }
 }
 
 function onAfterEnter(element: any) {
-  element.style.removeProperty('height')
-  element.style.removeProperty('width')
+  element.style.removeProperty("height");
+  element.style.removeProperty("width");
 }
 
 function onBeforeLeave(element: any) {
-  if (direction === 'vertical') {
-    element.style.height = `${element.scrollHeight}px`
-  }
-  else {
-    element.style.width = `${element.scrollWidth}px`
+  if (direction === "vertical") {
+    element.style.height = `${element.scrollHeight}px`;
+  } else {
+    element.style.width = `${element.scrollWidth}px`;
   }
 }
 
 function onLeave(element: any) {
-  if (direction === 'vertical') {
-    element.style.height = 0
-    element.style.paddingTop = 0
-    element.style.paddingBottom = 0
-  }
-  else {
-    element.style.width = '0px'
-    element.style.paddingLeft = 0
-    element.style.paddingRight = 0
+  if (direction === "vertical") {
+    element.style.height = 0;
+    element.style.paddingTop = 0;
+    element.style.paddingBottom = 0;
+  } else {
+    element.style.width = "0px";
+    element.style.paddingLeft = 0;
+    element.style.paddingRight = 0;
   }
 }
 </script>

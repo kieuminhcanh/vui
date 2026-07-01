@@ -11,7 +11,7 @@ priority order (use the highest layer that fits):
    `Teleport`, `Transition`.
 3. **VueUse** — `useElementBounding`, `useEventListener`, `onClickOutside`, `useVModel`,
    `useResizeObserver`… before hand-rolling DOM/reactivity helpers.
-4. **Nuxt Kit** — module packaging, auto-imports, virtual modules (already used in `src/module.ts`).
+4. **Vite / Vite+** — dev/build capabilities, plugins, `import.meta.glob`, the `vp` toolchain.
 
 If a layer covers it → **do not custom**. Only custom after confirming none of the above fits.
 
@@ -20,7 +20,7 @@ If a layer covers it → **do not custom**. Only custom after confirming none of
 - Identify which layer above it belongs to.
 - **Query the Vue MCP first** (`vue_docs_search`, `vue_api_lookup`, `vue_get_related`; activate
   VueUse/Nuxt via `set_framework_preferences`).
-- If MCP is thin, read the tech's `llms.txt` → its specific page (Tailwind 4, VueUse, Nuxt Kit).
+- If MCP is thin, read the tech's `llms.txt` → its specific page (Tailwind 4, VueUse, Vite+).
 - Pull a doc page into `.agents/docs/` only when worth keeping for repeated reference.
 - Cite the doc/section when it drives a decision.
 
@@ -74,16 +74,14 @@ no abstraction for a single use.
   already ~5 near-identical ones (`useDataFilter`, `useDataUi`, `useVuiBind`, `getBindData`,
   `mergeLeftProps`); converge, don't add.
 
-## Tooling — validate with current scripts; Vite+ (`vp`) is the migration target
+## Tooling — Vite+ (`vp`) + bun
 
-VUI is **not on Vite+ yet** (`vite-plus` isn't in `package.json`). Until it is:
-
-- Validate with the existing `package.json` scripts: `lint`, `test`, and `dev:prepare` / `dev` for
-  the playground. Check `package.json` scripts first; don't invent ad-hoc commands.
-- Do **not** require `vp check` / `vp test` yet — turning that on is part of the migration.
-- The dev app: `src/module.ts` builds + the `playground/` Nuxt app runs it (`dev:prepare` → `dev`).
-- One package manager only. The mixed `yarn@4` + `bun.lock` state is a bug to fix during the Vite+
-  migration, not a pattern to copy.
+- Run the playground: `vp run dev` (Vite dev server, `root: 'playground'`).
+- Validate: `vp check` (format + lint) — note `vp check` does **not** type-check.
+- Types: `bunx vue-tsc --noEmit -p tsconfig.json`. Run it separately after edits.
+- Package manager: **bun** (`bun.lock`). Don't add a second lockfile or a second package manager.
+- No bundle step — VUI ships raw `src/`. Don't add `vp pack`/tsdown (it can't compile `.vue` without
+  extra deps anh Cảnh rejected).
 
 ## Style
 

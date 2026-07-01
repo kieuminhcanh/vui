@@ -1,8 +1,11 @@
-@layer base {  
-  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+@layer base {
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  button:focus-visible {
     outline: none;
   }
-  
+
   [data-ui~="divider:x"] {
     @apply divide-x divide-current/10;
   }

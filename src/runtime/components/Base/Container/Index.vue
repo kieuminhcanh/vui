@@ -12,24 +12,24 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseColor, BaseHeight, BaseVariant, BaseWidth } from '#vui/types'
+import type { BaseColor, BaseHeight, BaseVariant, BaseWidth } from "#vui/types";
 
 export interface ContainerProps {
-  width?: BaseWidth
-  height?: BaseHeight
-  variant?: BaseVariant
-  color?: BaseColor
+  width?: BaseWidth;
+  height?: BaseHeight;
+  variant?: BaseVariant;
+  color?: BaseColor;
 }
 
-const { width, height, ...props } = defineProps<ContainerProps>()
+const { width, height, ...props } = defineProps<ContainerProps>();
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .v-container {
-      @apply p-4;
-    }
+@layer base {
+  .v-container {
+    @apply p-4;
   }
+}
 </style>

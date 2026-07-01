@@ -1,17 +1,17 @@
 @layer base {
-  [data-ui~='aspect:square'] {
+  [data-ui~="aspect:square"] {
     @apply aspect-square;
   }
 
-  [data-ui~='aspect:video'] {
+  [data-ui~="aspect:video"] {
     @apply aspect-video;
   }
 
-  [data-ui~='aspect:auto'] {
+  [data-ui~="aspect:auto"] {
     @apply aspect-auto;
   }
 
-  [data-ui~='padless:true'] {
+  [data-ui~="padless:true"] {
     @apply p-0!;
   }
 
@@ -25,141 +25,141 @@
 
   /* Use for all base components */
   .v-base-size {
-
-    &[data-ui~='size:xs'] {
+    &[data-ui~="size:xs"] {
       @apply px-1 py-0.5;
     }
 
-    &[data-ui~='size:sm'] {
+    &[data-ui~="size:sm"] {
       @apply px-2 py-1;
     }
 
-    &[data-ui~='size:md'] {
+    &[data-ui~="size:md"] {
       @apply px-3 py-1.5;
     }
 
-    &[data-ui~='size:lg'] {
+    &[data-ui~="size:lg"] {
       @apply px-4 py-2;
     }
 
-    &[data-ui~='size:xl'] {
+    &[data-ui~="size:xl"] {
       @apply px-5 py-2.5;
     }
 
-    &[data-ui~='size:2xl'] {
+    &[data-ui~="size:2xl"] {
       @apply px-6 py-3;
     }
   }
 
   /* Use for button */
   .v-button-size {
-    &[data-ui~='size:xs'] {
+    &[data-ui~="size:xs"] {
       @apply h-6 text-xs px-2;
     }
 
-    &[data-ui~='size:sm'] {
+    &[data-ui~="size:sm"] {
       @apply h-8 text-sm px-3;
     }
 
-    &[data-ui~='size:md'] {
+    &[data-ui~="size:md"] {
       @apply h-10 px-4 text-md gap-1.5;
     }
 
-    &[data-ui~='size:lg'] {
+    &[data-ui~="size:lg"] {
       @apply h-12 px-5 text-lg gap-1.5;
     }
 
-    &[data-ui~='size:xl'] {
+    &[data-ui~="size:xl"] {
       @apply h-14 px-6 text-xl gap-2;
     }
 
-    &[data-ui~='size:2xl'] {
+    &[data-ui~="size:2xl"] {
       @apply h-16 px-7 text-2xl gap-2;
     }
   }
 
   /* Use for inputs */
   .v-input-size {
-    &[data-ui~='size:xs'] {
+    &[data-ui~="size:xs"] {
       @apply h-6 text-xs px-1 gap-1;
     }
 
-    &[data-ui~='size:sm'] {
+    &[data-ui~="size:sm"] {
       @apply h-8 text-sm px-2 gap-2;
     }
 
-    &[data-ui~='size:md'] {
+    &[data-ui~="size:md"] {
       @apply h-10 text-md px-3 gap-3;
     }
 
-    &[data-ui~='size:lg'] {
+    &[data-ui~="size:lg"] {
       @apply h-12 text-lg px-4 gap-4;
     }
 
-    &[data-ui~='size:xl'] {
+    &[data-ui~="size:xl"] {
       @apply h-14 text-xl px-5 gap-5;
     }
 
-    &[data-ui~='size:2xl'] {
+    &[data-ui~="size:2xl"] {
       @apply h-16 text-2xl px-6 gap-6;
     }
   }
-  
+
   .v-text-size {
-    &[data-ui~='size:xs'] {
+    &[data-ui~="size:xs"] {
       @apply text-xs;
     }
 
-    &[data-ui~='size:sm'] {
+    &[data-ui~="size:sm"] {
       @apply text-sm;
     }
 
-    &[data-ui~='size:md'] {
+    &[data-ui~="size:md"] {
       @apply text-md;
     }
 
-    &[data-ui~='size:lg'] {
+    &[data-ui~="size:lg"] {
       @apply text-lg;
     }
 
-    &[data-ui~='size:xl'] {
+    &[data-ui~="size:xl"] {
       @apply text-xl;
     }
 
-    &[data-ui~='size:2xl'] {
+    &[data-ui~="size:2xl"] {
       @apply text-2xl;
     }
   }
 
   .v-gap-size {
-    &[data-ui~='size:xs'] {
+    &[data-ui~="size:xs"] {
       @apply gap-1;
     }
 
-    &[data-ui~='size:sm'] {
+    &[data-ui~="size:sm"] {
       @apply gap-2;
     }
 
-    &[data-ui~='size:md'] {
+    &[data-ui~="size:md"] {
       @apply gap-3;
     }
 
-    &[data-ui~='size:lg'] {
+    &[data-ui~="size:lg"] {
       @apply gap-4;
     }
 
-    &[data-ui~='size:xl'] {
+    &[data-ui~="size:xl"] {
       @apply gap-5;
     }
 
-    &[data-ui~='size:2xl'] {
+    &[data-ui~="size:2xl"] {
       @apply gap-6;
     }
   }
 
   /* Use for icon, avatar, iconButton */
-  .v-avatar, .v-button-icon, .v-icon {
-
+  .v-avatar,
+  .v-button-icon,
+  .v-icon {
     &.size-xs {
       @apply size-6;
     }
@@ -179,6 +179,4 @@
       @apply size-24;
     }
   }
-
-
 }

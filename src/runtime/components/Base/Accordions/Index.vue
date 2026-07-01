@@ -10,52 +10,50 @@
 </template>
 
 <script lang="ts" setup>
-import { provide, ref } from 'vue'
-import type { AccordionsItemProps, BaseDivider, BaseProps } from '#vui/types'
+import { provide, ref } from "vue";
+import type { AccordionsItemProps, BaseDivider, BaseProps } from "#vui/types";
 
 export interface AccordionsProps extends BaseProps {
-  multiple?: boolean
-  activeColor?: string
-  divider?: BaseDivider
-  itemProps?: AccordionsItemProps
+  multiple?: boolean;
+  activeColor?: string;
+  divider?: BaseDivider;
+  itemProps?: AccordionsItemProps;
 }
 
-const props = defineProps<AccordionsProps>()
-const modelValue = defineModel({ default: [], type: Array<boolean> })
+const props = defineProps<AccordionsProps>();
+const modelValue = defineModel({ default: [], type: Array<boolean> });
 
-const items = ref<boolean[]>([])
+const items = ref<boolean[]>([]);
 
 function add(value: boolean) {
-  const index = items.value.push(value) - 1
+  const index = items.value.push(value) - 1;
   if (!value) {
-    items.value[index] = Boolean(modelValue[index])
+    items.value[index] = Boolean(modelValue[index]);
   }
-  return index
+  return index;
 }
 
 function toogle(index: number) {
   if (!props.multiple) {
     items.value.forEach((_, i) => {
-      if (i === index) return
-      items.value[i] = false
-    })
+      if (i === index) return;
+      items.value[i] = false;
+    });
   }
-  items.value[index] = !items.value[index]
+  items.value[index] = !items.value[index];
 }
 
-provide('items', items)
-provide('add', add)
-provide('toggle', toogle)
+provide("items", items);
+provide("add", add);
+provide("toggle", toogle);
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-
-    .v-accordion {
-      @apply grid border-collapse;
-    }
-
+@layer base {
+  .v-accordion {
+    @apply grid border-collapse;
   }
+}
 </style>

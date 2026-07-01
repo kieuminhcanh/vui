@@ -6,8 +6,9 @@ props compile to **static** CSS ahead of time — cutting Vuetify's runtime cost
 
 ## Target (locked direction)
 
-- **Vue-core first.** Ship the component layer + defaults-wrapper generator as a **Vite plugin**
-  that works in a plain Vue + Vite app. The current Nuxt module stays as a **thin wrapper** on top.
+- **Vue-core first (done).** VUI ships as a **Vue plugin** (`Vui`) + a **Vite plugin** (`vui()`) that
+  work in a plain Vue + Vite app, no Nuxt. It ships **raw `src/`** source (no bundle). A Nuxt wrapper
+  can come later as a thin layer, but is not in v1.
 - **CSR first for v1.** `ssr: false` is intentional for now; SSR is a later phase. Don't block v1 on
   SSR-safe rewrites, but don't add new SSR-hostile patterns either.
 - **Static CSS is the contract.** Color/variant/size → `data-ui` + pre-compiled attribute selectors.
@@ -22,8 +23,7 @@ The base is not solid yet; adding components now just multiplies debt. In order:
 2. **Stop duplicating the theme.** `styles/default.css` hard-copies Tailwind's theme alongside
    `styles/theme.css` — collapse to one source.
 3. **Consolidate prop-merge helpers.** ~5 near-identical filters exist; pick one, delete the rest.
-4. **Remove dead scaffolding** — `Base/Test`, `useVuiTest.ts`, commented "Options 1/2" in `vite.ts`.
-5. **One package manager** — resolve the `yarn@4` + `bun.lock` split during the Vite+ migration.
+4. **Remove dead scaffolding** — `Base/Test`, `useVuiTest.ts`.
 
 `useGenerateTailwindcss` is **kept on purpose** as a sandbox experiment — parked, not on any render
 path. It is not part of the cleanup deletions.

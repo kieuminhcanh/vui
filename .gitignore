@@ -19,12 +19,8 @@ node_modules
 # Generated dirs
 dist
 
-# Nuxt
-.nuxt
-.output
-.data
+# Build output
 .vercel_build_output
-.build-*
 .netlify
 
 # Env

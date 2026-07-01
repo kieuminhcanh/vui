@@ -1,21 +1,12 @@
 <template>
-  <div
-    class="v-content"
-    :style="{ textAlign }"
-  >
-    <slot
-      v-if="title"
-      name="title"
-    >
+  <div class="v-content" :style="{ textAlign }">
+    <slot v-if="title" name="title">
       <p class="v-title">
         {{ title }}
       </p>
     </slot>
 
-    <slot
-      v-if="subtitle"
-      name="subtitle"
-    >
+    <slot v-if="subtitle" name="subtitle">
       <p class="v-subtitle">
         {{ subtitle }}
       </p>
@@ -26,34 +17,33 @@
 </template>
 
 <script lang="ts" setup>
-import type { CSSProperties } from 'vue'
+import type { CSSProperties } from "vue";
 
 export interface BaseContentProps {
-  title?: string
-  subtitle?: string
-  text?: string
-  textAlign?: CSSProperties['textAlign']
+  title?: string;
+  subtitle?: string;
+  text?: string;
+  textAlign?: CSSProperties["textAlign"];
 }
 
-defineProps<BaseContentProps>()
+defineProps<BaseContentProps>();
 </script>
 
 <style>
-  @reference "../../styles/theme.css";
+@reference "../../styles/theme.css";
 
-  @layer base {
-    .v-content {
-      @apply grow text-inherit text-start overflow-hidden;
+@layer base {
+  .v-content {
+    @apply grow text-inherit text-start overflow-hidden;
 
-      .v-title {
-        @apply font-semibold;
-      }
-
-      .v-subtitle {
-        @apply opacity-70;
-        font-size: calc(var(--text-base) * 0.9);
-      }
+    .v-title {
+      @apply font-semibold;
     }
 
+    .v-subtitle {
+      @apply opacity-70;
+      font-size: calc(var(--text-base) * 0.9);
+    }
   }
+}
 </style>

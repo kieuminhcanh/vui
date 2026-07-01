@@ -7,15 +7,15 @@
 </template>
 
 <script lang="ts" setup>
-defineEmits(['afterEnter'])
+defineEmits(["afterEnter"]);
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .v-overlay {
-      @apply bg-gray-900 opacity-70 fixed inset-0 z-30;
-    }
+@layer base {
+  .v-overlay {
+    @apply bg-gray-900 opacity-70 fixed inset-0 z-30;
   }
+}
 </style>

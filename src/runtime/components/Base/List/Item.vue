@@ -1,12 +1,20 @@
 <template>
   <div class="v-list-item">
     <VBaseItem
-      v-bind="useDataFilter(props, {
-        propsIf: [
-          [items?.length, { endButton: { icon: !state.open ? '$dropdown' : '$collapse' }, onClick: () => state.open = !state.open }],
-        ],
-        ...$attrs,
-      })"
+      v-bind="
+        useDataFilter(props, {
+          propsIf: [
+            [
+              items?.length,
+              {
+                endButton: { icon: !state.open ? '$dropdown' : '$collapse' },
+                onClick: () => (state.open = !state.open),
+              },
+            ],
+          ],
+          ...$attrs,
+        })
+      "
     >
       <template v-if="$slots.start" #start>
         <slot name="start" />
@@ -19,11 +27,7 @@
       </template>
     </VBaseItem>
     <VBaseTransitionCollapse>
-      <VBaseList
-        v-if="state.open"
-        class="v-list-sub-items"
-        v-bind="{ items }"
-      >
+      <VBaseList v-if="state.open" class="v-list-sub-items" v-bind="{ items }">
         <slot name="items" />
       </VBaseList>
     </VBaseTransitionCollapse>
@@ -31,42 +35,44 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from 'vue'
-import type { BaseItemProps, BaseIcon } from '#vui/types'
-import { useDataFilter } from '#vui/composables'
+import { reactive } from "vue";
+import type { BaseItemProps, BaseIcon } from "#vui/types";
+import { useDataFilter } from "#vui/composables";
 
-export type ListItem = {
-  title?: string
-  subtitle?: string
-  text?: string
-  icon?: BaseIcon
-  endIcon?: BaseIcon
-  avatar?: string
-  endAvatar?: string
-  items?: Array<ListItem>
-} | string
+export type ListItem =
+  | {
+      title?: string;
+      subtitle?: string;
+      text?: string;
+      icon?: BaseIcon;
+      endIcon?: BaseIcon;
+      avatar?: string;
+      endAvatar?: string;
+      items?: Array<ListItem>;
+    }
+  | string;
 
 export interface ListItemProps extends BaseItemProps {
-  expandIcon?: string
-  collapseIcon?: string
-  items?: Array<ListItem>
+  expandIcon?: string;
+  collapseIcon?: string;
+  items?: Array<ListItem>;
 }
 
-defineOptions({ name: 'ListItem' })
+defineOptions({ name: "ListItem" });
 
-const props = defineProps<ListItemProps>()
+const props = defineProps<ListItemProps>();
 
 const state = reactive({
   open: false,
-})
+});
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer components {
-    .v-list-item {
-      @apply flex flex-col;
-    }
+@layer components {
+  .v-list-item {
+    @apply flex flex-col;
   }
+}
 </style>

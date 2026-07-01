@@ -10,28 +10,24 @@
 </template>
 
 <script lang="ts" setup>
-import { useDataFilter } from '#vui/composables'
+import { useDataFilter } from "#vui/composables";
 
 export interface RadioItem {
-  text: string
-  value: string | number
+  text: string;
+  value: string | number;
 }
 
 export interface RadioProps {
-  value?: string | number
-  name?: string
-  disabled?: boolean
-  text?: string
+  value?: string | number;
+  name?: string;
+  disabled?: boolean;
+  text?: string;
 }
 
 defineOptions({
-  name: 'Radio',
-})
+  name: "Radio",
+});
 
-const props = defineProps<RadioProps>()
-const modelValue = defineModel<string | number>()
+const props = defineProps<RadioProps>();
+const modelValue = defineModel<string | number>();
 </script>
-
-<style lang="scss">
-
-</style>

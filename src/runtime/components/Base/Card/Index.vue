@@ -45,58 +45,58 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseContentProps, BaseDivider, BaseProps, ImageProps } from '#vui/types'
+import type { BaseContentProps, BaseDivider, BaseProps, ImageProps } from "#vui/types";
 
 export interface CardProps extends BaseProps, BaseContentProps, ImageProps {
-  direction?: 'horizontal' | 'vertical'
-  selectorActiveColor?: 'all' | 'header' | 'body' | 'footer'
-  divider?: BaseDivider
-  mediaProps?: ImageProps & { class: string }
-  headerProps?: BaseProps & { class: string }
-  bodyProps?: BaseProps & { class: string }
-  footerProps?: BaseProps & { class: string }
+  direction?: "horizontal" | "vertical";
+  selectorActiveColor?: "all" | "header" | "body" | "footer";
+  divider?: BaseDivider;
+  mediaProps?: ImageProps & { class: string };
+  headerProps?: BaseProps & { class: string };
+  bodyProps?: BaseProps & { class: string };
+  footerProps?: BaseProps & { class: string };
 }
 
-const props = defineProps<CardProps>()
+const props = defineProps<CardProps>();
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .v-card {
-      @apply grid;
+@layer base {
+  .v-card {
+    @apply grid;
 
-      &[direction='vertical'] {
-       grid-template: "card-header" auto
+    &[direction="vertical"] {
+      grid-template:
+        "card-header" auto
         "card-media" auto
         "card-body" 1fr
         "card-footer" auto;
-
-      }
-
-      &[direction='horizontal'] {
-        grid-template: "card-media card-header" auto
-        "card-media card-body" 1fr
-        "card-media card-footer" auto;
-      }
-
-      .v-card-header {
-        gird-area: card-header;
-      }
-
-      .v-card-media {
-        grid-area: card-media;
-      }
-
-      .v-card-body {
-        grid-area: card-body;
-      }
-
-      .v-card-footer {
-        grid-area: card-footer;
-      }
     }
 
+    &[direction="horizontal"] {
+      grid-template:
+        "card-media card-header" auto
+        "card-media card-body" 1fr
+        "card-media card-footer" auto;
+    }
+
+    .v-card-header {
+      gird-area: card-header;
+    }
+
+    .v-card-media {
+      grid-area: card-media;
+    }
+
+    .v-card-body {
+      grid-area: card-body;
+    }
+
+    .v-card-footer {
+      grid-area: card-footer;
+    }
   }
+}
 </style>

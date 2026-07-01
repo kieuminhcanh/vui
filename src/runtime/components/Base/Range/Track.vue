@@ -9,48 +9,47 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseColor, BaseSize } from '#vui/types'
-import { useDataUi } from '#vui/composables'
+import type { BaseColor, BaseSize } from "#vui/types";
+import { useDataUi } from "#vui/composables";
 
 export interface RangeTrackProps {
-  size?: BaseSize
-  color?: BaseColor
+  size?: BaseSize;
+  color?: BaseColor;
 }
 
-defineProps<RangeTrackProps>()
+defineProps<RangeTrackProps>();
 </script>
 
 <style>
-  @reference '../../../styles/theme.css';
+@reference '../../../styles/theme.css';
 
-  @layer base {
-    .v-range-track {
-      @apply relative h-5 bg-gray-200 rounded-full;
+@layer base {
+  .v-range-track {
+    @apply relative h-5 bg-gray-200 rounded-full;
 
-      &[data-ui~="size:xs"] {
-        @apply h-1;
-      }
+    &[data-ui~="size:xs"] {
+      @apply h-1;
+    }
 
-      &[data-ui~="size:sm"] {
-        @apply h-1.5;
-      }
+    &[data-ui~="size:sm"] {
+      @apply h-1.5;
+    }
 
-      &[data-ui~="size:md"] {
-        @apply h-2;
-      }
+    &[data-ui~="size:md"] {
+      @apply h-2;
+    }
 
-      &[data-ui~="size:lg"] {
-        @apply h-2.5;
-      }
+    &[data-ui~="size:lg"] {
+      @apply h-2.5;
+    }
 
-      &[data-ui~="size:xl"] {
-        @apply h-3;
-      }
+    &[data-ui~="size:xl"] {
+      @apply h-3;
+    }
 
-      &[data-ui~="size:2xl"] {
-        @apply h-3.5;
-      }
-
+    &[data-ui~="size:2xl"] {
+      @apply h-3.5;
     }
   }
+}
 </style>

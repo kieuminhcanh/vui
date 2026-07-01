@@ -1,16 +1,14 @@
 <template>
-  <img v-bind="useVuiBindObject(props)">
+  <img v-bind="useVuiBindObject(props)" />
 </template>
 
 <script lang="ts" setup>
-import { useVuiBindObject } from '#vui/composables'
+import { useVuiBindObject } from "#vui/composables";
 
 export interface CarouselItemProps {
-  src?: string
-  alt?: string
+  src?: string;
+  alt?: string;
 }
 
-const props = defineProps<CarouselItemProps>()
+const props = defineProps<CarouselItemProps>();
 </script>
-
-<style lang="scss"></style>

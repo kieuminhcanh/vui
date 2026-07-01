@@ -12,10 +12,7 @@
           />
         </slot>
         <slot name="icon">
-          <VBaseItem
-            v-if="index < items.length - 1"
-            v-bind="{ ...iconProps, icon }"
-          />
+          <VBaseItem v-if="index < items.length - 1" v-bind="{ ...iconProps, icon }" />
         </slot>
       </template>
     </slot>
@@ -23,24 +20,24 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseProps, BaseIcon, BreadcrumbsItemProps, IconProps } from '#vui/types'
+import type { BaseProps, BaseIcon, BreadcrumbsItemProps, IconProps } from "#vui/types";
 
 export interface BreadcrumbsProps extends BaseProps {
-  icon?: BaseIcon
-  items?: Array<Record<string, any>>
-  itemProps?: BreadcrumbsItemProps
-  iconProps?: IconProps
+  icon?: BaseIcon;
+  items?: Array<Record<string, any>>;
+  itemProps?: BreadcrumbsItemProps;
+  iconProps?: IconProps;
 }
 
-const { items = [] } = defineProps<BreadcrumbsProps>()
+const { items = [] } = defineProps<BreadcrumbsProps>();
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .v-breadcrumbs {
-      @apply inline-flex items-center space-x-1;
-    }
+@layer base {
+  .v-breadcrumbs {
+    @apply inline-flex items-center space-x-1;
   }
+}
 </style>

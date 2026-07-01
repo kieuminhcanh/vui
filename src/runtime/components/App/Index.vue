@@ -5,22 +5,19 @@
 </template>
 
 <script lang="ts" setup>
-import type { LayoutProps } from '#vui/types'
+import type { LayoutProps } from "#vui/types";
 
-export interface AppProps extends LayoutProps {
+export interface AppProps extends LayoutProps {}
 
-}
-
-const props = defineProps<AppProps>()
+const props = defineProps<AppProps>();
 </script>
 
 <style>
-  @reference "../../styles/theme.css";
+@reference "../../styles/theme.css";
 
-  @layer base {
-    .v-app {
-      @apply h-screen;
-    }
-
+@layer base {
+  .v-app {
+    @apply h-screen;
   }
+}
 </style>

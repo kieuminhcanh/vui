@@ -16,14 +16,14 @@
 ## Per-feature checklist
 
 0. **Reuse check first** (engineering.md Rule 0): which layer covers this — native CSS/Tailwind, a
-   Vue built-in, VueUse, or Nuxt Kit? Query the Vue MCP / read `llms.txt` before deciding to custom.
+   Vue built-in, VueUse, or Vite/Vite+? Query the Vue MCP / read `llms.txt` before deciding to custom.
 1. Read the matching spec in `.agents/specs/`.
 2. Author the `Base/*` component (props extend the shared base interfaces).
 3. Styling on the **static `data-ui` path** — a pre-compiled attribute selector, not runtime CSS.
    Never call `useGenerateTailwindcss` on the render path.
 4. Register defaults in `options.ts`; confirm `V<Name>` picks them up in `playground/`.
-5. Validate before declaring done. VUI isn't on Vite+ yet — use the current `package.json` scripts
-   (`lint`, `test`; `dev:prepare` + `dev` for the playground), not `vp check`/`vp test`.
+5. Validate before declaring done: `vp check` (format + lint) + `bunx vue-tsc --noEmit` (types —
+   `vp check` doesn't type-check). Run the playground with `vp run dev`.
 6. Leave one runnable check for any non-trivial logic.
 
 ## Guardrails (stop and ask via §Question)

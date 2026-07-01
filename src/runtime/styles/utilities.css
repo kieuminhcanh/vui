@@ -8,7 +8,9 @@
     background-repeat: no-repeat;
     background-position: 50%;
     transform: scale(10, 10);
-    transition: transform 1s, opacity 1s;
+    transition:
+      transform 1s,
+      opacity 1s;
   }
 
   &:active:after {

@@ -3,8 +3,5 @@
   "description": "DevTools",
   "version": "1.0",
   "manifest_version": 3,
-  "permissions": [
-    "debugger",
-    "tabs"
-  ]
+  "permissions": ["debugger", "tabs"]
 }

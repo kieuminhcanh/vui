@@ -4,7 +4,8 @@
       <label
         class="v-form-label"
         :class="{ 'after:content-[\'*\'] after:text-red-500': required }"
-      >{{ label }}</label>
+        >{{ label }}</label
+      >
     </slot>
     <slot name="hint">
       <p class="v-form-hint">
@@ -33,70 +34,70 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseBoolean } from '#vui/types'
+import type { BaseBoolean } from "#vui/types";
 
 export interface FormGroupProps {
-  label?: string
-  description?: string
-  hint?: string
-  help?: string
-  error?: string
-  required?: BaseBoolean
+  label?: string;
+  description?: string;
+  hint?: string;
+  help?: string;
+  error?: string;
+  required?: BaseBoolean;
 }
 
-defineProps<FormGroupProps>()
+defineProps<FormGroupProps>();
 </script>
 
 <style>
-  @reference '../../../styles/theme.css';
+@reference '../../../styles/theme.css';
 
-  @layer base {
-    .v-form {
+@layer base {
+  .v-form {
+    .v-form-group {
+      @apply grid space-x-2 space-y-1 items-center;
+      grid-template-rows: auto auto auto auto auto;
+    }
+
+    &[data-ui~="direction:vertical"] {
       .v-form-group {
-        @apply grid space-x-2 space-y-1 items-center;
-        grid-template-rows: auto auto auto auto auto;
-      }
-
-      &[data-ui~="direction:vertical"] {
-        .v-form-group {
-          grid-template-areas: 'label hint' 'description description' 'input input' 'help help' 'error error';
-        }
-      }
-
-      &[data-ui~="direction:horizontal"] {
-        .v-form-group {
-          grid-template-areas: '. hint' 'label input' '. description' '. help' '. error';
-        }
-      }
-
-      .v-form-label {
-        grid-area: label;
-        @apply font-bold;
-      }
-
-      .v-form-hint {
-        grid-area: hint;
-        @apply text-sm text-gray-500 text-end;
-      }
-
-      .v-form-description {
-        grid-area: description;
-        @apply text-sm text-gray-500;
-      }
-
-      .v-form-group-item {
-        grid-area: input;
-      }
-
-      .v-form-help {
-        grid-area: help;
-        @apply text-sm text-gray-500;
-      }
-
-      .v-form-error {
-        grid-area: error;
-        @apply text-sm text-red-500;
+        grid-template-areas: "label hint" "description description" "input input" "help help" "error error";
       }
     }
+
+    &[data-ui~="direction:horizontal"] {
+      .v-form-group {
+        grid-template-areas: ". hint" "label input" ". description" ". help" ". error";
+      }
+    }
+
+    .v-form-label {
+      grid-area: label;
+      @apply font-bold;
+    }
+
+    .v-form-hint {
+      grid-area: hint;
+      @apply text-sm text-gray-500 text-end;
+    }
+
+    .v-form-description {
+      grid-area: description;
+      @apply text-sm text-gray-500;
+    }
+
+    .v-form-group-item {
+      grid-area: input;
+    }
+
+    .v-form-help {
+      grid-area: help;
+      @apply text-sm text-gray-500;
+    }
+
+    .v-form-error {
+      grid-area: error;
+      @apply text-sm text-red-500;
+    }
   }
+}
 </style>

@@ -1,5 +1,9 @@
 <template>
-  <VBaseFormInput v-bind="props" :clearable="clearable && !!modelValue" @clear="modelValue = undefined">
+  <VBaseFormInput
+    v-bind="props"
+    :clearable="clearable && !!modelValue"
+    @clear="modelValue = undefined"
+  >
     <template #start-outer>
       <slot name="start-outer" />
     </template>
@@ -7,7 +11,8 @@
       v-model="modelValue"
       :style="{
         maxHeight: maxHeight ? maxHeight + 'px' : undefined,
-        minHeight: minHeight ? minHeight + 'px' : undefined }"
+        minHeight: minHeight ? minHeight + 'px' : undefined,
+      }"
       @input="onInput"
     />
     <template #end-outer>
@@ -17,31 +22,32 @@
 </template>
 
 <script lang="ts" setup>
-import type { BaseInputProps } from '#vui/types'
+import type { BaseInputProps } from "#vui/types";
 
 export interface TextareaProps extends BaseInputProps {
-  autoGrow?: boolean
-  rows?: number
-  maxHeight?: number
-  minHeight?: number
+  autoGrow?: boolean;
+  rows?: number;
+  maxHeight?: number;
+  minHeight?: number;
 }
 
-const props = defineProps<TextareaProps>()
+const props = defineProps<TextareaProps>();
 
-const modelValue = defineModel<string>()
+const modelValue = defineModel<string>();
 
 function onInput(event: Event) {
-  const element = event.target as HTMLTextAreaElement
+  const element = event.target as HTMLTextAreaElement;
   if (props.autoGrow) {
-    element.style.height = element.scrollHeight + 'px'
+    element.style.height = element.scrollHeight + "px";
   }
 }
 </script>
 
 <style>
-  @reference '../../../styles/theme.css';
+@reference '../../../styles/theme.css';
 
-  @layer base {
-    .v-textarea {}
+@layer base {
+  .v-textarea {
   }
+}
 </style>

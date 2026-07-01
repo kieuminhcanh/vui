@@ -7,52 +7,51 @@
 </template>
 
 <script lang="ts" setup>
-import { useDataUi } from '#vui/composables'
-import type { BaseDivider, ButtonProps } from '#vui/types'
+import { useDataUi } from "#vui/composables";
+import type { BaseDivider, ButtonProps } from "#vui/types";
 
 export interface ButtonGroupProps extends ButtonProps {
-  direction?: 'horizontal' | 'vertical'
-  divider?: BaseDivider
+  direction?: "horizontal" | "vertical";
+  divider?: BaseDivider;
 }
 
-const props = defineProps<ButtonGroupProps>()
+const props = defineProps<ButtonGroupProps>();
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .v-button-group {
-      @apply inline-flex flex-row flex-nowrap;
+@layer base {
+  .v-button-group {
+    @apply inline-flex flex-row flex-nowrap;
 
-      &[data-ui~="direction:vertical"] {
-        flex-direction: column;
+    &[data-ui~="direction:vertical"] {
+      flex-direction: column;
 
-        &>* {
-          @apply rounded-none;
-
-          &:first-child {
-            @apply rounded-t-lg border-b-0;
-          }
-
-          &:last-child {
-            @apply rounded-b-lg border-t-0;
-          }
-        }
-      }
-
-      &:not([data-ui~="direction:vertical"])>* {
+      & > * {
         @apply rounded-none;
 
         &:first-child {
-          @apply rounded-l-lg border-r-0;
+          @apply rounded-t-lg border-b-0;
         }
 
         &:last-child {
-          @apply rounded-r-lg border-l-0;
+          @apply rounded-b-lg border-t-0;
         }
       }
     }
 
+    &:not([data-ui~="direction:vertical"]) > * {
+      @apply rounded-none;
+
+      &:first-child {
+        @apply rounded-l-lg border-r-0;
+      }
+
+      &:last-child {
+        @apply rounded-r-lg border-l-0;
+      }
+    }
   }
+}
 </style>

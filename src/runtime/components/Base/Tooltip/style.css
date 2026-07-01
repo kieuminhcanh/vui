@@ -4,7 +4,7 @@
   .v-tooltip {
     @apply relative;
 
-    &[data-tooltip-options~="position:top"]{
+    &[data-tooltip-options~="position:top"] {
       &::before {
         @apply -top-4 left-1/2 -translate-y-full -translate-x-1/2;
       }
@@ -12,7 +12,7 @@
         @apply -top-0 left-1/2 -translate-x-1/2 -translate-y-full border-t-default-surface;
       }
     }
-    &[data-tooltip-options~="position:bottom"]{
+    &[data-tooltip-options~="position:bottom"] {
       &::before {
         @apply -bottom-4 left-1/2 translate-y-full -translate-x-1/2;
       }
@@ -20,16 +20,16 @@
         @apply -bottom-0 left-1/2 -translate-x-1/2 translate-y-full border-b-default-surface;
       }
     }
-    &[data-tooltip-options~="position:left"]{
+    &[data-tooltip-options~="position:left"] {
       &::before {
-        @apply  -left-4 -translate-x-full top-1/2 -translate-y-1/2;
+        @apply -left-4 -translate-x-full top-1/2 -translate-y-1/2;
       }
       &::after {
         @apply left-0 -translate-x-full top-1/2 -translate-y-1/2 border-l-default-surface;
       }
     }
 
-    &[data-tooltip-options~="position:right"]{
+    &[data-tooltip-options~="position:right"] {
       &::before {
         @apply -right-4 translate-x-full top-1/2 -translate-y-1/2;
       }
@@ -46,7 +46,7 @@
     /* Arrow bottom */
     &::after {
       @apply absolute border-8 border-transparent hidden;
-      content: '';
+      content: "";
     }
 
     &:hover::before,

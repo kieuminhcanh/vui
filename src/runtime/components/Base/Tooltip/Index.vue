@@ -1,15 +1,15 @@
 <script lang="ts">
-import { defineComponent, withDirectives } from 'vue'
-import type { VNode, PropType } from 'vue'
-import { vTooltip } from '#vui/directives'
+import { defineComponent, withDirectives } from "vue";
+import type { VNode, PropType } from "vue";
+import { vTooltip } from "#vui/directives";
 
 export interface TooltipOptions {
-  position?: 'top' | 'bottom' | 'left' | 'right'
+  position?: "top" | "bottom" | "left" | "right";
 }
 
 export interface TooltipProps {
-  text?: string
-  options?: TooltipOptions
+  text?: string;
+  options?: TooltipOptions;
 }
 
 export default defineComponent<TooltipProps>({
@@ -19,20 +19,17 @@ export default defineComponent<TooltipProps>({
     options: {
       type: Object as PropType<TooltipOptions>,
       default: () => ({
-        position: 'top',
+        position: "top",
       }),
     },
   },
   setup(props, { slots }) {
-    return () => slots.default?.().map((vnode: VNode) =>
-      withDirectives(vnode, [
-        [vTooltip, props],
-      ]),
-    )
+    return () =>
+      slots.default?.().map((vnode: VNode) => withDirectives(vnode, [[vTooltip, props]]));
   },
-})
+});
 </script>
 
 <style>
-  @import './style.css'
+@import "./style.css";
 </style>

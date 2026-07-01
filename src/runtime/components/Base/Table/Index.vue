@@ -3,9 +3,7 @@
     <slot name="header">
       <thead>
         <tr>
-          <th>
-            Name
-          </th>
+          <th>Name</th>
           <th>Age</th>
           <th>Gender</th>
         </tr>
@@ -37,20 +35,17 @@
   </table>
 </template>
 
-<script lang="ts" setup>
-
-</script>
+<script lang="ts" setup></script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-
-    [data-ui~="size:lg"] {
-      th,
-      td {
-        @apply px-6 py-4;
-      }
+@layer base {
+  [data-ui~="size:lg"] {
+    th,
+    td {
+      @apply px-6 py-4;
     }
   }
+}
 </style>

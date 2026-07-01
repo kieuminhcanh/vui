@@ -1,26 +1,24 @@
 <template>
-  <VBaseSheet v-if="modelValue===value" >
-    <slot />    
+  <VBaseSheet v-if="modelValue === value">
+    <slot />
   </VBaseSheet>
 </template>
 
 <script lang="ts" setup>
-import type { SheetProps } from '#vui/types'
+import type { SheetProps } from "#vui/types";
 
 defineOptions({
-  name: 'TabsItem',
-})
+  name: "TabsItem",
+});
 
 export interface TabsWindowProps extends SheetProps {
-  value?: string | number
+  value?: string | number;
 }
 
 defineEmits<{
-  (e: 'tabSelect'): void
-}>()
+  (e: "tabSelect"): void;
+}>();
 
-const props = defineProps<TabsWindowProps>()
-const modelValue = defineModel<string | number>()
+defineProps<TabsWindowProps>();
+const modelValue = defineModel<string | number>();
 </script>
-
-<style lang="scss"></style>

@@ -3,11 +3,9 @@
 </template>
 
 <script lang="ts" setup>
-import type { LinkProps } from '#vui/types'
+import type { LinkProps } from "#vui/types";
 
 export interface BreadcrumbsItemProps extends LinkProps {}
 
-const props = defineProps<BreadcrumbsItemProps>()
+const props = defineProps<BreadcrumbsItemProps>();
 </script>
-
-<style lang="scss"></style>

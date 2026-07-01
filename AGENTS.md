@@ -15,11 +15,9 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 
 <!--VITE PLUS END-->
 
-> **Migration status:** the `vp` block above is the standard Vite+ preamble, but VUI hasn't been
-> migrated onto Vite+ yet (`vite-plus` isn't in `package.json`; the repo still has a mixed
-> `yarn@4` + `bun.lock` state). Until the migration lands, **don't require `vp check`/`vp test`** —
-> validate with the existing `package.json` scripts (`lint`, `test`, `dev:prepare`, `dev`). Turning
-> the `vp` checklist on is part of the migration, not a prerequisite for everyday work.
+> **Toolchain:** VUI is on **Vite+ (`vp`) + bun**. Run the playground with `vp run dev`. Validate
+> with `vp check` (format + lint) and `bunx vue-tsc --noEmit` for types (`vp check` does not
+> type-check). There is no Nuxt and no bundle step — VUI ships raw `src/` source.
 
 # VUI (Vue UI)
 
@@ -42,14 +40,12 @@ Only this file lives at the repo root. Everything else AI-facing goes under `.ag
 
 ## Stack
 
-Vue 3 (`<script setup lang="ts">`) · Tailwind CSS 4 · TypeScript · Nuxt Kit (module packaging) · Vite+ (`vp`).
+Vue 3 (`<script setup lang="ts">`) · Tailwind CSS 4 · TypeScript · Vite+ (`vp`) · bun.
 
-- **Distribution today:** a Nuxt module (`src/module.ts`) — auto-imports components (`v` prefix),
-  injects styles, generates the `V*` defaults-wrapper layer at build time.
-- **Direction (locked):** Vue-core first via a Vite plugin; Nuxt stays a thin wrapper on top.
-  See `.agents/specs/scope.md` → "Target".
-- **Toolchain migration:** moving package/validate tooling to Vite+ (`vp`). The repo still has a
-  mixed `yarn@4` + `bun.lock` state — clean this up as part of the migration, don't add to it.
+- **Distribution:** ship **raw `src/`** (`.ts` + `.vue`), no bundle. A **Vue plugin** (`src/index.ts`)
+  registers `VBase*` + generates the `V*` defaults wrappers; a **Vite plugin** (`src/vite.ts`,
+  `vui()`) registers the `#vui/*` aliases. Users write `app.use(Vui)` + `plugins: [vue(), vui()]`.
+- **CSR first for v1.** SSR is a later phase. See `.agents/specs/scope.md` → "Target".
 
 ## The two-layer component model (read this before touching any component)
 
@@ -57,8 +53,8 @@ Every component exists in **two layers**:
 
 ```
 src/runtime/components/Base/Button/Index.vue   ← the real component (props + template + style)
-        ↓  generated at build time by src/module.ts + src/vui/vite.ts
-virtual:vui-components-Button  →  <VButton>     ← thin wrapper users actually use
+        ↓  scanned by import.meta.glob in src/index.ts, wrapped with defaults
+<VButton>   ← thin wrapper users actually use
 ```
 
 The wrapper does ONE job: **merge defaults** in order
@@ -75,5 +71,5 @@ The wrapper does ONE job: **merge defaults** in order
 3. Check `.agents/specs/scope.md` — anything outside the locked scope is rejected by default.
 
 **Reuse first (Rule 0):** never build what the platform provides. Priority: native CSS/Tailwind →
-Vue built-ins → VueUse → Nuxt Kit. Prefer a **static Tailwind class** over any runtime CSS
+Vue built-ins → VueUse → Vite/Vite+. Prefer a **static Tailwind class** over any runtime CSS
 generation. Read the tech's `llms.txt` / query the Vue MCP before writing custom code.

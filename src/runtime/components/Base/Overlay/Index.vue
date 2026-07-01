@@ -19,46 +19,46 @@
 </template>
 
 <script lang="ts" setup>
-import type { RendererElement } from 'vue'
-import { useDataUi } from '#vui/composables'
-import type { BaseAnimate } from '#vui/types'
+import type { RendererElement } from "vue";
+import { useDataUi } from "#vui/composables";
+import type { BaseAnimate } from "#vui/types";
 
-export type Animate = 'fade' | 'slide'
+export type Animate = "fade" | "slide";
 
 export interface OverlayProps {
-  target?: string | RendererElement | null | undefined
-  zIndex?: number
-  duration?: number
-  hideBackdrop?: boolean
-  enterAnimate?: BaseAnimate
-  leaveAnimate?: BaseAnimate
+  target?: string | RendererElement | null | undefined;
+  zIndex?: number;
+  duration?: number;
+  hideBackdrop?: boolean;
+  enterAnimate?: BaseAnimate;
+  leaveAnimate?: BaseAnimate;
 }
 
 defineOptions({
   inheritAttrs: false,
-})
+});
 
-const props = defineProps<OverlayProps>()
+const props = defineProps<OverlayProps>();
 
 function onClose() {
-  if (props.hideBackdrop) return
+  if (props.hideBackdrop) return;
 
-  modelValue.value = false
+  modelValue.value = false;
 }
 
-const modelValue = defineModel({ default: false, type: Boolean })
+const modelValue = defineModel({ default: false, type: Boolean });
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .v-overlay {
-      @apply fixed inset-0 bg-black/50 backdrop-blur-xs select-none;
+@layer base {
+  .v-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-xs select-none;
 
-      &[data-ui~="hide-backdrop:true"] {
-        @apply bg-transparent backdrop-blur-none pointer-events-none;
-      }
+    &[data-ui~="hide-backdrop:true"] {
+      @apply bg-transparent backdrop-blur-none pointer-events-none;
     }
   }
+}
 </style>

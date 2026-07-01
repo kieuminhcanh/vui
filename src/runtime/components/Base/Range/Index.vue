@@ -7,30 +7,30 @@
 </template>
 
 <script lang="ts" setup generic="T">
-import type { BaseInputProps } from '#vui/types'
-import { useDataFilter } from '#vui/composables'
+import type { BaseInputProps } from "#vui/types";
+import { useDataFilter } from "#vui/composables";
 
 export interface RangeProps extends BaseInputProps {
-  min?: number
-  max?: number
-  step?: number
+  min?: number;
+  max?: number;
+  step?: number;
 }
 
-const { min = 0, max = 100, step = 1 } = defineProps<RangeProps>()
+const { min = 0, max = 100, step = 1 } = defineProps<RangeProps>();
 
-const modelValue = defineModel<number>()
+const modelValue = defineModel<number>();
 </script>
 
 <style>
-  @reference '../../../styles/theme.css';
+@reference '../../../styles/theme.css';
 
-  @layer base {
-    .v-range {
-      input[type=range] {
-        &::-webkit-slider-runnable-track {
-          @apply cursor-pointer;
-        }
+@layer base {
+  .v-range {
+    input[type="range"] {
+      &::-webkit-slider-runnable-track {
+        @apply cursor-pointer;
       }
     }
   }
+}
 </style>

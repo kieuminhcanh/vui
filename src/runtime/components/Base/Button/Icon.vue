@@ -29,39 +29,45 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, useModel } from 'vue'
-import Link from '../Link/Index.vue'
-import type { BaseColor, BaseIcon, BaseProps, LinkProps } from '#vui/types'
+import { computed, useModel } from "vue";
+import Link from "../Link/Index.vue";
+import type { BaseColor, BaseIcon, BaseProps, LinkProps } from "#vui/types";
 
 export interface IconProps extends BaseProps, LinkProps {
-  icon?: BaseIcon
-  iconLoading?: BaseIcon
-  activeColor?: BaseColor
-  avatar?: string
-  loading?: boolean
-  active?: boolean
-  onClick?: ((event: MouseEvent) => unknown | Promise<unknown>) | Array<((event: MouseEvent) => unknown | Promise<unknown>)>
+  icon?: BaseIcon;
+  iconLoading?: BaseIcon;
+  activeColor?: BaseColor;
+  avatar?: string;
+  loading?: boolean;
+  active?: boolean;
+  onClick?:
+    | ((event: MouseEvent) => unknown | Promise<unknown>)
+    | Array<(event: MouseEvent) => unknown | Promise<unknown>>;
 }
 
 const props = withDefaults(defineProps<IconProps>(), {
-  rounded: 'full',
-})
-const loading = useModel(props, 'loading')
+  rounded: "full",
+});
+const loading = useModel(props, "loading");
 
-const hasEvents = computed(() => Object.entries(props).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value))
-const isLink = computed(() => props.to || props.href)
-const tagName = computed(() => !hasEvents.value ? 'div' : (isLink.value ? Link : 'button'))
+const hasEvents = computed(() =>
+  Object.entries(props).some(([key, value]) => key.match(/^(on[A-Z]|to|href)/) && value),
+);
+const isLink = computed(() => props.to || props.href);
+const tagName = computed(() => (!hasEvents.value ? "div" : isLink.value ? Link : "button"));
 const events = {
   onClick: async (event: MouseEvent) => {
-    const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick]
+    const callbacks = Array.isArray(props.onClick) ? props.onClick : [props.onClick];
 
-    await Promise.all(callbacks.map((fn) => {
-      const callback = fn?.(event)
-      loading.value = callback instanceof Promise && 'then' in callback
-      return callback
-    })).finally(() => loading.value = false)
+    await Promise.all(
+      callbacks.map((fn) => {
+        const callback = fn?.(event);
+        loading.value = callback instanceof Promise && "then" in callback;
+        return callback;
+      }),
+    ).finally(() => (loading.value = false));
   },
-}
+};
 </script>
 
 <style></style>

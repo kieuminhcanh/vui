@@ -1,11 +1,7 @@
 <template>
   <VBaseWrap :when="leaveAbsolute">
     <template #wrapper>
-      <div
-        ref="el"
-        class="transition-fade"
-        v-bind="$attrs"
-      />
+      <div ref="el" class="transition-fade" v-bind="$attrs" />
     </template>
     <component
       v-bind="$attrs"
@@ -30,52 +26,56 @@
 </template>
 
 <script lang="ts" setup>
-import { Transition, TransitionGroup, useTemplateRef } from 'vue'
+import { Transition, TransitionGroup, useTemplateRef } from "vue";
 
 export interface TransitionFadeProps {
-  duration?: number | string
-  mode?: 'in-out' | 'out-in' | 'default'
-  leaveAbsolute?: boolean
-  group?: boolean
-  tag?: string
-  enterToClass?: string
-  leaveFromClass?: string
+  duration?: number | string;
+  mode?: "in-out" | "out-in" | "default";
+  leaveAbsolute?: boolean;
+  group?: boolean;
+  tag?: string;
+  enterToClass?: string;
+  leaveFromClass?: string;
 }
 
-const { duration = 150, mode = 'out-in', enterToClass = 'opacity-100', leaveFromClass = 'opacity-100' } = defineProps<TransitionFadeProps>()
-const el = useTemplateRef('el')
+const {
+  duration = 150,
+  mode = "out-in",
+  enterToClass = "opacity-100",
+  leaveFromClass = "opacity-100",
+} = defineProps<TransitionFadeProps>();
+const el = useTemplateRef("el");
 
-defineEmits(['afterEnter'])
+defineEmits(["afterEnter"]);
 
 defineOptions({
   inheritAttrs: false,
-})
+});
 
 function onBeforeLeave(element: any) {
   if (el.value) {
-    el.value.style.minHeight = `${element.clientHeight}px`
+    el.value.style.minHeight = `${element.clientHeight}px`;
   }
 }
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-    .transition-fade {
-      @apply grid transition-all;
+@layer base {
+  .transition-fade {
+    @apply grid transition-all;
 
-      >:first {
-        display: flex;
-        flex-direction: column;
-        justify-content: start;
-        color: white;
-      }
+    > :first {
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      color: white;
+    }
 
-      >* {
-        grid-area: 1/-1;
-      }
-
+    > * {
+      grid-area: 1/-1;
     }
   }
+}
 </style>

@@ -1,17 +1,15 @@
 @layer theme, base, components, utilities;
 @import "./theme.css";
 
-@import 'tailwindcss/preflight' layer(base);
-@import 'tailwindcss/utilities' layer(utilities);
-
+@import "tailwindcss/preflight" layer(base);
+@import "tailwindcss/utilities" layer(utilities);
 
 @source "../components/";
-@source "../../../playground/pages/";
+@source "../../../playground/";
 /* @plugin "@midudev/tailwind-animations"; */
 /* @plugin "@tailwindcss/forms" {
   strategy: class
 } */
-
 
 @import "./animate.css";
 @import "./base.css";
@@ -26,11 +24,3 @@
 @import "./input.css";
 
 @import "./keyframes.css";
-
-
-
-
-
-
-
-

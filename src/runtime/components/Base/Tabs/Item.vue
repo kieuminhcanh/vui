@@ -1,26 +1,27 @@
 <template>
-  <VBaseButton v-bind="props" @click="modelValue = value" :class="{
-    '!bg-amber-400': modelValue === value,
-  }" />
+  <VBaseButton
+    v-bind="props"
+    @click="modelValue = value"
+    :class="{
+      '!bg-amber-400': modelValue === value,
+    }"
+  />
 </template>
 
 <script lang="ts" setup>
-import type { ButtonProps } from '#vui/types'
+import type { ButtonProps } from "#vui/types";
 
 defineOptions({
-  name: 'TabsItem',
-})
+  name: "TabsItem",
+});
 
 export interface TabItemProps extends ButtonProps {
-  value?: string | number
+  value?: string | number;
 }
 
 defineEmits<{
-  (e: 'tabSelect'): void
-}>()
-const props = defineProps<TabItemProps>()
-const modelValue = defineModel<string | number>()
-
+  (e: "tabSelect"): void;
+}>();
+const props = defineProps<TabItemProps>();
+const modelValue = defineModel<string | number>();
 </script>
-
-<style lang="scss"></style>

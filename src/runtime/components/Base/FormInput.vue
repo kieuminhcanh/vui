@@ -20,7 +20,10 @@
       <slot name="end">
         <VBaseAvatar v-if="loading" loading />
         <VBaseButton v-if="clearable" v-bind="{ icon: '$delete' }" @click.stop="$emit('clear')" />
-        <VBaseButton v-if="endIcon || endAvatar" v-bind="{ icon: endIcon, avatar: endAvatar, ...endButton }" />
+        <VBaseButton
+          v-if="endIcon || endAvatar"
+          v-bind="{ icon: endIcon, avatar: endAvatar, ...endButton }"
+        />
       </slot>
     </VBase>
 
@@ -34,62 +37,62 @@
 </template>
 
 <script lang="ts" setup>
-import { useTemplateRef } from 'vue'
-import type { BaseBoolean, BaseProps, ButtonProps, BaseIcon } from '#vui/types'
+import { useTemplateRef } from "vue";
+import type { BaseBoolean, BaseProps, ButtonProps, BaseIcon } from "#vui/types";
 
 export interface BaseInputProps extends BaseProps {
-  name?: string
-  label?: string
-  placeholder?: string
-  required?: BaseBoolean
-  readOnly?: BaseBoolean
-  autoFocus?: BaseBoolean
-  clearable?: boolean
-  loading?: boolean
-  contenteditable?: boolean
-  type?: 'text' | 'password' | 'email' | 'number' | 'tel' | 'url'
-  startOuterButton?: ButtonProps
-  startOuterIcon?: BaseIcon
-  startOuterAvatar?: string
-  endOuterButton?: ButtonProps
-  endOuterIcon?: BaseIcon
-  endOuterAvatar?: string
-  icon?: BaseIcon
-  avatar?: string
-  endIcon?: BaseIcon
-  endAvatar?: string
-  startButton?: ButtonProps
-  endButton?: ButtonProps
-  buttonProps?: ButtonProps
+  name?: string;
+  label?: string;
+  placeholder?: string;
+  required?: BaseBoolean;
+  readOnly?: BaseBoolean;
+  autoFocus?: BaseBoolean;
+  clearable?: boolean;
+  loading?: boolean;
+  contenteditable?: boolean;
+  type?: "text" | "password" | "email" | "number" | "tel" | "url";
+  startOuterButton?: ButtonProps;
+  startOuterIcon?: BaseIcon;
+  startOuterAvatar?: string;
+  endOuterButton?: ButtonProps;
+  endOuterIcon?: BaseIcon;
+  endOuterAvatar?: string;
+  icon?: BaseIcon;
+  avatar?: string;
+  endIcon?: BaseIcon;
+  endAvatar?: string;
+  startButton?: ButtonProps;
+  endButton?: ButtonProps;
+  buttonProps?: ButtonProps;
 }
 
-defineEmits(['clear'])
+defineEmits(["clear"]);
 defineOptions({
   inheritAttrs: false,
-})
+});
 
-defineProps<BaseInputProps>()
-const el = useTemplateRef('el')
+defineProps<BaseInputProps>();
+const el = useTemplateRef("el");
 </script>
 
 <style>
-  @reference '../../styles/theme.css';
+@reference '../../styles/theme.css';
 
-  @layer base {
-    .v-base-input-item {
-      @apply flex items-stretch gap-1 *:gap-2;
+@layer base {
+  .v-base-input-item {
+    @apply flex items-stretch gap-1 *:gap-2;
 
-      .v-base-input {
-        @apply grow flex items-stretch relative;
+    .v-base-input {
+      @apply grow flex items-stretch relative;
 
-        .v-input {
-          @apply grow flex items-stretch *:grow place-self-center;
-        }
-      }
-
-      .v-input-popup {
-        @apply absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-10 overflow-y-auto overflow-x-hidden drop-shadow-xl;
+      .v-input {
+        @apply grow flex items-stretch *:grow place-self-center;
       }
     }
+
+    .v-input-popup {
+      @apply absolute -bottom-0 left-0 right-0 translate-y-full max-h-80 z-10 overflow-y-auto overflow-x-hidden drop-shadow-xl;
+    }
   }
+}
 </style>

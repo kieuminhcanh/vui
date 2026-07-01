@@ -13,21 +13,18 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed } from "vue";
 
 export interface TransitionSlideProps {
-  location?: 'left' | 'right'
-  duration?: number | string
-
+  location?: "left" | "right";
+  duration?: number | string;
 }
 
-const { location = 'left', duration = 150 } = defineProps<TransitionSlideProps>()
+const { location = "left", duration = 150 } = defineProps<TransitionSlideProps>();
 
-const activeClass = computed(() => location === 'left' ? '-translate-x-full' : 'translate-x-full')
+const activeClass = computed(() =>
+  location === "left" ? "-translate-x-full" : "translate-x-full",
+);
 
-const inActiveClass = computed(() => location === 'left' ? 'translate-x-0' : '-translate-x-0')
+const inActiveClass = computed(() => (location === "left" ? "translate-x-0" : "-translate-x-0"));
 </script>
-
-<style lang="scss">
-
-</style>

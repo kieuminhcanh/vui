@@ -1,14 +1,7 @@
 <template>
-  <span
-    v-if="modelValue"
-    class="v-badge"
-    :data-ui="useDataUi(props)"
-  >
+  <span v-if="modelValue" class="v-badge" :data-ui="useDataUi(props)">
     <slot>{{ text }}</slot>
-    <slot
-      v-if="closeable"
-      name="end"
-    >
+    <slot v-if="closeable" name="end">
       <VBaseButton
         v-bind="useDataFilter({ icon: iconClose, ...closeButtonProps })"
         @click="onClose"
@@ -18,30 +11,30 @@
 </template>
 
 <script lang="ts" setup>
-import { useDataFilter, useDataUi } from '#vui/composables'
-import type { BaseProps, ButtonProps } from '#vui/types'
+import { useDataFilter, useDataUi } from "#vui/composables";
+import type { BaseProps, ButtonProps } from "#vui/types";
 
 export interface BadgeProps extends BaseProps {
-  closeable?: boolean
-  iconClose?: string
-  closeButtonProps?: ButtonProps
-  text?: string
+  closeable?: boolean;
+  iconClose?: string;
+  closeButtonProps?: ButtonProps;
+  text?: string;
 }
 
-const emit = defineEmits(['close'])
-const modelValue = defineModel({ type: Boolean, default: true })
+const emit = defineEmits(["close"]);
+const modelValue = defineModel({ type: Boolean, default: true });
 
-const props = defineProps<BadgeProps>()
+const props = defineProps<BadgeProps>();
 
 function onClose() {
-  emit('close')
-  modelValue.value = false
+  emit("close");
+  modelValue.value = false;
 }
 </script>
 
 <style>
-  @reference "../../../styles/theme.css";
+@reference "../../../styles/theme.css";
 
-  @layer base {
-  }
+@layer base {
+}
 </style>
