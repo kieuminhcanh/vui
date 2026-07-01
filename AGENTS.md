@@ -52,14 +52,14 @@ Vue 3 (`<script setup lang="ts">`) · Tailwind CSS 4 · TypeScript · Vite+ (`vp
 Every component exists in **two layers**:
 
 ```
-src/runtime/components/Base/Button/Index.vue   ← the real component (props + template + style)
+src/components/Base/Button/Index.vue   ← the real component (props + template + style)
         ↓  scanned by import.meta.glob in src/index.ts, wrapped with defaults
 <VButton>   ← thin wrapper users actually use
 ```
 
 The wrapper does ONE job: **merge defaults** in order
 `attrs → options.defaults.Base → options.defaults.Button → inherited(inject)`, then render
-`VBaseButton`. Centralized defaults live in `src/runtime/options.ts` (the Vuetify-like knob).
+`VBaseButton`. Centralized defaults live in `src/options.ts` (the Vuetify-like knob).
 
 **Never hand-write a `V*` wrapper.** Author the `Base/*` component; the wrapper is generated.
 

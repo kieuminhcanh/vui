@@ -34,7 +34,7 @@ no abstraction for a single use.
 **Props map to STATIC CSS. No Tailwind compiler on the client render path.**
 
 - Prop → `data-ui="variant:solid color:primary size:md"` → matched by a **pre-compiled**
-  attribute selector in `src/runtime/styles/*.css`. This is the fast path — keep it fast.
+  attribute selector in `src/styles/*.css`. This is the fast path — keep it fast.
 - Only generate CSS at runtime for **arbitrary values that can't be enumerated** (e.g. an odd
   `width={137}`) — and even then, prefer inline `style` over injecting CSS rules.
 - `useGenerateTailwindcss` (runtime Tailwind `compile()` in the browser) is a **sandbox /
@@ -60,7 +60,7 @@ no abstraction for a single use.
 - Vue 3 SFC, `<script setup lang="ts">`, TypeScript everywhere.
 - Author **`Base/*` components only**; the `V*` defaults-wrapper is generated (see architecture.md).
   Never hand-write a `V*` wrapper.
-- Register component defaults in `src/runtime/options.ts` under the component's key — that's the
+- Register component defaults in `src/options.ts` under the component's key — that's the
   Vuetify-style knob. Don't hard-code defaults inside the component when they belong in options.
 - Props: extend the shared base prop interfaces (`BaseProps`, `BaseItemProps`, …) instead of
   redefining `variant/color/size/rounded/shadow`.

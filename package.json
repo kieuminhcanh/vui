@@ -12,7 +12,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./vite": "./src/vite.ts",
-    "./styles": "./src/runtime/styles/index.css"
+    "./styles": "./src/styles/index.css"
   },
   "scripts": {
     "dev": "vp dev",

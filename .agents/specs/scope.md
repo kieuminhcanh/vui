@@ -30,7 +30,7 @@ path. It is not part of the cleanup deletions.
 
 ## Components
 
-### Done (exist under `src/runtime/components`)
+### Done (exist under `src/components`)
 
 Layout: `VApp` · `VLayout` · `VDock` · `VContainer` · `VMain` · `VSidebar` · `VNavbar` ·
 `VFooter` · `VDrawer` · `VRow` · `VCol`

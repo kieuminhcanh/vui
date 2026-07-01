@@ -5,16 +5,16 @@ import { mergeLeftProps } from "#vui/utils";
 import { propsKey } from "#vui/utils/injection-keys";
 import { options as defaultOptions, type VuiOptions } from "#vui/options";
 
-// Eagerly load every component under runtime/components. Vite inlines these at build time,
+// Eagerly load every component under components/. Vite inlines these at build time,
 // so the published library ships real modules (no virtual modules, no Nuxt auto-import).
-const modules = import.meta.glob<{ default: Component }>("./runtime/components/**/*.vue", {
+const modules = import.meta.glob<{ default: Component }>("./components/**/*.vue", {
   eager: true,
 });
 
-/** `./runtime/components/Base/Button/Index.vue` -> `Base/Button` -> `VBaseButton`. */
+/** `./components/Base/Button/Index.vue` -> `Base/Button` -> `VBaseButton`. */
 function toComponentName(path: string): string {
   const rel = path
-    .replace("./runtime/components/", "")
+    .replace("./components/", "")
     .replace(/\/Index\.vue$/, "")
     .replace(/\.vue$/, "");
   return "V" + pascalCase(rel.replace(/\//g, " "));

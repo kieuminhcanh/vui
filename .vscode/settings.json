@@ -4,7 +4,7 @@
   "tailwindCSS.experimental.classRegex": [
     ["/\\*\\s?ui\\s?\\*/\\s*{([^;]*)}", ":\\s*[\"'`]([^\"'`]*).*?[\"'`]"]
   ],
-  "tailwindCSS.experimental.configFile": "src/runtime/styles/index.css",
+  "tailwindCSS.experimental.configFile": "src/styles/index.css",
   "files.associations": {
     "*.css": "tailwindcss"
   },

@@ -5,7 +5,7 @@
 @import "tailwindcss/utilities" layer(utilities);
 
 @source "../components/";
-@source "../../../playground/";
+@source "../../playground/";
 /* @plugin "@midudev/tailwind-animations"; */
 /* @plugin "@tailwindcss/forms" {
   strategy: class

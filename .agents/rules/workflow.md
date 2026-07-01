@@ -11,7 +11,7 @@
 - One small, runnable slice at a time (one component, or one layer of one component) → anh Cảnh
   reviews → next. No big-bang rewrites. Shortest working diff wins.
 - When adding a component: author `Base/<Name>/Index.vue`, register defaults in
-  `src/runtime/options.ts`, verify the generated `V<Name>` wrapper renders in `playground/`.
+  `src/options.ts`, verify the generated `V<Name>` wrapper renders in `playground/`.
 
 ## Per-feature checklist
 
