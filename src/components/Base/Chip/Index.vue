@@ -1,5 +1,5 @@
 <template>
-  <span v-if="modelValue" class="v-chip" v-bind="useVuiBind(props)">
+  <VBase v-if="modelValue" tag="span" class="v-chip" v-bind="props">
     <VBaseAvatar v-if="startIcon" v-bind="{ ...startIcon, size }" />
     <slot>
       <span>
@@ -14,11 +14,10 @@
       v-bind="buttonProps"
       @click="onClose"
     />
-  </span>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import { useVuiBind } from "#vui/composables";
 import type { AvatarProps, BaseBoolean, BaseProps, ButtonProps } from "#vui/types";
 
 export interface ChipProps extends BaseProps {

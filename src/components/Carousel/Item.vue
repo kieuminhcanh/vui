@@ -1,9 +1,9 @@
 <template>
-  <img v-bind="useVuiBindObject(props)" />
+  <img v-bind="useDataFilter(props)" />
 </template>
 
 <script lang="ts" setup>
-import { useVuiBindObject } from "#vui/composables";
+import { useDataFilter } from "#vui/composables";
 
 export interface CarouselItemProps {
   src?: string;

@@ -1,6 +1,6 @@
 import { compile } from "tailwindcss";
-import defaultTheme from "#vui/styles/default.css?raw";
-// import customTheme from '#vui/styles/theme.css?raw'
+// Import Tailwind's own default theme instead of keeping a hard copy in styles/.
+import defaultTheme from "tailwindcss/theme.css?raw";
 
 export function useGenerateTailwindcss<T>(props: T) {
   if (!import.meta.env.SSR) {

@@ -1,19 +1,12 @@
 <template>
-  <form
-    v-bind="
-      useVuiBind(props, {
-        defaultProps: events,
-      })
-    "
-    class="v-form"
-  >
+  <form class="v-form" :data-ui="useDataUi({ direction })" @submit="onSubmit">
     <slot v-bind="state" />
   </form>
 </template>
 
 <script lang="ts" setup>
 import { reactive } from "vue";
-import { useVuiBind } from "#vui/composables";
+import { useDataUi } from "#vui/composables";
 
 export interface FormProps {
   direction?: "horizontal" | "vertical";
@@ -26,15 +19,11 @@ const state = reactive({
   loading: false,
 });
 
-const events = {
-  onSubmit: (event: Event) => {
-    event.preventDefault();
-    state.loading = true;
-    return Promise.all([props.onSubmit].map((fn) => fn?.(event))).finally(
-      () => (state.loading = false),
-    );
-  },
-};
+function onSubmit(event: Event) {
+  event.preventDefault();
+  state.loading = true;
+  return Promise.resolve(props.onSubmit?.(event)).finally(() => (state.loading = false));
+}
 </script>
 
 <style>

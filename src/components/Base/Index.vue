@@ -23,6 +23,7 @@ import type {
   BaseShadow,
   BaseBoolean,
   BaseWidth,
+  BaseDivider,
   BaseTag,
 } from "#vui/types";
 import { computed } from "vue";
@@ -38,6 +39,7 @@ export interface BaseProps {
   disabled?: BaseBoolean;
   width?: BaseWidth;
   height?: BaseWidth;
+  divider?: BaseDivider;
 }
 
 const {
@@ -51,6 +53,7 @@ const {
   shadow,
   width,
   height,
+  divider,
 } = defineProps<BaseProps & { tag?: BaseTag }>();
 
 // Props -> static data-ui tokens matched by pre-compiled [data-ui~=] rules
@@ -62,6 +65,7 @@ const dataUi = computed(() =>
     size,
     rounded,
     shadow,
+    divider,
     width: typeof width === "number" ? undefined : width,
     height: typeof height === "number" ? undefined : height,
   }),

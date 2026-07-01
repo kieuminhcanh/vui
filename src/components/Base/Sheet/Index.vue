@@ -1,16 +1,13 @@
 <template>
-  <div class="v-sheet" v-bind="useVuiBind(props)">
+  <VBase class="v-sheet" v-bind="props">
     <slot />
-  </div>
+  </VBase>
 </template>
 
 <script lang="ts" setup>
-import type { BaseDivider, BaseProps } from "#vui/types";
-import { useVuiBind } from "#vui/composables";
+import type { BaseProps } from "#vui/types";
 
-export interface SheetProps extends BaseProps {
-  divider?: BaseDivider;
-}
+export interface SheetProps extends BaseProps {}
 
 const props = defineProps<SheetProps>();
 </script>

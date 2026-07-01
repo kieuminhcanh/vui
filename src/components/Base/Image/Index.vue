@@ -8,14 +8,14 @@
       @load="state.complete = true"
       @error="state.error = true"
     />
-    <VBaseAvatar v-if="!state.complete" v-bind="useVuiBindObject(iconLoadingProps)" loading />
+    <VBaseAvatar v-if="!state.complete" v-bind="useDataFilter(iconLoadingProps)" loading />
   </div>
 </template>
 
 <script lang="ts" setup>
 import { reactive, mergeProps } from "vue";
 import type { AvatarProps } from "#vui/types";
-import { useVuiBindObject } from "#vui/composables";
+import { useDataFilter } from "#vui/composables";
 
 export interface ImageProps {
   src?: string;

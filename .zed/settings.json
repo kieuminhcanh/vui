@@ -1,0 +1,10 @@
+{
+  "context_servers": {
+    "Devtools": {
+      "enabled": true,
+      "remote": false,
+      "command": "chrome-devtools-mcp",
+      "args": ["--port", "9001", "--userDataDir", "C:/Users/AnhCanh/.cache/chrome-mcp-profile-vui"]
+    }
+  }
+}

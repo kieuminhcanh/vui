@@ -22,9 +22,14 @@ The base is not solid yet; adding components now just multiplies debt. In order:
    variables; `variant.css` is 4 color-agnostic static rules. Runtime path removed from render
    (`mergeLeftProps` no longer calls `useGenerateTailwindcss`; `Base/Item.vue` passes plain props).
    `useGenerateTailwindcss` itself stays exported as the parked sandbox.
-2. **Stop duplicating the theme.** `styles/default.css` hard-copies Tailwind's theme alongside
-   `styles/theme.css` — collapse to one source.
-3. **Consolidate prop-merge helpers.** ~5 near-identical filters exist; pick one, delete the rest.
+2. ~~**Stop duplicating the theme.**~~ — DONE. Deleted `styles/default.css` (375-line hard copy);
+   `useGenerateTailwindcss` imports `tailwindcss/theme.css?raw` instead.
+3. ~~**Consolidate prop-merge helpers.**~~ — DONE. Kept `useDataUi` + `useDataFilter` (+
+   `useVuiSlotChildren`, `useCompareVNodeName`). Deleted `useVuiBind`, `useVuiBindObject`,
+   `useVuiPrepareProps`, `useVuiPropsFilter`, `useToRefsProps`, `getBindData`, `useEmitAsProps`,
+   `VUI_UI_KEYS`. Chip/Sheet/Progress now compose `VBase` (also fixed their lost colors — the old
+   helper emitted `data-ui` but never set `--vui-color`); Form binds `@submit` + `useDataUi`
+   directly; Image/Carousel use `useDataFilter`.
 4. ~~**Remove dead scaffolding**~~ — DONE. Deleted `Test/`, `useVuiTest.ts`, `Backdrop/` (duplicated
    `VBaseOverlay` and its `.v-overlay` CSS collided with Overlay's), `Base/Hover/` (0 consumers;
    hover behavior belongs to the `v-hover` directive / VueUse `useElementHover`).
