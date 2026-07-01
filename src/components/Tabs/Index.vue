@@ -19,5 +19,3 @@ const modelValue = defineModel<string | number>({
   default: 0,
 });
 </script>
-
-<style module></style>
