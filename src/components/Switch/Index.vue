@@ -22,13 +22,11 @@
 
 <script lang="ts" setup>
 import { useDataFilter } from "#vui/composables";
-import type { BaseColor } from "#vui/types";
+import type { BaseProps } from "#vui/types";
 
-export interface SwitchProps {
+export interface SwitchProps extends BaseProps {
   name?: string;
-  disabled?: boolean;
   text?: string;
-  color?: BaseColor;
   loading?: boolean;
 }
 

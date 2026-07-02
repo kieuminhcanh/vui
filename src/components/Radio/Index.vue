@@ -18,16 +18,16 @@
 
 <script lang="ts" setup>
 import { useDataFilter } from "#vui/composables";
+import type { BaseProps } from "#vui/types";
 
 export interface RadioItem {
   text: string;
   value: string | number;
 }
 
-export interface RadioProps {
+export interface RadioProps extends BaseProps {
   value?: string | number;
   name?: string;
-  disabled?: boolean;
   text?: string;
 }
 

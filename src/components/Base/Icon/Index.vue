@@ -2,10 +2,8 @@
   <IconifyIcon
     :icon="getIcon(!loading ? icon : iconLoading || '$loading')"
     class="v-icon"
-    :class="{
-      'animate-spin': loading,
-      [`size-${size}`]: size,
-    }"
+    :class="{ 'animate-spin': loading }"
+    :data-ui="size ? `size:${size}` : undefined"
     v-bind="props"
   />
 </template>

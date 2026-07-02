@@ -1,6 +1,7 @@
 <template>
   <div class="v-list-item">
     <VBaseItem
+      class="v-base-size"
       v-bind="
         useDataFilter(props, {
           propsIf: [

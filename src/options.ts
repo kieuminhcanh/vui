@@ -24,6 +24,9 @@ export const options: VuiOptions = {
       shadow: "md",
       icon: "$info",
       iconClose: "$close",
+      avatarProps: {
+        size: "sm",
+      },
       closeProps: {
         variant: "text",
         size: "xs",
@@ -104,6 +107,10 @@ export const options: VuiOptions = {
     Input: {
       buttonProps: {
         variant: "text",
+        size: "none",
+      },
+      startButton: {
+        size: "none",
       },
     },
     Progress: {

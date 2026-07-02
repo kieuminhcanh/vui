@@ -8,8 +8,9 @@
   >
     <VBase
       v-if="$slots.header || title || subtitle"
-      class="v-card-header"
+      class="v-card-header v-base-size"
       v-bind="{
+        size,
         ...headerProps,
         ...(selectorActiveColor === 'header' ? { color, variant } : {}),
       }"
@@ -28,13 +29,18 @@
         <VBaseImage :src="src" :alt="alt" v-bind="mediaProps" />
       </slot>
     </VBase>
-    <VBase v-if="$slots.default || text" class="v-card-body" v-bind="bodyProps">
+    <VBase
+      v-if="$slots.default || text"
+      class="v-card-body v-base-size"
+      v-bind="{ size, ...bodyProps }"
+    >
       <slot>{{ text }}</slot>
     </VBase>
     <VBase
       v-if="$slots.footer"
-      class="v-card-footer"
+      class="v-card-footer v-base-size"
       v-bind="{
+        size,
         ...footerProps,
         ...(selectorActiveColor === 'footer' ? { color, variant } : {}),
       }"
