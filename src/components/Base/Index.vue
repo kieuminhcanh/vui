@@ -85,7 +85,3 @@ const style = computed(() => ({
   ...(typeof height === "number" && { height: `${height}px` }),
 }));
 </script>
-
-<style>
-@reference "../../styles/theme.css";
-</style>

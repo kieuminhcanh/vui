@@ -31,10 +31,3 @@ function onClose() {
   modelValue.value = false;
 }
 </script>
-
-<style>
-@reference "../../styles/theme.css";
-
-@layer base {
-}
-</style>

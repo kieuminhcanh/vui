@@ -24,10 +24,3 @@ export interface InputProps extends BaseInputProps {}
 const props = defineProps<InputProps>();
 const modelValue = defineModel<string>();
 </script>
-
-<style>
-@reference '../../styles/theme.css';
-
-@layer base {
-}
-</style>

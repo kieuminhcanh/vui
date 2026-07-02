@@ -74,10 +74,14 @@ Structural CSS that isn't a token goes in the SFC `<style>`:
 
 ```vue
 <style>
-  @reference "../../styles/theme.css";
-  @layer base {
-    .v-button { &.size-xs { @apply h-6 text-xs px-2; } }
+@reference "../../styles/theme.css";
+@layer base {
+  .v-button {
+    &.size-xs {
+      @apply h-6 text-xs px-2;
+    }
   }
+}
 </style>
 ```
 

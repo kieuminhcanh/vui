@@ -1,10 +1,18 @@
 {
+  "lsp": {
+    "vscode-css-language-server": {
+      "settings": {
+        // Tailwind 4 at-rules (@reference, @theme, @apply...) are unknown to the css LSP
+        "css": { "lint": { "unknownAtRules": "ignore" } }
+      }
+    }
+  },
   "context_servers": {
     "Devtools": {
       "enabled": true,
       "remote": false,
       "command": "chrome-devtools-mcp",
-      "args": ["--port", "9001", "--userDataDir", "C:/Users/AnhCanh/.cache/chrome-mcp-profile-vui"]
+      "args": ["--port", "9001", "--userDataDir", "C:/Users/minhc/.cache/vui"]
     }
   }
 }

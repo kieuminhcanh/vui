@@ -11,8 +11,6 @@ const props = defineProps<MainProps>();
 </script>
 
 <style>
-@reference "../../styles/theme.css";
-
 @layer base {
   .v-main {
     grid-area: main;

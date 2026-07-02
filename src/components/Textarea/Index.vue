@@ -42,12 +42,3 @@ function onInput(event: Event) {
   }
 }
 </script>
-
-<style>
-@reference '../../styles/theme.css';
-
-@layer base {
-  .v-textarea {
-  }
-}
-</style>
