@@ -2,7 +2,7 @@
   <div :id="id" class="v-carousel" @mouseenter="pause" @mouseleave="resume">
     <div class="v-carousel-items">
       <template v-for="(item, index) in carouselItems" :key="`${id}-${index}`">
-        <VBaseCarouselItem v-bind="item" :class="{ hidden: modelValue !== index }" />
+        <VCarouselItem v-bind="item" :class="{ hidden: modelValue !== index }" />
       </template>
     </div>
     <VBaseButton

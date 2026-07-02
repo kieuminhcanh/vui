@@ -1,8 +1,8 @@
 <template>
   <div v-if="show" class="v-alert">
     <VBaseItem
-      v-bind="useDataFilter({ ...props }, { omit: ['modelValue'] })"
-      class="v-base-size"
+      v-bind="useDataFilter({ ...props, avatarProps }, { omit: ['modelValue'] })"
+      class="v-base-size v-gap-size"
     >
       <template v-for="(_, slot) in $slots" :key="slot">
         <slot :name="slot" />

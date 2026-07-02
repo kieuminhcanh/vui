@@ -7,7 +7,7 @@
     <slot>
       <template v-for="(item, index) in items" :key="index">
         <slot name="item">
-          <VBaseBreadcrumbsItem
+          <VBreadcrumbsItem
             v-bind="{ ...itemProps, ...item, disabled: index === items.length - 1 }"
           />
         </slot>

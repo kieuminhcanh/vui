@@ -8,8 +8,11 @@
       gridTemplateRows: rows?.join(' '),
     }"
   >
-    <template v-for="vnode in $slots.default?.().at(0)?.children" :key="vnode.key">
-      <component v-bind="(vnode as VNode).props" :is="vnode" is-layout-item />
+    <template
+      v-for="vnode in $slots.default?.().at(0)?.children as VNode[] | undefined"
+      :key="vnode.key"
+    >
+      <component v-bind="vnode.props" :is="vnode" is-layout-item />
     </template>
   </VBase>
 </template>

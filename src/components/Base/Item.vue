@@ -1,7 +1,7 @@
 <template>
   <VBase
     :tag="tagName"
-    class="v-base-item"
+    class="v-base-item v-base-gap"
     v-bind="{
       variant,
       rounded,

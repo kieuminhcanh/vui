@@ -21,14 +21,14 @@ export interface AccordionsProps extends BaseProps {
 }
 
 const props = defineProps<AccordionsProps>();
-const modelValue = defineModel({ default: [], type: Array<boolean> });
+const modelValue = defineModel<boolean[]>({ default: () => [] });
 
 const items = ref<boolean[]>([]);
 
 function add(value: boolean) {
   const index = items.value.push(value) - 1;
   if (!value) {
-    items.value[index] = Boolean(modelValue[index]);
+    items.value[index] = Boolean(modelValue.value[index]);
   }
   return index;
 }

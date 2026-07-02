@@ -1,6 +1,6 @@
 <template>
   <div class="v-button-group" :data-ui="useDataUi({ direction, divider })">
-    <template v-for="vslot in $slots.default?.()" :key="vslot.uid">
+    <template v-for="(vslot, index) in $slots.default?.()" :key="index">
       <component :is="vslot" v-bind="props" />
     </template>
   </div>

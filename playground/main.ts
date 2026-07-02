@@ -2,7 +2,7 @@ import { createApp } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
 import { routes, handleHotUpdate } from "vue-router/auto-routes";
 import { Vui } from "../src";
-import App from "./App.vue";
+import App from "./app.vue";
 import "../src/styles/index.css";
 
 const router = createRouter({

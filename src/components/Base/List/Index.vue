@@ -43,7 +43,7 @@ const props = defineProps<ListProps>();
 
 @layer base {
   .v-list {
-    @apply flex flex-col;
+    @apply flex flex-col capitalize;
   }
 }
 </style>
