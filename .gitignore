@@ -58,3 +58,4 @@ docs/.vitepress/dist
 docs/.vitepress/cache
 
 /docs
+playground/typed-router.d.ts

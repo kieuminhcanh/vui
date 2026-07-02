@@ -1,7 +1,7 @@
 <template>
   <VBase class="grid">
     <template v-if="!$slots.default">
-      <VBaseRadio
+      <VRadio
         v-for="item in radioItems"
         :key="item.value"
         v-bind="useDataFilter(item)"

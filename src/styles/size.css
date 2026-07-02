@@ -176,22 +176,22 @@
   .v-avatar,
   .v-button-icon,
   .v-icon {
-    &.size-xs {
+    &[data-ui~="size:xs"] {
       @apply size-6;
     }
-    &.size-sm {
+    &[data-ui~="size:sm"] {
       @apply size-8;
     }
-    &.size-md {
+    &[data-ui~="size:md"] {
       @apply size-10;
     }
-    &.size-lg {
+    &[data-ui~="size:lg"] {
       @apply size-14;
     }
-    &.size-xl {
+    &[data-ui~="size:xl"] {
       @apply size-18;
     }
-    &.size-2xl {
+    &[data-ui~="size:2xl"] {
       @apply size-24;
     }
   }

@@ -8,7 +8,7 @@
       v-model="modelValue"
       v-bind="
         useDataFilter(props, {
-          pick: ['autoFocus', 'disabled', 'label', 'name', 'placeholder', 'readOnly', 'type'],
+          pick: ['autoFocus', 'disabled', 'name', 'placeholder', 'readOnly', 'type'],
         })
       "
     />

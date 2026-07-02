@@ -57,11 +57,17 @@ Form (partial/exists): `VForm` · `VInput` · `VTextarea` · `VSelect` · `VChec
 
 Complete + polish the form + feedback set on the static CSS contract:
 `VForm` · `VInput` · `VTextarea` · `VSelect` · `VCheckbox` · `VRadio` · `VTable` · `VPagination` ·
-`VModal` · `VProgress` · `VTooltip`.
+`VModal` · `VProgress` · `VTooltip` · `VToast` · `VSkeleton`.
+
+Order: **harden the existing form set first** (migrate Input/Select/Checkbox/Radio/… fully onto
+the static `data-ui` path), then build the new ones (`VPagination`, `VToast`, `VSkeleton`).
+
+- `VToast` — corner notifications; queue + teleport, reuse `VBaseOverlay`/`VAlert` pieces.
+- `VSkeleton` — loading placeholder; pure static CSS (fits the contract, cheap).
 
 ### Stage 2 — advanced
 
-`VCalendar` · `VCarousel` · `VRating` · `VAutocomplete` · `VTree` · `VUpload`.
+`VCalendar` · `VCarousel` · `VRating` · `VAutocomplete` · `VTree` · `VUpload` · `VStepper`.
 
 ### Stage 3 — optimize & extend
 

@@ -9,6 +9,7 @@
     </template>
     <textarea
       v-model="modelValue"
+      :rows="props.rows"
       :style="{
         maxHeight: maxHeight ? maxHeight + 'px' : undefined,
         minHeight: minHeight ? minHeight + 'px' : undefined,

@@ -40,7 +40,6 @@
               index === state.index ||
               (Array.isArray(selected) ? selected.includes(index) : selected === index)
             "
-            :subtitle="item.email"
             :text="item.text || item"
             :size="size"
             @click.stop="onSelect(index)"
@@ -210,13 +209,3 @@ function onClear() {
   }
 }
 </script>
-
-<style>
-@reference '../../styles/theme.css';
-
-@layer base {
-  /* .v-input-items {
-      @apply ;
-    } */
-}
-</style>

@@ -24,6 +24,6 @@
       "#vui/*": ["./src/*"]
     }
   },
-  "include": ["src", "vite.config.ts"],
+  "include": ["src", "playground", "playground/typed-router.d.ts", "vite.config.ts"],
   "exclude": ["dist", "node_modules"]
 }
