@@ -22,6 +22,7 @@ export interface TabItemProps extends ButtonProps {
 defineEmits<{
   (e: "tabSelect"): void;
 }>();
-const props = defineProps<TabItemProps>();
+// Destructure `value` out so `props` is ButtonProps only -> no leak onto the button.
+const { value, ...props } = defineProps<TabItemProps>();
 const modelValue = defineModel<string | number>();
 </script>

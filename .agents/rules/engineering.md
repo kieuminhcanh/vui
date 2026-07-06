@@ -54,6 +54,19 @@ no abstraction for a single use.
   the migration should stop duplicating it.
 - Component-local CSS goes in the SFC `<style>` with `@reference "../../styles/theme.css"` +
   `@apply`. No inline arbitrary Tailwind for structural styles.
+- **Render through `<VBase>` to get color/variant.** `Base/Index.vue` is the ONLY component that
+  sets `--vui-color`/`--vui-on-color` from the `color` prop; `variant.css` reads those vars. A
+  component that renders a raw `<span>`/`<div>` (bypassing `VBase`) will NOT show variant/color.
+  For a non-`div` element use `<VBase tag="span">` (see `Base/Chip`, `Badge`), not a raw tag.
+- **Component-local `<style>` is LAYOUT ONLY.** Keep only structural utilities the size system can't
+  express — e.g. `inline-flex items-center gap-*`, `font-medium`. Do NOT hard-code sizing that a prop
+  owns: padding, `text-*`, height. Those come from the `size` prop via the size classes
+  (`v-base-size`, `v-text-size`, `v-input-size`, … in `styles/size.css`) — add the class, let
+  `size` drive it.
+- **Default prop values live in `src/options.ts`, never in the component.** Don't fall back with
+  `:size="props.size ?? 'xs'"` or `withDefaults`/destructure defaults for style props — set the
+  component's default under its key in `options.ts` (the Vuetify-style knob). The generated `V*`
+  wrapper merges it in.
 
 ## Stack conventions
 

@@ -1,5 +1,5 @@
 <template>
-  <VBase class="v-col" v-bind="props">
+  <VBase class="v-col">
     <slot />
   </VBase>
 </template>
@@ -11,7 +11,9 @@ export interface ColProps {
   order?: number;
 }
 
-const props = defineProps<ColProps>();
+// ponytail: span/offset/order are declared but not wired to grid CSS yet.
+// Not forwarded to VBase (they'd leak as DOM attrs). Add grid mapping when needed.
+defineProps<ColProps>();
 </script>
 
 <style>

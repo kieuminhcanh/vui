@@ -75,8 +75,11 @@ const dataUi = computed(() =>
 // token (`primary`) or Tailwind palette name (`amber-600`) resolves through
 // `--color-*`; `--vui-on-color` is the paired surface color for `solid`.
 const style = computed(() => ({
+  // `default` is inverted (--color-default is a light background, not a text
+  // color) and already handled by the variant fallbacks -> don't set the var.
   ...(color &&
-    color !== "none" && {
+    color !== "none" &&
+    color !== "default" && {
       "--vui-color": `var(--color-${color})`,
       "--vui-on-color": `var(--color-${color}-surface, var(--color-white))`,
     }),

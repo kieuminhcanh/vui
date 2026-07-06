@@ -1,5 +1,5 @@
 <template>
-  <VBase class="v-avatar" v-bind="props">
+  <VBase class="v-avatar" v-bind="{ ...props, size, rounded }">
     <VBaseTransitionFade>
       <VBaseIcon v-if="loading" v-bind="{ loading, iconLoading, size }" />
       <img v-else-if="src" v-bind="{ src, alt }" />
@@ -22,9 +22,20 @@ export interface AvatarProps extends BaseProps {
   iconProps?: IconProps;
 }
 
-const props = withDefaults(defineProps<AvatarProps>(), {
-  rounded: "full",
-});
+// Destructure app-level props out so `props` is BaseProps only -> no leak onto
+// the rendered .v-avatar element via VBase fallthrough.
+const {
+  src,
+  icon,
+  alt,
+  text,
+  loading,
+  iconLoading,
+  iconProps,
+  size,
+  rounded = "full",
+  ...props
+} = defineProps<AvatarProps>();
 </script>
 
 <style>

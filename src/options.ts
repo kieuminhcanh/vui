@@ -52,9 +52,6 @@ export const options: VuiOptions = {
       closeButtonProps: {
         variant: "text",
         size: "none",
-        avatarProps: {
-          size: "none",
-        },
       },
     },
     ButtonGroup: {},

@@ -6,8 +6,8 @@
  * variables, so ANY color works (semantic `primary` or palette `amber-600`)
  * with zero runtime CSS generation.
  *
- * No `--vui-color` (color omitted or `none`) -> fallbacks: transparent bg,
- * default-surface text.
+ * No `--vui-color` (color omitted, `none`, or `default`) -> fallbacks:
+ * transparent bg, default-surface text.
  */
 @layer base {
   [data-ui~="variant:text"] {

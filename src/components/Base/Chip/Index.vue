@@ -1,5 +1,5 @@
 <template>
-  <VBase v-if="modelValue" tag="span" class="v-chip" v-bind="props">
+  <VBase v-if="modelValue" tag="span" class="v-chip" v-bind="{ ...props, size }">
     <VBaseAvatar v-if="startIcon" v-bind="{ ...startIcon, size }" />
     <slot>
       <span>
@@ -29,7 +29,10 @@ export interface ChipProps extends BaseProps {
 }
 
 const emit = defineEmits(["close"]);
-const props = defineProps<ChipProps>();
+// Destructure app-level props out so `props` is BaseProps only -> no leak onto
+// the rendered <span> via VBase fallthrough.
+const { text, closable, buttonProps, startIcon, endIcon, size, ...props } =
+  defineProps<ChipProps>();
 
 const modelValue = defineModel<boolean>({ default: true });
 
